@@ -48,7 +48,7 @@ Research basis:
 - Type: fact
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-11-01
+- Last verified: 2026-12-01
 - Sources: [web-interface-guidelines README at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/README.md), [command.md at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/command.md), [AGENTS.md at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/AGENTS.md), [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines)
 - Related: UIREV-002, UIREV-004, DESIGN-009, ACCESS-015
 
@@ -68,7 +68,7 @@ Its accessibility rules restate WCAG and the APG; they weren't tested here as a 
 - Type: comparison
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [README at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/README.md), [command.md at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/command.md)
 - Related: UIREV-001, UIREV-003, UIREV-005, NG-003, WEBPERF-008, WRITE-006
 
@@ -201,7 +201,7 @@ Tested 2026-10-23, `playwright@1.64.1` (Chromium 156.0.8078.4, WebKit 27.2) and 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [NN/g: How to conduct a heuristic evaluation (2023-06-25)](https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/), [Nielsen: The theory behind heuristic evaluations (1994-11-01)](https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/theory-heuristic-evaluations/), [Nielsen: Severity ratings for usability problems (1994-11-01)](https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/), [Nielsen: Usability problems found by heuristic evaluation](https://www.nngroup.com/articles/usability-problems-found-by-heuristic-evaluation/)
 - Related: UIREV-009, UIREV-012, DESIGN-025
 

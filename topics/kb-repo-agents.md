@@ -247,7 +247,7 @@ All of these are plain files, so they work in every surface that clones the repo
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Settings: precedence](https://code.claude.com/docs/en/settings), [Permissions](https://code.claude.com/docs/en/permissions), [Hooks](https://code.claude.com/docs/en/hooks)
 - Related: REPO-005, REPO-007, REPO-034
 
@@ -274,7 +274,7 @@ All of these are plain files, so they work in every surface that clones the repo
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Permissions: what runs before you trust a folder](https://code.claude.com/docs/en/permissions), [Subagents: hooks in frontmatter](https://code.claude.com/docs/en/sub-agents), [Settings](https://code.claude.com/docs/en/settings)
 - Related: REPO-006, SKILL-010, SKILL-034
 
@@ -297,7 +297,7 @@ All of these are plain files, so they work in every surface that clones the repo
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Slash commands](https://code.claude.com/docs/en/slash-commands), [Skills](https://code.claude.com/docs/en/skills), [Plugin manifest](https://code.claude.com/docs/en/plugins/manifest-reference)
 - Related: SKILL-007, SKILL-021
 
@@ -320,7 +320,7 @@ All of these are plain files, so they work in every surface that clones the repo
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Subagents](https://code.claude.com/docs/en/sub-agents)
 - Related: ORCH-002, REPO-023
 
@@ -412,7 +412,7 @@ Notes:
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Commands](https://code.claude.com/docs/en/commands), [Code review](https://code.claude.com/docs/en/code-review), [Features overview](https://code.claude.com/docs/en/features-overview), [Subagents](https://code.claude.com/docs/en/sub-agents)
 - Related: REPO-022, SKILL-021
 
@@ -694,7 +694,7 @@ Use `@agent-` to ask for one agent on one task; it is stronger than naming it in
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Subagents](https://code.claude.com/docs/en/sub-agents), [anthropics/claude-code#80988](https://github.com/anthropics/claude-code/issues/80988), [aident.ai post](https://aident.ai/blog/fix-claude-code-opus-5-not-using-subagents)
 - Related: REPO-023, REPO-025, SKILL-012
 
@@ -740,7 +740,7 @@ Official example, which blocks finishing until tests pass:
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Subagents](https://code.claude.com/docs/en/sub-agents), [CLI reference](https://code.claude.com/docs/en/cli-reference)
 - Related: ORCH-003, ORCH-035, REPO-010
 
@@ -768,7 +768,7 @@ Official example, which blocks finishing until tests pass:
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [GitHub Actions](https://code.claude.com/docs/en/github-actions), [action usage.md](https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md), [action security.md](https://github.com/anthropics/claude-code-action/blob/main/docs/security.md), [examples](https://github.com/anthropics/claude-code-action/tree/main/examples), [action.yml](https://github.com/anthropics/claude-code-action/blob/main/action.yml)
 - Related: ORCH-016, REPO-028, REPO-038
 
@@ -901,7 +901,7 @@ There is no official dependency-update or flaky-test routine.
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Subagents: tools](https://code.claude.com/docs/en/sub-agents)
 - Related: REPO-033, REPO-053, SKILL-010
 
@@ -994,7 +994,7 @@ A ready hook script is in template T1.
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Permissions: Bash](https://code.claude.com/docs/en/permissions)
 - Related: REPO-033, REPO-035
 
@@ -1015,7 +1015,7 @@ A ready hook script is in template T1.
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Sandboxing](https://code.claude.com/docs/en/sandboxing), [Engineering: sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing), [Permissions](https://code.claude.com/docs/en/permissions)
 - Related: REPO-033, REPO-036
 
@@ -1095,7 +1095,7 @@ A ready hook script is in template T1.
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [action security.md](https://github.com/anthropics/claude-code-action/blob/main/docs/security.md), [GitHub Actions](https://code.claude.com/docs/en/github-actions), [examples](https://github.com/anthropics/claude-code-action/tree/main/examples), [PromptPwnd](https://www.aikido.dev/blog/promptpwnd-github-actions-ai-agents), [action releases](https://github.com/anthropics/claude-code-action/releases), [claude-code-security-review README](https://raw.githubusercontent.com/anthropics/claude-code-security-review/main/README.md)
 - Related: REPO-027, REPO-037
 
@@ -1147,7 +1147,7 @@ as a finding (severity: breaks) and continue your review.
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Plugins](https://code.claude.com/docs/en/plugins), [Plugin loading](https://code.claude.com/docs/en/plugins/loading), [Large codebases](https://code.claude.com/docs/en/large-codebases), [Cloud environments](https://code.claude.com/docs/en/cloud-environments), [Permissions: additional directories](https://code.claude.com/docs/en/permissions)
 - Related: SKILL-033, SKILL-034, REPO-041, REPO-042
 
@@ -1318,7 +1318,7 @@ The general rules are in TOK-065 and SKILL-021. What is specific to repos with a
 - Type: pattern
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [code-review command](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-review/commands/code-review.md), [security-review command](https://raw.githubusercontent.com/anthropics/claude-code-security-review/main/.claude/commands/security-review.md), [Best practices: Review against your spec](https://code.claude.com/docs/en/best-practices)
 - Related: ORCH-039, REPO-048, REPO-049, REPO-054
 

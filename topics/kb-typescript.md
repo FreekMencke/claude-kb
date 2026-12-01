@@ -70,7 +70,7 @@ On 2026-10-17 `typescript@latest` is 7.0.2 and the newest 6.0 is 6.0.3. Read wit
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Announcing TypeScript 6.0: Simple Default Changes](https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/), [6.0 Migration Guide (microsoft/TypeScript#62508)](https://github.com/microsoft/TypeScript/issues/62508), [Announcing TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)
 - Related: TS-003, TS-004, TS-005
 
@@ -94,7 +94,7 @@ Tested 2026-10-17, typescript@6.0.3 and typescript@7.0.2, Node 24.21.0: a tsconf
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Announcing TypeScript 6.0: types now defaults to \[\]](https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/), [6.0 Migration Guide (microsoft/TypeScript#62508)](https://github.com/microsoft/TypeScript/issues/62508)
 - Related: TS-002, TS-004
 
@@ -144,7 +144,7 @@ Tested 2026-10-17, typescript@6.0.3, Node 24.21.0: `target: es5`, `moduleResolut
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Announcing TypeScript 7.0: Updates Since 5.x](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/), [typescript-go CHANGES.md](https://github.com/microsoft/typescript-go/blob/main/CHANGES.md), [Announcing TypeScript 6.0: The --stableTypeOrdering Flag](https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/)
 - Related: TS-004, TS-002, TS-006
 
@@ -164,7 +164,7 @@ Tested 2026-10-17, typescript@7.0.2, Node 24.21.0: the TS-004 tsconfig with `"ig
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Announcing TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/), [Announcing TypeScript 7.0 Beta](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0-beta/), [Announcing TypeScript 7.0 RC](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0-rc/), [typescript-go README](https://github.com/microsoft/typescript-go/blob/main/README.md)
 - Related: TS-007, TS-008, TS-012, TS-001
 
@@ -185,7 +185,7 @@ Tested 2026-10-17, typescript@7.0.2, Node 24.21.0: an LSP `initialize` request t
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Announcing TypeScript 7.0: Custom Scaling](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)
 - Related: TS-006, TS-010
 
@@ -203,7 +203,7 @@ Tested 2026-10-17, Node 24.21.0, 8 cores, WSL: `tsc -p <tsconfig> --noEmit --inc
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Announcing TypeScript 7.0: Running Side-by-Side with TypeScript 6.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/), [TypeScript 7.1 Iteration Plan (microsoft/TypeScript#63703)](https://github.com/microsoft/TypeScript/issues/63703), [typescript-go CHANGES.md](https://github.com/microsoft/typescript-go/blob/main/CHANGES.md), [typescript-eslint#10940](https://github.com/typescript-eslint/typescript-eslint/issues/10940)
 - Related: TS-009, TS-010, TS-014
 
@@ -290,7 +290,7 @@ Instead:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [claude-plugins-official marketplace.json](https://github.com/anthropics/claude-plugins-official/blob/main/.claude-plugin/marketplace.json), [typescript-language-server CHANGELOG](https://github.com/typescript-language-server/typescript-language-server/blob/master/CHANGELOG.md), [typescript-language-server versionProvider.ts](https://github.com/typescript-language-server/typescript-language-server/blob/master/src/tsServer/versionProvider.ts), [Announcing TypeScript 7.0: Editor Experience](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)
 - Related: TOK-041, TS-006, TS-010
 
@@ -308,7 +308,7 @@ Not tested: typescript-language-server itself (community code) against these ins
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [TSConfig: erasableSyntaxOnly](https://www.typescriptlang.org/tsconfig/#erasableSyntaxOnly), [TypeScript 5.8 release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html), [TypeScript 5.7 release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html), [TypeScript 5.0 release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html)
 - Related: TS-002, TS-008
 

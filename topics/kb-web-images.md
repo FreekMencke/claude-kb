@@ -45,7 +45,7 @@ Research basis:
 - Type: fact
 - Applies to: Claude Code, Claude API, claude.ai
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Vision](https://platform.claude.com/docs/en/build-with-claude/vision)
 - Related: DESIGN-008, IMG-008, OG-005
 
@@ -78,7 +78,7 @@ Measure the response's `usage` on a few test images before choosing a quality le
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Gemini image generation](https://ai.google.dev/gemini-api/docs/image-generation), [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), [Gemini deprecations](https://ai.google.dev/gemini-api/docs/deprecations)
 - Related: IMG-002, IMG-005, IMG-007
 
@@ -99,7 +99,7 @@ Nano Banana 2.1 is "the primary high-efficiency workhorse model for image genera
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [OpenAI image generation guide](https://developers.openai.com/api/docs/guides/image-generation), [Gemini image generation](https://ai.google.dev/gemini-api/docs/image-generation)
 - Related: OG-007, WEBPERF-010, WEBPERF-011, IMG-006, OG-005
 
@@ -180,7 +180,7 @@ In practice, a generated hero image is yours to use but probably nobody's to own
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills), [AgriciDaniel/banana-claude](https://github.com/AgriciDaniel/banana-claude)
 - Related: SKILL-069, IMG-001, IMG-003, SKILL-041, SKILL-074
 

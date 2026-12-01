@@ -72,7 +72,7 @@ Prefix: MCP. Researched 2026-10-13 on Claude Code v2.1.296 (WSL terminal) and th
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [MCP: installation scopes](https://code.claude.com/docs/en/mcp#mcp-installation-scopes)
 - Related: MCP-002, MCP-005, SESS-010, SKILL-053
 
@@ -98,7 +98,7 @@ Tested 2026-10-14, v2.1.296, WSL terminal: a server added with `--scope local` i
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [MCP: project scope](https://code.claude.com/docs/en/mcp#project-scope), [MCP: project server approvals and workspace trust](https://code.claude.com/docs/en/mcp#project-server-approvals-and-workspace-trust), [Permissions: what runs before you trust a folder](https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder)
 - Related: MCP-001, MCP-003, REPO-007, MEM-028
 
@@ -118,7 +118,7 @@ Interactive sessions ask before connecting each `.mcp.json` server. `claude -p`,
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [MCP: disable a server without removing it](https://code.claude.com/docs/en/mcp#disable-a-server-without-removing-it), [Managed MCP: policy-based control](https://code.claude.com/docs/en/managed-mcp#policy-based-control-with-allowlists-and-denylists), [Settings reference](https://code.claude.com/docs/en/settings-reference)
 - Related: MCP-002, MCP-010, MCP-016, MCP-028
 
@@ -202,7 +202,7 @@ A configured `Authorization` header that the server rejects is reported as a fai
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [MCP: use dynamic headers for custom authentication](https://code.claude.com/docs/en/mcp#use-dynamic-headers-for-custom-authentication)
 - Related: MCP-005, MCP-006, INFRA-024
 
@@ -228,7 +228,7 @@ Use an absolute path: the working directory depends on where the server is confi
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Subagents: scope MCP servers to a subagent](https://code.claude.com/docs/en/sub-agents#scope-mcp-servers-to-a-subagent)
 - Related: REPO-007, REPO-012, REPO-021, REPO-053, TOK-022, MCP-002
 
@@ -278,7 +278,7 @@ Plugin servers run outside the permission sandbox like any MCP server; read a pl
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [MCP: use MCP servers from claude.ai](https://code.claude.com/docs/en/mcp#use-mcp-servers-from-claude-ai), [MCP: how connectors reach Claude Code](https://code.claude.com/docs/en/mcp#how-connectors-reach-claude-code), [Desktop on WSL](https://code.claude.com/docs/en/desktop-wsl), local test
 - Related: MCP-003, MCP-004, MCP-022, MCP-023, MCP-028, MCP-029, MCP-037, SURF-034
 
@@ -386,7 +386,7 @@ A changed tool list is accepted without a new approval; Claude Code has no tool-
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [MCP: require approval for a specific tool](https://code.claude.com/docs/en/mcp#require-approval-for-a-specific-tool), [MCP: tool input schemas](https://code.claude.com/docs/en/mcp#tool-input-schemas-with-a-root-level-combinator), [MCP: tool search for server authors](https://code.claude.com/docs/en/mcp#tool-search-for-mcp-server-authors), [MCP: output limits](https://code.claude.com/docs/en/mcp#mcp-output-limits-and-warnings), [MCP tools spec](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
 - Related: MCP-004, MCP-018, MCP-031, TOK-020, TOK-023
 
@@ -404,7 +404,7 @@ Schemas: a root-level `anyOf`/`oneOf`/`allOf` is flattened and explained in the 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Managed MCP](https://code.claude.com/docs/en/managed-mcp)
 - Related: MCP-003, MCP-001
 
@@ -426,7 +426,7 @@ Schemas: a root-level `anyOf`/`oneOf`/`allOf` is flattened and explained in the 
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-01
 - Sources: [Best practices: Connect the tools Claude needs](https://code.claude.com/docs/en/best-practices), [Costs: reduce MCP server overhead](https://code.claude.com/docs/en/costs), [Features overview](https://code.claude.com/docs/en/features-overview), [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents), [What if you don't need MCP (Zechner)](https://mariozechner.at/posts/2025-11-02-what-if-you-dont-need-mcp/), [Skills vs dynamic MCP loadouts (Ronacher)](https://lucumr.pocoo.org/2025/12/13/skills-vs-mcp/)
 - Related: TOK-022, SKILL-021, MCP-018, INFRA-007, BROWSER-002
 
@@ -448,7 +448,7 @@ Community view (Zechner 2025-11-02, Ronacher 2025-12-13): MCP results can't be p
 - Type: recommendation
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [mcp-builder SKILL.md](https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/SKILL.md), [mcp-builder best practices](https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/reference/mcp_best_practices.md), [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents), [Connector review criteria](https://claude.com/docs/connectors/building/review-criteria)
 - Related: MCP-015, MCP-017, MCP-019, TOK-109
 
@@ -470,7 +470,7 @@ In Anthropic's tool-writing post, a concise response took 72 tokens against 206 
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [MCP: local server security](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security), [MCP security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices), [Claude Code security: MCP](https://code.claude.com/docs/en/security), [API MCP connector: pin the tool list](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector), [Lethal trifecta (Willison)](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
 - Related: MCP-014, MCP-020, SKILL-041, INFRA-006, REPO-037
 
@@ -490,7 +490,7 @@ The spec's local-server guide treats a stdio server as "untrusted code with exac
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [MCP: find and build MCP servers](https://code.claude.com/docs/en/mcp#find-and-build-mcp-servers), [MCP Registry: about](https://modelcontextprotocol.io/registry/about), [MCP Registry: moderation policy](https://modelcontextprotocol.io/registry/moderation-policy), [Connector review criteria](https://claude.com/docs/connectors/building/review-criteria)
 - Related: MCP-019, MCP-016
 
@@ -504,7 +504,7 @@ Use the Directory or the vendor's own docs to find a server; treat a registry li
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Action configuration](https://raw.githubusercontent.com/anthropics/claude-code-action/main/docs/configuration.md), [Action FAQ](https://raw.githubusercontent.com/anthropics/claude-code-action/main/docs/faq.md), [install-mcp-server.ts](https://raw.githubusercontent.com/anthropics/claude-code-action/main/src/mcp/install-mcp-server.ts), [GitHub Actions](https://code.claude.com/docs/en/github-actions)
 - Related: REPO-028, REPO-037, MCP-002
 
@@ -587,7 +587,7 @@ SDK MCP tools are deferred by tool search like CLI ones; the first-turn wait rul
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector), [Pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 - Related: TOK-024, TOK-021, MCP-019
 
@@ -603,7 +603,7 @@ Cost: no MCP surcharge found; tool definitions and results are billed as tokens,
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [MCP: use Claude Code as an MCP server](https://code.claude.com/docs/en/mcp#use-claude-code-as-an-mcp-server), [CHANGELOG](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md)
 - Related: MCP-014
 
@@ -619,7 +619,7 @@ CHANGELOG: v2.1.271 sends a progress update every 30 seconds during a call; v2.1
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Channels](https://code.claude.com/docs/en/channels), [Channels reference](https://code.claude.com/docs/en/channels-reference), [CHANGELOG](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md)
 - Related: MCP-014, FLOW-014
 
@@ -669,7 +669,7 @@ Gaps:
 - Type: fact
 - Applies to: claude.ai
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Get started with custom connectors](https://support.claude.com/en/articles/11175166), [Add an unlisted connector](https://claude.com/docs/connectors/custom/add-unlisted), [Building connectors](https://claude.com/docs/connectors/building), [Authentication for connectors](https://claude.com/docs/connectors/building/authentication), [IP addresses](https://platform.claude.com/docs/en/api/ip-addresses)
 - Related: MCP-010, MCP-022, MCP-030, MCP-033, MCP-037
 
@@ -685,7 +685,7 @@ A custom connector is a remote MCP server added at Customize > Connectors. "You 
 - Type: fact
 - Applies to: Claude Code, claude.ai
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Authentication for connectors](https://claude.com/docs/connectors/building/authentication), [Lazy authentication](https://claude.com/docs/connectors/building/lazy-authentication), [Troubleshooting](https://claude.com/docs/connectors/building/troubleshooting), [claude-code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), local test
 - Related: MCP-006, MCP-029, MCP-033, MCP-035
 
@@ -735,7 +735,7 @@ Open issues in Anthropic's connector tracker, none answered by Anthropic as of 2
 - Type: pattern
 - Applies to: Claude Code, claude.ai
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Test your connector](https://claude.com/docs/connectors/building/testing), [Troubleshooting](https://claude.com/docs/connectors/building/troubleshooting), [MCP in Claude Code](https://code.claude.com/docs/en/mcp)
 - Related: MCP-006, MCP-029, MCP-030, MCP-032
 
@@ -779,7 +779,7 @@ For a small corpus: Anthropic's Contextual Retrieval post says a knowledge base 
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Cloudflare: MCP handler API](https://developers.cloudflare.com/agents/model-context-protocol/apis/handler-api/), [Cloudflare: remote MCP server](https://developers.cloudflare.com/agents/model-context-protocol/guides/remote-mcp-server/), [workers-oauth-provider](https://github.com/cloudflare/workers-oauth-provider), [Workers limits](https://developers.cloudflare.com/workers/platform/limits/), [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/), [FastMCP: OAuth proxy](https://gofastmcp.com/servers/auth/oauth-proxy), [FastMCP: GitHub](https://gofastmcp.com/integrations/github), [FastMCP: authorization](https://gofastmcp.com/servers/authorization), [git-sync](https://github.com/kubernetes/git-sync)
 - Related: MCP-018, MCP-030, MCP-036
 

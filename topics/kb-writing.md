@@ -41,7 +41,7 @@ Research basis:
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
 - Related: WRITE-002, WRITE-003, WRITE-004
 
@@ -78,7 +78,7 @@ Word lists date fastest; structure and content tells last longer.
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
 - Related: WRITE-004, WRITE-009, PROMPT-027
 
@@ -130,7 +130,7 @@ Neither page tells you to avoid em dashes, and the Fable 5.1 page's own sample p
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [GOV.UK: A to Z of GOV.UK style](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style), [Writing to GOV.UK standards: clear language](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/), [Writing to GOV.UK standards: right tone](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/right-tone/)
 - Related: UIPAT-011, WRITE-002, WRITE-009, DOC-014, UIREV-002
 
@@ -149,7 +149,7 @@ The lists differ in places: GOV.UK suggests "comprehensive" for robust and "sign
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [NN/g: How Users Read on the Web](https://www.nngroup.com/articles/how-users-read-on-the-web/), [NN/g: Concise, SCANNABLE, and Objective](https://www.nngroup.com/articles/concise-scannable-and-objective-how-to-write-for-the-web/), [NN/g: How Little Do Users Read?](https://www.nngroup.com/articles/how-little-do-users-read/)
 - Related: WRITE-002, WRITE-009, UIPAT-011, LAYOUT-016, DOC-016
 

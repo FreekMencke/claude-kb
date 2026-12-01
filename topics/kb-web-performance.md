@@ -51,7 +51,7 @@ Research basis:
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Optimize INP (web.dev, updated 2025-09-02)](https://web.dev/articles/optimize-inp), [Optimize long tasks (web.dev, updated 2024-12-19)](https://web.dev/articles/optimize-long-tasks), [Optimize input delay](https://web.dev/articles/optimize-input-delay), [DOM size and interactivity](https://web.dev/articles/dom-size-and-interactivity)
 - Related: WEBPERF-002, WEBPERF-003, WEB-023
 
@@ -81,7 +81,7 @@ function yieldToMain () {
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Incremental hydration (angular/angular v22.2.3)](https://github.com/angular/angular/blob/v22.2.3/adev/src/content/guide/incremental-hydration.md), [Hydration](https://github.com/angular/angular/blob/v22.2.3/adev/src/content/guide/hydration.md), [Deferred loading with `@defer`](https://github.com/angular/angular/blob/v22.2.3/adev/src/content/guide/templates/defer.md), [Zoneless](https://github.com/angular/angular/blob/v22.2.3/adev/src/content/guide/zoneless.md), [Slow computations](https://github.com/angular/angular/blob/v22.2.3/adev/src/content/best-practices/runtime-performance/slow-computations.md)
 - Related: WEBPERF-001, WEBPERF-003, NG-004, NG-005, WEB-034
 
@@ -99,7 +99,7 @@ Fix order in practice: the attribution data (WEBPERF-003) says which subpart; in
 - Type: tool
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [web-vitals README at v6.2.3](https://github.com/GoogleChrome/web-vitals/blob/v6.2.3/README.md), [Long Animation Frames API (developer.chrome.com)](https://developer.chrome.com/docs/web-platform/long-animation-frames)
 - Related: WEBPERF-001, WEBPERF-002, WEB-010, WEB-011
 
@@ -144,7 +144,7 @@ Which cookie changes evict a `no-store` page in Chrome, such as those analytics 
 - Type: tool
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Back/forward cache (web.dev)](https://web.dev/articles/bfcache), [Lighthouse: page prevented back/forward cache restoration](https://developer.chrome.com/docs/lighthouse/performance/bf-cache), [PerformanceNavigationTiming.notRestoredReasons (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceNavigationTiming/notRestoredReasons)
 - Related: WEBPERF-004, WEB-011
 
@@ -183,7 +183,7 @@ For an agent: run the DevTools test, or Chrome DevTools MCP (WEB-011) with a nav
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Prerender pages in Chrome](https://developer.chrome.com/docs/web-platform/prerender-pages), [Implementing speculation rules (updated 2025-10-23)](https://developer.chrome.com/docs/web-platform/implementing-speculation-rules), [Speculation Rules API (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Speculation_Rules_API), [Sec-Purpose (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Purpose)
 - Related: WEBPERF-006, WEBPERF-012
 
@@ -200,7 +200,7 @@ Traps when adding rules:
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Optimize LCP (web.dev, updated 2025-03-31)](https://web.dev/articles/optimize-lcp), [Fetch Priority API (web.dev, updated 2023-11-14)](https://web.dev/articles/fetch-priority), [Preload critical assets](https://web.dev/articles/preload-critical-assets), [Image optimization (angular/angular v22.2.3)](https://github.com/angular/angular/blob/v22.2.3/adev/src/content/guide/image-optimization.md), [`ng_optimized_image.ts` v22.2.3](https://github.com/angular/angular/blob/v22.2.3/packages/common/src/directives/ng_optimized_image/ng_optimized_image.ts)
 - Related: WEBPERF-009, WEBPERF-011, FONT-020, FONT-021
 
@@ -234,7 +234,7 @@ Angular SSR sends no Early Hints: `@angular/ssr` 22.2.3 adds up to 10 `<link rel
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Image file type and format guide (MDN)](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types), web-features 3.43.0 via npm, [Image optimization (angular/angular v22.2.3)](https://github.com/angular/angular/blob/v22.2.3/adev/src/content/guide/image-optimization.md), [sharp output options](https://sharp.pixelplumbing.com/api-output)
 - Related: WEBPERF-011, WEBPERF-012, CSS-002, IMG-004, IMG-006
 

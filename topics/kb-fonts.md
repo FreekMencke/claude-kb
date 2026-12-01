@@ -120,7 +120,7 @@ Research basis:
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [unifiedfontobject.org](https://unifiedfontobject.org/), [UFO 4](https://unifiedfontobject.org/versions/ufo4/), [fontTools.ufoLib at 4.67.0](https://github.com/fonttools/fonttools/blob/4.67.0/Lib/fontTools/ufoLib/__init__.py), [glyphsLib README](https://github.com/googlefonts/glyphsLib), [fontmake README](https://github.com/googlefonts/fontmake), [fontc README](https://github.com/googlefonts/fontc)
 - Related: FONT-002, FONT-003, FONT-024
 
@@ -136,7 +136,7 @@ UFO 3 is the newest published UFO spec. Write UFO 3 and don't wait for UFO 4.
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [designspaceLib XML format](https://fonttools.readthedocs.io/en/latest/designspaceLib/xml.html), [fonttools NEWS.rst](https://github.com/fonttools/fonttools/blob/main/NEWS.rst), [fontmake 3.12.2 source](https://github.com/googlefonts/fontmake/tree/v3.12.2/Lib/fontmake), [fontc 1.0.0 release notes](https://github.com/googlefonts/fontc/releases/tag/fontc-v1.0.0)
 - Related: FONT-001, FONT-004, FONT-006
 
@@ -159,7 +159,7 @@ Tested 2026-10-17, fontmake 3.12.2: from fontmake's test files, a document with 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [fontc 1.0.0 release notes](https://github.com/googlefonts/fontc/releases/tag/fontc-v1.0.0), [fontc README](https://github.com/googlefonts/fontc), [fontc#837](https://github.com/googlefonts/fontc/issues/837), [fontc#717](https://github.com/googlefonts/fontc/issues/717), [fontc crater](https://googlefonts.github.io/fontc_crater/), [fontc on PyPI](https://pypi.org/project/fontc/)
 - Related: FONT-004, FONT-008, FONT-005
 
@@ -230,7 +230,7 @@ So accented letters built as composites, with anchors and kerning groups, get ma
 - Type: tool
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [instancer docs](https://fonttools.readthedocs.io/en/latest/varLib/instancer.html), [instancer at 4.67.0](https://github.com/fonttools/fonttools/blob/4.67.0/Lib/fontTools/varLib/instancer/__init__.py), [fonttools NEWS.rst](https://github.com/fonttools/fonttools/blob/main/NEWS.rst)
 - Related: FONT-004, FONT-008, FONT-016, FONT-020
 
@@ -279,7 +279,7 @@ Compatibility errors are about the drawing, not the code: Claude can run the che
 - Type: tool
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [gftools builder docs](https://github.com/googlefonts/gftools/blob/main/docs/gftools-builder/README.md), [gftools builder/fontc.py at v0.10.4](https://github.com/googlefonts/gftools/blob/v0.10.4/Lib/gftools/builder/fontc.py), [googlefonts-project-template](https://github.com/googlefonts/googlefonts-project-template), [GF guide: build](https://googlefonts.github.io/gf-guide/build.html)
 - Related: FONT-003, FONT-006, FONT-015, FONT-016
 
@@ -299,7 +299,7 @@ For a family not bound for Google Fonts, plain fontmake commands (FONT-004) are 
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [OpenType Feature File Specification](https://adobe-type-tools.github.io/afdko/OpenTypeFeatureFileSpecification.html), [spec source on GitHub](https://github.com/adobe-type-tools/afdko/blob/develop/docs/OpenTypeFeatureFileSpecification.md), [feaLib docs](https://fonttools.readthedocs.io/en/latest/feaLib/index.html)
 - Related: FONT-005, FONT-010, FONT-023
 
@@ -391,7 +391,7 @@ Tested 2026-10-18, AFDKO 5.0.1, with that variable: `otfautohint` warned it "wil
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [GF guide: variable fonts](https://googlefonts.github.io/gf-guide/variable.html), [how-to-hint-variable-fonts](https://github.com/googlefonts/how-to-hint-variable-fonts), [VisualTrueType](https://github.com/microsoft/VisualTrueType), [VTT docs](https://learn.microsoft.com/en-us/typography/tools/vtt/), [gftools fix.py](https://github.com/googlefonts/gftools/blob/main/Lib/gftools/fix.py)
 - Related: FONT-011, FONT-013, FONT-016
 
@@ -457,7 +457,7 @@ For a family not bound for Google Fonts, run `universal`. 1.9.0's release notes 
 - Type: pattern
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [setup-fontspector](https://github.com/fonttools/setup-fontspector), [Fontspector USING.md](https://github.com/fonttools/fontspector/blob/main/USING.md), [configuration.rs at 1.9.0](https://github.com/fonttools/fontspector/blob/fontspector-v1.9.0/fontspector-cli/src/configuration.rs), [context.rs at 1.9.0](https://github.com/fonttools/fontspector/blob/fontspector-v1.9.0/fontspector-checkapi/src/context.rs), [status.rs at 1.9.0](https://github.com/fonttools/fontspector/blob/fontspector-v1.9.0/fontspector-checkapi/src/status.rs), [args.rs at 1.9.0](https://github.com/fonttools/fontspector/blob/fontspector-v1.9.0/fontspector-cli/src/args.rs), [googlefonts-project-template build.yaml](https://github.com/googlefonts/googlefonts-project-template/blob/main/.github/workflows/build.yaml), [googlefonts-project-template Makefile](https://github.com/googlefonts/googlefonts-project-template/blob/main/Makefile)
 - Related: FONT-014, FONT-008, GHA-009
 
@@ -491,7 +491,7 @@ Tested 2026-10-18, Fontspector 1.9.0 Linux binary: overridden results read "… 
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [GF guide: upstream repo](https://googlefonts.github.io/gf-guide/upstream.html), [GF guide: variable fonts](https://googlefonts.github.io/gf-guide/variable.html), [GF guide: statics](https://googlefonts.github.io/gf-guide/statics.html), [web.dev: font best practices](https://web.dev/articles/font-best-practices), [satori README](https://github.com/vercel/satori), [osrs-tracker-web docs/decisions.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/main/docs/decisions.md)
 - Related: FONT-006, FONT-008, FONT-012, FONT-017
 
@@ -533,7 +533,7 @@ A font carries its version twice. `head.fontRevision` is a Fixed number, but "Wi
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [OFL 1.1 official text](https://openfontlicense.org/open-font-license-official-text/), [OFL FAQ](https://openfontlicense.org/ofl-faq/), [GF guide: license file](https://googlefonts.github.io/gf-guide/license-file.html), [GF guide: onboarding](https://googlefonts.github.io/gf-guide/onboarding.html)
 - Related: FONT-019, FONT-016
 
@@ -585,7 +585,7 @@ Subset only what you serve, and keep the features your CSS uses (FONT-023).
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Google Fonts CSS for Work Sans](https://fonts.googleapis.com/css2?family=Work+Sans:wght@100..900&display=swap), [Google Fonts: getting started](https://developers.google.com/fonts/docs/getting_started), [web.dev: font best practices](https://web.dev/articles/font-best-practices), [MDN: rel=preload](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload)
 - Related: FONT-019, FONT-021, FONT-006
 
@@ -604,7 +604,7 @@ A Latin-only family of a few hundred glyphs gains little from slicing; one file 
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [CSS Fonts 4 (Editor's Draft): font-display](https://drafts.csswg.org/css-fonts-4/#font-display-desc), [MDN: font-display](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display), [web.dev: font best practices](https://web.dev/articles/font-best-practices), [web.dev: LCP](https://web.dev/articles/lcp), [web.dev: optimize LCP](https://web.dev/articles/optimize-lcp), [web.dev: preload optional fonts](https://web.dev/articles/preload-optional-fonts)
 - Related: FONT-020, FONT-022, WEB-010, WEB-030, WEB-034
 
@@ -723,7 +723,7 @@ Verify with the tools (FONT-007, FONT-010, FONT-014) and a proof, and judge shap
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [UFO 3 glif spec](https://unifiedfontobject.org/versions/ufo3/glyphs/glif/), [OpenType `glyf` table](https://learn.microsoft.com/en-us/typography/opentype/spec/glyf), [ufo2ft 3.9.1 `__init__.py`](https://github.com/googlefonts/ufo2ft/blob/v3.9.1/Lib/ufo2ft/__init__.py)
 - Related: FONT-007, FONT-024
 
@@ -903,7 +903,7 @@ FontLab: "Kinks are to G1 continuity, as crimps are to G2 continuity"; it fixes 
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Glyphs, Multiple Masters part 2](https://glyphsapp.com/learn/multiple-masters-part-2-keeping-your-outlines-compatible), [fontTools 4.67.0 `varLib/interpolatable.py`](https://github.com/fonttools/fonttools/blob/4.67.0/Lib/fontTools/varLib/interpolatable.py)
 - Related: FONT-007, FONT-025, FONT-034, FONT-036
 
@@ -920,7 +920,7 @@ A smooth node, its handles in line, can be smooth in every master and still kink
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [fontmake 3.12.2 `__main__.py`](https://github.com/googlefonts/fontmake/blob/v3.12.2/Lib/fontmake/__main__.py), [OpenType variations overview](https://learn.microsoft.com/en-us/typography/opentype/spec/otvaroverview), [Glyphs, Multiple Masters part 2](https://glyphsapp.com/learn/multiple-masters-part-2-keeping-your-outlines-compatible)
 - Related: FONT-016, FONT-025, FONT-035
 
@@ -1014,7 +1014,7 @@ Map per axis (fontTools `Transform.scale(x, y)` with separate factors, so both e
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Glyphs, Making small caps](https://glyphsapp.com/learn/making-small-caps)
 - Related: FONT-027, FONT-031, FONT-032
 
