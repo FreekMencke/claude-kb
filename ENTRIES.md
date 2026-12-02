@@ -1175,7 +1175,7 @@ Merged entries keep their ID and a pointer, so old references still resolve.
 | SKILL-057 | Skill features that behave differently in the desktop app | fact | desktop, permissions |
 | SKILL-058 | Controlling claude.ai account skills on the desktop | fact | desktop, claude.ai, context-cost |
 | SKILL-059 | Personal Git marketplaces on claude.ai, synced into Claude Code | fact | distribution, claude.ai, plugins |
-| SKILL-060 | claude.ai marketplace plugins in cloud sessions and scheduled tasks: docs now say they load, our 2026-10-12 run didn't | fact | cloud, routines, plugins |
+| SKILL-060 | Cloud sessions and scheduled tasks load claude.ai marketplace plugins (they didn't on 2026-10-12) | fact | cloud, routines, plugins |
 | SKILL-061 | Literal `$` in a skill body: substitution and the backslash escape | fact | anatomy, commands |
 | SKILL-062 | Plugins on claude.ai: Claude Code frontmatter, custom skill paths, inline servers, names and versions | fact | distribution, claude.ai, plugins, frontmatter |
 | SKILL-063 | Desktop WSL: synced plugins didn't load, a CLI install from the marketplace did | fact | desktop, wsl, plugins, sync |
