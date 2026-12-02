@@ -534,8 +534,8 @@ Anthropic's plugin in `claude-plugins-official` (v1.0.0) has two parts:
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
-- Sources: [Memory: when to add to CLAUDE.md](https://code.claude.com/docs/en/memory), [Best practices: Keep CLAUDE.md short](https://code.claude.com/docs/en/best-practices), [Large codebases](https://code.claude.com/docs/en/large-codebases), [Skills: run and verify your app](https://code.claude.com/docs/en/skills)
+- Last verified: 2026-12-02
+- Sources: [Memory: when to add to CLAUDE.md](https://code.claude.com/docs/en/memory), [Best practices: Keep CLAUDE.md short](https://code.claude.com/docs/en/best-practices), [Large codebases](https://code.claude.com/docs/en/large-codebases), [Skills: run and verify your app](https://code.claude.com/docs/en/skills), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: REPO-044, REPO-045, MEM-021, MEM-024, PROMPT-015
 
 **Add a line when** (memory page):
@@ -544,7 +544,7 @@ Anthropic's plugin in `claude-plugins-official` (v1.0.0) has two parts:
 - "You type the same correction or clarification into chat that you typed last session"
 - "A new teammate would need the same context to be productive"
 
-**Prune** (best practices): after `/init`, "the work is mostly removing lines", and `/doctor` "suggests cuts for anything Claude can already work out from the code". Test each line: "Could it find this by reading the code?" and "Would it actually go and look?" "If both are yes, leave it out." Memory page: "target under 200 lines per CLAUDE.md file", shared "with your team through version control". Best practices' "Treat CLAUDE.md like code…" and "Would removing this cause Claude to make mistakes?" lines were there until at least 2026-10-14 and gone by 2026-10-30.
+**Prune** (best practices): after `/init`, "the work is mostly removing lines", and `/doctor` "suggests cuts for anything Claude can already work out from the code". Test each line: "Could it find this by reading the code?" and "Would it actually go and look?" "If both are yes, leave it out." Memory page: "target under 200 lines per CLAUDE.md file"; "These instructions are shared through version control". Best practices' lines on treating CLAUDE.md like code and asking whether removing a line would make Claude err were there until at least 2026-10-14 and gone by 2026-10-30.
 
 **Review for conflicts** across CLAUDE.md, nested files and `.claude/rules/` "periodically" (memory page), now automated by `/doctor prompt-audit` (MEM-021).
 

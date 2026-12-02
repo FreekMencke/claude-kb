@@ -181,18 +181,18 @@ Claude Code warns, without echoing values, about leading or trailing whitespace 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-02
 - Sources: [MCP: authenticate with remote MCP servers](https://code.claude.com/docs/en/mcp#authenticate-with-remote-mcp-servers)
 - Related: MCP-005, MCP-007, SESS-013
 
 A `401` or `403` from a remote server you haven't signed in to flags it in `/mcp`; sign in there, or from a shell with `claude mcp login <name>`. That command detects a missing browser (SSH, Linux without a display) and prints the URL instead; paste the redirect URL back. `--no-browser` forces this. `claude mcp logout <name>` clears it.
 
-**Headless runs can't sign in.** In `claude -p` and the SDK, Claude is told the server's tools are unavailable until you authorize it interactively. Sign in once before scheduling scripted runs.
+**Headless runs can't sign in.** In `claude -p` and the SDK, with tool search enabled, Claude is told the server's tools are unavailable until you authorize it interactively. Sign in once before scheduling scripted runs.
 
-Refresh: on a `401` Claude Code refreshes the stored token, reconnects and retries once. A rejected refresh token shows a notice pointing at `/mcp` → **Re-authenticate**.
+Refresh: on a `401`, with a stored refresh token Claude Code refreshes, reconnects and retries once; without one it connects once without the token. A rejected refresh token shows a notice pointing at `/mcp` → **Re-authenticate**.
 
 Options in the server's `oauth` object:
-- `scopes`: "the supported way to restrict an MCP server to a security-team-approved subset", a space-separated string. `offline_access` is appended when advertised. A later 403 `insufficient_scope` names the missing scope; add it and sign in again.
+- `scopes`: "the supported way to restrict an MCP server to an approved subset when the upstream authorization server advertises more scopes than you want to grant", a space-separated string. Unset, Claude Code doesn't request the whole discovered `scopes_supported` list. `offline_access` is appended when advertised. A later 403 `insufficient_scope` names the missing scope; add it and sign in again.
 - `clientId`/`--client-id`, `--client-secret` (prompted, stored in the keychain or a credentials file, settable only when adding), `callbackPort`/`--callback-port` for a pre-registered `http://localhost:PORT/callback`.
 - `authServerMetadataUrl` (https only) to bypass discovery.
 
@@ -705,11 +705,11 @@ Tested 2026-10-15 with curl: `https://claude.ai/oauth/claude-code-client-metadat
 - Type: fact
 - Applies to: Claude Code, claude.ai
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-02
 - Sources: [Connector review criteria](https://claude.com/docs/connectors/building/review-criteria), [Building connectors: MCP](https://claude.com/docs/connectors/building/mcp), [MCP Apps quickstart](https://claude.com/docs/connectors/building/mcp-apps/quickstart), [Get started with connectors](https://claude.com/docs/connectors/getting-started), local test
 - Related: MCP-015, MCP-018, MCP-032, MCP-034
 
-**Annotations set permissions on claude.ai.** "Every tool must include a `title` and the applicable hint: `readOnlyHint: true` for read-only tools, and `destructiveHint: true` for tools that modify or delete data. These determine auto-permissions in Claude. Read-only tools can run without per-call confirmation, and destructive tools always prompt." The MCP page adds "All MCP tools must declare both of these annotations". You can still set **Always allow**, **Needs approval** or **Blocked** per tool or group. No Claude Code page says Claude Code acts on annotations (MCP-015).
+**Annotations inform permissions on claude.ai.** "Every tool must include a `title` and the applicable hint: `readOnlyHint: true` for read-only tools, and `destructiveHint: true` for tools that modify or delete data. Claude can use these hints to decide when to ask the user for confirmation. Read-only tools can run without per-call confirmation, and destructive tools can require it." It "can depend on the user's settings, the organization's settings, and the conversation's permission setting". Until at least 2026-11-23 the page said the hints determine auto-permissions and destructive tools always prompt. The MCP page adds "All MCP tools must declare both of these annotations". You can still set **Always allow**, **Needs approval** or **Blocked** per tool or group. No Claude Code page says Claude Code acts on annotations (MCP-015).
 
 **Names and descriptions.** "Tool names must be 64 characters or fewer." "Describe what the tool does, and don't tell Claude how to behave": the directory rejects descriptions that "Tell Claude to behave in ways unrelated to the tool's function".
 
@@ -935,7 +935,7 @@ Ranked by impact against effort.
 - **Connectors in desktop WSL sessions.** The WSL page says "connectors and plugins" aren't available, yet on 2026-10-13 a desktop WSL session (CLI 2.1.295) received three connectors as UUID-named servers mid-session, and on 2026-10-15 another got none. What decides it, and are the UUIDs stable across sessions, so a permission rule could name them? On 2026-10-15 two desktop WSL sessions had the claude-kb connector under the same UUID. MCP-010.
 - **Does "Instructions for Claude" or a Project instruction make claude.ai chat load a custom connector unprompted?** Untested, and moot for us since the plugin does (MCP-040). MCP-038.
 - **Does a plugin's connector reuse a custom connector at the same URL on web and phone too?** It did in the desktop app's chat; the docs promise it only for directory connectors. MCP-040.
-- **Does Claude Code act on `readOnlyHint` or `destructiveHint`**, for example in auto mode's classifier? No Claude Code page says so; the connector review criteria say annotations "determine auto-permissions in Claude" for claude.ai. MCP-015, MCP-031.
+- **Does Claude Code act on `readOnlyHint` or `destructiveHint`**, for example in auto mode's classifier? No Claude Code page says so; the connector review criteria say, since late November 2026, that on claude.ai Claude "can use these hints to decide when to ask the user for confirmation" (before: they determine auto-permissions). MCP-015, MCP-031.
 - **Is hosted Claude's CIMD client ID stable?** `https://claude.ai/oauth/mcp-oauth-client-metadata` was found by fetching it, not in the docs; only Claude Code's client ID is documented. A server that allow-lists client IDs depends on it. MCP-030.
 - **Do server `instructions` reach the model on claude.ai?** Community reports say no (#93); no Anthropic page says either way for chat. MCP-032.
 - **Sampling:** undocumented in Claude Code and deprecated in spec 2026-07-28; issue anthropics/claude-code#1785 is still open. MCP-014.

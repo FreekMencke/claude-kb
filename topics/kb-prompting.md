@@ -71,16 +71,16 @@ How Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5 read instructions, and how to 
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview), [Docs index](https://platform.claude.com/llms.txt), [Release notes](https://platform.claude.com/docs/en/release-notes/overview)
+- Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview), [Docs index](https://platform.claude.com/llms.txt), [Release notes](https://platform.claude.com/docs/en/release-notes/overview), [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5), [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2)
 - Related: PROMPT-002, PROMPT-019
 
 Two layers: one general page, and one page per model listing only what differs from that model's predecessor. Read the model page first.
 
-- **Prompting best practices** is "the living reference". It covers Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5 and the 4.x and 5.0 models still offered. Its own caveat: "Where a technique names a specific model, treat it as measured on that model and re-check it against your own evals before applying it to another."
-- **Per-model pages** (`build-with-claude/prompt-engineering/prompting-claude-<model>`): Fable 5 and 5.1, Opus 4.8, 5 and 5.5, Sonnet 5 and 5.5, Haiku 5.5. The Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5 pages each open with a symptom list ("The model stops to check in…") linking to a fix, usually a system-prompt paragraph Anthropic tested; the Fable 5, Opus 4.8, Opus 5 and Sonnet 5 pages are plain topic sections.
-- **Chains matter.** The Opus 5.5 and Sonnet 5.5 pages say prompts for the previous model "should perform well without changes" and that the previous page's patterns "remain a reasonable starting point"; the Fable 5.1 and Haiku 5.5 pages say only the first. So Opus 5.5 inherits Opus 5's advice, Sonnet 5.5 inherits Sonnet 5's.
+- **Prompting best practices** is "the living reference". It covers Fable and Mythos 5.2, Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5 and the 4.x and 5.0 models still offered. Its own caveat: "Treat a technique that names a model as measured on that model. Before you apply it to another model, test it against your own evaluations."
+- **Per-model pages** (`build-with-claude/prompt-engineering/prompting-claude-<model>`): Fable 5, 5.1 and 5.2, Opus 4.8, 5 and 5.5, Sonnet 5 and 5.5, Haiku 5.5. The Fable 5.1, Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 pages each open with a symptom list ("The model stops to check in…") linking to a fix, usually a system-prompt paragraph Anthropic tested; the Fable 5, Opus 4.8, Opus 5 and Sonnet 5 pages are plain topic sections.
+- **Chains matter.** The Opus 5.5 and Sonnet 5.5 pages say prompts for the previous model "should perform well without changes" and that the previous page's patterns "remain a reasonable starting point"; the Fable 5.1 and Haiku 5.5 pages say only the first (Haiku: "unless they ask the model to write its reasoning in the response"). The Fable 5.2 page says neither; it has a section for prompts written for Fable 5.1 or Opus 5.5. So Opus 5.5 inherits Opus 5's advice, Sonnet 5.5 inherits Sonnet 5's.
 - **Older material.** The GitHub interactive tutorial "was written for Claude 3 models, so follow Prompting best practices where the two differ."
-- **Launch dates** (release notes): Fable 5.1 2026-09-01, Opus 5.5 2026-09-22, Sonnet 5.5 2026-09-28, Haiku 5.5 2026-10-07. The launch posts carry no prompting advice of their own.
+- **Launch dates** (release notes): Fable 5.2 and Mythos 5.2 2026-11-09, Fable 5.1 2026-09-01, Opus 5.5 2026-09-22, Sonnet 5.5 2026-09-28, Haiku 5.5 2026-10-07. The launch posts carry no prompting advice of their own.
 
 ## [PROMPT-002] What changed from the 4.x models
 - Type: fact
@@ -305,12 +305,12 @@ Tension: the `/doctor prompt-audit` rubric flags "hard word caps" because "outpu
 
 The current models were tuned for someone watching; an unattended run has to be told otherwise.
 
-- **Anthropic's opener** (Fable 5.1; Fable 5 has a near-identical block). On the API, put it in the first request (a later `system` change invalidates thinking blocks): "You are operating autonomously. The user is not watching in real time and cannot answer questions mid-task, so asking 'Want me to…?' or 'Shall I…?' will block the work. For reversible actions that follow from the original request, proceed without asking. Stop only for destructive actions or genuine scope changes the user must decide." The opening sentence "carries much of the effect".
+- **Anthropic's opener** (Fable 5.1). On the API, put it in the first request (a later `system` change invalidates thinking blocks): "You are operating autonomously. The user is not watching in real time and cannot answer questions mid-task, so asking 'Want me to…?' or 'Shall I…?' will block the work. For reversible actions that follow from the original request, proceed without asking. Stop only for destructive actions or genuine scope changes the user must decide." The opening sentence "carries much of the effect".
 - **End-of-turn check:** "Before ending your turn, check your last paragraph. If it is a plan… or a promise about work you have not done ('I'll…', 'let me know when…'), do that work now with tool calls."
 - **Questions vs requests:** when the user is "thinking out loud rather than requesting a change, the deliverable is your assessment."
 - **Harness side (Opus 5.5):** treat a text-only end of turn as a report; re-prompt with open items at most two or three times; state the completion condition up front.
 - **In Claude Code, gate instead:** keep-going lines "are more likely to cause over-work than fix a stall"; use `/goal` or a `Stop` hook (best practices, 2026-10-30).
-- **`claude -p` specifics:** it loads CLAUDE.md, skills and hooks unless `--bare`, which "is the recommended mode for scripted and SDK calls, and will become the default for `-p` in a future release". Under `--bare` the prompt (or `--append-system-prompt`) must carry everything. Cap with `--max-turns` and `--max-budget-usd`.
+- **`claude -p` specifics:** it loads CLAUDE.md, skills and hooks unless `--bare`, which "is the recommended mode for scripted and SDK calls that don't need hooks, and will become the default for `-p` in a future release" (so not with a `Stop` hook). Under `--bare` the prompt must carry everything. Cap with `--max-turns` and `--max-budget-usd`.
 
 Leave it out of interactive sessions: it makes the model "less likely to ask about ambiguous requests".
 

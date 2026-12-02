@@ -234,7 +234,7 @@ The docs' rule: use one "when terminal text is the wrong medium": annotated PR w
 | A person must see it rendered, compare options, click or filter | Artifact |
 | Others comment or a team watches progress | Artifact, shared in the org (SURF-013) |
 | Text others edit together | Claude Docs (SURF-016) |
-| Another agent reads it later | A file: an artifact read by another session comes back as a summary, not raw text (SURF-011) |
+| Another agent reads it later | A file: an artifact read by another session came back as a summary, not raw text (docs until 2026-11-23; SURF-011) |
 
 **Bring results back:** ask for a "Copy as prompt" button so a decision made on the page returns to the session as text.
 
@@ -283,21 +283,21 @@ Deleting an artifact is permanent and breaks its link for everyone.
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-02
 - Sources: [Artifacts: when Claude Code asks before publishing, read an artifact shared with you](https://code.claude.com/docs/en/artifacts)
 - Related: SURF-010, REPO-037, INFRA-021
 
-"A new artifact that Claude publishes in response to a prompt you type goes through without a permission prompt or classifier review." Claude asks first (or the auto-mode classifier reviews) when:
+"A new artifact that Claude publishes in response to a prompt you type can go through without a permission prompt or classifier review." Outside `bypassPermissions`, Claude asks first (or the auto-mode classifier reviews) when:
 - the session is in plan mode (first publish of each artifact);
 - the publish declares runtime capabilities such as connectors or downloads;
-- the artifact is public (once per conversation before changing it);
-- a scheduled task fired the turn;
-- feature-flag fetching is off;
-- the file needs read approval. "An allow rule for the `Artifact` tool doesn't skip this prompt." Add the folder with `--add-dir` instead.
+- the artifact is public (at least once per conversation before changing it, and before each reply to a comment);
+- a session-scoped scheduled task fired the turn;
+- the file needs read approval: "An allow rule for the `Artifact` tool doesn't count as approval". Add the folder with `--add-dir` instead;
+- in Manual or `acceptEdits` mode, the change edits a file that needs approval.
 
-So a page publishes without asking. Treat what goes into the page as published to claude.ai: no secrets, account IDs or customer data in a page you might share.
+Feature-flag fetching being off is no longer listed (2026-12-02). So a page usually publishes without asking. Treat what goes into the page as published to claude.ai: no secrets, account IDs or customer data in a page you might share.
 
-**Reading someone else's artifact** works like WebFetch: Claude "gets a summary of what it asked about rather than the raw page, and the summary reports instructions written into the page instead of relaying them". The full source is saved to a local file for exact work. Claude asks before reading another org's public artifact, even in auto mode, and can't read one in `bypassPermissions`. A `WebFetch(domain:claude.ai)` deny or ask rule applies to artifact reads; a bare `WebFetch` rule doesn't.
+**Reading someone else's artifact.** Until at least 2026-11-23 the page said Claude gets a summary rather than the raw page, with injected instructions reported, not relayed; on 2026-12-02 it no longer says so, only that Claude Code "can save the page's full source to a local file" and that WebFetch's own rules apply when Claude reads it with WebFetch. Claude asks before reading another org's public artifact, even in auto mode, and in `bypassPermissions` can't read one not approved in this conversation. It also asks in plan mode, in a cloud session without network access, and when it can't confirm the owner. A `WebFetch(domain:claude.ai)` deny or ask rule applies to artifact reads; a bare `WebFetch` rule doesn't.
 
 ## [SURF-012] Artifact runtime capabilities: connectors and downloads
 - Type: fact
@@ -832,11 +832,11 @@ Tested 2026-10-30, v2.1.296, WSL terminal: `claude ultrareview --help` lists `--
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-02
 - Sources: [Read and request reviews on a pull request](https://code.claude.com/docs/en/code-review-pull-requests), [Troubleshoot Code Review](https://code.claude.com/docs/en/code-review-troubleshooting), [Set up Code Review](https://code.claude.com/docs/en/code-review-setup)
 - Related: REPO-029, SURF-038, TOK-120
 
-On GitHub, `@claude review` starts one review, `@claude review always` also subscribes the PR to push-triggered reviews, and `stop`, `off` or `pause` ends the subscription without cancelling a running review. In a repo set to **After every push** a comment can't stop reviews; convert the PR to a draft.
+On GitHub, `@claude review` (or `@claude review once`) starts one review, `@claude review always` also subscribes the PR to push-triggered reviews, and `stop`, `off` or `pause` ends the subscription without cancelling a running review. In a repo set to **After every push** a comment can't stop reviews; convert the PR to a draft.
 
 A command only works when all of these hold:
 - It is a new top-level PR comment: "Editing an earlier comment doesn't count."
@@ -846,7 +846,7 @@ A command only works when all of these hold:
 
 Automatic reviews skip drafts and forks, whatever **Review runs** says. On a fork, `always` doesn't subscribe later pushes and **Re-run** starts nothing.
 
-Check the **Claude Code Review** check run, not the reaction: "that reaction can appear when no review starts". A reply to a finding starts no review, and "Replying alone doesn't dismiss a finding": resolve the thread.
+Check the **Claude Code Review** check run (`Code review queued...`), not the reaction: an eyes "reaction on your comment doesn't confirm a review is coming". Replying doesn't clear a finding: "The thread stays open after you reply." The next review "reads the replies on its earlier findings, and can resolve the thread or post one follow-up reply". To dismiss one, resolve the thread. Until 2026-11-23 the page also said a reply doesn't start a review; it no longer does.
 
 The Action's default `@claude` trigger also fires on `@claude review`; give it a different `trigger_phrase`. An interrupted review is retried once on its own.
 
@@ -854,11 +854,11 @@ The Action's default `@claude` trigger also fires on `@claude review`; give it a
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-02
 - Sources: [Read and request reviews on a pull request](https://code.claude.com/docs/en/code-review-pull-requests), [Troubleshoot Code Review](https://code.claude.com/docs/en/code-review-troubleshooting)
 - Related: REPO-029, SURF-037
 
-The check run "never concludes as a failure, so a finished review doesn't fail a required check". To gate a merge, read the last line of the check run's `output.text`, an HTML comment such as `<!-- bughunter-severity: {"nit":1,"normal":2,"pre_existing":0} -->`. `normal` counts Important findings. Parse that line only: the lines above can hold file names from the PR.
+The check run "concludes as neutral, or as skipped after some pushes that keep the earlier result. GitHub counts both as passing for a required check." To gate a merge, read the last line of the check run's `output.text`, an HTML comment such as `<!-- bughunter-severity: {"nit":1,"normal":2,"pre_existing":0} -->`. `normal` counts Important findings. Parse that line only: the lines above can hold file names from the PR.
 
 ```bash
 gh api repos/OWNER/REPO/check-runs/CHECK_RUN_ID --jq '.output.text'
@@ -867,8 +867,8 @@ gh api repos/OWNER/REPO/check-runs/CHECK_RUN_ID --jq '.output.text'
 Handle the cases in this order:
 1. Title starts `Code review not repeated`: an earlier result is kept, Important findings are still open, and there is no severity line.
 2. Title ends `no new changes`: pass without reading counts.
-3. `normal` above zero: fail the job if you gate.
-4. No severity line: treat it as no verdict, not zero. Failed, timed-out, cancelled and superseded runs have none.
+3. `normal` above zero: fail the job if you gate. Except on a kept result, the counts include still-open findings from earlier reviews.
+4. No severity line: treat it as no verdict, not zero. The page no longer lists which runs lack it (the entry had failed, timed-out, cancelled and superseded runs).
 
 A push can keep the earlier result when the PR still adds and removes the same lines (empty commit, clean rebase or merge) and no Important thread was resolved since. Comment `@claude review` or click **Re-run** to force a review.
 
@@ -1056,7 +1056,7 @@ Measured 2026-11-14 from one Linux host's transcripts, 2026-11-01 to 2026-11-12,
 - `permissions.allow` entries for `mcp__claude-code-remote__create_session` in user settings changed nothing.
 - The server is an `http` server reached through the session's API endpoint, so the check seems to run outside local permission settings.
 
-The docs name neither the server nor its tools. The Remote Control page only has `--permission-mode`: "Set the starting permission mode for the server's sessions, such as `acceptEdits`."
+The docs name neither the server nor its tools. The Remote Control page only has `--permission-mode`: "Set the starting permission mode, such as `acceptEdits`."
 
 **Workaround:** run the session that spawns others in auto mode, or use in-session subagents in their own worktrees.
 
@@ -1067,8 +1067,8 @@ This is an association across sessions, not a controlled test: nobody switched o
 Ranked by impact against effort.
 
 1. **Done 2026-10-18: phone pushes kept on, untested**: both toggles stay on in user settings after the trial (FreekMencke/claude-kb#49), but Remote Control was never connected that week, so no push fired. They do nothing until it is. SURF-020, SURF-022, SESS-020.
-2. **Use artifacts for review hand-offs that a person reads, not for knowledge** (low effort). PR walkthroughs, option comparisons and progress boards go into an org-shared or private artifact; anything an agent reads later (KB entries, ADRs, issues) stays a file, because another session reads an artifact back only as a summary. SURF-008, SURF-011, SURF-013.
-3. **Keep secrets and identifiers out of artifacts** (no effort, a habit). A publish from a typed prompt doesn't ask first, and pages live on claude.ai. For a repo whose code must not be published, commit `"enableArtifact": false` to its `.claude/settings.json`. SURF-011, SURF-017.
+2. **Use artifacts for review hand-offs that a person reads, not for knowledge** (low effort). PR walkthroughs, option comparisons and progress boards go into an org-shared or private artifact; anything an agent reads later (KB entries, ADRs, issues) stays a file, because another session read an artifact back only as a summary (docs until 2026-11-23; the page no longer says). SURF-008, SURF-011, SURF-013.
+3. **Keep secrets and identifiers out of artifacts** (no effort, a habit). A publish from a typed prompt usually doesn't ask first, and pages live on claude.ai. For a repo whose code must not be published, commit `"enableArtifact": false` to its `.claude/settings.json`. SURF-011, SURF-017.
 4. **Put cloud-session setup in the repo** (medium effort, per repo used in the cloud). A SessionStart hook guarded by `CLAUDE_CODE_REMOTE` for `npm ci`, and an environment setup script only for missing toolchains, kept under five minutes so it caches. SURF-026, HOOK-017. Dropped 2026-10-13 (FreekMencke/claude-kb#52): no repo is worked on in cloud sessions, and the routines only clone claude-kb without building. Revisit when one is.
 5. **Don't turn on desktop "Auto-merge when ready"** where repos merge with merge commits: it squashes. Auto-fix CI is fine to try. SURF-002, FLOW-029 (same decision as `kb-workflows.md` recommendation 6).
 6. **Use the terminal, not desktop WSL, when you need connectors, plugins' UI, `-p` or agent teams**, and the desktop when you want panes and diff comments. SURF-004, SURF-034, SURF-033.

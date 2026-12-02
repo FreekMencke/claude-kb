@@ -492,21 +492,21 @@ Consequences:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
-- Sources: [Hooks reference: common fields, how `if` patterns match Bash commands](https://code.claude.com/docs/en/hooks#bash-if-matching), [Permissions: Bash rule limits](https://code.claude.com/docs/en/permissions), [Claude Code CHANGELOG 2.1.85](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
+- Last verified: 2026-12-02
+- Sources: [Hooks reference: common fields, how `if` patterns match Bash commands](https://code.claude.com/docs/en/hooks#bash-if-matching), [Permissions: Bash rule limits](https://code.claude.com/docs/en/permissions), [Claude Code CHANGELOG 2.1.85](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [security-guidance `hooks.json`](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/hooks/hooks.json)
 - Related: HOOK-018, HOOK-015, HOOK-036, REPO-034
 
 `if` (v2.1.85+) holds **one** permission rule, such as `"Bash(git *)"` or `"Edit(*.ts)"`. The handler spawns only when the tool call matches, saving the process spawn.
 
-- **Tool events only:** PreToolUse, PostToolUse, PostToolUseFailure, PermissionRequest, PermissionDenied. "On other events, a hook with `if` set never runs."
+- **Tool events only:** PreToolUse, PostToolUse, PostToolUseFailure, PermissionRequest, PermissionDenied, and PreSkillShellCommand (added in v2.1.332). "On other events, a hook with `if` set doesn't run".
 - **No combining:** no `&&`, `||` or lists; use one handler per rule.
-- **Bash matching:** leading `VAR=value` is stripped; each subcommand of `a && b` is checked; commands inside `$()` and backticks are checked. Patterns longer than the command name run the hook anyway on `$()`, backticks or `$VAR`. "When Claude Code can't determine which commands the Bash input runs, it runs your hook regardless."
-- **It misses option prefixes.** Per the permissions page, `Bash(git push *)` doesn't match `git -C . push`, `git -c k=v push` or `git 'push'`. Tested 2026-10-12, v2.1.296, `-p`: `if: Bash(git status *)` skipped `git -C . status --short`, while `Bash(git *)` ran.
+- **Bash matching:** leading `VAR=value` is stripped; each subcommand of `a && b` is checked; commands inside `$()` and backticks are checked. Patterns longer than the command name run the hook anyway on `$()`, backticks or `$VAR`. "When Claude Code can't split the Bash input into subcommands, it runs your hook regardless of the pattern."
+- **It misses option prefixes.** Per the permissions page, `Bash(git push *)` doesn't match `git -C . push origin main` or `git -c push.default=current push origin main`. Tested 2026-10-12, v2.1.296, `-p`: `if: Bash(git status *)` skipped `git -C . status --short`, while `Bash(git *)` ran.
 - **Paths:** `Edit(src/**)` matches only `./src` since v2.1.214; use `Edit(**/src/**)` for any depth.
 
 "Because the `if` filter is best-effort, use the permission system rather than a hook to enforce a hard allow or deny."
 
-Pattern: filter broadly with `if` (`Bash(git *)`) and do the exact parsing in the script. The official `security-guidance` plugin lists `git commit:*` and `git -C * commit *` (plus push and Graphite forms) as separate handlers for the same reason.
+Pattern: filter broadly with `if` (`Bash(git *)`) and do the exact parsing in the script. The official `security-guidance` plugin (checked 2026-12-02) filters with `Bash(git*commit*)`, `Bash(git*push*)` and `Bash(gt *)`, plus PowerShell forms: with no space after `git`, the patterns also cover option-prefixed forms such as `git -C . commit` (our reading).
 
 ## [HOOK-020] Hooks in skill and agent frontmatter
 - Type: fact

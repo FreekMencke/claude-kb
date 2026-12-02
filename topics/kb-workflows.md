@@ -11,7 +11,7 @@ Prefix: FLOW. Researched 2026-10-12 on Claude Code v2.1.296 and the docs live th
 | How do I make Claude keep going until a check passes? | In one prompt ("run the tests and fix failures"); across a session with `/goal <condition>`; deterministically with a Stop hook; or with a reviewer that didn't write the code (`/code-review`). The options go "from Claude deciding for itself all the way to Claude Code enforcing it". | FLOW-011, FLOW-012, HOOK-031, ORCH-039 |
 | Is plan mode read-only? | For edits, yes until you approve. Shell commands still run: with auto mode available, the classifier approves them instead of prompting (`useAutoModeDuringPlan`, default on). Plans are files in `~/.claude/plans/`. | FLOW-006, FLOW-008 |
 | Which model and effort should I plan with? | No official advice. Plan on the session's strongest model at `high` (Opus 5.5 for us); `opusplan` plans on Opus and executes on Sonnet. The Plan subagent inherits the session model. | FLOW-009 |
-| What do checkpoints not undo? | Bash side effects (`rm`, `mv`, migrations, git, deploys), most subagent edits, edits by you or other sessions, and symlinked or hard-linked files. Git is the permanent net. | FLOW-017, FLOW-018 |
+| What do checkpoints not undo? | Bash side effects (`rm`, `mv`, migrations, git, deploys), most subagent edits, edits by you or other sessions (a restore can even discard them in files Claude edited), and symlinked or hard-linked files. Git is the permanent net. | FLOW-017, FLOW-018 |
 | How long do checkpoints last? | 100 most recent per session; snapshots are swept about 30 days after the session last saved one (`cleanupPeriodDays`). They survive `--resume`. | FLOW-016 |
 | My session is going in circles. What now? | After two failed corrections: rewind to before the wrong turn, or `/clear` with a better prompt or a handoff. Raise effort if Claude skipped steps; switch model if it tried properly and still failed. | FLOW-020, FLOW-021, FLOW-022 |
 | What's the cheapest way to wait on CI or a deploy? | One background command that exits when the state changes (`run_in_background`), which wakes Claude once. Monitor for a stream of events. `/loop` and cron cost a full-context turn per wake-up. | FLOW-024, FLOW-025, FLOW-028 |
@@ -392,13 +392,13 @@ After `/clear`, the menu's top entry `/resume <session-id> (previous session)` r
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-02
 - Sources: [Checkpointing: limitations](https://code.claude.com/docs/en/checkpointing), [Best practices: Steer the session](https://code.claude.com/docs/en/best-practices), [Agent SDK file checkpointing](https://code.claude.com/docs/en/agent-sdk/file-checkpointing)
 - Related: FLOW-016, FLOW-018, SESS-010
 
 - **Bash commands.** "A file that only Bash commands changed isn't tracked and stays as it is." (Once Claude has edited a file with its file tools, `/rewind` also undoes later Bash changes to that file.) So `rm`, `mv`, `sed -i`, codegen, `npm install` and `git` operations on other files aren't undone, and nothing remote (migrations, deploys) ever is; permission modes and rules guard those.
-- **Subagents.** Rewinding doesn't restore subagent edits, including background forked skills and background `/code-review --fix`. Only a foreground `context: fork` skill is restored. "use version control, such as Git, to revert them."
-- **You and other sessions.** Manual edits and "edits from other concurrent sessions are normally not captured".
+- **Subagents.** Rewinding restores only the files Claude had already edited in your conversation; a subagent's edits to other files stay, including background forked skills and background `/code-review --fix`. Only a foreground `context: fork` skill is restored. "use version control, such as Git, to revert them."
+- **You and other sessions.** Worse than not captured: "restoring code can discard changes you or another session made to that file after the selected checkpoint", for any file Claude edited with its file tools. Commit or copy such a file before you restore; files Claude's tools didn't touch stay as they are.
 - **Mid-turn messages.** A queued message read mid-turn gets no checkpoint of its own ("No code restore"); restore from the prompt that started the turn.
 - **Symlinks and hard links** are skipped with `Restored the code, but skipped N files` (dotfile managers, pnpm).
 - **Directories:** creating, moving or deleting them is not undone (SDK page).

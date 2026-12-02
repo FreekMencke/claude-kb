@@ -271,7 +271,7 @@ So on github.com:
 - Applies to: Claude Code, general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [cli/cli `internal/agents/detect.go` at v2.102.0](https://github.com/cli/cli/blob/v2.102.0/internal/agents/detect.go), [cli/cli releases](https://github.com/cli/cli/releases), [GitHub CLI telemetry](https://docs.github.com/en/github-cli/github-cli/github-cli-telemetry), [Claude Code environment variables](https://code.claude.com/docs/en/env-vars), [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [cli/cli `skills/gh/SKILL.md` at v2.102.0](https://github.com/cli/cli/blob/v2.102.0/skills/gh/SKILL.md)
+- Sources: [cli/cli `internal/agents/detect.go` at v2.102.0](https://github.com/cli/cli/blob/v2.102.0/internal/agents/detect.go), [cli/cli releases](https://github.com/cli/cli/releases), [cli/cli v2.100.0 release](https://github.com/cli/cli/releases/tag/v2.100.0), [GitHub CLI telemetry](https://docs.github.com/en/github-cli/github-cli/github-cli-telemetry), [Claude Code environment variables](https://code.claude.com/docs/en/env-vars), [Claude Code changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [cli/cli `skills/gh/SKILL.md` at v2.102.0](https://github.com/cli/cli/blob/v2.102.0/skills/gh/SKILL.md)
 - Related: GH-001, GH-009, SESS-025
 
 `gh` detects an agent from the environment: `AI_AGENT` first, then per-tool variables, for Claude Code `CLAUDECODE` or `CLAUDE_CODE` (Cowork: `CLAUDE_CODE_IS_COWORK`). Claude Code sets `CLAUDECODE=1` in its subprocesses and, since 2.1.120, `AI_AGENT` "so `gh` can attribute traffic to Claude Code". When detected, gh:
