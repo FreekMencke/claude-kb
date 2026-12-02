@@ -2,7 +2,7 @@
 
 You are a research agent writing one section of a shared knowledge base on using Claude efficiently and on the stack it works on (Angular, TypeScript, Node, npm, GitHub Actions, fonts, CSS and more). Other agents will query it later with narrow questions ("which model should a reviewer subagent use?", "does Angular 22 accept TypeScript 7?"), so write for retrieval, not for reading top to bottom.
 
-Run research sessions with the `research` skill (`freek-skills` plugin, FreekMencke/claude-skills) in its "write into a repo" mode: it holds the general procedure (scoping, fanning out and briefing readers, re-checking quotes, refuting, probes). This file adds what is specific to this knowledge base and wins where the two differ. Cloud sessions and routines load neither that plugin nor personal skills (SKILL-060, REPO-012), so the core rules below stand on their own.
+Run research sessions with the `research` skill (`freek-skills` plugin, FreekMencke/claude-skills) in its "write into a repo" mode: it holds the general procedure (scoping, fanning out and briefing readers, re-checking quotes, refuting, probes). This file adds what is specific to this knowledge base and wins where the two differ. Cloud sessions and routines load no personal skills (REPO-012), and loaded no plugins until late 2026 (SKILL-060), so the core rules below stand on their own.
 
 Use today’s date for Last verified. Claude's products and the stack change quickly: treat anything you remember as a lead to verify, never as a fact.
 

@@ -91,8 +91,10 @@ claude mcp add --transport http --scope user claude-kb https://claude-kb.freekme
 
 ### Cloud sessions and routines
 
-These load neither synced plugins nor `~/.claude` (SKILL-060). Either start the question with "KB:" so Claude uses the
-"Claude KB" connector (MCP-038), or attach the FreekMencke/claude-kb repo so its `.claude/skills/` loads.
+These don't load `~/.claude`, but they do load synced plugins (SKILL-060, tested 2026-12-02), so `kb-lookup@synced` brings
+the skill. Whether the plugin's MCP server connects there isn't tested: if the tools are missing, start the question with
+"KB:" so Claude uses the "Claude KB" connector (MCP-038). Attaching the FreekMencke/claude-kb repo loads its
+`.claude/skills/` copy as well, which lists the skill twice.
 
 ## Querying it
 
@@ -212,7 +214,8 @@ building, such as which breakpoints or a component's padding, ask the lookup ski
 Research sessions run the `research` skill from the `freek-skills` plugin
 ([FreekMencke/claude-skills](https://github.com/FreekMencke/claude-skills)), with [CLAUDE.md](CLAUDE.md) adding this
 repo's sources, entry format and finishing steps. A research issue says "Run the `research` skill for …" and lists its
-questions, instead of pasting a prompt. Cloud sessions don't load the plugin, so CLAUDE.md keeps the core reading rules.
+questions, instead of pasting a prompt. Cloud sessions didn't load the plugin
+before late 2026 (SKILL-060), so CLAUDE.md keeps the core reading rules.
 
 Entries follow [CLAUDE.md](CLAUDE.md). When you add an entry or change its title or tags, update the topic file's
 index row and run `node scripts/check-kb.ts --write`: it regenerates ENTRIES.md and sets the entry counts in INDEX.md's

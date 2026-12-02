@@ -13,7 +13,7 @@ Prefix `SKILL`. Researched 2026-10-12 against Claude Code 2.1.296. Re-verified 2
 | Skill, CLAUDE.md, hook, subagent or MCP? | CLAUDE.md = always-true facts; skill = on-demand procedure; hook = must-happen guarantee; subagent = isolated side task; MCP = access to external systems. | SKILL-021, SKILL-023 |
 | How do I test a skill? | Triggering: `claude plugin eval` with a `tool_used: Skill` grader, or skill-creator's `run_loop`; ~20 queries, half near-miss negatives, 3 runs each. Usefulness: run the same prompts with and without it in fresh sessions; compare the score delta and the token/time cost. | SKILL-025 to SKILL-028, SKILL-032 |
 | Why did my mod's guard hook not block anything, and how do I govern mods? | A mod hook that throws or times out is skipped, so the call goes ahead: chain `.catch` to fail closed (`claude plugin validate` warns `gating hook without .catch`). Organisations stop users' mods with the guard option `allowManagedModsOnly` in managed `pluginConfigs`; `disableSideloadFlags`, `allowManagedHooksOnly` and `disableAllHooks` are wider. `$.http.fetch` and `$.process.run` escape most rules. | SKILL-084, SKILL-091, SKILL-092 |
-| How do I share skills with a team? | Commit `.claude/skills/`, or ship a plugin through a marketplace registered in `.claude/settings.json`; claude.ai org provisioning for non-CLI users. A personal Git marketplace added on claude.ai reaches chat, Cowork and local Claude Code, but not cloud sessions or routines. | SKILL-034, SKILL-038, SKILL-059, SKILL-060 |
+| How do I share skills with a team? | Commit `.claude/skills/`, or ship a plugin through a marketplace registered in `.claude/settings.json`; claude.ai org provisioning for non-CLI users. A personal Git marketplace added on claude.ai reaches chat, Cowork, local Claude Code and cloud sessions, scheduled runs included (tested 2026-12-02). | SKILL-034, SKILL-038, SKILL-059, SKILL-060 |
 | Why don't users get my plugin update? | A fixed `version` in `plugin.json` pins them until you bump it; auto-update is off for third-party marketplaces. | SKILL-035, SKILL-036 |
 | How do I write, test and keep state in a mod? | `hooks/hooks.json` with `modules`, `register(on)`; `claude --plugin-dir`, `claude plugin test` with stubs for every mods API call. Module variables die on reload, `$.state` on `/clear`, `$.store` is shared by all sessions and not atomic. A mod that submits a prompt every turn makes `claude -p` run forever without `--max-turns`. | SKILL-083, SKILL-089, SKILL-090, SKILL-088 |
 | How many skills is too many, and how do I prune? | No official number; one measurement saw a skill's invocation rate drop as the roster grew. Install few; `/skill-doctor` finds skills that cost context but are never used, `claude plugin details <name>` shows a plugin's always-on cost. | SKILL-045, TOK-005, SKILL-030 |
@@ -85,7 +85,7 @@ Prefix `SKILL`. Researched 2026-10-12 against Claude Code 2.1.296. Re-verified 2
 | SKILL-057 | Skill features that behave differently in the desktop app | fact | desktop, permissions |
 | SKILL-058 | Controlling claude.ai account skills on the desktop | fact | desktop, claude.ai, context-cost |
 | SKILL-059 | Personal Git marketplaces on claude.ai, synced into Claude Code | fact | distribution, claude.ai, plugins |
-| SKILL-060 | claude.ai marketplace plugins in cloud sessions and scheduled tasks: docs now say they load, our 2026-10-12 run didn't | fact | cloud, routines, plugins |
+| SKILL-060 | Cloud sessions and scheduled tasks load claude.ai marketplace plugins (they didn't on 2026-10-12) | fact | cloud, routines, plugins |
 | SKILL-061 | Literal `$` in a skill body: substitution and the backslash escape | fact | anatomy, commands |
 | SKILL-062 | Plugins on claude.ai: Claude Code frontmatter, custom skill paths, inline servers, names and versions | fact | distribution, claude.ai, plugins, frontmatter |
 | SKILL-063 | Desktop WSL: synced plugins didn't load, a CLI install from the marketplace did | fact | desktop, wsl, plugins, sync |
@@ -1196,7 +1196,7 @@ For a **WSL** session, the app copies a Linux CLI build into the distro under `~
 | Desktop Local | yes (that OS's home) | yes | yes | yes, delivered by the app as a plugin |
 | Desktop WSL | yes (the distro's home) | yes | docs say no; observed yes for CLI installs (SKILL-052), no for `<name>@synced` (SKILL-063) | **no** (local test, SKILL-050) |
 | Desktop SSH | the remote host's | yes | yes | not documented |
-| Desktop Cloud, routines | no | yes (from the clone) | no | skills enabled one by one only; marketplace plugins don't load (SKILL-060) |
+| Desktop Cloud, routines | no | yes (from the clone) | no | skills enabled one by one, and `<name>@synced` marketplace plugins (tested 2026-12-02, SKILL-060) |
 | Cowork | no | n/a | from Customize | yes |
 | Desktop scheduled tasks | yes | yes | n/a | n/a |
 
@@ -1444,23 +1444,26 @@ An individual can add a Git repo as a plugin marketplace on claude.ai, and the p
 
 **The other way**: plugins installed from the Claude Code command line stay on that machine and aren't added to the account.
 
-**Not in cloud sessions**: synced plugins don't load in cloud sessions or routines (SKILL-060).
+**Cloud sessions**: synced plugins load there too, scheduled runs included (tested 2026-12-02; not on 2026-10-12, SKILL-060).
 
-## [SKILL-060] claude.ai marketplace plugins in cloud sessions and scheduled tasks: docs now say they load, our 2026-10-12 run didn't
+## [SKILL-060] Cloud sessions and scheduled tasks load claude.ai marketplace plugins (they didn't on 2026-10-12)
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
-- Sources: [Plugin loading: synced plugins](https://code.claude.com/docs/en/plugins/loading), [Skills: Cowork and cloud sessions](https://code.claude.com/docs/en/skills), [Cloud environments: what carries over](https://code.claude.com/docs/en/cloud-environments), [Routines](https://code.claude.com/docs/en/routines), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), local test (routine runs 2026-10-12)
+- Last verified: 2026-12-02
+- Sources: [Plugin loading: synced plugins](https://code.claude.com/docs/en/plugins/loading), [Skills: Cowork and cloud sessions](https://code.claude.com/docs/en/skills), [Cloud environments: what carries over](https://code.claude.com/docs/en/cloud-environments), [Routines](https://code.claude.com/docs/en/routines), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), local tests (scheduled runs 2026-10-12 and 2026-12-02)
 - Related: SKILL-048, SKILL-059, REPO-012, REPO-030, ORCH-017
 
-A plugin installed from a claude.ai marketplace (SKILL-059) loads as `<name>@synced`. Until at least 2026-11-23 the loading page listed only Cowork and terminal sessions signed in with claude.ai. By 2026-11-30 it says "Synced plugins load in Cowork sessions, cloud sessions, and terminal sessions where you sign in with your claude.ai account"; in cloud sessions "they download when you start a session or Claude starts a thread in your project". Scheduled runs are cloud sessions too (Skills page). Cloud sessions also load "the skills enabled for your claude.ai account" and the cloned repo's `.claude/skills/`, and skip the repo's `extraKnownMarketplaces` and plugins enabled only in your user settings.
+A plugin installed from a claude.ai marketplace (SKILL-059) loads as `<name>@synced` in cloud sessions, scheduled runs included: "Synced plugins load in Cowork sessions, cloud sessions, and terminal sessions where you sign in with your claude.ai account"; in cloud sessions "they download when you start a session or Claude starts a thread in your project". Until at least 2026-11-23 the page listed only Cowork and terminal sessions. Cloud sessions also load "the skills enabled for your claude.ai account" and the cloned repo's `.claude/skills/`, and skip the repo's `extraKnownMarketplaces` and plugins enabled only in your user settings.
 
-**Our run disagrees, not re-tested since the doc change:** on 2026-10-12 a routine whose prompt named `refresh-md-files` (only in the `freek-skills` plugin) reported the skill unavailable; its session config listed `account_plugins: []`. The CHANGELOG had cloud sessions showing synced plugins as `name@synced` at v2.1.239, before that run. Keep the workaround until re-tested.
+Tested 2026-12-02, v2.1.334, scheduled run (Haiku 5.5, default cloud environment, one repo, no connectors): `claude plugin list` showed seven plugins under `Synced from claude.ai`, all loaded, and `freek-skills:refresh-md-files`, which exists only in a marketplace plugin, loaded from `~/.claude/plugins/synced/`. The task's stored config read `account_plugins: []`, so that field doesn't show what a run gets. Not tested: a plugin's MCP server, and a run in a project thread.
 
-**Workaround that keeps one source of truth:** add the skills repo as an extra repository on the routine, and have the prompt tell the run to read `skills/<name>/SKILL.md` from that clone, follow it exactly, and stop if the file is missing. Tested 2026-10-12: a private repo cloned through the Claude GitHub App, and the run followed the skill.
+**Before:** on 2026-10-12 a scheduled run reported the same skill unavailable, with the same empty config field. Which release changed it isn't known; the CHANGELOG had cloud sessions showing synced plugins at v2.1.239, before that run.
 
-**Better, when the skill can live in a repo's `.claude/skills/`:** every attached repository's project skills load, not just the first one's. Tested 2026-10-14, routine run on Haiku 5.5 with two repos attached: each was cloned under the cwd, the second one's `.claude/skills/claude-kb-lookup` was listed at session start, `${CLAUDE_SKILL_DIR}` resolved to the clone, and `context: fork` ran. This is why `claude-kb-lookup` lives in claude-kb.
+**Consequences:**
+- A scheduled task no longer needs the skills repo attached to use a plugin's skill. Tasks set up that way (an extra repository, and a prompt that reads `skills/<name>/SKILL.md` from the clone; tested 2026-10-12) keep working.
+- A skill in both a synced plugin and an attached repo's `.claude/skills/` is listed twice: `claude-kb-lookup` and `kb-lookup:claude-kb-lookup` both appeared.
+- Every attached repository's project skills load, not just the first one's (tested 2026-10-14, two repos: `${CLAUDE_SKILL_DIR}` resolved to the clone and `context: fork` ran).
 
 ## Anatomy (continued)
 

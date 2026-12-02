@@ -528,7 +528,7 @@ By that rule, api's and aws's rollback steps are in the wrong place. Today only 
 - Sources: [osrs-tracker/osrs-tracker-web#231](https://github.com/osrs-tracker/osrs-tracker-web/pull/231), [osrs-tracker/osrs-tracker-api#137](https://github.com/osrs-tracker/osrs-tracker-api/pull/137), [osrs-tracker/osrs-tracker-api#136](https://github.com/osrs-tracker/osrs-tracker-api/pull/136)
 - Related: DOC-015, DOC-020, REPO-018, SKILL-060
 
-**The routine.** "osrs-tracker weekly docs drift" is a cloud routine (REPO-018; REPO recommendations, change 6). It runs Mondays at 05:00 UTC on Sonnet 5.5 across api, web and aws. It runs `refresh-md-files` against the PRs merged that week and opens at most one PR per repo. It clones FreekMencke/claude-skills for the skill, because routines don't load marketplace plugins (SKILL-060).
+**The routine.** "osrs-tracker weekly docs drift" is a cloud routine (REPO-018; REPO recommendations, change 6). It runs Mondays at 05:00 UTC on Sonnet 5.5 across api, web and aws. It runs `refresh-md-files` against the PRs merged that week and opens at most one PR per repo. It clones FreekMencke/claude-skills for the skill, from when routines didn't load marketplace plugins; they do now (tested 2026-12-02, SKILL-060), so the clone is no longer needed.
 
 **First runs (2026-10-12, set-up runs around 15:30 UTC, not the 05:00 schedule):**
 
