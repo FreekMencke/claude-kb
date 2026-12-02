@@ -519,7 +519,7 @@ All multipliers stack. Opus 5.5 is 2x Sonnet 5.5 per token; a model switch mid-s
 - Sources: [Usage & Cost API](https://platform.claude.com/docs/en/manage-claude/usage-cost-api), [Claude Code Analytics API](https://platform.claude.com/docs/en/manage-claude/claude-code-analytics-api), [Costs](https://code.claude.com/docs/en/costs)
 - Related: TOK-012, TOK-123, CAPI-072
 
-The docs now call the first two reports "a legacy API and remains supported", and point new integrations to TOK-123.
+The docs now say the first two reports are "a legacy API and is supported for Claude Console organizations", and point new integrations to TOK-123.
 
 Usage report, `GET /v1/organizations/usage_report/messages`:
 - Buckets of 1m, 1h or 1d.
@@ -2017,7 +2017,7 @@ Dropping old tool outputs while keeping recent turns is the best-measured way to
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-02
 - Sources: [Task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets), [Context windows: context awareness](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - Related: TOK-038, TOK-055, TOK-072
 
@@ -2027,9 +2027,9 @@ A task budget tells the model how many tokens a whole agentic loop may spend. Be
 - It counts "what Claude **sees** (thinking, tool calls and results, and text)", and "The countdown is visible only to the model."
 - Caching: "If your client decrements `task_budget.remaining` on each follow-up request, the changed value invalidates any cache prefix that contains it." Set it once.
 - "Task budgets are not supported on Claude Code or Cowork surfaces."
-- Supported on Fable 5.1, Mythos 5.1, Opus 5.5, Opus 5, Sonnet 5.5, Haiku 5.5 and others; not on Sonnet 5, Opus 4.6, Sonnet 4.6 or Haiku 4.5.
+- Supported on Fable and Mythos 5.2, Fable 5.1, Mythos 5.1, Opus 5.5, Opus 5, Sonnet 5.5, Haiku 5.5, Opus 4.8, Opus 4.7 and others; not on Sonnet 5, Opus 4.6, Sonnet 4.6 or Haiku 4.5.
 
-They replace context awareness on newer models: Sonnet 5, Sonnet 4.6, Sonnet 4.5 and Haiku 4.5 get injected budget tags, while "Claude Opus 4.7 and later Opus models, Claude Sonnet 5.5, … and Claude Haiku 5.5 don't receive these injected tags".
+Context awareness (injected budget tags) is now limited to Sonnet 4.5 and Haiku 4.5: "No other model receives these tags." Until at least 2026-11-23 the page also listed Sonnet 5 and Sonnet 4.6, so those two now get neither tags nor task budgets.
 
 ## [TOK-116] What auto-compaction at 400K lost: measured
 - Type: fact
@@ -2172,7 +2172,7 @@ Set the variables in the process environment for production (every `query()` pic
 - Sources: [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api), [Usage & Cost API](https://platform.claude.com/docs/en/manage-claude/usage-cost-api)
 - Related: TOK-018, CAPI-066, CAPI-071, CAPI-072
 
-The endpoints in TOK-018 are "a legacy API and remains supported"; for new work the docs point to `GET /v1/organizations/analytics/usage` and `/analytics/cost`. No shutdown date is given. It needs beta header `analytics-usage-cost-2026-08-24` and an Admin key or `org:admin` OAuth, and serves Console and Enterprise organizations.
+The endpoints in TOK-018 are "a legacy API and is supported for Claude Console organizations"; for new work the docs point to `GET /v1/organizations/analytics/usage` and `/analytics/cost`. No shutdown date is given. It needs beta header `analytics-usage-cost-2026-08-24` and an Admin key or `org:admin` OAuth, and serves Console and Enterprise organizations.
 
 **What differs from the legacy report:**
 - **Freshness.** Legacy: "typically appears within 5 minutes". Analytics: "Data typically refreshes within 4 hours of the underlying usage and can take up to 24 hours." Each response has `data_refreshed_at`, and values can still change until about 7 days after the end of the calendar month.

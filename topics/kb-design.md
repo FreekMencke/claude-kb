@@ -464,10 +464,10 @@ All loaded over the CDN except `@radix-ui/colors`, which loads per-scale CSS fil
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Lovable: design guidance](https://docs.lovable.dev/features/design-guidance), [OpenAI: designing frontends with GPT-5.4](https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4), [Every Layout: layouts](https://every-layout.dev/layouts/), [MDN: grid template areas](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Grid_template_areas), [NN/g: F-shaped pattern](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/), [web-features 3.43.0](https://www.npmjs.com/package/web-features)
+- Sources: [Lovable: design guidance (redirects to the prompt library since 2026-11)](https://docs.lovable.dev/features/design-guidance), [OpenAI: designing frontends with GPT-5.4](https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4), [Every Layout: layouts](https://every-layout.dev/layouts/), [MDN: grid template areas](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Grid_template_areas), [NN/g: F-shaped pattern](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/), [web-features 3.43.0](https://www.npmjs.com/package/web-features)
 - Related: DESIGN-003, DESIGN-004, DESIGN-024, DESIGN-027
 
-"Landing page" gets the hero, three cards and a CTA. Name a structure instead. Lovable's layout vocabulary: "hero grid, single column, split screen, sidebar, masonry, bento grid, magazine, dashboard, full-width sections, zigzag, card grid, asymmetric, broken grid, feed, or gallery."
+"Landing page" gets the hero, three cards and a CTA. Name a structure instead. Lovable's design-guidance page listed these page structures until at least 2026-11-23: hero grid, single column, split screen, sidebar, masonry, bento grid, magazine, dashboard, full-width sections, zigzag, card grid, asymmetric, broken grid, feed or gallery. On 2026-12-02 that URL redirected to Lovable's prompt library, and no page in Lovable's `llms.txt` index listed them.
 
 **Card and section rules** from OpenAI's guide for its own models (another vendor's, not tested on Claude):
 - "Cards: Default: no cards." "If removing a border, shadow, background, or radius does not hurt interaction or understanding, it should not be a card."
@@ -618,7 +618,7 @@ Tested 2026-10-16, v2.1.296, terminal `-p` launched from desktop WSL.
 - Applies to: Claude Code
 - Confidence: single-source
 - Last verified: 2026-11-15
-- Sources: [Prompting Claude Sonnet 5: design and frontend defaults](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5), [Lovable: design guidance](https://docs.lovable.dev/features/design-guidance), local test
+- Sources: [Prompting Claude Sonnet 5: design and frontend defaults](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5), [Lovable: design guidance (redirects to the prompt library since 2026-11)](https://docs.lovable.dev/features/design-guidance), [Lovable changelog](https://docs.lovable.dev/changelog), local test
 - Related: DESIGN-027, DESIGN-030, DESIGN-025, DESIGN-004, DESIGN-001, DESIGN-028
 
 **Setup.** DESIGN-027's brief and flags, Sonnet 5.5, 5 runs, with the Sonnet 5 page's prompt verbatim: "Before building, propose 4 distinct visual directions… Ask the user to pick one, then implement only that direction." Each run stopped after proposing; the user picked from the text, and `--resume` built the pick in the same session.
@@ -627,7 +627,7 @@ Tested 2026-10-16, v2.1.296, terminal `-p` launched from desktop WSL.
 
 **The picks:** Flour & Crust twice, a chalkboard twice, a kraft-paper ledger once. Each build followed its pick; monospace appeared only where the pick named a typewriter face. Background ΔE (pairwise mean) was 0.42, the highest of any strategy, yet the five pages were three looks, the default twice. The layout still converged (hero on the left, two buttons, numbered steps), and "every Saturday" headed 3 of 5 pages.
 
-**Picking was hard:** the user said hex codes and font names weren't readable. Show directions as swatches and type samples, as Lovable does ("Options appear as color swatches, font samples, and layout wireframes"), for example in an artifact (DESIGN-001).
+**Picking was hard:** the user said hex codes and font names weren't readable. Show directions as swatches and type samples, for example in an artifact (DESIGN-001). Lovable's docs showed options that way until at least 2026-11-23, but its changelog (Oct 8, 2026) says "The three design directions Lovable showed before building a visually open-ended prompt have been removed".
 
 **So:** a person's pick chooses among Claude's options and adds none. Seed the options (ban the repeat looks, name layouts) and show them visually, as DESIGN-030 tests.
 

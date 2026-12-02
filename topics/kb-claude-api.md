@@ -332,7 +332,7 @@ When streaming, `stop_reason` arrives only in `message_delta`.
 - Sources: [TypeScript SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript), [Errors](https://platform.claude.com/docs/en/api/errors), [Streaming](https://platform.claude.com/docs/en/build-with-claude/streaming)
 - Related: CAPI-008, TOK-054
 
-**Retries.** Connection errors, 408, 409, 429 and >=500 "are all retried by default", "2 times by default, with a short exponential backoff", honouring `retry-after`. Set `maxRetries` to change it. A 429 caused by a usage tier's monthly spend cap "has no `retry-after` header and keeps failing until access resumes": don't let it retry forever. A sharp increase in usage can hit "ramp limits", so ramp up gradually.
+**Retries.** The SDK "retries certain errors up to two times (three attempts in all)": connection errors, timeouts, 408, 409, 429 and 5xx. An `x-should-retry` header overrides the status; between attempts it "waits as long as the `retry-after` header says, or it uses a short exponential backoff". Set `maxRetries` to change it. A 429 caused by a usage tier's monthly spend cap "has no `retry-after` header and keeps failing until access resumes": don't let it retry forever. A sharp increase in usage can hit "ramp limits", so ramp up gradually.
 
 **Timeouts.** "By default requests time out after 10 minutes". The SDK "throws an error if a non-streaming request is expected to be above roughly 10 minutes long", which a large `max_tokens` triggers. Timed-out requests are retried twice too. Fixes:
 - Stream, and use `stream.finalMessage()` to get the complete `Message` without handling events.

@@ -392,13 +392,13 @@ After `/clear`, the menu's top entry `/resume <session-id> (previous session)` r
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-02
 - Sources: [Checkpointing: limitations](https://code.claude.com/docs/en/checkpointing), [Best practices: Steer the session](https://code.claude.com/docs/en/best-practices), [Agent SDK file checkpointing](https://code.claude.com/docs/en/agent-sdk/file-checkpointing)
 - Related: FLOW-016, FLOW-018, SESS-010
 
 - **Bash commands.** "A file that only Bash commands changed isn't tracked and stays as it is." (Once Claude has edited a file with its file tools, `/rewind` also undoes later Bash changes to that file.) So `rm`, `mv`, `sed -i`, codegen, `npm install` and `git` operations on other files aren't undone, and nothing remote (migrations, deploys) ever is; permission modes and rules guard those.
-- **Subagents.** Rewinding doesn't restore subagent edits, including background forked skills and background `/code-review --fix`. Only a foreground `context: fork` skill is restored. "use version control, such as Git, to revert them."
-- **You and other sessions.** Manual edits and "edits from other concurrent sessions are normally not captured".
+- **Subagents.** Rewinding restores only the files Claude had already edited in your conversation; a subagent's edits to other files stay, including background forked skills and background `/code-review --fix`. Only a foreground `context: fork` skill is restored. "use version control, such as Git, to revert them."
+- **You and other sessions.** Worse than not captured: "restoring code can discard changes you or another session made to that file after the selected checkpoint", for any file Claude edited with its file tools. Commit or copy such a file before you restore; files Claude's tools didn't touch stay as they are.
 - **Mid-turn messages.** A queued message read mid-turn gets no checkpoint of its own ("No code restore"); restore from the prompt that started the turn.
 - **Symlinks and hard links** are skipped with `Restored the code, but skipped N files` (dotfile managers, pnpm).
 - **Directories:** creating, moving or deleting them is not undone (SDK page).
