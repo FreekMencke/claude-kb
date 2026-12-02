@@ -1001,7 +1001,7 @@ A ready hook script is in template T1.
 **Compound commands.** Separators `&&`, `||`, `;`, `|`, `|&`, `&` and newlines split a command. "Every subcommand must be allowed for a compound command to run without a prompt", so `Bash(npm test *)` doesn't allow `npm test && rm -rf x`. Deny and ask rules fire if *any* subcommand matches, including inside `$(…)`, subshells and loops.
 
 **Matching is textual.** A rule matches the command as written:
-- `Bash(git push *)` misses `git -C . push`, `git -c x=y push` and `git 'push'`.
+- `Bash(git push *)` misses `git -C . push` and `git -c x=y push`.
 - `Bash(curl *)` misses `/usr/bin/curl` and `sh -c '…'`.
 - Docs: it "isn't a security boundary around the program". Use the sandbox or a hook for enforcement.
 
