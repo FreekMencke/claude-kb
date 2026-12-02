@@ -878,10 +878,10 @@ Fork PRs are reviewed only by comment.
 
 | | Actions cron + `claude-code-action` | Cloud scheduled task (formerly routine) |
 |---|---|---|
-| Trigger | `schedule`, `workflow_dispatch`, any event | Schedule (≥ 1 hour), API POST, GitHub **pull request**, **release** or **issue** events (filters apply to pull requests) (author, title, labels, draft, merged, branch; regex must match the whole field) |
+| Trigger | `schedule`, `workflow_dispatch`, any event | Schedule (≥ 1 hour), API POST, GitHub **pull request**, **release** or **issue** events, one action (`pull_request.opened`) or all in a category. The docs list filters only for pull requests (author, title, body, base and head branch, labels, draft, merged; regex must match the whole field). The dialog also offers a Labels filter on issue events: undocumented, seen working 2026-11-27 |
 | Runs as | The action's App token; billed by API key or OAuth token | Your account and identity; subscription usage; starts in auto mode (a classifier decides), but can still stop for ask rules or repeated blocks |
 | Repo config | Checked out; base branch on PRs | Fresh clone; repo agents and skills load (REPO-012) |
-| Caveats | Cron only from the default branch. Public repos disable schedules after 60 days of inactivity. `schedule` skips the write-access check, but the bot check still applies: if the user who last edited the cron is a bot, list it in `allowed_bots`. | 100 scheduled runs/hour/account. Needs the Claude GitHub App for GitHub triggers. Pushes go to `claude/` branches by default. |
+| Caveats | Cron only from the default branch. Public repos disable schedules after 60 days of inactivity. `schedule` skips the write-access check, but the bot check still applies: if the user who last edited the cron is a bot, list it in `allowed_bots`. | 100 scheduled runs/hour/account. GitHub events have hourly caps per task and per account; events over them are dropped. Needs the Claude GitHub App for GitHub triggers. Pushes go to `claude/` branches by default. |
 
 Official routine examples include:
 - nightly backlog maintenance;
@@ -1503,6 +1503,7 @@ The live files are the reference; entries cite them as T1 to T3.
 
 ## Open questions
 
+- **Filters on issue events (REPO-030).** Undocumented on 2026-12-02. Which fields exist besides Labels, and does `Labels is one of` match the label just added or any label on the issue? Seen once, 2026-11-27: with the event `Issue: Labeled` and Labels `is one of` `ready`, adding that label started a run.
 - **Named subagents in `claude-code-action`.** Does `.claude/agents/` load in the action, and does `claude_args: --agent <name>` work there? Only skills and plugins are documented.
 - **#80988.** Is the Opus 5 "Do not call the AgentTool unless the user requested it" prompt section still shipped in v2.1.296, and does it affect repo agents named in a skill procedure? Our 160 runs in five days suggest named delegation still works, as did `bug-reviewer` and `conventions-reviewer` when named in release step 2 on 2026-10-12 to 10-13 (osrs-tracker/osrs-tracker-web#222).
 - **Copilot instruction files.** Copilot's 4,000-character limit was found on no GitHub page read on 2026-10-14; `REVIEW.md` is now on two (REPO-045).
