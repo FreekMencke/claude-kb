@@ -78,7 +78,7 @@ Tested 2026-10-17, npm 11.19.0, Node 24.21.0, a scratch project with typescript 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [npm config: strict-peer-deps](https://docs.npmjs.com/cli/v11/using-npm/config#strict-peer-deps), [npm-ls](https://docs.npmjs.com/cli/v11/commands/npm-ls), [npm/cli#4664](https://github.com/npm/cli/issues/4664)
 - Related: TS-011, NG-002, JSUP-009
 
@@ -170,7 +170,7 @@ Tested 2026-10-17, ast-grep 0.51.0 and ts-morph 28.0.0, Node 24.21.0: the `sg` w
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Best practices: Run Claude from a script](https://code.claude.com/docs/en/best-practices), [eslint/codemods README](https://github.com/eslint/codemods), [nodejs/userland-migrations README](https://github.com/nodejs/userland-migrations), [How Anthropic runs large-scale code migrations with Claude Code](https://claude.com/blog/ai-code-migration)
 - Related: JSUP-004, JSUP-005, JSUP-008, FLOW-011, ORCH-012
 
@@ -204,7 +204,7 @@ None used a hand-written codemod for the edits themselves.
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Angular versioning and releases](https://angular.dev/reference/releases), [Angular CLI: ng update](https://angular.dev/cli/update), [Nest CLI usages: nest upgrade](https://docs.nestjs.com/cli/usages), [osrs-tracker-api skill](https://github.com/osrs-tracker/osrs-tracker-api/blob/main/.claude/skills/osrs-tracker-api/SKILL.md)
 - Related: JSUP-003, JSUP-006, JSUP-009, NG-010, TS-004, SESS-021
 
@@ -220,7 +220,7 @@ Each PR passes CI on its own (JSUP-009), so a failure points at one step. Rebase
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [npm-ci](https://docs.npmjs.com/cli/v11/commands/npm-ci), [npm-ls](https://docs.npmjs.com/cli/v11/commands/npm-ls), [osrs-tracker-api skill](https://github.com/osrs-tracker/osrs-tracker-api/blob/main/.claude/skills/osrs-tracker-api/SKILL.md), [Best practices: Give Claude a check to run](https://code.claude.com/docs/en/best-practices)
 - Related: JSUP-002, FLOW-011, FLOW-013, SESS-008
 
@@ -239,7 +239,7 @@ Report the commands and their results (FLOW-011); best practices: "ask Claude fo
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [npm-install](https://docs.npmjs.com/cli/v11/commands/npm-install), [npm-update](https://docs.npmjs.com/cli/v11/commands/npm-update)
 - Related: JSUP-009, JSUP-011
 
@@ -262,7 +262,7 @@ Instead:
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-01
 - Sources: [npm v6 docs: resolving lockfile conflicts](https://docs.npmjs.com/cli/v6/configuring-npm/package-locks), [npm/cli#6989](https://github.com/npm/cli/issues/6989), [parse-conflict-json](https://github.com/npm/parse-conflict-json), [git-checkout: --ours and --theirs](https://git-scm.com/docs/git-checkout)
 - Related: JSUP-010, SESS-025, JSUP-014
 
@@ -283,7 +283,7 @@ Tested 2026-10-17, npm 11.19.0, git 2.43.0: two branches adding `picocolors` and
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference), [Changelog 2026-07-14: default package cooldown](https://github.blog/changelog/2026-07-14-dependabot-version-updates-introduce-default-package-cooldown), [dependabot-core github_actions file fetcher](https://github.com/dependabot/dependabot-core/blob/main/github_actions/lib/dependabot/github_actions/file_fetcher.rb)
 - Related: JSUP-013, JSUP-014, SESS-024
 
@@ -317,7 +317,7 @@ Safe to auto-merge: patch (and perhaps minor) updates of dev tooling, behind req
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [About Dependabot version updates](https://docs.github.com/en/code-security/concepts/supply-chain-security/about-dependabot-version-updates), [Dependabot pull request comment commands](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-pull-request-comment-commands), [Changelog 2026-01-27: comment command changes](https://github.blog/changelog/2026-01-27-changes-to-github-dependabot-pull-request-comment-commands/), [Dependabot options reference: rebase-strategy](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference)
 - Related: JSUP-001, JSUP-002, JSUP-013, DOC-018
 

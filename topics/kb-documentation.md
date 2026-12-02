@@ -55,7 +55,7 @@ Prefix: DOC. Researched 2026-10-13 against the sources live that day and the `or
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/), [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), [keep-a-changelog CHANGELOG.md](https://raw.githubusercontent.com/olivierlacan/keep-a-changelog/main/CHANGELOG.md)
 - Related: DOC-002, DOC-003, DOC-004, DOC-008
 
@@ -175,7 +175,7 @@ None of their READMEs say whether the result is a good changelog.
 - Type: fact
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [claude-code CHANGELOG.md](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md), [Claude Code changelog page](https://code.claude.com/docs/en/changelog.md), [anthropic-sdk-python CHANGELOG.md](https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/CHANGELOG.md), [anthropic-sdk-python CLAUDE.md](https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/CLAUDE.md)
 - Related: DOC-003, DOC-006, TOK-089
 
@@ -266,7 +266,7 @@ Ours: the `refresh-md-files` skill (FreekMencke/claude-skills) audits `.md` docs
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [GitHub: About READMEs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes), [standard-readme spec](https://raw.githubusercontent.com/RichardLitt/standard-readme/main/spec.md), [Diátaxis](https://diataxis.fr/)
 - Related: DOC-009, DOC-013, DOC-017
 
@@ -282,7 +282,7 @@ Ours: the `refresh-md-files` skill (FreekMencke/claude-skills) audits `.md` docs
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Google documentation best practices](https://google.github.io/styleguide/docguide/best_practices.html)
 - Related: DOC-014, DOC-020, DOC-022
 
@@ -320,7 +320,7 @@ None of these checks whether a doc is true, only its form and links.
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Routines: use cases](https://code.claude.com/docs/en/routines.md), [claude-code-action: custom automations](https://raw.githubusercontent.com/anthropics/claude-code-action/main/docs/custom-automations.md), [anthropics/claude-code#7103](https://github.com/anthropics/claude-code/issues/7103)
 - Related: DOC-010, DOC-013, DOC-024, REPO-018, REPO-030, ORCH-017
 

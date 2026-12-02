@@ -100,7 +100,7 @@ Tested 2026-10-17, eslint@10.13.0: `-f unix` exited 2 with "The unix formatter i
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Linting with type information](https://typescript-eslint.io/getting-started/typed-linting) ([raw](https://raw.githubusercontent.com/typescript-eslint/typescript-eslint/main/docs/getting-started/Typed_Linting.mdx)), [Performance troubleshooting](https://typescript-eslint.io/troubleshooting/typed-linting/performance) ([raw](https://raw.githubusercontent.com/typescript-eslint/typescript-eslint/main/docs/troubleshooting/typed-linting/Performance.mdx)), [Parser: projectService](https://typescript-eslint.io/packages/parser), [FAQ: ESLint `--cache`](https://typescript-eslint.io/troubleshooting/faqs/eslint)
 - Related: JSTOOL-002, JSTOOL-004, JSTOOL-007, TS-009
 
@@ -131,7 +131,7 @@ Tested 2026-10-17, typescript-eslint@8.71.2 and eslint@10.12.0 (the repo's lockf
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [angular-eslint README](https://github.com/angular-eslint/angular-eslint) ([raw](https://raw.githubusercontent.com/angular-eslint/angular-eslint/main/README.md)), [angular-eslint CHANGELOG](https://raw.githubusercontent.com/angular-eslint/angular-eslint/main/CHANGELOG.md), [Rules requiring type information](https://raw.githubusercontent.com/angular-eslint/angular-eslint/main/docs/RULES_REQUIRING_TYPE_INFORMATION.md), [Configuring ESLint](https://raw.githubusercontent.com/angular-eslint/angular-eslint/main/docs/CONFIGURING_ESLINT.md)
 - Related: ACCESS-011, NG-002, JSTOOL-004, JSTOOL-010, JSTOOL-022
 
@@ -148,7 +148,7 @@ Tested 2026-10-17, typescript-eslint@8.71.2 and eslint@10.12.0 (the repo's lockf
 - Type: tool
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Oxlint linter guide](https://oxc.rs/docs/guide/usage/linter.html) ([raw](https://raw.githubusercontent.com/oxc-project/website/main/src/docs/guide/usage/linter.md)), [Migrate from ESLint](https://oxc.rs/docs/guide/usage/linter/migrate-from-eslint), [JS plugins](https://oxc.rs/docs/guide/usage/linter/js-plugins), [Versioning](https://oxc.rs/docs/guide/usage/linter/versioning), [nestjs/schematics 12.0.7 template](https://github.com/nestjs/schematics/tree/12.0.7/src/lib/application/files/ts)
 - Related: JSTOOL-007, JSTOOL-008, JSTOOL-010, JSUP-003
 
@@ -201,7 +201,7 @@ Tested 2026-10-17, oxlint@1.88.0, Claude Code 2.1.299 Bash tool (terminal, WSL):
 - Type: tool
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Comparison with other tools](https://biomejs.dev/introduction/comparison-with-other-tools/) ([raw at `570c827`](https://raw.githubusercontent.com/biomejs/website/570c82786cb7488b87a0d054234c7f2673dbbc39/src/content/docs/en/introduction/comparison-with-other-tools.mdx)), [Language support](https://biomejs.dev/introduction/language-support/), [Linter domains](https://biomejs.dev/linter/domains/), [Migrate from other tools](https://biomejs.dev/installation/migrate-from-other-tools/), [CLI reference](https://biomejs.dev/reference/cli/)
 - Related: JSTOOL-010, JSTOOL-011, JSTOOL-006
 
@@ -237,7 +237,7 @@ Judgment: an Angular app keeps ESLint, because only angular-eslint lints templat
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Prettier options](https://prettier.io/docs/options) ([raw](https://raw.githubusercontent.com/prettier/prettier/main/docs/options.md)), [Configuration file](https://prettier.io/docs/configuration), [CLI](https://prettier.io/docs/cli), [Ignoring code](https://prettier.io/docs/ignore), [Integrating with linters](https://prettier.io/docs/integrating-with-linters), [Prettier CHANGELOG](https://raw.githubusercontent.com/prettier/prettier/main/CHANGELOG.md), [Angular style guide: file names](https://angular.dev/style-guide)
 - Related: JSTOOL-012, JSTOOL-009, HOOK-027, DOC-014
 
@@ -256,7 +256,7 @@ Tested 2026-10-17, prettier@3.9.10: `--file-info` gave `"inferredParser":"html"`
 - Type: tool
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Oxc blog: Oxfmt beta](https://oxc.rs/blog/2026-02-24-oxfmt-beta), [Oxfmt formatter guide](https://oxc.rs/docs/guide/usage/formatter), [Migrate from Prettier](https://oxc.rs/docs/guide/usage/formatter/migrate-from-prettier)
 - Related: JSTOOL-011, JSTOOL-006, JSTOOL-009
 
@@ -274,7 +274,7 @@ Nest 12's template uses Prettier, not oxfmt. For our repos the gain over Prettie
 - Type: tool
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-01
 - Sources: [Knip v6 announcement](https://knip.dev/blog/knip-v6) ([raw](https://raw.githubusercontent.com/webpro-nl/knip/main/packages/docs/src/content/docs/blog/knip-v6.mdx)), [CLI](https://knip.dev/reference/cli), [Reporters](https://knip.dev/features/reporters), [Auto-fix](https://knip.dev/features/auto-fix), [FAQ](https://knip.dev/reference/faq), [Angular plugin source](https://github.com/webpro-nl/knip/tree/main/packages/knip/src/plugins/angular)
 - Related: JSTOOL-020, JSUP-009, TOK-109
 
@@ -326,7 +326,7 @@ What changes for a config:
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [esbuild CHANGELOG](https://raw.githubusercontent.com/evanw/esbuild/main/CHANGELOG.md), [esbuild CHANGELOG-2025](https://raw.githubusercontent.com/evanw/esbuild/main/CHANGELOG-2025.md), [esbuild: TypeScript caveats](https://esbuild.github.io/content-types/#typescript-caveats), [esbuild API: log level and metafile](https://esbuild.github.io/api/)
 - Related: JSTEST-008, JSTOOL-014, JSTOOL-017, NPM-006
 
@@ -340,7 +340,7 @@ For agents: `--log-level=warning` (or `error`, `silent`; the CLI default `info` 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [angular.dev: build system migration](https://angular.dev/tools/cli/build-system-migration) ([raw](https://raw.githubusercontent.com/angular/angular/main/adev/src/content/tools/cli/build-system-migration.md)), [angular-cli CHANGELOG](https://raw.githubusercontent.com/angular/angular-cli/main/CHANGELOG.md), [`@angular/build` environment-options.ts](https://github.com/angular/angular-cli/blob/main/packages/angular/build/src/utils/environment-options.ts), [angular-cli commit 585d08af8](https://github.com/angular/angular-cli/commit/585d08af881a35653dc5e7b1ee7a75b42e154517)
 - Related: CSS-016, NG-002, JSTOOL-014, JSTOOL-020
 
@@ -358,7 +358,7 @@ Tested 2026-10-17, `@angular/build` 22.2.2 (osrs-tracker-web lockfile), Node 24.
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [nest-cli 12.0.0 release](https://github.com/nestjs/nest-cli/releases/tag/12.0.0), [nest-cli `build.command.ts`](https://github.com/nestjs/nest-cli/blob/master/commands/build.command.ts), [nest-cli `rspack-defaults.ts`](https://github.com/nestjs/nest-cli/blob/master/lib/compiler/defaults/rspack-defaults.ts), [Nest docs: SWC recipe](https://docs.nestjs.com/recipes/swc), [Nest docs: migration guide](https://docs.nestjs.com/migration-guide), [nestjs/schematics 12.0.7 `nest-cli.json`](https://github.com/nestjs/schematics/blob/12.0.7/src/lib/application/files/ts/nest-cli.json)
 - Related: JSTEST-007, JSTEST-008, JSTOOL-016, JSTOOL-019, TS-009, DOCKER-005
 
@@ -377,7 +377,7 @@ Conflict: the 12.0.0 notes say rspack "is the builder that `nest new` scaffolds 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Announcing Rspack 2.0](https://rspack.rs/blog/announcing-2-0) ([raw](https://raw.githubusercontent.com/web-infra-dev/rspack/main/website/docs/en/blog/announcing-2-0.mdx)), [Announcing Rsbuild 2.0](https://rsbuild.rs/blog/v2-0) ([raw](https://raw.githubusercontent.com/web-infra-dev/rsbuild/main/website/docs/en/blog/v2-0.mdx)), [Rspack CLI](https://rspack.rs/api/cli)
 - Related: JSTOOL-018, JSTOOL-021, JSTOOL-020
 
@@ -469,7 +469,7 @@ Tested 2026-10-28, `eslint@10.13.0`, `angular-eslint@22.6.0`, `typescript-eslint
 - Type: tool
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [better-tailwindcss README at v4.10.0](https://raw.githubusercontent.com/schoero/eslint-plugin-better-tailwindcss/v4.10.0/README.md), [no-restricted-classes](https://raw.githubusercontent.com/schoero/eslint-plugin-better-tailwindcss/v4.10.0/docs/rules/no-restricted-classes.md), [no-unknown-classes](https://raw.githubusercontent.com/schoero/eslint-plugin-better-tailwindcss/v4.10.0/docs/rules/no-unknown-classes.md), [Angular setup](https://raw.githubusercontent.com/schoero/eslint-plugin-better-tailwindcss/v4.10.0/docs/parsers/angular.md), [eslint-plugin-tailwindcss README at v4.4.0](https://raw.githubusercontent.com/francoismassart/eslint-plugin-tailwindcss/v4.4.0/README.md), npm registry (`npm view <pkg>@<version> peerDependencies`, `'time[<version>]'`)
 - Related: JSTOOL-022, SPACE-019, JSTOOL-005
 

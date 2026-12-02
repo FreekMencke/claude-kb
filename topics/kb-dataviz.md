@@ -175,7 +175,7 @@ What this prevents: a chart readers must decode before they learn anything, and 
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Datawrapper: colours](https://www.datawrapper.de/blog/colors), [Okabe and Ito: Color Universal Design](https://jfly.uni-koeln.de/color/), [ColorBrewer schemes](https://github.com/axismaps/colorbrewer), [d3-scale-chromatic at 3.1.0](https://github.com/d3/d3-scale-chromatic/tree/v3.1.0/src/categorical), [matplotlib colormaps (viridis)](https://bids.github.io/colormap/), [Nuñez, Anderton and Renslow 2018 (cividis)](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0199239)
 - Related: DESIGN-016, VIZ-007, VIZ-024
 
@@ -199,7 +199,7 @@ Library defaults to override: Plot uses `observable10` for categories but `turbo
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Understanding 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), [Understanding 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html), [Chromium: simulating colour vision deficiencies](https://developer.chrome.com/docs/chromium/cvd), [Nuñez, Anderton and Renslow 2018](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0199239), built-in `dataviz` skill (VIZ-024)
 - Related: VIZ-006, VIZ-015, VIZ-024, ACCESS-014, DESIGN-016
 
@@ -219,7 +219,7 @@ This prevents series that colour-blind readers, print or a dark theme can't tell
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: npm registry (`npm view <pkg> version license peerDependencies`, `npm view <pkg> time --json`), [Plot: accessibility at v0.6.17](https://raw.githubusercontent.com/observablehq/plot/v0.6.17/docs/features/accessibility.md), [ECharts: aria](https://echarts.apache.org/handbook/en/best-practices/aria/), [Chart.js: accessibility](https://www.chartjs.org/docs/latest/general/accessibility.html), [AG Charts: Community vs Enterprise](https://www.ag-grid.com/charts/angular/community-vs-enterprise/), [ApexCharts licence](https://raw.githubusercontent.com/apexcharts/apexcharts.js/main/LICENSE.md), [Highcharts licence](https://www.highcharts.com/license)
 - Related: VIZ-009, VIZ-010, VIZ-011, VIZ-012, VIZ-029
 
@@ -279,7 +279,7 @@ Tested 2026-10-23, `@angular/build@22.2.4`, `@angular/core@22.2.3`, Node 24.21.0
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: local test (below), [ECharts: server-side rendering](https://echarts.apache.org/handbook/en/how-to/cross-platform/server/), [Observable Plot: getting started at v0.6.17](https://raw.githubusercontent.com/observablehq/plot/v0.6.17/docs/getting-started.md), [Angular: `@defer`](https://angular.dev/guide/templates/defer)
 - Related: VIZ-009, VIZ-011, VIZ-019, ANIMLIB-004, ANIM-005
 
@@ -355,7 +355,7 @@ Whatever the choice: a takeaway and a table (VIZ-014), reduced motion passed in 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [ECharts: canvas vs SVG](https://echarts.apache.org/handbook/en/best-practices/canvas-vs-svg/), [Chart.js: performance at v4.6.1](https://www.chartjs.org/docs/latest/general/performance.html), [Chart.js: decimation](https://www.chartjs.org/docs/latest/configuration/decimation.html), [uPlot README at 1.6.32](https://raw.githubusercontent.com/leeoniya/uPlot/1.6.32/README.md), [Highcharts: boost module](https://www.highcharts.com/docs/advanced-chart-features/boost-module), [Plotly: WebGL vs SVG](https://plotly.com/javascript/webgl-vs-svg/)
 - Related: VIZ-012, VIZ-020, WEBPERF-001, WEBPERF-003, ANIMLIB-019
 
@@ -378,7 +378,7 @@ A Web Worker helps only canvas: Chart.js can render through `transferControlToOf
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [W3C WAI: Complex images](https://www.w3.org/WAI/tutorials/images/complex/), [Understanding 1.1.1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html), [Government Analysis Function: charts](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/), [GOV.UK: text descriptions for data visualisations](https://accessibility.blog.gov.uk/2023/04/13/text-descriptions-for-data-visualisations/), [Graphics ARIA 1.0](https://www.w3.org/TR/graphics-aria-1.0/), [Chartability](https://chartability.github.io/POUR-CAF/)
 - Related: VIZ-005, VIZ-011, VIZ-015, VIZ-016, ACCESS-009
 
@@ -397,7 +397,7 @@ Graphics ARIA (`graphics-document`, `graphics-symbol`) is a W3C Recommendation o
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Understanding 1.4.13](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html), [Understanding 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), [Understanding 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html), [Understanding 4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html), [Chartability](https://chartability.github.io/POUR-CAF/), [Highcharts: accessibility module](https://www.highcharts.com/docs/accessibility/accessibility-module)
 - Related: VIZ-007, VIZ-011, VIZ-014, VIZ-028, ACCESS-001
 
@@ -444,7 +444,7 @@ Angular Material's sort docs (22.2.4) warn that "most screen readers do not anno
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [CDK table at 22.2.4](https://raw.githubusercontent.com/angular/components/v22.2.4/src/cdk/table/table.md), [Material table at 22.2.4](https://raw.githubusercontent.com/angular/components/v22.2.4/src/material/table/table.md), [TanStack Table: Angular quick start](https://tanstack.com/table/latest/docs/framework/angular/quick-start), [AG Grid: accessibility](https://www.ag-grid.com/angular-data-grid/accessibility/), [AG Grid: pricing](https://www.ag-grid.com/license-pricing/), [ARIA 1.2: aria-rowcount](https://www.w3.org/TR/wai-aria-1.2/#aria-rowcount), [Understanding 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), [axe-core rule descriptions](https://raw.githubusercontent.com/dequelabs/axe-core/develop/doc/rule-descriptions.md)
 - Related: VIZ-016, WEBPERF-001, UIPAT-012
 
@@ -483,7 +483,7 @@ Only what differs from UIPAT-001 to UIPAT-005. The Analysis Function covers gaps
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [GitHub Docs: creating diagrams](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams), [Mermaid: XY chart](https://mermaid.js.org/syntax/xyChart.html), [Mermaid: pie](https://mermaid.js.org/syntax/pie.html), [caniemail: SVG images](https://www.caniemail.com/features/image-svg/), [caniemail: inline SVG](https://www.caniemail.com/features/html-svg/), [ECharts: server-side rendering](https://echarts.apache.org/handbook/en/how-to/cross-platform/server/)
 - Related: VIZ-010, OG-002, OG-005, OG-009
 
@@ -496,7 +496,7 @@ Only what differs from UIPAT-001 to UIPAT-005. The Analysis Function covers gaps
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-01
 - Sources: [MDN: Object.groupBy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy), [webstatus.dev: array-group](https://api.webstatus.dev/v1/features/array-group), [d3-array README at v3.2.4](https://raw.githubusercontent.com/d3/d3-array/v3.2.4/README.md), [Arquero README at v8.0.3](https://raw.githubusercontent.com/uwdata/arquero/v8.0.3/README.md), [Arquero issue #361](https://github.com/uwdata/arquero/issues/361), [MDN: ZonedDateTime.startOfDay](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/ZonedDateTime/startOfDay), [Lighthouse: avoid enormous network payloads](https://developer.chrome.com/docs/lighthouse/performance/total-byte-weight)
 - Related: VIZ-021, VIZ-023, NODE-011, LAMBDA-003, CSS-002
 
@@ -566,7 +566,7 @@ Tested 2026-10-23, Node 24.21.0: Papa Parse on `"﻿a;b\n1;2"` with `header: tru
 - Type: recommendation
 - Applies to: Claude Code, Claude API, claude.ai
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Claude Code: costs](https://code.claude.com/docs/en/costs.md), [Claude Code: tools reference](https://code.claude.com/docs/en/tools-reference.md), [Claude API: code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool.md), [Claude API: glossary](https://platform.claude.com/docs/en/about-claude/glossary.md), [Claude API: reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md), [DuckDB: SUMMARIZE](https://duckdb.org/docs/stable/guides/meta/summarize)
 - Related: TOK-040, TOK-042, TOK-043, VIZ-020, VIZ-024
 

@@ -44,7 +44,7 @@ Research basis:
 - Type: fact
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-11-01
+- Last verified: 2026-12-01
 - Sources: [vercel/satori#841](https://github.com/vercel/satori/pull/841), [vercel/satori#847](https://github.com/vercel/satori/pull/847), [vercel/satori#855](https://github.com/vercel/satori/pull/855), [satori releases](https://github.com/vercel/satori/releases), npm registry (`npm view satori time --json`)
 - Related: OG-002, JSUP-001
 
@@ -124,7 +124,7 @@ So an agent reading these pages for a plain satori server gets limits that no lo
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-01
 - Sources: [resvg-js Cargo.toml v2.6.2](https://raw.githubusercontent.com/thx/resvg-js/v2.6.2/Cargo.toml), [resvg-js CHANGELOG](https://raw.githubusercontent.com/thx/resvg-js/main/CHANGELOG.md), [thx/resvg-js#422](https://github.com/thx/resvg-js/issues/422), [linebender/resvg CHANGELOG](https://raw.githubusercontent.com/linebender/resvg/main/CHANGELOG.md), [sharp install docs v0.35.5](https://raw.githubusercontent.com/lovell/sharp/v0.35.5/docs/src/content/docs/install.md), [sharp-libvips versions v1.3.4](https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.4/versions.properties), [sharp-libvips build/posix.sh v1.3.4](https://github.com/lovell/sharp-libvips/blob/v1.3.4/build/posix.sh), [resvg-napi README](https://github.com/p8nut/resvg-napi)
 - Related: OG-002, DOCKER-002, DOCKER-005, NPM-006, NPM-017
 
@@ -186,7 +186,7 @@ A 1200×630 PNG or JPEG fits all of them.
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-01
 - Sources: [Google Discover (updated 2026-03-09)](https://developers.google.com/search/docs/appearance/google-discover), [Google Images: specify a preferred image (updated 2026-03-02)](https://developers.google.com/search/docs/appearance/google-images#specify-preferred-image), [Robots meta tag (updated 2026-03-24)](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag), [Article structured data (updated 2026-09-08)](https://developers.google.com/search/docs/appearance/structured-data/article)
 - Related: OG-007, WEB-014
 
