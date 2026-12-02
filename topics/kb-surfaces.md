@@ -234,7 +234,7 @@ The docs' rule: use one "when terminal text is the wrong medium": annotated PR w
 | A person must see it rendered, compare options, click or filter | Artifact |
 | Others comment or a team watches progress | Artifact, shared in the org (SURF-013) |
 | Text others edit together | Claude Docs (SURF-016) |
-| Another agent reads it later | A file: an artifact read by another session comes back as a summary, not raw text (SURF-011) |
+| Another agent reads it later | A file: an artifact read by another session came back as a summary, not raw text (docs until 2026-11-23; SURF-011) |
 
 **Bring results back:** ask for a "Copy as prompt" button so a decision made on the page returns to the session as text.
 
@@ -846,7 +846,7 @@ A command only works when all of these hold:
 
 Automatic reviews skip drafts and forks, whatever **Review runs** says. On a fork, `always` doesn't subscribe later pushes and **Re-run** starts nothing.
 
-Check the **Claude Code Review** check run (`Code review queued...`), not the reaction: an eyes "reaction on your comment doesn't confirm a review is coming". Replying doesn't clear a finding: "The thread stays open after you reply." The next review "reads the replies on its earlier findings, and can resolve the thread or post one follow-up reply". To dismiss one, resolve the thread.
+Check the **Claude Code Review** check run (`Code review queued...`), not the reaction: an eyes "reaction on your comment doesn't confirm a review is coming". Replying doesn't clear a finding: "The thread stays open after you reply." The next review "reads the replies on its earlier findings, and can resolve the thread or post one follow-up reply". To dismiss one, resolve the thread. Until 2026-11-23 the page also said a reply doesn't start a review; it no longer does.
 
 The Action's default `@claude` trigger also fires on `@claude review`; give it a different `trigger_phrase`. An interrupted review is retried once on its own.
 
@@ -1067,8 +1067,8 @@ This is an association across sessions, not a controlled test: nobody switched o
 Ranked by impact against effort.
 
 1. **Done 2026-10-18: phone pushes kept on, untested**: both toggles stay on in user settings after the trial (FreekMencke/claude-kb#49), but Remote Control was never connected that week, so no push fired. They do nothing until it is. SURF-020, SURF-022, SESS-020.
-2. **Use artifacts for review hand-offs that a person reads, not for knowledge** (low effort). PR walkthroughs, option comparisons and progress boards go into an org-shared or private artifact; anything an agent reads later (KB entries, ADRs, issues) stays a file, because another session reads an artifact back only as a summary. SURF-008, SURF-011, SURF-013.
-3. **Keep secrets and identifiers out of artifacts** (no effort, a habit). A publish from a typed prompt doesn't ask first, and pages live on claude.ai. For a repo whose code must not be published, commit `"enableArtifact": false` to its `.claude/settings.json`. SURF-011, SURF-017.
+2. **Use artifacts for review hand-offs that a person reads, not for knowledge** (low effort). PR walkthroughs, option comparisons and progress boards go into an org-shared or private artifact; anything an agent reads later (KB entries, ADRs, issues) stays a file, because another session read an artifact back only as a summary (docs until 2026-11-23; the page no longer says). SURF-008, SURF-011, SURF-013.
+3. **Keep secrets and identifiers out of artifacts** (no effort, a habit). A publish from a typed prompt usually doesn't ask first, and pages live on claude.ai. For a repo whose code must not be published, commit `"enableArtifact": false` to its `.claude/settings.json`. SURF-011, SURF-017.
 4. **Put cloud-session setup in the repo** (medium effort, per repo used in the cloud). A SessionStart hook guarded by `CLAUDE_CODE_REMOTE` for `npm ci`, and an environment setup script only for missing toolchains, kept under five minutes so it caches. SURF-026, HOOK-017. Dropped 2026-10-13 (FreekMencke/claude-kb#52): no repo is worked on in cloud sessions, and the routines only clone claude-kb without building. Revisit when one is.
 5. **Don't turn on desktop "Auto-merge when ready"** where repos merge with merge commits: it squashes. Auto-fix CI is fine to try. SURF-002, FLOW-029 (same decision as `kb-workflows.md` recommendation 6).
 6. **Use the terminal, not desktop WSL, when you need connectors, plugins' UI, `-p` or agent teams**, and the desktop when you want panes and diff comments. SURF-004, SURF-034, SURF-033.
