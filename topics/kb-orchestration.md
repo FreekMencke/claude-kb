@@ -196,7 +196,7 @@ The community belief that Explore runs on Haiku is not true of the current docs.
 
 You can disable the built-ins with `permissions.deny: ["Agent(Explore)"]` or `CLAUDE_CODE_DISABLE_EXPLORE_PLAN_AGENTS=1`.
 
-Explore and Plan have "read-only tools; Write and Edit are denied", so they can't hand back a file (TOK-107).
+Explore and Plan list their tools as "includes Bash and MCP tools; excludes Edit, Write, and NotebookEdit", so they can't hand back a file (TOK-107).
 
 ## [ORCH-006] Concurrency, nesting and background defaults
 - Type: fact
@@ -260,7 +260,7 @@ A fork "inherits the entire conversation so far instead of starting fresh", alon
 - **Copying a whole session:** `/fork` (with agent view on) copies the session into a new background session instead.
 
 **When to use which:**
-- A fork suits a side task that needs what the conversation already knows, such as "try the alternative approach we discussed", because it skips the cost of re-gathering context.
+- A fork suits a side task that needs what the conversation already knows, such as `try the alternative approach we discussed`, because it skips the cost of re-gathering context.
 - A fresh subagent suits a task with a clean brief, where the parent's history would bias it (reviewers) or bloat it (searches).
 - Forks always run on the main model, so they can't be used to drop to a cheaper tier.
 
@@ -459,7 +459,7 @@ All processes share one plan or API rate limit.
 
 Notes:
 - Routines (research preview) are created with `/schedule` or at claude.ai/code/routines. Their triggers are a schedule, an API POST, or GitHub `pull_request`/`release`/`issue` events. All connectors are attached by default, so trim them. Runs use subscription usage.
-- Cloud sessions, routines included, block GitHub's GraphQL API: `gh pr list`, `gh pr create` and `gh pr view` fail with "GitHub GraphQL is not available from Claude Code sessions; use the REST API". Write routine prompts with `gh api repos/<owner>/<repo>/…` (observed 2026-10-12, and documented under [Cloud environments: GitHub proxy](https://code.claude.com/docs/en/cloud-environments): a `GH_TOKEN` you set gets the same 403). Marketplace plugins don't load there either (SKILL-060).
+- Cloud sessions, routines included, block GitHub's GraphQL API: `gh pr list`, `gh pr create` and `gh pr view` fail with `GitHub GraphQL is not available from Claude Code sessions; use the REST API`. Write routine prompts with `gh api repos/<owner>/<repo>/…` (observed 2026-10-12, and documented under [Cloud environments: GitHub proxy](https://code.claude.com/docs/en/cloud-environments): a `GH_TOKEN` you set gets the same 403). Marketplace plugins don't load there either (SKILL-060).
 - `/loop` without an interval self-paces between 1 minute and 1 hour. Prefer the Monitor tool over polling.
 
 Docs: "Use cloud tasks for work that should run reliably without your machine. Use Desktop tasks when you need access to local files and tools. Use `/loop` for quick polling during a session."
@@ -793,7 +793,7 @@ Use Haiku for read-only, summarizable work (search, gates, digests), where a mis
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Effective context engineering (2025-09-29)](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [Research system](https://www.anthropic.com/engineering/multi-agent-research-system), [Best practices: What you can stop doing](https://code.claude.com/docs/en/best-practices), [Costs: delegate verbose operations](https://code.claude.com/docs/en/costs), [Workflows](https://code.claude.com/docs/en/workflows)
+- Sources: [Effective context engineering (2025-09-29)](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [Research system](https://www.anthropic.com/engineering/multi-agent-research-system), [Best practices: What you can stop doing](https://code.claude.com/docs/en/best-practices), [Costs: delegate verbose operations](https://code.claude.com/docs/en/costs), [Workflows](https://code.claude.com/docs/en/workflows), [Best practices, archived 2026-10-14](https://web.archive.org/web/20261014213940/https://code.claude.com/docs/en/best-practices)
 - Related: ORCH-007, ORCH-035, ORCH-036, TOK-035, TOK-103
 
 The reason changed. Best practices called context "the most important resource to manage", since "performance degrades as it fills", until at least 2026-10-14. By 2026-10-30 it lists "The context window is your main constraint, manage it aggressively" under "What you can stop doing": "running out is rare". What remains is cost ("You can still *pay* for context you don't need") and context rot: recall drops "as the number of tokens in the context window increases" (context engineering post). Ways to keep the orchestrator's context lean:
@@ -900,7 +900,7 @@ Interactive Claude Code has no per-spawn dollar cap. Bound cost there through mo
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Best practices: Give Claude a check to run, What you can stop doing](https://code.claude.com/docs/en/best-practices), [Coordination patterns](https://claude.com/blog/multi-agent-coordination-patterns), [Cognition 2026](https://cognition.ai/blog/multi-agents-working), [Code-review plugin](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-review/commands/code-review.md)
+- Sources: [Best practices: Give Claude a check to run, What you can stop doing](https://code.claude.com/docs/en/best-practices), [Coordination patterns](https://claude.com/blog/multi-agent-coordination-patterns), [Cognition 2026](https://cognition.ai/blog/multi-agents-working), [Code-review plugin](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-review/commands/code-review.md), [Best practices, archived 2026-10-14](https://web.archive.org/web/20261014213940/https://code.claude.com/docs/en/best-practices), [Superpowers SDD skill](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md)
 - Related: ORCH-022, ORCH-042, ORCH-046
 
 The most broadly endorsed multi-agent pattern for coding is a separate reviewer. Best practices: "A fresh reviewer does help, because it hasn't seen your reasoning, which is a different thing from delegating", and `/code-review` "isn't swayed by the reasoning that produced the code". (The page said "A fresh context improves code review since Claude won't be biased toward code it just wrote" until at least 2026-10-14 and dropped it by 2026-10-30.) Cognition (2026) found the clean-context reviewer one of the few multi-agent flows that works.
@@ -937,7 +937,7 @@ Rules:
 - Applies to: Claude Code
 - Confidence: community-consensus
 - Last verified: 2026-11-15
-- Sources: [obra/superpowers (297,942 stars on 2026-10-12)](https://github.com/obra/superpowers), [SDD skill](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md), [Parallel agents skill](https://github.com/obra/superpowers/blob/main/skills/dispatching-parallel-agents/SKILL.md)
+- Sources: [obra/superpowers (297,942 stars on 2026-10-12)](https://github.com/obra/superpowers), [SDD skill](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md), [Parallel agents skill](https://github.com/obra/superpowers/blob/main/skills/dispatching-parallel-agents/SKILL.md), [SDD implementer prompt](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/implementer-prompt.md)
 - Related: ORCH-035, ORCH-039, ORCH-033, TOK-103, TOK-104, SKPACK-001
 
 Superpowers is the most widely used Claude Code methodology. Its flow is brainstorm, design, plan, then execute.
@@ -1114,7 +1114,7 @@ Tested 2026-10-17, v2.1.296, terminal `claude -p` on Haiku 5.5: a three-agent wo
 - Sources: [Dynamic workflows – approve the plan](https://code.claude.com/docs/en/workflows), [claude-code CHANGELOG 2.1.210](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [claude-code-action package.json](https://github.com/anthropics/claude-code-action/blob/main/package.json)
 - Related: ORCH-011, ORCH-014, ORCH-016, ORCH-038
 
-"In `claude -p` and the Agent SDK, Claude Code never shows this prompt": the `Workflow` tool call goes through normal permission evaluation. It starts only with `Workflow` (every workflow) or `Workflow(<name>)` (one saved workflow) in allow rules, auto mode's classifier, bypass permissions, a PreToolUse hook returning `"allow"` (not enough in plan mode), or `--permission-prompt-tool` / `canUseTool`. `claude-code-action` runs on the Agent SDK (`@anthropic-ai/claude-agent-sdk` in its `package.json`), so the same rules apply there.
+In `claude -p` and the Agent SDK Claude Code doesn't prompt you before a workflow runs, because "the Workflow tool call goes through the same permission evaluation as the rest of the session". It starts only with `Workflow` (every workflow) or `Workflow(<name>)` (one saved workflow) in allow rules, auto mode's classifier, bypass permissions, a PreToolUse hook returning `"allow"` (not enough in plan mode), or `--permission-prompt-tool` / `canUseTool`. `claude-code-action` runs on the Agent SDK (`@anthropic-ai/claude-agent-sdk` in its `package.json`), so the same rules apply there.
 
 The `ultracode` keyword is an opt-in "only in a prompt you type yourself", not in "a prompt passed with `-p`", a scheduled task prompt, or "a webhook payload or pull request comment relayed into the conversation". CHANGELOG 2.1.210: "Fixed the `ultracode` keyword opt-in firing on non-human-originated input such as webhook payloads and relayed PR comments". Asking for a workflow in plain words still makes Claude call the tool.
 

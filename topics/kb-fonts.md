@@ -60,7 +60,7 @@ Research basis:
 | Font Bakery or Fontspector, and how do I run it in CI? | Fontspector 1.9.0 (2026-10-09), "a Rust port of fontbakery"; Font Bakery's last release is 1.1.0 (2025-10-02) and Google Fonts now uses Fontspector. Profile `universal` (default; includes the `opentype` checks) unless submitting to Google Fonts. In CI: `fonttools/setup-fontspector`; it exits 1 on FAIL by default (`-e warn` to fail on warnings too). | FONT-014, FONT-015 |
 | Which files should a release ship? | Static OTF and TTF, a variable TTF named `Family[wght].ttf`, and WOFF2 for the web, each format in its own folder. WOFF (1) isn't needed: WOFF2 is Baseline since 2016. Keep statics next to the VF for desktop apps and tools that can't read a VF. | FONT-016 |
 | How do I set a font's version? | UFO `versionMajor` and `versionMinor`: ufo2ft writes `head.fontRevision` and name ID 5 "Version 1.000" from them, zero-padding the minor to three digits, so minor `3` is 1.003, not 1.3. Keep both fields equal; Fontspector fails a mismatch over 1/2000. | FONT-017 |
-| Why did `pyftsubset` drop my `tnum` or `case`, and does a subset OFL font need renaming? | Its default keeps only `calt ccmp clig curs dnom frac kern liga locl mark mkmk numr rclt rlig rvrn` plus shaping features: pass `--layout-features='*'` or `--layout-features+=tnum,case,ss01`. It also keeps only name IDs 0 to 6. Renaming only if the font declares a Reserved Font Name: subsetting is modification ("Yes"), WOFF compression of unchanged data isn't. Google Fonts wants no RFNs; the OFL FAQ encourages them. | FONT-019, FONT-018 |
+| Why did `pyftsubset` drop my `tnum` or `case`, and does a subset OFL font need renaming? | Its default keeps only `calt ccmp clig curs dnom frac kern liga locl mark mkmk numr rclt rlig rvrn` plus shaping features: pass `--layout-features='*'` or `--layout-features+=tnum,case,ss01`. Name IDs: only 0 to 6 up to fonttools 4.68.0, all standard ones (0-255) since 4.69.0. Renaming only if the font declares a Reserved Font Name: subsetting is modification ("Yes"), WOFF compression of unchanged data isn't. Google Fonts wants no RFNs; the OFL FAQ encourages them. | FONT-019, FONT-018 |
 | Which `font-display`, does it affect LCP and CLS, and are the fallback metric overrides Baseline? | `swap` or `optional` for body text; `block` hides text (up to about 3 s in Chromium and Firefox) and text in its block period doesn't count as rendered for LCP. `optional` plus preload avoids swap shifts; `swap` needs a metric-matched fallback. Preload only the critical file, with `crossorigin`. `size-adjust` is Baseline widely available since 2023-09-18 (Safari 17); `ascent-override`, `descent-override` and `line-gap-override` aren't (not in Safari); `font-size-adjust` is newly available since 2024-07-25 (web-features 3.43.0). | FONT-021, FONT-020, FONT-022 |
 | `font-weight` range or `font-variation-settings` for a variable font? | `font-weight: 100 900` in `@font-face`, then plain `font-weight`. `font-variation-settings` only for axes with no property; it overrides `font-weight` and must repeat every axis. Likewise `font-variant-numeric: tabular-nums` over `font-feature-settings: "tnum"`. | FONT-023 |
 | Can Claude do type design? | It edits the text sources well: `.fea`, designspace XML, `.glif` anchors and build configs (Haiku 5.5 did all three probe tasks correctly for $0.02). It can script outlines derived from existing ones, but not draw new letterforms well; a person judges every outline at large size. | FONT-024 |
@@ -200,9 +200,9 @@ fontmake -m Family.designspace -o variable --output-path "fonts/variable/Family[
 fontc covers the third line. Statics could be cut from its VF with `varLib.instancer` (FONT-006), but only as TrueType, with no CFF and no PostScript hints.
 
 Tested 2026-10-17, fontc 1.0.0 against fontmake 3.12.2, Python 3.12, on fontmake's test sources:
-- **Axis labels:** a weight-only designspace 5 with `<labels>` built in both. fontmake's STAT had 3 axis values (Light, elidable Regular linked to 700, Bold); fontc's had 0. `varLib.instancer --update-name-table` then failed on fontc's font: "Cannot update name table since there are no STAT Axis Values".
+- **Axis labels:** a weight-only designspace 5 with `<labels>` built in both. fontmake's STAT had 3 axis values (Light, elidable Regular linked to 700, Bold); fontc's had 0. `varLib.instancer --update-name-table` then failed on fontc's font: `Cannot update name table since there are no STAT Axis Values`.
 - **`<variable-fonts>`** listing three VFs: fontmake built three files; fontc ignored the element and built one VF over both axes.
-- **A discrete axis:** fontc panicked ("called `Option::unwrap()` on a `None` value", exit 101); fontmake built four VFs.
+- **A discrete axis:** fontc panicked (called `Option::unwrap()` on a `None` value, exit 101); fontmake built four VFs.
 - **Name ID 5:** fontc appends its own version: "Version 1.002;fontc 1.0.0".
 - **Speed:** both took under a second on these tiny fonts, so this was no speed test.
 
@@ -213,7 +213,7 @@ Revisit when fontc#837 (designspace 5) and fontc#717 (static overlaps) close.
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [ufo2ft README](https://github.com/googlefonts/ufo2ft), [featureCompiler.py at v3.9.1](https://github.com/googlefonts/ufo2ft/blob/v3.9.1/Lib/ufo2ft/featureCompiler.py), [featureWriters at v3.9.1](https://github.com/googlefonts/ufo2ft/tree/v3.9.1/Lib/ufo2ft/featureWriters), [ufo2ft filters at v3.9.1](https://github.com/googlefonts/ufo2ft/tree/v3.9.1/Lib/ufo2ft/filters)
+- Sources: [ufo2ft README](https://github.com/googlefonts/ufo2ft), [featureCompiler.py at v3.9.1](https://github.com/googlefonts/ufo2ft/blob/v3.9.1/Lib/ufo2ft/featureCompiler.py), [markFeatureWriter.py at v3.9.1](https://github.com/googlefonts/ufo2ft/blob/v3.9.1/Lib/ufo2ft/featureWriters/markFeatureWriter.py), [baseFeatureWriter.py at v3.9.1](https://github.com/googlefonts/ufo2ft/blob/v3.9.1/Lib/ufo2ft/featureWriters/baseFeatureWriter.py), [kernFeatureWriter.py at v3.9.1](https://github.com/googlefonts/ufo2ft/blob/v3.9.1/Lib/ufo2ft/featureWriters/kernFeatureWriter.py), [ufo2ft filters at v3.9.1](https://github.com/googlefonts/ufo2ft/tree/v3.9.1/Lib/ufo2ft/filters)
 - Related: FONT-009, FONT-010, FONT-003
 
 Don't hand-write `kern`, `mark` or `mkmk` in a UFO's `features.fea`: ufo2ft (3.9.1, 2026-09-28; fontmake uses it) generates them, and a hand-written one switches its writer off.
@@ -270,7 +270,7 @@ Run `fonttools varLib.interpolatable` on the designspace after editing masters a
 
 Tested 2026-10-17, fonttools 4.67.0:
 - A clean two-master designspace exited 0 with no output.
-- fontmake's MutatorSans test source exited 1, listing every glyph missing from its sparse support layers ("Glyph was missing in master MutatorSansLightCondensed (support.crossbar)"). Sparse layers are legitimate, so read the report rather than gating on it blindly.
+- fontmake's MutatorSans test source exited 1, listing every glyph missing from its sparse support layers (`Glyph was missing in master MutatorSansLightCondensed (support.crossbar)`). Sparse layers are legitimate, so read the report rather than gating on it blindly.
 - On the same source fontc 1.0.0 stopped with "'S.closed' has interpolation-incompatible paths" where fontmake 3.12.2 built the VF (FONT-004).
 
 Compatibility errors are about the drawing, not the code: Claude can run the check and point at the glyph, but a person decides how to fix the outline (FONT-024).
@@ -356,7 +356,7 @@ fonttools feaLib -o /tmp/check.ttf features.fea fonts/ttf/Family-Regular.ttf
 
 Tested 2026-10-17, fonttools 4.67.0, against a static TTF cut from fontmake's MutatorSans:
 - A file with `kern` (class pairs and `enum`), `mark`, `liga`, `case` and `ss01` with `featureNames` compiled, exit 0.
-- A missing glyph: "The following glyph names are referenced but are missing from the glyph set: S.alt (first found at bad.fea:5:14)", exit 1.
+- A missing glyph: `The following glyph names are referenced but are missing from the glyph set: S.alt (first found at bad.fea:5:14)`, exit 1.
 - A missing semicolon after `sub I J by IJ`: "syntax.fea:3:1: Expected '['", exit 1. The position is the next token, a line below the mistake.
 - `-t GSUB` rebuilt only GSUB and left the font's GPOS as it was.
 
@@ -383,7 +383,7 @@ Autohint static TTFs with ttfautohint and static OTFs with AFDKO's `otfautohint`
 
 **OTF:** AFDKO 4.0.0 (2023-09-11): "The Python port of psautohint was (re)integrated into the AFDKO repository as 'otfautohint'", and psautohint development stopped. Run `afdko otfautohint Family-Regular.otf` after the build; AFDKO 5.0.1 (2026-05-18) still fixes it. AFDKO 5.0.0 (2026-03-22) deprecated the bare wrappers, which "work silently" unless `AFDKO_WRAPPER_MODE=warn` (FONT-010).
 
-Tested 2026-10-18, AFDKO 5.0.1, with that variable: `otfautohint` warned it "will be removed in the next major version after March 2027" and "should now be run as "afdko otfautohint [options]""; `afdko otfautohint` gave the same tables apart from `head`.
+Tested 2026-10-18, AFDKO 5.0.1, with that variable: `otfautohint` warned it `will be removed in the next major version after March 2027` and "should now be run as "afdko otfautohint [options]""; `afdko otfautohint` gave the same tables apart from `head`.
 
 **When to skip it:** the same Google Fonts page says if ttfautohint "results look poor on Windows browsers, it's better to release the fonts unhinted" (FONT-013 for the `gasp` value). Variable fonts: FONT-012.
 
@@ -410,7 +410,7 @@ fontmake doesn't hint variable fonts (FONT-011), so an unhinted VF needs only th
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [OpenType spec: gasp](https://learn.microsoft.com/en-us/typography/opentype/spec/gasp), [GF guide: statics](https://googlefonts.github.io/gf-guide/statics.html), [gftools fix.py](https://github.com/googlefonts/gftools/blob/main/Lib/gftools/fix.py), [Fontspector](https://github.com/fonttools/fontspector)
+- Sources: [OpenType spec: gasp](https://learn.microsoft.com/en-us/typography/opentype/spec/gasp), [GF guide: statics](https://googlefonts.github.io/gf-guide/statics.html), [gftools fix.py](https://github.com/googlefonts/gftools/blob/main/Lib/gftools/fix.py), [Fontspector](https://github.com/fonttools/fontspector), [Fontspector gasp.rs](https://github.com/fonttools/fontspector/blob/main/profile-googlefonts/src/checks/googlefonts/gasp.rs)
 - Related: FONT-011, FONT-012, FONT-014
 
 `gasp` tells the rasteriser, per range of pixel sizes, whether to grid-fit and whether to smooth. The spec page was last updated 2024-05-31.
@@ -434,7 +434,7 @@ Inspect it with `ttx -t gasp -o - Family-Regular.ttf`.
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-10-17
-- Sources: [Fontspector README](https://github.com/fonttools/fontspector), [Fontspector 1.9.0 release](https://github.com/fonttools/fontspector/releases/tag/fontspector-v1.9.0), [Font Bakery README](https://github.com/fonttools/fontbakery), [GF guide: QA](https://googlefonts.github.io/gf-guide/qa.html)
+- Sources: [Fontspector README](https://github.com/fonttools/fontspector), [Fontspector 1.9.0 release](https://github.com/fonttools/fontspector/releases/tag/fontspector-v1.9.0), [Font Bakery README](https://github.com/fonttools/fontbakery), [GF guide: QA](https://googlefonts.github.io/gf-guide/qa.html), [Fontspector USING.md](https://github.com/fonttools/fontspector/blob/main/USING.md)
 - Related: FONT-015, FONT-007, FONT-013
 
 Use Fontspector for font QA. It "is a Rust port of fontbakery"; its repo calls it the "successor to fontbakery". Google Fonts' guide: "Fontspector is our primary quality assurance testing tool. It is a Rust port of Fontbakery, which Google Fonts used previously". Font Bakery's README now says "See also: Fontspector (the Rust port of Font Bakery)"; its last release is 1.1.0 (2025-10-02), and the README doesn't call it deprecated.
@@ -549,19 +549,19 @@ Under the SIL Open Font License 1.1, a subset web font is a Modified Version, wh
 
 **Declare RFNs or not?** The FAQ: "RFNs are optional and not required, but we encourage you to use them." Google Fonts: "The Open Font License should not have any Reserved Font Names", since its API serves subsets, which are "not legally considered the same as the original one."
 
-`pyftsubset` keeps only name IDs 0 to 6 by default (FONT-019), dropping the licence and its URL (IDs 13 and 14): pass `--name-IDs='*'` for someone else's OFL font.
+Up to fonttools 4.68.0 `pyftsubset` kept only name IDs 0 to 6 by default, dropping the licence and its URL (IDs 13 and 14); from 4.69.0 it keeps all standard IDs (0-255) (FONT-019). On older versions pass `--name-IDs='*'` for someone else's OFL font.
 
 ## [FONT-019] Subsetting with `pyftsubset`: its defaults drop features
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [fontTools subset docs](https://fonttools.readthedocs.io/en/latest/subset/index.html), [subset/__init__.py](https://github.com/fonttools/fonttools/blob/main/Lib/fontTools/subset/__init__.py), [fonttools README (extras)](https://github.com/fonttools/fonttools), [Google Fonts CSS for Work Sans](https://fonts.googleapis.com/css2?family=Work+Sans:wght@100..900&display=swap)
+- Sources: [fontTools subset docs](https://fonttools.readthedocs.io/en/latest/subset/index.html), [subset/__init__.py](https://github.com/fonttools/fonttools/blob/main/Lib/fontTools/subset/__init__.py), [subset/__init__.py at 4.68.0](https://github.com/fonttools/fonttools/blob/4.68.0/Lib/fontTools/subset/__init__.py), [fonttools README (extras)](https://github.com/fonttools/fonttools), [Google Fonts CSS for Work Sans](https://fonts.googleapis.com/css2?family=Work+Sans:wght@100..900&display=swap)
 - Related: FONT-018, FONT-020, FONT-023
 
 Never subset with only `--unicodes` and `--flavor`: the defaults silently drop features your CSS turns on.
 
-**Defaults** (the module's help text): "By default, 'calt', 'ccmp', 'clig', 'curs', 'dnom', 'frac', 'kern', 'liga', 'locl', 'mark', 'mkmk', 'numr', 'rclt', 'rlig', 'rvrn', and all features required for script shaping are preserved." `tnum`, `pnum`, `onum`, `case`, `smcp` and `ss01` go. Also "only nameIDs between 0 and 6 are preserved". Hinting is kept unless `--no-hinting`, which "produces (sometimes up to 30%) smaller fonts". WOFF2 "requires the Brotli Python extension": install `fonttools[woff]`.
+**Defaults** (the module's help text): "By default, 'calt', 'ccmp', 'clig', 'curs', 'dnom', 'frac', 'kern', 'liga', 'locl', 'mark', 'mkmk', 'numr', 'rclt', 'rlig', 'rvrn', and all features required for script shaping are preserved." `tnum`, `pnum`, `onum`, `case`, `smcp` and `ss01` go. Name IDs: up to fonttools 4.68.0 "only nameIDs between 0 and 6 are preserved"; since 4.69.0 (2026-11-25) "all standard nameIDs (0-255) are preserved". Hinting is kept unless `--no-hinting`, which "produces (sometimes up to 30%) smaller fonts". WOFF2 "requires the Brotli Python extension": install `fonttools[woff]`.
 
 **A web subset that keeps every feature:**
 
@@ -849,7 +849,7 @@ Sources that keep overlaps (FONT-030) hold the parts apart already; ours store �
 - In the three drawn masters ¢'s c sits 102, 99 and 95 units above the c glyph.
 - Rebuilt by itself, the Thin ¢ kept Light's misalignment across the bar. Built as the Thin c (its barbs at both terminals fixed first) moved by that trend, plus a straight bar at Light × 0.465, it lined up.
 - Nodes a unit or two off the master's exact meeting point landed past it at Thin and curled; snapping them onto the union's corner fixed that.
-- The fix came from the designer: "take a C and overlay a /"; "imagine the curve continuing and do a boolean". When a fix keeps failing, ask how they would draw it.
+- The fix came from the designer: `take a C and overlay a /`; `imagine the curve continuing and do a boolean`. When a fix keeps failing, ask how they would draw it.
 
 ## [FONT-032] Judge derived weights filled and large, beside the nearest master
 - Type: recommendation
@@ -1030,7 +1030,7 @@ Scaling a part scales its stems with it, so the R of ®, shrunk to clear a ring 
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [UFO 3 glif spec](https://unifiedfontobject.org/versions/ufo3/glyphs/glif/), [FreeType `ftimage.h`](https://gitlab.freedesktop.org/freetype/freetype/-/blob/master/include/freetype/ftimage.h), [OpenType `cmap` table](https://learn.microsoft.com/en-us/typography/opentype/spec/cmap), [OpenType recommendations](https://learn.microsoft.com/en-us/typography/opentype/spec/recom), [HarfBuzz `hb-buffer.cc`](https://github.com/harfbuzz/harfbuzz/blob/main/src/hb-buffer.cc)
+- Sources: [UFO 3 glif spec](https://unifiedfontobject.org/versions/ufo3/glyphs/glif/), [FreeType `ftimage.h`](https://gitlab.freedesktop.org/freetype/freetype/-/raw/master/include/freetype/ftimage.h), [OpenType `cmap` table](https://learn.microsoft.com/en-us/typography/opentype/spec/cmap), [OpenType recommendations](https://learn.microsoft.com/en-us/typography/opentype/spec/recom), [HarfBuzz `hb-buffer.cc`](https://github.com/harfbuzz/harfbuzz/blob/main/src/hb-buffer.cc)
 - Related: FONT-033, FONT-037, FONT-038
 
 Three traps in scripted checks of stroke widths and gaps:

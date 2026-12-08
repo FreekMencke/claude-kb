@@ -60,7 +60,7 @@ Research basis:
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [choosealicense.com: existing projects](https://choosealicense.com/community/), [choosealicense.com: non-software licenses](https://choosealicense.com/non-software/), [choosealicense.com: no license](https://choosealicense.com/no-permission/), [GitHub Docs: licensing a repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository), [CC FAQ](https://creativecommons.org/faq/)
+- Sources: [choosealicense.com: existing projects](https://choosealicense.com/community/), [choosealicense.com: non-software licenses](https://choosealicense.com/non-software/), [choosealicense.com: no license](https://choosealicense.com/no-permission/), [GitHub Docs: licensing a repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository), [CC FAQ](https://creativecommons.org/faq/), [choosealicense.com: MIT](https://choosealicense.com/licenses/mit/)
 - Related: OSS-002, OSS-003, OSS-009, FONT-018
 
 Pick the licence by kind of material, and follow the ecosystem's habit for code.
@@ -77,7 +77,7 @@ Which licence suits a business goal is a legal and commercial choice; these sour
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [SPDX License List JSON 3.29.0](https://raw.githubusercontent.com/spdx/license-list-data/main/json/licenses.json), [The Open Source Definition](https://opensource.org/osd), [Elastic: license change clarification](https://www.elastic.co/blog/license-change-clarification), [Elastic License 2.0 post](https://www.elastic.co/blog/elastic-license-v2), [MariaDB BSL FAQ](https://mariadb.com/bsl-faq-adopting/), [Open Definition 2.1](https://opendefinition.org/od/2.1/en/)
+- Sources: [SPDX License List JSON 3.29.0](https://raw.githubusercontent.com/spdx/license-list-data/main/json/licenses.json), [The Open Source Definition](https://opensource.org/osd), [Elastic: license change clarification](https://www.elastic.co/blog/license-change-clarification), [Elastic License 2.0 post](https://www.elastic.co/blog/elastic-license-v2), [MariaDB BSL FAQ](https://mariadb.com/bsl-faq-adopting/), [Open Definition 2.1](https://opendefinition.org/od/2.1/en/), [Elastic License 2.0 text](https://www.elastic.co/licensing/elastic-license)
 - Related: OSS-001, OSS-004, OSS-011
 
 A licence that limits who may use the code, or for what, isn't open source, however readable the code is.
@@ -132,7 +132,7 @@ Tested 2026-10-18, gh 2.102.0, `gh api repos/<owner>/<repo>/license`: an MIT-onl
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [SPDX 2.3 Annex E: short identifiers in source files](https://spdx.github.io/spdx-spec/v2.3/using-SPDX-short-identifiers-in-source-files/), [SPDX 2.3 Annex D: license expressions](https://spdx.github.io/spdx-spec/v2.3/SPDX-license-expressions/), [spdx/spdx-spec releases](https://github.com/spdx/spdx-spec/releases), [SPDX: handling license info](https://spdx.dev/learn/handling-license-info/), [SPDX License List](https://spdx.org/licenses/)
+- Sources: [SPDX 2.3 Annex E: short identifiers in source files](https://spdx.github.io/spdx-spec/v2.3.1/using-SPDX-short-identifiers-in-source-files/), [SPDX 2.3 Annex D: license expressions](https://spdx.github.io/spdx-spec/v2.3.1/SPDX-license-expressions/), [spdx/spdx-spec releases](https://github.com/spdx/spdx-spec/releases), [SPDX: handling license info](https://spdx.dev/learn/handling-license-info/), [SPDX License List](https://spdx.org/licenses/)
 - Related: OSS-003, OSS-006, OSS-007
 
 Annex E: "The SPDX-License-Identifier tag declares the license the file is under and should be placed at or near the top of the file in a comment", "on its own line":
@@ -141,7 +141,7 @@ Annex E: "The SPDX-License-Identifier tag declares the license the file is under
 // SPDX-License-Identifier: MIT
 ```
 
-- **Expressions** (Annex D): `OR` for a choice ("disjunctive"), `AND` for both, `WITH` for an exception (`GPL-2.0-or-later WITH Bison-exception-2.2`). "The expression MUST be on a single line". Operators are case-sensitive; identifiers aren't.
+- **Expressions** (Annex D): `OR` for a choice ("disjunctive"), `AND` for both, `WITH` for an exception (`GPL-2.0-or-later WITH Bison-exception-2.2`). In the tag:value format, "a license expression MUST be on a single line". Operators are case-sensitive; identifiers aren't.
 - **Unlisted licences:** `LicenseRef-<idstring>` (letters, digits, `-`, `.`), and "you will also need to provide a way for others to determine what license text corresponds to it" (REUSE's `LICENSES/`, OSS-006).
 - **Copyright:** SPDX IDs don't cover it: "you should not remove or modify existing copyright notices in files when adding an SPDX ID." REUSE adds `SPDX-FileCopyrightText:`.
 - **Which spec:** the newest release is 3.0.1 (2024-12-17; `v3.1-RC1` is a pre-release, 2026-01-24), but the source-file annex exists only in 2.3 (2022-11-03); 3.0 keeps the expression annex.
@@ -203,10 +203,10 @@ Tested 2026-10-18, npm 11.19.0, Node 24.21.0: `express@5.1.0` and `lodash@4.17.2
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [dependency-review-action README](https://github.com/actions/dependency-review-action/blob/main/README.md), [GitHub Docs: configuring the dependency review action](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependency-review-action), [GitHub Docs: open source license compliance](https://docs.github.com/en/code-security/concepts/supply-chain-security/open-source-license-compliance), [GitHub REST OpenAPI description](https://github.com/github/rest-api-description), [GitHub Docs: exporting an SBOM](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/export-dependencies-as-sbom)
+- Sources: [dependency-review-action README](https://github.com/actions/dependency-review-action/blob/main/README.md), [GitHub Docs: configuring the dependency review action](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependency-review-action), [GitHub Docs: open source license compliance](https://docs.github.com/en/code-security/concepts/supply-chain-security/open-source-license-compliance), [GitHub REST OpenAPI description](https://github.com/github/rest-api-description), [GitHub Docs: exporting an SBOM](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/export-dependencies-as-sbom), [GitHub Docs: REST API endpoints for SBOMs](https://docs.github.com/en/rest/dependency-graph/sboms)
 - Related: OSS-007, GHA-008, NPM-013
 
-`actions/dependency-review-action` diffs a PR's dependencies and can fail on licences. It "is available for: - Public repositories" (private ones need GitHub Advanced Security). Latest: v5.0.0 (2026-05-08, `gh api repos/actions/dependency-review-action/releases/latest`), on node24.
+`actions/dependency-review-action` diffs a PR's dependencies and can fail on licences. It "is available for: - Public repositories" (private ones need GitHub Advanced Security). Latest: v5.0.1 (2026-11-17, `gh api repos/actions/dependency-review-action/releases/latest`), on node24.
 
 - **`allow-licenses`:** "The action will fail on pull requests that introduce dependencies with licenses that do not match the list"; SPDX identifiers or expressions.
 - **`deny-licenses`:** "deprecated for possible removal in the next major release" (README; GitHub's docs page doesn't say so). The two are mutually exclusive.
@@ -216,7 +216,7 @@ Tested 2026-10-18, npm 11.19.0, Node 24.21.0: `express@5.1.0` and `lodash@4.17.2
 
 GitHub's licence policies ("Requires license compliance results before merging") need GitHub Enterprise Cloud with Code Security, so personal repos use the action.
 
-**SBOM export:** SPDX 2.3 with `licenseDeclared`. The synchronous `GET /repos/{owner}/{repo}/dependency-graph/sbom` "will not be accessible after November 13, 2026"; use `…/sbom/generate-report`, then poll `…/sbom/fetch-report/{sbom_uuid}`.
+**SBOM export:** SPDX 2.3 with `licenseDeclared`. The synchronous `GET /repos/{owner}/{repo}/dependency-graph/sbom` carries a docs notice that it "will not be accessible after November 13, 2026", still shown on 2026-12-08, when the endpoint still answered 200 with `Deprecation: Tue, 12 May 2026` and `Sunset: Fri, 13 Nov 2026` headers (`gh api repos/<owner>/<repo>/dependency-graph/sbom -i`). Don't rely on it; use `…/sbom/generate-report`, then poll `…/sbom/fetch-report/{sbom_uuid}`.
 
 Community checkers add allow-lists to a local run: `licensee` (12.0.2, 2026-08-31) reads `.licensee.json`; `license-checker` last published 2019-01-10; `license-checker-rseidelsohn` (5.0.1) announces its own deprecation (`npm view <pkg> dist-tags`, `time[<version>]`).
 
@@ -242,7 +242,7 @@ Record per font: family, version, source URL, licence (SPDX `OFL-1.1`, or the EU
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [choosealicense.com licence sources](https://github.com/github/choosealicense.com/tree/gh-pages/_licenses), [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), [Elastic License 2.0](https://www.elastic.co/licensing/elastic-license), [CC BY-NC 4.0 legal code](https://creativecommons.org/licenses/by-nc/4.0/legalcode.en), [CC: recommended practices for attribution](https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution)
+- Sources: [choosealicense.com licence sources](https://github.com/github/choosealicense.com/tree/gh-pages/_licenses), [choosealicense.com: MIT](https://raw.githubusercontent.com/github/choosealicense.com/gh-pages/_licenses/mit.txt), [choosealicense.com: BSD-3-Clause](https://raw.githubusercontent.com/github/choosealicense.com/gh-pages/_licenses/bsd-3-clause.txt), [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), [Elastic License 2.0](https://www.elastic.co/licensing/elastic-license), [CC BY-NC 4.0 legal code](https://creativecommons.org/licenses/by-nc/4.0/legalcode.en), [CC: recommended practices for attribution](https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution)
 - Related: OSS-011, OSS-005, OSS-007
 
 What each licence asks of someone who copies its code:
@@ -260,7 +260,7 @@ choosealicense labels these `include-copyright` and `document-changes`. Whether 
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-10-18
-- Sources: [FSF licence list](https://www.gnu.org/licenses/license-list.html), [GNU GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.txt), [CC: compatible licenses](https://creativecommons.org/share-your-work/licensing-considerations/compatible-licenses/), [choosealicense.com: no license](https://choosealicense.com/no-permission/), [GitHub Docs: Copilot in IDEs, references to matching public code](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides), [Claude Code: legal and compliance](https://code.claude.com/docs/en/legal-and-compliance)
+- Sources: [FSF licence list](https://www.gnu.org/licenses/license-list.html), [GNU GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.txt), [CC: compatible licenses](https://creativecommons.org/share-your-work/licensing-considerations/compatible-licenses/), [choosealicense.com: no license](https://choosealicense.com/no-permission/), [GitHub Docs: Copilot in IDEs, references to matching public code](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides), [Claude Code: legal and compliance](https://code.claude.com/docs/en/legal-and-compliance), [SPDX: handling license info](https://spdx.dev/learn/handling-license-info/)
 - Related: OSS-010, OSS-002, OSS-005
 
 Rules for an agent copying or adapting code, with what each rests on:

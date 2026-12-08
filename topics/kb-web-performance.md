@@ -161,7 +161,7 @@ For an agent: run the DevTools test, or Chrome DevTools MCP (WEB-011) with a nav
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-10-17
-- Sources: [Prerender pages in Chrome (developer.chrome.com, updated 2026-01-23)](https://developer.chrome.com/docs/web-platform/prerender-pages), [`<script type="speculationrules">` (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/speculationrules), web-features 3.43.0 and BCD 8.1.6 via npm
+- Sources: [Prerender pages in Chrome (developer.chrome.com, updated 2026-01-23)](https://developer.chrome.com/docs/web-platform/prerender-pages), [`<script type="speculationrules">` (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/speculationrules), web-features 3.43.0 via npm, [BCD 8.1.6 `html/elements/script.json`](https://raw.githubusercontent.com/mdn/browser-compat-data/v8.1.6/html/elements/script.json)
 - Related: WEBPERF-007, CSS-002
 
 **Support**: web-features `speculation-rules` isn't Baseline: Chrome and Edge 109. BCD: Firefox "Initial support includes prefetch of URL list only" in preview; Safari 26.2 behind the "SpeculationRules prefetch" flag. Browsers without support ignore the script.
@@ -218,7 +218,7 @@ Traps when adding rules:
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Early Hints (developer.chrome.com, updated 2026-07-10)](https://developer.chrome.com/docs/web-platform/early-hints), [Node.js `response.writeEarlyHints()` (v24.x docs)](https://github.com/nodejs/node/blob/v24.x/doc/api/http.md), [Traefik `Test1xxResponses` at v3.7.15](https://github.com/traefik/traefik/blob/v3.7.15/pkg/server/service/service_test.go), [traefik/traefik#9213](https://github.com/traefik/traefik/issues/9213)
+- Sources: [Early Hints (developer.chrome.com, updated 2026-07-10)](https://developer.chrome.com/docs/web-platform/early-hints), [Node.js `response.writeEarlyHints()` (v24.x docs)](https://github.com/nodejs/node/blob/v24.x/doc/api/http.md), [Traefik `Test1xxResponses` at v3.7.15](https://github.com/traefik/traefik/blob/v3.7.15/pkg/server/service/service_test.go), [traefik/traefik#9213](https://github.com/traefik/traefik/issues/9213), [traefik/traefik#9786](https://github.com/traefik/traefik/pull/9786)
 - Related: WEBPERF-008, WEBPERF-013
 
 "Early Hints are not useful if your server can send a 200 (or other final responses) right away": then put `Link` headers or `<link>` elements on the response itself. They help when SSR has think time, such as an API call, before the first byte.
@@ -285,7 +285,7 @@ Angular SSR sends no Early Hints: `@angular/ssr` 22.2.3 adds up to 10 `<link rel
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [compression README and HISTORY](https://github.com/expressjs/compression/blob/master/HISTORY.md), [Node.js zlib (v24.x)](https://github.com/nodejs/node/blob/v24.x/doc/api/zlib.md), web-features 3.43.0 and BCD 8.1.6 via npm
+- Sources: [compression README and HISTORY](https://github.com/expressjs/compression/blob/master/HISTORY.md), [Node.js zlib (v24.x)](https://github.com/nodejs/node/blob/v24.x/doc/api/zlib.md), web-features 3.43.0 via npm, [BCD 8.1.6 `http/headers/Content-Encoding.json`](https://raw.githubusercontent.com/mdn/browser-compat-data/v8.1.6/http/headers/Content-Encoding.json)
 - Related: WEBPERF-012, WEBPERF-014, NODE-001
 
 **Browser support**: `brotli` widely available since 2020-03-19. `zstd` Baseline newly available since 2026-02-11 (Chrome 123, Firefox 126, Safari 26.3; BCD: "Before macOS 26.3 Tahoe, Safari cannot decode Zstandard responses").
@@ -311,7 +311,7 @@ At speed levels br and zstd barely beat gzip; br 11 saves 15–17% but costs abo
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-10-17
-- Sources: [Traefik compress middleware docs](https://github.com/traefik/traefik/blob/master/docs/content/reference/routing-configuration/http/middlewares/compress.md), [`middlewares.go` at v3.7.15](https://github.com/traefik/traefik/blob/v3.7.15/pkg/config/dynamic/middlewares.go), [`acceptencoding.go` at v3.7.15](https://github.com/traefik/traefik/blob/v3.7.15/pkg/middlewares/compress/acceptencoding.go)
+- Sources: [Traefik compress middleware docs](https://github.com/traefik/traefik/blob/master/docs/content/reference/routing-configuration/http/middlewares/compress.md), [`middlewares.go` at v3.7.15](https://github.com/traefik/traefik/blob/v3.7.15/pkg/config/dynamic/middlewares.go), [`acceptencoding.go` at v3.7.15](https://github.com/traefik/traefik/blob/v3.7.15/pkg/middlewares/compress/acceptencoding.go), [klauspost/compress `zstd/encoder_options.go` (v1.19.2)](https://raw.githubusercontent.com/klauspost/compress/v1.19.2/zstd/encoder_options.go)
 - Related: WEBPERF-013
 
 Traefik v3's `compress` middleware (latest release v3.7.15, 2026-10-15) has `encodings` defaulting to `gzip, br, zstd`, and "the order of the list also sets the priority, the top entry has the highest priority". The source matches: `SetDefaults` sets `[]string{"gzip", "br", "zstd"}`, and at equal `q` weight the lowest index wins. Browsers send `Accept-Encoding` without weights, so a default middleware answers every browser with gzip.

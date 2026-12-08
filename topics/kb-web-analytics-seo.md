@@ -118,9 +118,9 @@ The SEO roadmap (#159, 19 sub-issues: 17 in osrs-tracker-web and 2 in osrs-track
 The audit was one Opus 5.5 session driven by a long prompt the user wrote. That prompt is the best draft of an `/seo-audit` skill we have.
 
 **The prompt**
-- "Do not change any files; this is a read-only audit that ends in a report."
+- `Do not change any files; this is a read-only audit that ends in a report.`
 - Load the repo skill, CLAUDE.md and `docs/decisions.md`, and don't report the deliberate trade-offs as findings.
-- "Judge each page by the HTML the server sends, not by what appears after hydration."
+- `Judge each page by the HTML the server sends, not by what appears after hydration.`
 - Pages listed in priority order.
 - Nine areas to check (metadata, canonicals, social tags, structured data, status codes, sitemaps and robots, links, server-rendered content, performance), with file:line for every finding.
 
@@ -184,8 +184,8 @@ The GA4 MCP server (WEB-006) uses the same Search Console key, so one read-only 
 - Related: WEB-006, WEB-022, PROMPT-012
 
 Asked whether IndexNow was worth adding, an Opus 5.5 session answered in two model responses (one Bash call, then the answer) with no search.
-- Its claims were plausible but unsourced: "Google doesn't", "It tested IndexNow in 2021 and never adopted it", and which engines use Bing's index.
-- It ended: "I can look up Bing's referral share in our analytics". No session had GA4 access then. Since 2026-10-13 sessions on this machine do (WEB-006).
+- Its claims were plausible but unsourced: "Google doesn't", `It tested IndexNow in 2021 and never adopted it`, and which engines use Bing's index.
+- It ended: `I can look up Bing's referral share in our analytics`. No session had GA4 access then. Since 2026-10-13 sessions on this machine do (WEB-006).
 
 The recommendation itself was sensible (check Bing Webmaster Tools first). The fault is that facts were stated without sources and access was claimed that didn't exist.
 
@@ -237,7 +237,7 @@ Tested 2026-10-13, v2.1.296, `claude -p` on Haiku 5.5 (capped at 4 turns, $0.20)
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-10-14
-- Sources: [Search Console API limits](https://developers.google.com/webmaster-tools/limits), [searchanalytics.query](https://developers.google.com/webmaster-tools/v1/searchanalytics/query), [Getting all your data](https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data), [Authorizing requests](https://developers.google.com/webmaster-tools/v1/how-tos/authorizing), [AminForou/mcp-gsc](https://github.com/AminForou/mcp-gsc)
+- Sources: [Search Console API limits](https://developers.google.com/webmaster-tools/limits), [searchanalytics.query](https://developers.google.com/webmaster-tools/v1/searchanalytics/query), [Getting all your data](https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data), [Authorizing requests](https://developers.google.com/webmaster-tools/v1/how-tos/authorizing), [AminForou/mcp-gsc](https://github.com/AminForou/mcp-gsc), [Analytics Help: Connect Search Console to Google Analytics](https://support.google.com/analytics/answer/10737381)
 - Related: WEB-008, WEB-012, WEB-013
 
 **No official MCP server.** Google ships none. The researcher searched the `google`, `googleapis`, `googleanalytics`, `GoogleChrome` and `googleads` GitHub orgs, and ran one web search.
@@ -319,7 +319,7 @@ The API covers search performance, URL Inspection and sitemaps. The read-only se
 
 **The PSI API in practice needs a key.**
 - The docs say: "The API can be used with or without an API key, although a key is recommended for frequent, automated queries."
-- Tested 2026-10-13 with `curl` of `runPagespeed` and no key: HTTP 429, "Quota exceeded for quota metric 'Queries' and limit 'Queries per day'". A 2026-10-10 session got the same.
+- Tested 2026-10-13 with `curl` of `runPagespeed` and no key: HTTP 429, `Quota exceeded for quota metric 'Queries' and limit 'Queries per day'`. A 2026-10-10 session got the same.
 - Trust the behaviour: get a key.
 
 **Field data is leaving PSI.** The same page: "We plan to discontinue including real-world data from the Chrome User Experience Report in this API. We recommend the CrUX API … or the CrUX History API".
@@ -347,7 +347,7 @@ osrs-tracker-web has no field data in Search Console or PSI (#160), so for us on
 - Not installed globally; `npx lighthouse` works. Under WSL it leaves Windows-style `lighthouse.XXXX` Chrome-profile folders in the working directory: start Chromium yourself and pass `--port` (osrs-tracker-web memory `lighthouse-wsl-temp-dir`).
 
 **Chrome DevTools MCP** (v1.10.1, 2026-09-23)
-- `lighthouse_audit`: "Get Lighthouse score and reports for accessibility, SEO, best practices, and agentic browsing. This excludes performance."
+- `lighthouse_audit`: "Get Lighthouse scores, failing audits, and the DOM nodes they flag for accessibility, SEO, best practices, and agentic browsing. Full reports are saved to disk. This excludes performance."
 - For performance: `performance_start_trace`, `performance_stop_trace` and `performance_analyze_insight` (e.g. `LCPBreakdown`).
 - `emulate` sets the user agent and network conditions.
 - Flags: `--headless` and `--isolated` (a temporary profile).
@@ -455,7 +455,7 @@ Tested 2026-10-13, Playwright MCP from the official plugin (`@playwright/mcp@lat
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Tools reference](https://code.claude.com/docs/en/tools-reference), [Claude Code CHANGELOG 2.1.83](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md), [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool)
+- Sources: [Tools reference](https://code.claude.com/docs/en/tools-reference), [Claude Code CHANGELOG 2.1.83](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md), [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool), [Hainrixz/claude-seo-ai seo-crawl-render skill](https://raw.githubusercontent.com/Hainrixz/claude-seo-ai/main/skills/seo-crawl-render/SKILL.md)
 - Related: TOK-087, TOK-089, WEB-014, WEB-020
 
 **Claude Code's WebFetch**
@@ -499,7 +499,7 @@ Tested 2026-10-13, Playwright MCP from the official plugin (`@playwright/mcp@lat
 - Applies to: general
 - Confidence: single-source
 - Last verified: 2026-11-15
-- Sources: osrs-tracker-web server logs read through the flux MCP server (2026-10-13), [#160 results comment](https://github.com/osrs-tracker/osrs-tracker-web/issues/159#issuecomment-6098227235)
+- Sources: osrs-tracker-web server logs read through the flux MCP server (2026-10-13), [#160 results comment](https://github.com/osrs-tracker/osrs-tracker-web/issues/159#issuecomment-6098227235), [Google's common crawlers](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers)
 - Related: WEB-013, WEB-014, INFRA-018
 
 The server logs each request's user agent. So an audit's Googlebot-UA curls are logged as Googlebot visits.
@@ -573,10 +573,10 @@ The support article (modified 2026-04-07): "Below is information on the three ro
 **What llms.txt is.** A proposal "to provide LLM-friendly content" in a Markdown file at `/llms.txt`. Anthropic publishes one for its own docs (TOK-090).
 
 **Google's position**
-- AI Overviews and AI Mode have "no additional requirements … nor other special optimizations necessary".
-- "You don't need to create new machine readable files, AI text files, or markup to appear in these features."
+- AI Overviews and AI Mode need the usual Search technical requirements and, in addition, "a site must be included in Search generative AI features in Search Console". The AI features page that said there were "no additional requirements" now redirects to the optimization guide.
+- "You don't need to create new machine readable files, AI text files, markup, or Markdown to appear in Google Search (including its generative AI capabilities), as Google Search itself doesn't use them."
 - The AI optimization guide (added 2026-05-15; the llms.txt clarification on 2026-06-15) says such files "will neither harm nor help your site's visibility or rankings in Google Search, as Google Search ignores them".
-- What counts: a page "must be indexed and eligible to be shown in Google Search with a snippet", and crawling must be allowed. Googlebot's robots.txt rules and the snippet controls govern AI Overviews and AI Mode, not `Google-Extended` (WEB-040).
+- What counts: a page "must be indexed and eligible to be shown in Google Search with a snippet", and crawling must be allowed. The Search Console "Search generative AI control" governs use of content for grounding in AI Overviews and AI Mode, not `Google-Extended` (WEB-040).
 
 **Anthropic's position.** No Anthropic page says Claude reads llms.txt files on third-party sites. The researcher checked the crawler article, the web search and web fetch tool pages, and the Claude Code docs dump. So treat any claim that it does as unverified.
 
@@ -678,7 +678,7 @@ The property never registered them. On 2026-10-13 `get_custom_dimensions_and_met
 - Applies to: Claude Code
 - Confidence: official-example
 - Last verified: 2026-11-01
-- Sources: [knowledge-work-plugins seo-audit](https://github.com/anthropics/knowledge-work-plugins/blob/main/marketing/skills/seo-audit/SKILL.md), [knowledge-work-plugins seo-ai-visibility](https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/seo-ai-visibility)
+- Sources: [knowledge-work-plugins seo-audit](https://github.com/anthropics/knowledge-work-plugins/blob/main/marketing/skills/seo-audit/SKILL.md), [knowledge-work-plugins seo-ai-visibility SKILL.md](https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/main/small-business/skills/seo-ai-visibility/SKILL.md), [its audit checklist](https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/main/small-business/skills/seo-ai-visibility/reference/audit_checklist.md)
 - Related: WEB-027, WEB-028, SKILL-001
 
 `anthropics/skills`, `claude-plugins-official` and the `claude-code` plugins have no SEO content (file trees searched 2026-10-13). `anthropics/knowledge-work-plugins` has two SEO skills.
@@ -706,7 +706,7 @@ The property never registered them. On 2026-10-13 `get_custom_dimensions_and_met
 - Applies to: Claude Code
 - Confidence: community-consensus
 - Last verified: 2026-11-15
-- Sources: [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo), [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), [Hainrixz/claude-seo-ai](https://github.com/Hainrixz/claude-seo-ai), [wshobson/agents](https://github.com/wshobson/agents), [VoltAgent seo-specialist](https://github.com/VoltAgent/awesome-claude-code-subagents/blob/main/categories/07-specialized-domains/seo-specialist.md)
+- Sources: [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo), [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), [Hainrixz/claude-seo-ai](https://github.com/Hainrixz/claude-seo-ai), [wshobson/agents](https://github.com/wshobson/agents), [VoltAgent seo-specialist](https://github.com/VoltAgent/awesome-claude-code-subagents/blob/main/categories/07-specialized-domains/seo-specialist.md), [AgriciDaniel/claude-seo seo-technical skill](https://raw.githubusercontent.com/AgriciDaniel/claude-seo/main/skills/seo-technical/SKILL.md)
 - Related: WEB-026, WEB-028, WEB-022
 
 Stars as of 2026-10-13.
@@ -774,7 +774,7 @@ Both the official skill and our audit converge on one row per finding, with thes
 **Rules around it**
 - No blended score. A number "hides which fix matters" (official checklist). claude-seo's 0–100 health score is the counter-example.
 - Rank by impact. Effort breaks ties.
-- Keep deliberate decisions apart: "Deliberate decisions you would revisit, kept apart from the findings" (WEB-002's prompt).
+- Keep deliberate decisions apart: `Deliberate decisions you would revisit, kept apart from the findings` (WEB-002's prompt).
 - Keep checks the session couldn't run apart too, marked `needs_api` or `not verified`, never guessed (Hainrixz).
 - Five findings in the body, the rest in an appendix.
 
@@ -999,13 +999,13 @@ Most vendors split training, search and user-triggered fetching into separate ro
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-12-01
-- Sources: [Google's common crawlers](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers) (last updated 2026-10-15), [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) (2025-12-10), [Google user-triggered fetchers](https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers) (2026-08-19), [Web Bot Auth](https://developers.google.com/crawling/docs/crawlers-fetchers/web-bot-auth), [Crawling docs changelog](https://developers.google.com/crawling/docs/changelog)
+- Sources: [Google's common crawlers](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers) (last updated 2026-10-15), [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) (2025-12-10), [Google user-triggered fetchers](https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers) (2026-08-19), [Web Bot Auth](https://developers.google.com/crawling/docs/crawlers-fetchers/web-bot-auth), [Crawling docs changelog](https://developers.google.com/crawling/docs/changelog), [Google-Extended](https://developers.google.com/crawling/docs/google-extended)
 - Related: WEB-021, WEB-039, WEB-020, WEB-041
 
-Disallowing `Google-Extended` doesn't take a site out of AI Overviews or AI Mode: those follow Googlebot's rules and the snippet controls.
+Disallowing `Google-Extended` doesn't take a site out of AI Overviews or AI Mode: those are governed by the Search generative AI control in Search Console.
 
-- **AI Overviews and AI Mode:** "robots.txt directives for Googlebot is the control for site owners to manage access to how their sites are crawled for Search. To limit the information shown from your pages in Search, use nosnippet, data-nosnippet, max-snippet, or noindex controls."
-- **Google-Extended** has no user agent of its own; it governs whether crawled content is used "for training future generations of Gemini models" and "for grounding (providing content from the Google Search index to the model at prompt time …)" in Gemini Apps and Vertex AI. "Google-Extended does not impact a site's inclusion in Google Search nor is it used as a ranking signal in Google Search."
+- **AI Overviews and AI Mode:** the Search generative AI control in Search Console: "To manage whether your content is used for grounding in generative AI features on Google Search (such as AI Overviews and AI Mode), use the Search generative AI control in Google Search Console." The AI features page that named Googlebot's robots.txt rules and the snippet controls now redirects to the optimization guide.
+- **Google-Extended** has no user agent of its own; it governs whether crawled content is used for "training future generations of foundation models that power commercially available Google generative AI products and services" and "grounding (providing content from the Google Search index to the model at prompt time to improve factuality and relevancy)" in those products, "aside from Search and other Search services". "Google-Extended doesn't impact a site's inclusion in Google Search nor is it used as a ranking signal in Google Search."
 - **Google-Agent** (added 2026-03-20) "is used by agents hosted on Google infrastructure to navigate the web and perform actions upon user request". Like every user-triggered fetcher, "these fetchers generally ignore robots.txt rules". NotebookLM's fetcher became `Google-GeminiNotebook` on 2026-07-16.
 - **Web Bot Auth** (experimental, added 2026-05-04): some Google-Agent requests carry an RFC 9421 signature from `https://agent.bot.goog`. It's only for verifying traffic: "We don't sign every request of a particular agent", so keep reverse-DNS checks. A site needs no change to be crawled.
 - Google's crawling docs moved to developers.google.com/crawling on 2025-11-20; old Search Central links redirect.

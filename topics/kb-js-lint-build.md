@@ -75,7 +75,7 @@ ESLint 10.0.0 was published 2026-02-06; `latest` is 10.13.0 (2026-10-16), and 9.
 
 `npx codemod @eslint/v9-to-v10` runs four codemods (config, custom rules, RuleTester, Linter API). Since 10.0: bulk-suppressions API (10.1.0, 2026-03-20), `includeIgnoreFile()` in `eslint/config` (10.4.0, 2026-05-15).
 
-Tested 2026-10-17, eslint@10.13.0, Node 24.21.0: with only `.eslintrc.json`, `eslint src` exited 2 with "ESLint couldn't find an eslint.config.* file", with or without `ESLINT_USE_FLAT_CONFIG=false`; under a flat config, `/* eslint-env node */` gave `error /* eslint-env */ comments are no longer supported` with `"fatal": true` in JSON output.
+Tested 2026-10-17, eslint@10.13.0, Node 24.21.0: with only `.eslintrc.json`, `eslint src` exited 2 with `ESLint couldn't find an eslint.config.* file`, with or without `ESLINT_USE_FLAT_CONFIG=false`; under a flat config, `/* eslint-env node */` gave `error /* eslint-env */ comments are no longer supported` with `"fatal": true` in JSON output.
 
 ## [JSTOOL-002] ESLint 10's CLI: formatters, exit codes, cache and suppressions
 - Type: tool
@@ -94,7 +94,7 @@ Tested 2026-10-17, eslint@10.13.0, Node 24.21.0: with only `.eslintrc.json`, `es
 - **`--mcp`** "starts the ESLint MCP server for use with AI agents".
 - Others: `--stats` (per-rule timing in JSON), `--no-warn-ignored`, `--fix-dry-run -f json`.
 
-Tested 2026-10-17, eslint@10.13.0: `-f unix` exited 2 with "The unix formatter is no longer part of core ESLint. Install it manually with `npm install -D eslint-formatter-unix`".
+Tested 2026-10-17, eslint@10.13.0: `-f unix` exited 2: the unix formatter is no longer part of core ESLint, and the message says to install `eslint-formatter-unix`.
 
 ## [JSTOOL-003] typescript-eslint typed linting: setup and cost
 - Type: fact
@@ -117,7 +117,7 @@ Tested 2026-10-17, typescript-eslint@8.71.2 and eslint@10.12.0 (the repo's lockf
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-10-17
-- Sources: [typescript-eslint CHANGELOG](https://raw.githubusercontent.com/typescript-eslint/typescript-eslint/main/packages/typescript-eslint/CHANGELOG.md), [`typescript-eslint` package: `config(...)` (deprecated)](https://typescript-eslint.io/packages/typescript-eslint), [Dependency versions](https://typescript-eslint.io/users/dependency-versions), [typescript-eslint#10940](https://github.com/typescript-eslint/typescript-eslint/issues/10940), [typescript-eslint#12803](https://github.com/typescript-eslint/typescript-eslint/pull/12803)
+- Sources: [typescript-eslint CHANGELOG](https://raw.githubusercontent.com/typescript-eslint/typescript-eslint/main/packages/typescript-eslint/CHANGELOG.md), [`typescript-eslint` package: `config(...)` (deprecated)](https://typescript-eslint.io/packages/typescript-eslint), [Dependency versions](https://typescript-eslint.io/users/dependency-versions), [typescript-eslint#10940](https://github.com/typescript-eslint/typescript-eslint/issues/10940) ([comments](https://api.github.com/repos/typescript-eslint/typescript-eslint/issues/10940/comments)), [typescript-eslint#12803](https://github.com/typescript-eslint/typescript-eslint/pull/12803)
 - Related: TS-009, JSTOOL-003, JSTOOL-005, JSUP-002
 
 `typescript-eslint` 8.71.2 (2026-10-12) peers `eslint ^8.57.0 || ^9.0.0 || ^10.0.0` and `typescript >=4.8.4 <6.1.0` (`npm view typescript-eslint@8.71.2 peerDependencies`).
@@ -173,7 +173,7 @@ Tested 2026-10-17, oxlint@1.88.0, on osrs-tracker-web with no config: 96 default
 - Sources: [Type-aware linting](https://oxc.rs/docs/guide/usage/linter/type-aware) ([raw](https://raw.githubusercontent.com/oxc-project/website/main/src/docs/guide/usage/linter/type-aware.md)), [Oxc blog: Type-Aware Linting Stable](https://oxc.rs/blog/2026-07-22-type-aware-linting-stable)
 - Related: JSTOOL-003, JSTOOL-006, TS-009, TS-011
 
-`oxlint --type-aware` (or `options.typeAware: true`) runs typescript-eslint's typed rules through `oxlint-tsgolint`, "powered by `typescript-go`" (TypeScript 7's compiler). It "currently supports 59 out of 61 type-aware rules from typescript-eslint". The 2026-07-22 post called it stable with tsgolint v7, which "tracks TypeScript v7.0.2"; versions read as TypeScript version plus patch (`7.0.2004` on 2026-10-10). Install `oxlint-tsgolint` in the project (an optional peer of `oxlint`); `--type-check` adds compiler diagnostics and "can replace a separate `tsc --noEmit` step in CI".
+`oxlint --type-aware` (or `options.typeAware: true`) runs typescript-eslint's typed rules through `oxlint-tsgolint`, "powered by `typescript-go`" (TypeScript 7's compiler). It "currently supports 60 of the 62 type-aware rules from typescript-eslint". The 2026-07-22 post called it stable with tsgolint v7, which "tracks TypeScript v7.0.2"; versions read as TypeScript version plus patch (`7.0.2004` on 2026-10-10). Install `oxlint-tsgolint` in the project (an optional peer of `oxlint`); `--type-check` adds compiler diagnostics and reports type errors in the files Oxlint lints; "To check the whole TypeScript project, including files Oxlint ignores, run `tsc --noEmit` separately".
 
 Limits from the docs: "TypeScript **7.0+** is required", "Some legacy `tsconfig` options are not supported (like `baseUrl`)", options deprecated in 6.0 must go first, and "Very large codebases may encounter high memory usage". Type-aware rules are outside semver (JSTOOL-006).
 
@@ -193,7 +193,7 @@ Tested 2026-10-17, oxlint@1.88.0 with oxlint-tsgolint@7.0.2004 installed in osrs
 
 The docs say only that `github` "will be enabled by default when Oxlint detects that it is running in a GitHub Actions environment". Oxlint also picks `agent` by itself: open PR #25300 says "oxlint quietly switches its output format when it detects an AI agent", which led Claude sessions to take the missing summary line for a bug and `--debug=timings` to print nothing.
 
-Consequences in Claude Code's Bash tool: a clean run prints nothing and exits 0; warnings alone also exit 0. Pass `-f default` for the summary ("Found N warnings and N errors"), or `--deny-warnings` to make warnings fail.
+Consequences in Claude Code's Bash tool: a clean run prints nothing and exits 0; warnings alone also exit 0. Pass `-f default` for the summary (`Found N warnings and N errors`), or `--deny-warnings` to make warnings fail.
 
 Tested 2026-10-17, oxlint@1.88.0, Claude Code 2.1.299 Bash tool (terminal, WSL): with no `--format`, output was the agent format; unsetting only `CLAUDECODE` or only `AI_AGENT` kept it; unsetting both gave the default code-frame format. The binary also contains `GEMINI_CLI`, `CODEX_SANDBOX`, `COPILOT_CLI` and `CURSOR_A…` strings.
 
@@ -306,14 +306,14 @@ What changes for a config:
 - **Default `build.target`**: Chrome and Edge 111, Firefox 114, Safari 16.4 (Baseline widely available on 2026-01-01).
 - About 15 MB larger than Vite 7.
 
-`rolldown-vite` is deprecated: "Use this package to migrate from Vite 7 to Vite 8" (`npm view rolldown-vite deprecated`).
+`rolldown-vite` is deprecated: `Use this package to migrate from Vite 7 to Vite 8` (`npm view rolldown-vite deprecated`).
 
 ## [JSTOOL-015] Rolldown 1.0 and tsdown; tsup unmaintained
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Rolldown README](https://raw.githubusercontent.com/rolldown/rolldown/main/README.md), [Rolldown: introduction](https://rolldown.rs/guide/introduction), [Rolldown v1.0.0 release](https://github.com/rolldown/rolldown/releases/tag/v1.0.0), [tsdown](https://tsdown.dev/guide/) ([raw README](https://raw.githubusercontent.com/rolldown/tsdown/main/README.md)), [tsup README](https://raw.githubusercontent.com/egoist/tsup/main/README.md), [tsup v9.0.0 release](https://github.com/egoist/tsup/releases/tag/v9.0.0)
+- Sources: [Rolldown README](https://raw.githubusercontent.com/rolldown/rolldown/main/README.md), [Rolldown: introduction](https://rolldown.rs/guide/introduction), [Rolldown v1.0.0 release](https://github.com/rolldown/rolldown/releases/tag/v1.0.0), [tsdown](https://tsdown.dev/guide/) ([raw README](https://raw.githubusercontent.com/rolldown/tsdown/main/README.md)), [tsup README](https://raw.githubusercontent.com/egoist/tsup/main/README.md), [tsup v9.0.0 release](https://github.com/egoist/tsup/releases/tag/v9.0.0), [Rolldown: getting started](https://rolldown.rs/guide/getting-started), [tsdown: migrate from tsup](https://tsdown.dev/guide/migrate-from-tsup)
 - Related: JSTOOL-014, JSTOOL-016, JSTOOL-021, NPM-015
 
 **Rolldown** is "a JavaScript/TypeScript bundler written in Rust intended to serve as the future bundler used in Vite. It provides Rollup-compatible APIs and plugin interface, but will be more similar to esbuild in scope." 1.0.0 was released 2026-05-07; `latest` 1.2.14 (2026-10-14). "It can serve as a drop-in replacement for Rollup in most cases". Its own advice: "For most applications, using Rolldown through Vite is the recommended approach... For library bundling, check out tsdown."

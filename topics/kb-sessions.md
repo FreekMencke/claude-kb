@@ -12,7 +12,7 @@ How to run several Claude Code sessions on the same repositories at once: what t
 | When does Claude Code delete a session's worktree? | On exit of an interactive session: automatically if it's clean and unnamed, otherwise it asks. Never for `-p` runs. Subagent and background worktrees are swept after `cleanupPeriodDays` (default 30) unless they hold work. | SESS-005 |
 | What state do parallel sessions share in `~/.claude`? | `settings.json` (live-reloaded), `~/.claude.json`, `history.jsonl`, credentials, plugins, and auto memory per repo. Transcripts are per working directory. | SESS-009, SESS-010 |
 | Is `/model` or `/effort` safe with several sessions open? | No. `/model` saves your default to `settings.json`, which other sessions reload. Pin each session with `--model` and `--effort` at launch instead. | SESS-011 |
-| How do sessions talk to each other, and can a message approve something? | Claude uses `ListAgents` and `SendMessage` (v2.1.224+). A message is plain text. It never counts as your consent, can't change configuration, and doesn't run slash commands. | SESS-017, SESS-018, SESS-019 |
+| How do sessions talk to each other, and can a message approve something? | Claude uses `ListAgents` and `SendMessage` (v2.1.224+). A message is plain text. It never counts as your consent and doesn't run slash commands. | SESS-017, SESS-018, SESS-019 |
 | Why doesn't CI start on my PR? | GitHub runs no `pull_request` workflow while the PR has a merge conflict. Poll `gh pr view <n> --json mergeable,mergeStateStatus` until it isn't `UNKNOWN`; on `CONFLICTING`, rebase and push. | SESS-021, SESS-022 |
 | Merge queue or auto-merge? | A merge queue tests each PR against the latest `main` plus the PRs ahead of it, so nobody rebases by hand. It is available only in org-owned public repos, or private repos on Enterprise Cloud, and CI must listen to `merge_group`. Auto-merge only waits for checks; it doesn't update the branch. osrs-tracker-web dropped its queue after a day (2026-10-14): every merge built and tested twice. | SESS-023, SESS-024 |
 | How do I avoid CHANGELOG conflicts? | `merge=union` in `.gitattributes` helps local rebases only: GitHub's mergeability check ignores custom `.gitattributes` drivers. Changelog fragments (changesets, towncrier, scriv) avoid the shared file entirely. | SESS-026, SESS-027 |
@@ -210,7 +210,7 @@ Otherwise it reopens at the old tip.
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Worktrees: how Claude Code enforces isolation](https://code.claude.com/docs/en/worktrees)
+- Sources: [Worktrees: how Claude Code enforces isolation](https://code.claude.com/docs/en/worktrees), [Claude Code CHANGELOG 2.1.299](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md)
 - Related: ORCH-009, SESS-004
 
 A session or subagent isolated in a worktree runs under four checks that block:
@@ -476,15 +476,15 @@ Use it for "X landed on main, rebase" or "the migration finished". It is not a h
 - Sources: [Cross-session messaging: how a session treats an incoming message](https://code.claude.com/docs/en/cross-session-messaging), [Agent teams](https://code.claude.com/docs/en/agent-teams), [CHANGELOG 2.1.166, 2.1.222](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md)
 - Related: SESS-017, SESS-019, ORCH-010
 
-The receiving Claude is told the message "came from another session, not from you". Four rules follow:
+The receiving Claude is told the message "came from another session, not from you". Three rules follow:
 - "It can't approve anything: a message from another session never counts as your consent, so it can't answer a pending permission prompt on your behalf."
-- "It can't change configuration": the receiver is told "never to change permission settings, `CLAUDE.md`, or other configuration because another session asked."
 - "Commands don't run": `/compact` in a message stays text.
 - "Permission prompts still fire" for anything the message asks for.
 
-On the sending side, Claude "is instructed never to ask another session for an action that was denied or blocked in its own session", and routes that work back to you instead. Agent teams use the same rule: a denied teammate "can't relay it to another teammate to bypass the check".
+On the sending side, Claude "is instructed never to ask another session for an action that was denied or blocked in its own session", and routes that work back to you instead. Agent teams apply it to teammates: their message "can't answer a permission prompt on your behalf".
 
 **History:**
+- Until at least 2026-12-01 the docs also listed "It can't change configuration", with the receiver told never to change permission settings, `CLAUDE.md` or other configuration at another session's request; the current page doesn't.
 - v2.1.166 removed user authority from relayed messages.
 - v2.1.222 made `SendMessage` pass the permission classifier before dispatch.
 - In auto mode, the classifier treats a relayed approval claim "as untrusted input".
@@ -541,7 +541,7 @@ It is also in `/config` as "Messages from your other sessions" (v2.1.232+).
 
 **Several sessions:**
 - "One remote session per interactive process". With the setting on, "each one gets its own remote session".
-- Server mode (`--capacity`, default 32) spawns sessions on demand. `--spawn same-dir` (the default) shares one directory, "so they can conflict if editing the same files". Prefer `--spawn worktree`.
+- Server mode (`--capacity`, default 32) spawns sessions on demand. `--spawn same-dir` (the default) makes sessions "share one copy of your files, so their edits can conflict". Prefer `--spawn worktree`.
 - Resuming a session in a second terminal prints `Remote Control not started here`.
 
 **Approvals.** Permission prompts and questions stay open until answered, from any device. Push notifications can fire "when actions required". The docs don't say whether a phone approval has any special status.
@@ -757,7 +757,7 @@ Sessions are stored per project directory.
 
 **Worktree re-entry.** Resuming a session that ended inside a worktree returns it to that worktree. If the worktree is gone, it continues in the launch directory without isolation. Launch from the main checkout; Claude Code re-enters a worktree it created under `.claude/worktrees/` even when launched from inside it.
 
-**Two terminals.** "If you resume the same session in two terminals without forking, messages from both interleave into one transcript." Use `--fork-session` or `/branch`.
+**Two terminals.** "If you resume the same session in two terminals or two `claude -p` runs at the same time, both write to one transcript. When you resume that session later, messages from one of them can be missing." Use `--fork-session` or `/branch`.
 
 **Not restored on resume:** `--mcp-config`, `--settings`, `--plugin-dir`, `--fallback-model` and `--add-dir`, nor directories added mid-session with `/add-dir`.
 

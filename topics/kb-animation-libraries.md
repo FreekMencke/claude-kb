@@ -185,10 +185,10 @@ Tested 2026-10-23, zoneless Angular 22.2.3, `motion@14.6.0`, Chromium 156, with 
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [GSAP: gsap.matchMedia()](https://gsap.com/docs/v3/GSAP/gsap.matchMedia().md), [GSAP: gsap.context()](https://gsap.com/docs/v3/GSAP/gsap.context().md), [GSAP: JS frameworks](https://gsap.com/resources/frameworks.md), [GSAP: ScrollTrigger mistakes](https://gsap.com/resources/st-mistakes.md), local test
+- Sources: [GSAP: gsap.matchMedia()](https://gsap.com/docs/v3/GSAP/gsap.matchMedia().md), [GSAP: gsap.context()](https://gsap.com/docs/v3/GSAP/gsap.context().md), [GSAP: JS frameworks](https://gsap.com/resources/frameworks.md), [GSAP: ScrollTrigger mistakes](https://gsap.com/resources/st-mistakes.md), [GSAP: ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger.md), local test
 - Related: ANIMLIB-004, ANIMLIB-007, ANIMLIB-008, ANIMLIB-011, ANIM-008, ANIM-009, WEBPERF-003
 
-GSAP is "framework-agnostic"; its docs name Angular only in that sentence and in `scope` ("this Element or React Ref or Angular ElementRef"). `useGSAP()` is React-only. The Angular equivalent:
+GSAP is "framework-agnostic"; its docs name Angular only in that sentence and in `scope` ("an Element, React Ref or Angular ElementRef"). `useGSAP()` is React-only. The Angular equivalent:
 
 ```ts
 import { gsap } from 'gsap';
@@ -367,7 +367,7 @@ Neither covers Angular. Borrow by reading: gsap-skills' `matchMedia` and cleanup
 - Applies to: Claude Code
 - Confidence: single-source
 - Last verified: 2026-10-23
-- Sources: [emilkowalski/skills at 2d22863](https://github.com/emilkowalski/skills/tree/2d228630ba1446365f614a108cb8252f1feda202), [STANDARDS.md](https://raw.githubusercontent.com/emilkowalski/skills/2d228630ba1446365f614a108cb8252f1feda202/skills/review-animations/STANDARDS.md), [emil-design-eng SKILL.md](https://raw.githubusercontent.com/emilkowalski/skills/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md), [Motion AI Kit best practices](https://raw.githubusercontent.com/motiondivision/ai-kit/78a83b1485fa70dab9037c480de0c7cf53930df7/plugins/motion/skills/motion/best-practices/index.md), [Motion: performance](https://motion.dev/docs/performance.md)
+- Sources: [emilkowalski/skills at 2d22863](https://github.com/emilkowalski/skills/tree/2d228630ba1446365f614a108cb8252f1feda202), [STANDARDS.md](https://raw.githubusercontent.com/emilkowalski/skills/2d228630ba1446365f614a108cb8252f1feda202/skills/review-animations/STANDARDS.md), [emil-design-eng SKILL.md](https://raw.githubusercontent.com/emilkowalski/skills/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md), [animation-performance SKILL.md](https://raw.githubusercontent.com/emilkowalski/skills/2d228630ba1446365f614a108cb8252f1feda202/skills/animation-performance/SKILL.md), [Motion AI Kit best practices](https://raw.githubusercontent.com/motiondivision/ai-kit/78a83b1485fa70dab9037c480de0c7cf53930df7/plugins/motion/skills/motion/best-practices/index.md), [Motion: performance](https://motion.dev/docs/performance.md), [Motion CHANGELOG](https://raw.githubusercontent.com/motiondivision/motion/main/CHANGELOG.md)
 - Related: ANIMLIB-012, ANIMLIB-017, ANIMLIB-007, ANIM-013, ANIM-015, DESIGN-013
 
 emilkowalski/skills (MIT, read at `2d22863`, 2026-10-11) has 15 skills, nine about animation (`animate`, `review-animations`, `improve-animations`, `animation-performance`, `emil-design-eng` and others). No hooks or scripts, and the skills make no network calls themselves; `improve-animations` and `break-ui` write files into the project. Installed with `npx skills add` (SKILL-066). `pick-ui-library` is a list of recommended third-party libraries, steering like gsap-skills'. No Angular; examples mix CSS and WAAPI with React and Motion.
@@ -451,7 +451,7 @@ gsap-skills and Emil Kowalski's skills install with `npx skills add`: its teleme
 - Applies to: general
 - Confidence: single-source
 - Last verified: 2026-10-24
-- Sources: [Agents with Taste](https://emilkowal.ski/ui/agents-with-taste), [7 Practical Animation Tips](https://emilkowal.ski/ui/7-practical-animation-tips), [You Don't Need Animations](https://emilkowal.ski/ui/you-dont-need-animations), [Building a Drawer Component](https://emilkowal.ski/ui/building-a-drawer-component), [Building a Toast Component](https://emilkowal.ski/ui/building-a-toast-component), [The Magic of Clip Path](https://emilkowal.ski/ui/the-magic-of-clip-path), [Developing Taste](https://emilkowal.ski/ui/developing-taste), [Sonner `src/styles.css` at v2.0.8](https://github.com/emilkowalski/sonner/blob/6739aca5f668a33a4fd1d2fd9f758dff95c57466/src/styles.css), [Vaul `src/style.css` at v1.1.2](https://github.com/emilkowalski/vaul/blob/73d06cdd3fd990bf4b83214cfe240c246908af0d/src/style.css)
+- Sources: [Agents with Taste](https://emilkowal.ski/ui/agents-with-taste), [7 Practical Animation Tips](https://emilkowal.ski/ui/7-practical-animation-tips), [You Don't Need Animations](https://emilkowal.ski/ui/you-dont-need-animations), [Building a Drawer Component](https://emilkowal.ski/ui/building-a-drawer-component), [Building a Toast Component](https://emilkowal.ski/ui/building-a-toast-component), [The Magic of Clip Path](https://emilkowal.ski/ui/the-magic-of-clip-path), [Developing Taste](https://emilkowal.ski/ui/developing-taste), [Sonner `src/styles.css` at v2.0.8](https://github.com/emilkowalski/sonner/blob/6739aca5f668a33a4fd1d2fd9f758dff95c57466/src/styles.css), [Vaul `src/style.css` at v1.1.2](https://github.com/emilkowalski/vaul/blob/73d06cdd3fd990bf4b83214cfe240c246908af0d/src/style.css), [review-animations STANDARDS.md](https://raw.githubusercontent.com/emilkowalski/skills/2d228630ba1446365f614a108cb8252f1feda202/skills/review-animations/STANDARDS.md)
 - Related: ANIMLIB-013, ANIM-008, ANIM-010, ANIM-015, DSKILL-005
 
 His seven articles at emilkowal.ski/ui carry no dates, in the text, meta tags or JSON-LD. They were read 2026-10-24 as raw text (curl, tags stripped, grepped). The libraries were read at their tags and in the npm packages (`sonner@2.0.8` `dist/styles.css`, `vaul@1.1.2` `dist/index.mjs`).

@@ -319,7 +319,7 @@ first write's result. Its measure is the `kb-usage.ts` row for real sessions, du
 A cloud scheduled task (formerly a routine, ORCH-017), "claude-kb re-verification" at
 [claude.ai/code/routines](https://claude.ai/code/routines), runs at 08:00 Europe/Brussels on the 1st and 15th of each month
 on Sonnet 5.5. A targeted run checks, in order: entries with a quote the weekly [source check](scripts/check-sources.ts)
-stopped finding since the previous run, entries without a quote of 6+ words that cite a changed page which lost lines, the
+stopped finding since the previous run or a new quote it doesn't find (`newNotFound`), entries without a quote of 6+ words that cite a changed page which lost lines, the
 site-wide lines of each host, entries with failed quotes, new claude-code CHANGELOG bullets, the 50 entries with the most inbound
 `Related` links, and a random 5% of the other official-docs and official-example entries. It falls back to a full run of every
 official-docs and official-example entry on the 1st of each quarter, or when it can't read a report or the reports have
@@ -346,7 +346,10 @@ routine, not in this repo.
 - **Between runs, source changes:** [sources.yml](.github/workflows/sources.yml) runs every Monday at 05:47 UTC with
   [check-sources.ts](scripts/check-sources.ts): it reports pages whose normalised text changed, with the entries citing
   them, only the added bullets of the claude-code CHANGELOG, and each quote of 6+ words it can't find in the entry's
-  sources, as a near match or not found, and as lost when the run before found it. A line that changed on five or more
+  sources, as a near match or not found, as lost when the run before found it, and as new (`newNotFound`) when the
+  entry didn't have it at the run before, so a new or edited entry quoting something its sources don't say shows up the
+  next Monday. A PDF, or an HTML page with under 100 characters of text (a page that JavaScript builds, or a bot
+  wall), counts as failed: the check can't read it, so its quotes are unread rather than not found. A line that changed on five or more
   pages of one host is site furniture: it is listed once under `siteWide` and doesn't make a page changed. It never fails a run: misses mix wording edits with examples, prompts and
   paraphrase. The routine reads these reports (FreekMencke/claude-kb#343).
 - **Between runs, source links:** [links.yml](.github/workflows/links.yml) runs every Monday at 05:17 UTC (and on

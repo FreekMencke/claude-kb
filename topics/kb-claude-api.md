@@ -29,7 +29,7 @@ Research basis:
 
 | Question | Answer | Entries |
 |---|---|---|
-| Which request settings return 400 on the 5.5 models? | `budget_tokens`, non-default `temperature`/`top_p`/`top_k`, assistant prefill and `computer_20251124` (API and Google Cloud) on all of them. Forced `tool_choice` (`any`, `tool`) on Opus 5.5, Sonnet 5.5 and Fable 5.1. `thinking: disabled` on Opus 5.5, Sonnet 5.5 and Fable 5.1. Editing history before a replayed thinking block (accounts created on or after 2026-08-31). | CAPI-001, CAPI-002 |
+| Which request settings return 400 on the 5.5 models? | `budget_tokens`, non-default `temperature`/`top_p`/`top_k`, assistant prefill and `computer_20251124` (API and Google Cloud) on all of them. Forced `tool_choice` (`any`, `tool`) on Opus 5.5, Sonnet 5.5 and Fable 5.1. `thinking: disabled` on Opus 5.5, Sonnet 5.5 and Fable 5.1. Editing history before a replayed thinking block (always on Fable 5.2, Mythos 5.2 and Mythos 5.1; possible elsewhere, CAPI-016). | CAPI-001, CAPI-002 |
 | How do I force a tool call on Opus 5.5 or Sonnet 5.5? | You can't: use `tool_choice: auto`, say in the user turn when to call it, and mark the tool `strict: true`, or use structured outputs for a JSON answer. Haiku 5.5 still accepts forced tool choice, but then skips thinking. | CAPI-004 |
 | Can I turn thinking off? | Haiku 5.5 and Opus 5: `disabled` at `high` effort or below. Sonnet 5.5: `between_tools` (up-front thinking off; `xhigh` and `max` return 400). Opus 5.5 and Fable 5.1: no, lower the effort instead. Check `capabilities.thinking.types.disabled` in the Models API. To show progress between tool calls use `display: "updates"` (beta `thinking-display-updates-2026-08-18`). | CAPI-001, CAPI-003, CAPI-019, CAPI-020 |
 | Is a dateless ID like `claude-sonnet-5-5` an alias, and which models retire next? | No: from the 4.6 generation on a dateless ID is a pinned snapshot; only older models have aliases that point to the latest dated snapshot. Sonnet 4.5 (`claude-sonnet-4-5-20250929`) retires 2026-11-30, replacement `claude-sonnet-5-5`. The deprecations page lists every date, with at least 60 days' notice; the Console's Usage export shows which keys still call a model. | CAPI-003 |
@@ -40,7 +40,7 @@ Research basis:
 | How do I resume an Agent SDK session on another host, and what goes wrong? | Pass a `SessionStore` (`append` and `load` required) plus `resume` from the same `cwd`. The store mirrors local disk; a store-resumed run deletes its local copy. It throws with `persistSession: false` or file checkpointing, `Not logged in` follows a temp `CLAUDE_CONFIG_DIR` (Python drops `apiKeyHelper`), and lost batches only show as `mirror_error`. | CAPI-041, CAPI-042 |
 | Agent SDK, `claude -p`, a Managed Agents deployment or a routine? | `claude -p --bare` with `--max-turns` and `--max-budget-usd` for one prompt in a script; the Agent SDK for a Node service that needs `canUseTool`, hook callbacks, in-process tools or a session store (same binary). For scheduled repo upkeep, a routine on a subscription (1-hour minimum); a deployment when you need minute-level cron, a hard USD cap per run or secrets the model never sees (API tokens plus $0.08 per running session-hour). | CAPI-011, CAPI-012, CAPI-013, CAPI-014 |
 | Why is my Agent SDK result `success` but empty, or an error? | `subtype: "success"` can carry `is_error` (a refusal, an API error) or no `structured_output`; check `stop_reason`, then `terminal_reason`, then `subtype`. Structured output is draft-07 JSON Schema and fails with `error_max_structured_output_retries`. `canUseTool` never fires for auto-approved tools; task tools are off on newer models. | CAPI-045, CAPI-051, CAPI-043, CAPI-048 |
-| How do I change instructions, tools or effort mid-conversation, and which models read each other's thinking? | Append a `role: "system"` message, `tool_addition`/`tool_removal` blocks (beta `inline-tools-2026-09-15`) or a per-message `output_config`; never edit `system`, `tools` or earlier messages. On Fable 5.1, Mythos 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5 a replayed thinking block then fails the prefix check (400 on accounts created on or after 2026-08-31). Fable 5.1 reads Opus 5.5 but nobody reads Fable's blocks; unreadable blocks are dropped with a 200. | CAPI-016, CAPI-017, CAPI-018, CAPI-021, CAPI-022 |
+| How do I change instructions, tools or effort mid-conversation, and which models read each other's thinking? | Append a `role: "system"` message, `tool_addition`/`tool_removal` blocks (beta `inline-tools-2026-09-15`) or a per-message `output_config`; never edit `system`, `tools` or earlier messages. On the preserved-thinking models (Fable 5.2 to Haiku 5.5) a replayed thinking block then fails the prefix check: always a 400 on Fable 5.2, Mythos 5.2 and Mythos 5.1, a possible 400 (or no error, billed) on Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5. Fable 5.1 reads Opus 5.5, but only Fable and Mythos 5.2 and 5.1 read Fable 5.1's blocks; unreadable blocks are dropped with a 200. | CAPI-016, CAPI-017, CAPI-018, CAPI-021, CAPI-022 |
 | What limits does Managed Agents have? | 300 create and 1,200 read requests a minute per organization; 500 files and 500 skills a session; 20 MCP servers an agent; 25 child threads; a run has 64 working threads, 1,000 agents and 24 hours; 10 open runs; a sandbox has up to 8 GB memory and 10 GB disk. | CAPI-054 to CAPI-058, CAPI-064, CAPI-067 |
 | Which Anthropic tools are current, and what do they cost and limit? | Type strings in CAPI-031. Tool-use system prompt 286 tokens on Opus 5.5, Sonnet 5.5, Haiku 5.5; bash 325, text editor 974, computer use about 4,500, browser use about 6,600. Tool search: 10,000 deferred tools. Advisor: beta `advisor-tool-2026-03-01`. Code execution: no internet, 30-day container, free with web search or fetch, else 1,550 free hours then $0.05 an hour. | CAPI-026, CAPI-028, CAPI-031, CAPI-032, CAPI-033 |
 | How do I run a Managed Agents agent safely? | `limited` networking, secrets in vaults, domain allowlists on web tools, `auto` or `always_ask` on risky tools (agent toolset default `always_allow`, MCP default `always_ask`), the smallest tool set, a budget, no untrusted input next to a powerful tool. `auto` is not a human checkpoint. | CAPI-038, CAPI-039, CAPI-040 |
@@ -163,7 +163,7 @@ All four current models think by default when the request has no `thinking` fiel
 - **Read blocks by `type`.** A response "can start with `thinking` blocks, so code that reads `content[0].text` breaks." Thinking text is empty by default (`display: "omitted"`); set `display: "summarized"` to get it.
 - **Raise `max_tokens`.** "Thinking tokens count toward `max_tokens`", so a small limit can stop "after a `thinking` block and before any text". For Opus 5.5 at `xhigh` or `max`, the guide says to start at 64k.
 - **Pass thinking blocks back unchanged** in tool loops, empty ones included.
-- **Keep history append-only.** On Sonnet 5.5, Haiku 5.5 and Fable 5.1, a block is signed over everything before it. For accounts created on or after 2026-08-31 00:00 UTC, replaying one after a change to `system`, `tools` or earlier messages returns 400. Change instructions with mid-conversation `role: "system"` messages instead.
+- **Keep history append-only.** On the preserved-thinking models (Fable 5.2 and 5.1, Mythos 5.2 and 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5), a block is signed over everything before it, and replaying one after a change to `system`, `tools` or earlier messages can return 400 (CAPI-016). Change instructions with mid-conversation `role: "system"` messages instead.
 - **Thinking is account-bound.** Blocks from Haiku 5.5 and Sonnet 5.5 work only in the producing (or a linked) account; elsewhere "the API drops the block" and the request still succeeds.
 - **Model switches drop blocks** the target can't read, with a 200 response.
 - **Sonnet 5.5's notes between tool calls** come back as `thinking` blocks, so an interface that showed them "goes quiet" until you set `display`.
@@ -200,7 +200,7 @@ Anthropic gives "at least 60 days' notice" by email. These dates cover the Claud
 - Applies to: Claude API
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools), [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), [Structured outputs: schema complexity limits](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), [Fable 5.1 migration guide](https://platform.claude.com/docs/en/models/fable-5-1/migration-guide)
+- Sources: [Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools), [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), [Structured outputs: schema complexity limits](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), [Fable 5.1 migration guide](https://platform.claude.com/docs/en/models/fable-5-1/migration-guide), [Sonnet 5.5 migration guide](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide) and [Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide)
 - Related: CAPI-001, CAPI-005, CAPI-007
 
 Opus 5.5, Sonnet 5.5 and Fable 5.1 return 400 ("tool_choice: type "tool" and "any" are not supported for this model.") for forced tool choice. The docs' replacement:
@@ -506,32 +506,32 @@ Run evals on the target model before a migration (CAPI-001), since Anthropic adv
 - Applies to: Claude API
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking), [Troubleshooting thinking](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting), [What's new in Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5), [What's new in Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5), [What's new in Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/whats-new-fable-5-1)
+- Sources: [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking), [Troubleshooting thinking](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting), [What's new in Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5), [What's new in Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5), [What's new in Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/whats-new-fable-5-1), [Prefix checks on thinking blocks](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks), [What dropping thinking costs](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation)
 - Related: CAPI-002, CAPI-017, CAPI-018
 
-Fable 5.1, Mythos 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5 accept a replayed thinking block only while the `system` prompt, `tools` and earlier `messages` match what you sent when it was produced. The docs: "The prefix check runs on Claude 5.1 and later models. Other models don’t run it."
+Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5 accept a replayed thinking block only while the `system` prompt, `tools` and earlier `messages` match what you sent when it was produced. The docs: "On the Claude API, other models, such as Claude Opus 5, don’t run it".
 
 Set `thinking.block_binding.prefix_mismatch_behavior` (beta header `thinking-binding-controls-2026-08-01`) to choose what a failing block does:
 - `"error"`: 400 `invalid_request_error` naming the first failing block.
 - `"drop_block"`: the API drops it and every later thinking block, unbilled, and lists them in `input_transformations` with `reason: "prefix_binding_mismatch"`.
 
-**Field unset.** On accounts created on or after 2026-08-31 00:00 UTC, all five models return 400. On older accounts Mythos 5.1 returns 400 and the other four let the failing block through, billed and without an error (the beta header then reports it as `thinking_mismatch_allowed`). In Message Batches an unset item drops the blocks instead of failing.
+**Field unset.** On the Claude API and some cloud platforms, Fable 5.2, Mythos 5.2 and Mythos 5.1 return 400. Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5 might get "a 400 error or no error"; with no error the failing blocks reach the model, billed (`thinking_mismatch_allowed` with the beta header). On Bedrock and Google Cloud (Google managed) the 400 applies to accounts that first used Claude there on or after 2026-08-31. Message Batches items get no error.
 
 **Traps:**
-- "People who run your tool with their own API keys can get a 400 error even when you don’t." Set `"error"` on test requests.
-- Resending the same body fails the same way. `"drop_block"` is a stopgap: "Dropping blocks can significantly increase output tokens". Count and alert on `prefix_binding_mismatch` entries.
-- On Sonnet 5.5 and Haiku 5.5, `block_binding` works only with `thinking: {"type": "adaptive"}`. With `between_tools` or `disabled` it returns 400, so strip the named block and every later thinking block.
-- Server-side compaction and context editing never trigger the error.
+- A library, proxy or gateway that rewrites requests can fail the check unseen: compare what it sends with what you sent, and set `"error"` on test requests. (Earlier docs also warned about people using their own API keys; not found 2026-12-08.)
+- Resending the same body fails the same way. `"drop_block"` is a stopgap: "Claude can spend more output tokens working out reasoning it can no longer read". Count and alert on `prefix_binding_mismatch` entries.
+- `block_binding` with thinking off (`"disabled"`, `"between_tools"`) is a 400 on every model: strip the named block and every later thinking block instead.
+- Context editing and threshold compaction never trigger it.
 
 ## [CAPI-017] Edits that keep or break thinking blocks, and the replacement for each
 - Type: recommendation
 - Applies to: Claude API
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking), [Mid-conversation system messages and tool changes](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages)
+- Sources: [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking), [Mid-conversation system messages and tool changes](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages), [Change tools or instructions without failing the prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions)
 - Related: CAPI-016, CAPI-021, CAPI-022, TOK-038
 
-On the models that run the prefix check (CAPI-016), keep `system` and `tools` fixed for the session and treat `messages` as append-only. Send each assistant turn back exactly as returned: "A serializer that drops unknown block types, drops empty fields, or reorders blocks edits the prefix for every later turn."
+On the models that run the prefix check (CAPI-016), keep `system` and `tools` fixed for the session and treat `messages` as append-only. Send each assistant turn back exactly as returned: "A serializer drops block types it doesn’t know, or reorders, merges, or splits blocks. That changes what came before every later block."
 
 **Stays valid:** appending; changing `effort`, `max_tokens`, `output_config`, `tool_choice`, `metadata` or `thinking.display`; moving `cache_control` markers; adding a tool with `defer_loading: true` that nothing has referenced; removing thinking blocks from the start, the end or all of them; server-side compaction or context editing; a model change (unreadable blocks are dropped, CAPI-018).
 
@@ -559,16 +559,17 @@ Each thinking block records the model that produced it. A model reads its own bl
 
 | Model | Also reads blocks from | Does not read |
 |---|---|---|
-| Fable 5.1, Mythos 5.1 | each other and earlier Claude models; on the Claude API, Opus 5.5 | |
+| Fable 5.2, Mythos 5.2 | each other, Fable 5.1, Mythos 5.1 and earlier Claude models; on the Claude API, Opus 5.5, Sonnet 5.5 and Haiku 5.5 | |
+| Fable 5.1, Mythos 5.1 | each other and earlier Claude models; on the Claude API, Opus 5.5 | Fable 5.2, Mythos 5.2 |
 | Opus 5.5 | Opus 5, earlier Opus, Sonnet, Haiku; on the Claude API and Google Cloud (Google managed), Sonnet 5.5 and Haiku 5.5 | Fable, Mythos |
 | Sonnet 5.5 | Sonnet 5, Opus 4.8, Haiku 4.5 and earlier; on those two platforms, Haiku 5.5 | Opus 5, Opus 5.5, Fable, Mythos |
 | Haiku 5.5 | Sonnet 5, Opus 4.8, Haiku 4.5 and earlier | Opus 5, Opus 5.5, Sonnet 5.5, Fable, Mythos |
 
-No model other than those in the first column reads Fable 5.1 or Mythos 5.1 blocks, so a router or a server-side fallback to a cheaper model runs that turn without the reasoning.
+Only Fable 5.1, Mythos 5.1, Fable 5.2 and Mythos 5.2 read Fable 5.1 or Mythos 5.1 blocks, so a router or fallback to another model runs that turn without the reasoning.
 
-Keep sending the full history: "The API never edits your `messages` array", so the blocks are readable again when the conversation returns to the producing model. The reasoning is lost for good only if your client strips it.
+Keep sending the full history: "the API never changes your `messages`", so the blocks are readable again when the conversation returns to the producing model.
 
-With `thinking-binding-controls-2026-08-01`, the response's `input_transformations` lists drops with `reason: "model_binding_mismatch"`, or `"organization_binding_mismatch"` for the second rule: Sonnet 5.5 and Haiku 5.5 blocks work only in the producing account or an account linked to it. Without the header the drop is silent.
+With `thinking-binding-controls-2026-08-01`, the response's `input_transformations` lists drops with `reason: "model_binding_mismatch"`, or `"organization_binding_mismatch"` for the second rule: Fable 5.2, Mythos 5.2, Sonnet 5.5 and Haiku 5.5 blocks work only in the producing account or an account linked to it. Without the header the drop is silent.
 
 ## [CAPI-019] Turning thinking off: effort limits and per-message effort
 - Type: fact
@@ -1046,7 +1047,7 @@ Permission policies don't govern custom tools: your code decides, then sends `us
 
 The docs' order and recommended values:
 1. **Cloud environment**, unless tools must run on your infrastructure.
-2. **`limited` networking** with only the hosts the agent needs. Set `networking` on every create request: an omitted one "might get `unrestricted`" (the environments page: "gets `unrestricted`", CAPI-053). Keep `allow_package_managers` and `allow_mcp_servers` `false` and list the registry and MCP hosts you trust instead. "Network access is granted by host, not by operation": `git push` and package publishing included. Avoid `*.` wildcards and shared-hosting domains.
+2. **`limited` networking** with only the hosts the agent needs. Set `networking` on every create request: an omitted one "might get `unrestricted`" (the environments page: "gets `unrestricted`", CAPI-053). Keep `allow_package_managers` and `allow_mcp_servers` `false` and list the registry and MCP hosts you trust instead. the environment "grants network access by host, not by operation": `git push` and package publishing included. Avoid `*.` wildcards and shared-hosting domains.
 3. **Secrets in vaults**, `injection_location` header only, `networking` `limited` to the exact hosts the key is for. Code sees a placeholder. Never give the agent a Claude API key: code in the sandbox can use it to start sessions or use web tools outside your approvals and budget.
 4. **Allowlist on each web tool.** `web_fetch` URLs can carry data to the site they point at.
 5. **Policies:** `read`, `glob`, `grep` `always_allow`; `bash`, `write`, `edit` and `web_fetch` `auto`, `always_ask` for irreversible changes or when you relay end-user text; `web_search` `always_ask` if queries may hold sensitive data; MCP tools that change data `always_ask`.
@@ -1104,7 +1105,7 @@ An agent is a stored, versioned object. "The `version` starts at 1 and increment
 
 **Archive:** "Archiving makes the agent read-only and cannot be undone." Existing sessions continue.
 
-**Geo pins** are checked on save, at session creation and on every turn: narrowing a workspace's `allowed_inference_geos` means "new sessions can’t be created from the agent and running sessions refuse further turns; pins are never exempted".
+**Geo pins** are checked on save, at session creation and on every turn: narrowing a workspace's `allowed_inference_geos` means "you can’t create new sessions from the agent. Running sessions also refuse further turns. This applies even to a pin that was allowed when you set it".
 
 ## [CAPI-053] Managed Agents environments: packages, `allowed_hosts` matching and lifecycle
 - Type: fact
@@ -1298,7 +1299,7 @@ Live text previews are opt-in per connection: repeat the query parameter `event_
 
 **Other details:**
 - With runs, idle can carry `retries_exhausted`: the turn failed on an error, a run may still be going, and if a run ended unread the server starts a new turn by itself.
-- A custom tool result can go as soon as its event arrives, without waiting for idle; `requires_action` still follows and can be ignored. "A second result for the same call is accepted and has no effect."
+- A custom tool result can go as soon as its event arrives, without waiting for idle; `requires_action` still follows and can be ignored. "The server accepts a second result for the same call, but that result has no effect."
 
 ## [CAPI-063] Managed Agents session lifecycle: mid-session changes, archive and delete
 - Type: fact

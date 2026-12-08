@@ -19,7 +19,7 @@ Research basis:
 | What does an image cost? | Gemini Nano Banana 2.1: $0.0336 per 1K image, $0.113 per 4K. OpenAI bills tokens ($30 per 1M image output tokens); `gpt-image-2` examples run $0.006 to $0.211 at 1024×1024. | IMG-002, IMG-003 |
 | Can I get a transparent background? | From OpenAI: `background: "transparent"` with PNG or WebP output. Not found in Gemini's guide. | IMG-004 |
 | Can I generate a 1200×630 OG image directly? | Not at exactly 1200×630: OpenAI's custom sizes must be multiples of 16. Generate 1920×1008 (the same 1.905 ratio) and scale it down; keep the OG file as PNG or JPEG. | IMG-004, OG-007 |
-| Do generated images carry provenance marks? | Gemini: "All generated images include a SynthID watermark." OpenAI: C2PA plus SynthID per its help article (unverified). | IMG-005 |
+| Do generated images carry provenance marks? | Gemini: "All generated images include a SynthID watermark." OpenAI: C2PA plus SynthID per its help article. | IMG-005 |
 | Does converting to AVIF or WebP keep C2PA? | Not with sharp 0.35.5: all 24 conversions dropped it, even with `keepMetadata()` or `withMetadata()` (tested). SynthID sits in the pixels and isn't checked here. | IMG-006 |
 | Who owns the output, and is it copyrightable? | Google won't claim ownership but may make the same image for others. The US Copyright Office: "prompts do not alone provide sufficient control" for authorship. | IMG-007 |
 | What do popular image skills call? | baoyu-skills: OpenAI, Google, OpenRouter, Replicate and others via API keys, with older model defaults. banana-claude: Gemini only, with a cost estimate and one approval per paid request. | IMG-008 |
@@ -121,7 +121,7 @@ Nano Banana 2.1 is "the primary high-efficiency workhorse model for image genera
 - Applies to: general
 - Confidence: single-source
 - Last verified: 2026-10-30
-- Sources: [Gemini image generation](https://ai.google.dev/gemini-api/docs/image-generation), [OpenAI help: C2PA in images (unverified)](https://help.openai.com/en/articles/8912793)
+- Sources: [Gemini image generation](https://ai.google.dev/gemini-api/docs/image-generation), [OpenAI help: provenance signals](https://help.openai.com/en/articles/8912793)
 - Related: IMG-006, IMG-007, IMG-003
 
 Two kinds of mark:
@@ -130,7 +130,7 @@ Two kinds of mark:
 
 **Google:** "All generated images include a SynthID watermark." The Gemini image page says nothing about C2PA.
 
-**OpenAI:** its help article says API images carry "both C2PA metadata and SynthID watermarks", that metadata "can easily be removed", and that openai.com/verify checks them. That page returned a bot check here, so this is search-result text only (unverified). The image-generation guide itself doesn't mention C2PA.
+**OpenAI:** its help article (read in full 2026-12-08) says images carry Content Credentials (C2PA metadata) and SynthID watermarks: "Images generated with ChatGPT or the OpenAI API include both signals"; Content Credentials "can be lost through everyday actions, such as taking a screenshot or converting a file"; and openai.com/verify checks the signals. API outputs are covered except models near deprecation, including `gpt-image-1` and `gpt-image-1.5`. The earlier "can easily be removed" wording isn't on the page. The image-generation guide itself doesn't mention C2PA.
 
 For a site this means: expect an invisible watermark in every Gemini image and probably every OpenAI one. Don't count on C2PA to label your images as AI-made once they've been through a build pipeline. If the page should say an image is generated, say so in the caption or alt text.
 
@@ -242,7 +242,7 @@ Ranked by impact against effort.
 
 ## Open questions
 
-- **OpenAI's terms and C2PA article:** openai.com and help.openai.com returned a bot check from the cloud session; read only as search text (IMG-005, IMG-007).
+- **OpenAI's terms:** openai.com returned a bot check from the cloud session; read only as search text (IMG-007). The C2PA help article was read in full on 2026-12-08 (IMG-005).
 - **GPT Image 2.5 cost per image:** no table; measure `usage` on real prompts (IMG-002).
 - **Does SynthID survive AVIF at web quality settings?** Not testable without Google's detector (IMG-005).
 - **Gemini transparency and output formats:** not found in the guide (IMG-004).

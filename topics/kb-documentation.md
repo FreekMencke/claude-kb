@@ -79,7 +79,7 @@ Read in full with `curl` and grepped (HTML stripped).
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/)
+- Sources: [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/), [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)
 - Related: DOC-001, DOC-018, DOC-006
 
 Keep a Changelog 2.0 asks for curation, not completeness. It turns down the categories our changelogs use for housekeeping.
@@ -108,14 +108,14 @@ Keep a Changelog 2.0 names coding agents directly:
 
 Anthropic's own SDK does this in its CLAUDE.md: "**User-visible changes get a changelog note,** even when they fix a bug."
 
-**How we apply it.** Since 2026-10-13 each of our four repos states its changelog rule once in CLAUDE.md, keeps the format in the repo skill, and the reviewer's pair points to the rule (DOC-019 has the earlier duplication). Our briefs add three rules the spec lacks, which are worth keeping: "reread the whole day", "extend an existing entry rather than add a near-duplicate", and the audience ("write for users" in osrs-tracker-web). All four now ask for the reason ("say why, not only what"), and api and the aws packages start a consumer-breaking entry with **Breaking:**; web and fremen-cluster (home-cluster until 2026-10-21) have no such marker.
+**How we apply it.** Since 2026-10-13 each of our four repos states its changelog rule once in CLAUDE.md, keeps the format in the repo skill, and the reviewer's pair points to the rule (DOC-019 has the earlier duplication). Our briefs add three rules the spec lacks, which are worth keeping: "reread the whole day", `extend an existing entry rather than add a near-duplicate`, and the audience ("write for users" in osrs-tracker-web). All four now ask for the reason ("say why, not only what"), and api and the aws packages start a consumer-breaking entry with **Breaking:**; web and fremen-cluster (home-cluster until 2026-10-21) have no such marker.
 
 ## [DOC-004] Changelogs without version numbers
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/), [Common Changelog](https://raw.githubusercontent.com/vweevers/common-changelog/main/README.md)
+- Sources: [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/), [Common Changelog](https://raw.githubusercontent.com/vweevers/common-changelog/main/README.md), [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)
 - Related: DOC-001, DOC-018, SESS-027
 
 Keep a Changelog 2.0 covers apps that deploy on every merge:
@@ -148,14 +148,14 @@ Common Changelog calls itself "a stricter subset of Keep a Changelog". Where it 
 
 **Why it has no Unreleased section.** A PR can't reference itself before merge, first-time contributors can't be expected to update the changelog, and "writing a changelog requires a bird's-eye view of the project". It argues against the edit-in-every-PR habit our repos use. In our case sessions write the entries, and we don't list commit SHAs, so none of the three reasons applies.
 
-"Each change must be self-describing, as if no category heading exists." That matches our "don't repeat the subtitle in its entries" rule from the other side.
+"Each change must be self-describing, as if no category heading exists." That matches our `don't repeat the subtitle in its entries` rule from the other side.
 
 ## [DOC-006] Generated changelogs and host release notes
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/), [release-please](https://github.com/googleapis/release-please), [semantic-release](https://github.com/semantic-release/semantic-release), [git-cliff](https://github.com/orhun/git-cliff), [GitHub: automatically generated release notes](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes), [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/)
+- Sources: [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/), [release-please](https://github.com/googleapis/release-please), [semantic-release](https://github.com/semantic-release/semantic-release), [git-cliff](https://github.com/orhun/git-cliff), [GitHub: automatically generated release notes](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes), [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/), [Common Changelog](https://raw.githubusercontent.com/vweevers/common-changelog/main/README.md)
 - Related: DOC-002, DOC-007, SESS-027
 
 **Commit-derived tools.** Conventional Commits lists "Automatically generating CHANGELOGs" as a benefit.
@@ -189,7 +189,7 @@ Two styles, chosen by reader.
 **anthropic-sdk-python (generated, for developers).**
 - release-please output: `## [1.13.0](…compare…) (2026-10-09)`, then `### Features` and `### Chores`, with lowercase scoped subjects such as "**api:** add workflows, …".
 - Its CLAUDE.md warns: "Release-please writes … `CHANGELOG.md`. … a manual edit is overwritten or conflicts with it", and "The changelog sections drop untyped subjects."
-- A CI workflow fails a PR without a changelog change unless it carries the `skip-changelog` label (DOC-008).
+- A CI workflow fails a PR that changes a package without a new entry file in `.changelog/`, unless it carries the `skip-changelog` label (DOC-008). Before 2026-11-05 it asked for a `CHANGELOG.md` line.
 
 The Claude Code style, symptom plus trigger plus what's now possible, is the model for our past-tense, effect-first entries. Files read in full with `curl` (the Claude Code changelog is 987 KB).
 
@@ -198,7 +198,7 @@ The Claude Code style, symptom plus trigger plus what's now possible, is the mod
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/), [dangoslen/changelog-enforcer action.yml](https://github.com/dangoslen/changelog-enforcer), [tarides/changelog-check-action](https://github.com/tarides/changelog-check-action), [anthropic-sdk-python](https://github.com/anthropics/anthropic-sdk-python)
+- Sources: [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/), [dangoslen/changelog-enforcer action.yml](https://github.com/dangoslen/changelog-enforcer), [tarides/changelog-check-action](https://github.com/tarides/changelog-check-action), [anthropic-sdk-python](https://github.com/anthropics/anthropic-sdk-python), [anthropic-sdk-python changelog.yml](https://github.com/anthropics/anthropic-sdk-python/blob/main/.github/workflows/changelog.yml)
 - Related: DOC-019, HOOK-004, SESS-021
 
 **The spec's position.** "Use it for mechanical tasks: move the Unreleased section into a dated version at release time, check that the file is formatted correctly, and optionally remind a contributor that a change may need an entry. Do not make a changelog edit a required check on every change. That teaches people to add a line to pass the check, which fills the changelog with noise."
@@ -206,7 +206,7 @@ The Claude Code style, symptom plus trigger plus what's now possible, is the mod
 **Tools.**
 - **dangoslen/changelog-enforcer** (v3.7.0, 63 stars on 2026-10-13, so not widely used): `changeLogPath` defaults to `CHANGELOG.md`, `skipLabels` to `Skip-Changelog`. Its default `versionPattern` only matches `## [x.y.z]` or `Unreleased` headings, which matters only with `expectedLatestVersion` set. The workflow must also trigger on `labeled`/`unlabeled` to see the skip label.
 - **tarides/changelog-check-action**: `changelog` defaults to `CHANGES.md`, `labels` to "no changelog".
-- **Anthropic's SDK** runs its own `changelog.yml` check (in the private repo only). Its failure message: "Add your line to CHANGELOG.md, or add the skip-changelog label to this pull request."
+- **Anthropic's SDK** runs its own `changelog.yml` check (in the private repo only). Its failure message, since 2026-11-05, asks for a new entry file: "An entry is a new file, under any name such as close-socket.md". Before that it said to add a line to `CHANGELOG.md`.
 
 **Ours.** fremen-cluster (named home-cluster until 2026-10-21) has the strictest gate: a `PreToolUse` hook on `git push` exits 2 if no commit since upstream touches CHANGELOG.md. The reviewer agents check the pairing in api, aws and web. fremen-cluster pushes straight to `main` with no PR CI and logs every infra change on purpose, so the spec's noise argument weighs less there. For PR repos, the reviewer check plus a doc-only exemption is the "reminder" the spec allows. Since 2026-10-13 its hook exempts doc-only pushes too.
 
@@ -215,7 +215,7 @@ The Claude Code style, symptom plus trigger plus what's now possible, is the mod
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Best practices: What you can stop doing](https://code.claude.com/docs/en/best-practices.md), [Memory](https://code.claude.com/docs/en/memory.md), [Prompt library](https://code.claude.com/docs/en/prompt-library.md), [Common workflows](https://code.claude.com/docs/en/common-workflows.md)
+- Sources: [Best practices: What you can stop doing](https://code.claude.com/docs/en/best-practices.md), [Memory](https://code.claude.com/docs/en/memory.md), [Prompt library](https://code.claude.com/docs/en/prompt-library.md), [Common workflows](https://code.claude.com/docs/en/common-workflows.md), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: MEM-021, MEM-033, REPO-044, SKILL-024, DOC-012
 
 There is little direct guidance. Grepping best-practices, memory and common-workflows for README, docs/ and changelog (2026-10-30) finds nothing on keeping a README or a `docs/` folder current. What there is:
@@ -231,7 +231,7 @@ There is little direct guidance. Grepping best-practices, memory and common-work
 - Applies to: Claude Code
 - Confidence: official-example
 - Last verified: 2026-11-15
-- Sources: [anthropics/skills doc-coauthoring](https://raw.githubusercontent.com/anthropics/skills/main/skills/doc-coauthoring/SKILL.md), [claude-plugins-official](https://github.com/anthropics/claude-plugins-official)
+- Sources: [anthropics/skills doc-coauthoring](https://raw.githubusercontent.com/anthropics/skills/main/skills/doc-coauthoring/SKILL.md), [claude-plugins-official](https://github.com/anthropics/claude-plugins-official), [claude-md-management plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management)
 - Related: DOC-015, MEM-021, SKILL-021
 
 None of them is for README or changelog upkeep.
@@ -337,7 +337,7 @@ None of these checks whether a doc is true, only its form and links.
 - Applies to: general
 - Confidence: unverified
 - Last verified: 2026-11-15
-- Sources: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md), [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- Sources: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md), [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [osrs-tracker-web docs/decisions.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/main/docs/decisions.md)
 - Related: TOK-062, PROMPT-015, DOC-012, WRITE-007, WRITE-009
 
 No Anthropic page covers writing repo docs for agents. Anthropic's skill guidance carries over plausibly, which is why this entry is marked unverified:
@@ -417,7 +417,7 @@ solix follows the spec apart from a seventh "Development" type. claude-kb's tabl
 - Applies to: Claude Code
 - Confidence: single-source
 - Last verified: 2026-11-15
-- Sources: [osrs-tracker-api CLAUDE.md](https://github.com/osrs-tracker/osrs-tracker-api/blob/main/CLAUDE.md), [osrs-tracker-api skill](https://github.com/osrs-tracker/osrs-tracker-api/blob/main/.claude/skills/osrs-tracker-api/SKILL.md), [osrs-tracker-web CLAUDE.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/main/CLAUDE.md), [osrs-tracker-web skill](https://github.com/osrs-tracker/osrs-tracker-web/blob/main/.claude/skills/osrs-tracker-web/SKILL.md), read on `origin/main` 2026-10-13
+- Sources: [osrs-tracker-api CLAUDE.md](https://github.com/osrs-tracker/osrs-tracker-api/blob/main/CLAUDE.md), [osrs-tracker-api skill](https://github.com/osrs-tracker/osrs-tracker-api/blob/main/.claude/skills/osrs-tracker-api/SKILL.md), [osrs-tracker-web CLAUDE.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/main/CLAUDE.md), [osrs-tracker-web skill](https://github.com/osrs-tracker/osrs-tracker-web/blob/main/.claude/skills/osrs-tracker-web/SKILL.md), read on `origin/main` 2026-10-13, [osrs-tracker-api CLAUDE.md before the fix (3f53820)](https://github.com/osrs-tracker/osrs-tracker-api/blob/3f53820eedbd8a0dece2626063b2aaedb366d223/CLAUDE.md), [osrs-tracker-aws skill](https://github.com/osrs-tracker/osrs-tracker-aws/blob/main/.claude/skills/osrs-tracker-aws/SKILL.md)
 - Related: DOC-003, DOC-018, REPO-044, MEM-023
 
 Each osrs-tracker repo states its changelog rule in CLAUDE.md, again in the repo skill's conventions, and a third time as a cross-file pair in the skill's review rules, which `conventions-reviewer` reads. On 2026-10-13 the copies had diverged (fixed the same day, see Recommendations item 3):
@@ -539,7 +539,7 @@ By that rule, api's and aws's rollback steps are in the wrong place. Today only 
 | web | #231, merged | 2 findings in 9 files: the runbook's log types, and a skill rule that the `.png` link-preview route broke |
 | aws | none | No PR |
 
-**Reading it.** All five findings were real and small: a list in a doc that a PR had extended in code. Three of them fit a cross-file rule (DOC-020), such as "a new route and the skill's `Cache-Control` list". So each finding is also a candidate rule. The first scheduled run is 2026-10-19.
+**Reading it.** All five findings were real and small: a list in a doc that a PR had extended in code. Three of them fit a cross-file rule (DOC-020), such as a new route and the skill's `Cache-Control` list. So each finding is also a candidate rule. The first scheduled run is 2026-10-19.
 
 ## Recommendations for our setup
 

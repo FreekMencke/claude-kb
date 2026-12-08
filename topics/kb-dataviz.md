@@ -93,7 +93,7 @@ Guides differ on pies, dual axes (VIZ-004) and gauges (VIZ-030).
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Cleveland and McGill 1984, Graphical Perception, JASA 79(387)](https://www.jstor.org/stable/2288400), [Heer and Bostock 2010, Crowdsourcing Graphical Perception](https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf), [Kosara and Skau 2016, Judgment Error in Pie Chart Variations](https://kosara.net/papers/2016/Kosara-EuroVis-2016.pdf)
+- Sources: [Cleveland and McGill 1984, Graphical Perception, JASA 79(387)](https://www.jstor.org/stable/2288400), [full-text copy](https://math.pku.edu.cn/teachers/xirb/Courses/biostatistics/Biostatistics2016/GraphicalPerception_Jasa1984.pdf), [Heer and Bostock 2010, Crowdsourcing Graphical Perception](https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf), [Kosara and Skau 2016, Judgment Error in Pie Chart Variations](https://kosara.net/papers/2016/Kosara-EuroVis-2016.pdf)
 - Related: VIZ-001, VIZ-003, VIZ-004
 
 Cleveland and McGill (1984, p. 536) order ten elementary perceptual tasks "from most to least accurate":
@@ -318,7 +318,7 @@ What each library's default bar and line chart exposes in Chromium's accessibili
 |---|---|---|
 | Hand-written SVG | `img` named by our `<title>`; a separate `table` | none needed: the table carries the data |
 | Observable Plot | `img` named by `ariaLabel`; tick labels exposed as text | no Tab stop |
-| ECharts, `aria.enabled` | `img` with a generated label: "This is a chart about "Score by team" with type Bar chart named Score.The data is as follows: the data for Alpha is 0, 42, …" | no Tab stop |
+| ECharts, `aria.enabled` | `img` with a generated label: `This is a chart about "Score by team" with type Bar chart named Score.The data is as follows: the data for Alpha is 0, 42, …` | no Tab stop |
 | Chart.js | nothing unless you add `role="img"` and `aria-label` to the canvas | no Tab stop |
 | uPlot | its legend as a `table` with "--" values; canvas unnamed | no Tab stop |
 | ngx-charts | outer `img` unnamed despite `ariaLabel`; each bar an `img` "Alpha 42" | each bar a Tab stop (6 for two charts), tooltip on focus, arrows do nothing |
@@ -426,7 +426,7 @@ A practical shape: one Tab stop per chart, arrow keys between points, the point'
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [APG: sortable table](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/), [ARIA 1.2: aria-sort](https://www.w3.org/TR/wai-aria-1.2/#aria-sort), [GOV.UK Design System: table](https://design-system.service.gov.uk/components/table/), [Datawrapper: tables](https://www.datawrapper.de/blog/guide-what-to-consider-when-creating-tables), [Angular Material sort at 22.2.4](https://raw.githubusercontent.com/angular/components/v22.2.4/src/material/sort/sort.md)
+- Sources: [APG: sortable table](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/), [ARIA 1.2: aria-sort](https://www.w3.org/TR/wai-aria-1.2/#aria-sort), [GOV.UK Design System: table](https://design-system.service.gov.uk/components/table/), [Datawrapper: tables](https://www.datawrapper.de/blog/guide-what-to-consider-when-creating-tables), [Angular Material sort at 22.2.4](https://raw.githubusercontent.com/angular/components/v22.2.4/src/material/sort/sort.md), [Government Analysis Function: charts](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/)
 - Related: VIZ-014, VIZ-017, VIZ-021, DESIGN-034, UIPAT-012, UIPAT-015
 
 Use a table when readers look up or act on exact values. Datawrapper: "Use tables if precise numbers are important… A table then becomes a decision tool." Use a chart when the message is shape or trend.
@@ -438,7 +438,7 @@ Markup and layout:
 
 Sortable headers, per the APG: "The aria-sort attribute is set on the column header of the currently sorted column, and the header text of sortable columns is wrapped in a button element." When the sort changes, `aria-sort` moves to the new header. ARIA 1.2: "authors SHOULD apply aria-sort to only one header at a time." The direction icon is `aria-hidden="true"`, and one hint, "(column headers with buttons are sortable)", goes in the caption rather than on every button. Put sort state in the URL (UIPAT-012).
 
-Angular Material's sort docs (22.2.4) warn that "most screen readers do not announce changes to the value of `aria-sort`" and tell you to announce `matSortChange` with `LiveAnnouncer`. The APG example announces nothing itself. So announce every sort, filter or page change through one `role="status"` element (UIPAT-015): "Sorted by Revenue, descending; 25 rows".
+Angular Material's sort docs (22.2.4) warn that "most screen readers do not announce changes to the value of `aria-sort`" and tell you to announce `matSortChange` with `LiveAnnouncer`. The APG example announces nothing itself. So announce every sort, filter or page change through one `role="status"` element (UIPAT-015): `Sorted by Revenue, descending; 25 rows`.
 
 ## [VIZ-017] Big tables: CDK, Material, TanStack, AG Grid, virtual scrolling and phone width
 - Type: comparison
@@ -473,7 +473,7 @@ At phone width, scroll the table in its own container rather than restacking cel
 Only what differs from UIPAT-001 to UIPAT-005. The Analysis Function covers gaps and axis breaks; the loading, empty and single-point rules are the `dataviz` skill's and ours.
 
 - **Loading:** reserve the chart's full height, x-axis band included, so nothing shifts (CLS). On a refetch, keep the previous chart, dimmed but still 3:1 (VIZ-007), with `aria-busy="true"`, and announce when the new data lands; swap chart, takeaway and table together. The `dataviz` skill lists "skeleton flash" and a height that excludes the x-axis band as anti-patterns.
-- **Empty:** say what is empty and why ("No trades in the last 24 hours"), in place of the plot; don't draw bare axes that look like zero values. Zero, null and no data are three states: plot zero, gap null, say "no data".
+- **Empty:** say what is empty and why (`No trades in the last 24 hours`), in place of the plot; don't draw bare axes that look like zero values. Zero, null and no data are three states: plot zero, gap null, say "no data".
 - **Single point or all-equal values:** a line needs two points (Chart.js draws a lone point only as a marker), and equal values collapse the axis range. Show a stat tile, or fix the domain.
 - **Partial:** "do not join the points either side of the missing data point, even if the line is dotted or dashed. Joining points implies we know something about the data" (Analysis Function). Annotate the gap.
 - **Outliers:** don't let one value flatten the rest. Options: annotate and clip it, a log scale (harder to read accurately for most audiences), or a second chart for the rest. An axis break "increases the amount of mental effort": mark it with "a broken axis symbol" and mention it in the text (Analysis Function); never on bars (VIZ-003).
@@ -541,7 +541,7 @@ Tested 2026-10-23, Node 24.21.0, `d3-format@3.1.2`.
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180.txt), [Papa Parse docs](https://www.papaparse.com/docs), [Papa Parse source at 5.7.0](https://raw.githubusercontent.com/mholt/PapaParse/5.7.0/papaparse.js), [csv-parse: bom option](https://csv.js.org/parse/options/bom/), [DuckDB-WASM overview](https://duckdb.org/docs/stable/clients/wasm/overview), [Node: buffer constants](https://nodejs.org/api/buffer.html#bufferconstantsmax_string_length)
+- Sources: [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180.txt), [Papa Parse docs](https://www.papaparse.com/docs), [Papa Parse source at 5.7.0](https://raw.githubusercontent.com/mholt/PapaParse/5.7.0/papaparse.js), [csv-parse: bom option](https://csv.js.org/parse/options/bom/), [DuckDB-WASM overview](https://duckdb.org/docs/2.0/clients/wasm/overview.html), [Node: buffer constants](https://nodejs.org/api/buffer.html#bufferconstantsmax_string_length)
 - Related: VIZ-020, VIZ-023, SURF-015
 
 RFC 4180 is "Informational": "there is no formal specification in existence". Its rules: quote fields containing commas, quotes or line breaks; double a quote inside a quoted field (`"b""bb"`); CRLF between records. It says nothing about BOMs, semicolons or decimal commas, which is where files from spreadsheets break.
@@ -589,7 +589,7 @@ Tested 2026-10-23, v2.1.296, terminal, Haiku 5.5: `claude -p` with `--output-for
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Claude Code: commands](https://code.claude.com/docs/en/commands.md), [Claude Code CHANGELOG](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md), skill files read from the desktop app's bundled skills at 2.1.308
+- Sources: [Claude Code: commands](https://code.claude.com/docs/en/commands.md), [Claude Code CHANGELOG](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md), skill files read from the desktop app's bundled skills at 2.1.308, [knowledge-work-plugins data-visualization skill at 33d3dea](https://github.com/anthropics/knowledge-work-plugins/blob/33d3dea/data/skills/data-visualization/SKILL.md)
 - Related: VIZ-003, VIZ-006, VIZ-007, VIZ-025, SURF-015
 
 `/dataviz` is a bundled skill: "Design guidance for charts, graphs, and dashboards… validates the palette for colorblind safety and contrast with a bundled script". Added in 2.1.198 (2026-07-01), changed in 2.1.210, 2.1.216, 2.1.296, 2.1.309 (2026-10-22, APCA added) and 2.1.314 (full y-axis tick labels under 10,000; donut and pie requests answered with ranked bars or a segmented bar): re-read it before quoting its numbers.

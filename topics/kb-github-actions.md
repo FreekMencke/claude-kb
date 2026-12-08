@@ -106,7 +106,7 @@ This is about the Node that runs JavaScript actions, not the Node your job insta
 
 An action that still declares `runs.using: node20` keeps running, on Node 24, with a warning. No date has been announced for such actions to stop running, and the metadata syntax docs still accept `node20`. On 2026-10-17 `actions/checkout@v4`, `setup-node@v4`, `cache@v4`, `upload-artifact@v4` and `v5`, and `download-artifact@v4` to `v6` still declare `node20`, including checkout's 2026-07-20 backport v4.4.0.
 
-Observed 2026-10-17 on a GitHub-hosted `ubuntu-latest` run in FreekMencke/claude-skills: the job passed, with the annotation "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4."
+Observed 2026-10-17 on a GitHub-hosted `ubuntu-latest` run in FreekMencke/claude-skills: the job passed, with the annotation `Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4.`
 
 What to do: move to majors that declare `node24` (GHA-004). For your own JavaScript actions, set `runs.using: node24` and publish a release. A Node 20 job toolchain (`node-version: 20`) is a separate question: Node 20 itself reached end of life on 2026-04-30 (NODE-001).
 
@@ -140,7 +140,7 @@ For an agent: bump all five to these majors together, and read the artifact note
 - Sources: [actions/setup-node releases](https://github.com/actions/setup-node/releases), [setup-node README](https://raw.githubusercontent.com/actions/setup-node/main/README.md), [setup-node advanced usage](https://raw.githubusercontent.com/actions/setup-node/main/docs/advanced-usage.md)
 - Related: GHA-004, GHA-008, GHA-022, NODE-014
 
-- **v5.0.0 (2025-09-04)**: "introduces automatic caching when a valid `packageManager` field is present in your `package.json`… To disable automatic caching, set `package-manager-cache: false`". The README now also names `devEngines.packageManager`. Runs on Node 24.
+- **v5.0.0 (2025-09-04)**: "introduces automatic caching when a valid `packageManager` field is present in your `package.json`… To disable this automatic caching, set `package-manager-cache: false`". The README now also names `devEngines.packageManager`. Runs on Node 24.
 - **v6.0.0 (2025-10-14)**: "Limit automatic caching to npm". Yarn and pnpm need `cache:` set explicitly.
 - **v7.0.0 (2026-07-14)**: ESM; "The dummy `NODE_AUTH_TOKEN` fallback has been removed… if `registry-url` is set without `NODE_AUTH_TOKEN`, legacy Yarn Classic (1.x) and older Node/npm versions may fail, and pnpm may warn"; new outputs `cache-primary-key` and `cache-matched-key`.
 - **v7.1.0 (2026-10-08)**: reads the version from `mise.toml` and accepts absolute `node-version-file` paths (NODE-014 covers `.node-version`).
@@ -179,7 +179,7 @@ Since 2026-01-29 an `if:` with text outside `${{ }}` (always truthy) gets a run 
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Actions limits](https://docs.github.com/en/actions/reference/limits), [Dependency caching reference: usage limits](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#usage-limits-and-eviction-policy), [Changelog 2026-04-10: 50 reruns](https://github.blog/changelog/2026-04-10-actions-workflows-are-limited-to-50-reruns), [Changelog 2025-12-04: 25 inputs](https://github.blog/changelog/2025-12-04-actions-workflow-dispatch-workflows-now-support-25-inputs), [Changelog 2026-01-16: cache rate limit](https://github.blog/changelog/2026-01-16-rate-limiting-for-actions-cache-entries), [Changelog 2025-11-20: cache over 10 GB](https://github.blog/changelog/2025-11-20-github-actions-cache-size-can-now-exceed-10-gb-per-repository), [Changelog 2026-10-01: retention covers checks, runs and statuses](https://github.blog/changelog/2026-10-01-actions-retention-now-covers-checks-runs-and-statuses), [Changelog 2026-09-24: expired artifacts hidden](https://github.blog/changelog/2026-09-24-expired-github-actions-artifacts-no-longer-shown-in-ui-and-api)
+- Sources: [Actions limits](https://docs.github.com/en/actions/reference/limits), [Dependency caching reference: usage limits](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#usage-limits-and-eviction-policy), [Changelog 2026-04-10: 50 reruns](https://github.blog/changelog/2026-04-10-actions-workflows-are-limited-to-50-reruns), [Changelog 2025-12-04: 25 inputs](https://github.blog/changelog/2025-12-04-actions-workflow-dispatch-workflows-now-support-25-inputs), [Changelog 2026-01-16: cache rate limit](https://github.blog/changelog/2026-01-16-rate-limiting-for-actions-cache-entries), [Changelog 2025-11-20: cache over 10 GB](https://github.blog/changelog/2025-11-20-github-actions-cache-size-can-now-exceed-10-gb-per-repository), [Changelog 2026-10-01: retention covers checks, runs and statuses](https://github.blog/changelog/2026-10-01-actions-retention-now-covers-checks-runs-and-statuses), [Changelog 2026-09-24: expired artifacts hidden](https://github.blog/changelog/2026-09-24-expired-github-actions-artifacts-no-longer-shown-in-ui-and-api), [Changelog 2026-08-27: retention will cover checks, workflow runs and statuses](https://github.blog/changelog/2026-08-27-actions-retention-will-cover-checks-workflow-runs-and-statuses)
 - Related: GHA-006, GHA-008
 
 | Limit | Value (2026-10-17) | Since |
@@ -194,7 +194,7 @@ Since 2026-01-29 an `if:` with text outside `${{ }}` (always truthy) gets a run 
 | Workflow run | 35 days, including waiting and approval | |
 | Matrix | 256 jobs per run | |
 
-**Retention.** Since 2026-10-01, checks, workflow runs and statuses follow the artifact and log retention setting, default 90 days, instead of "400+ days regardless of your retention configuration"; "the maximum retention for public repositories is 90 days". It applies to third-party checks too, and isn't retroactive. Since 2026-09-24 expired artifacts are gone from the run page and the REST API.
+**Retention.** Since 2026-10-01, checks, workflow runs and statuses follow the artifact and log retention setting, default 90 days, instead of "sticking around for 400+ days"; "the maximum retention for public repositories is 90 days". It applies to third-party checks too, and isn't retroactive. Since 2026-09-24 expired artifacts are gone from the run page and the REST API.
 
 So a script that reads an old run's check results (to skip unchanged work, say) gets nothing after 90 days, and an agent can't keep re-running a flaky job past 50.
 
@@ -276,7 +276,7 @@ For an action you publish: turn immutable releases on and keep the major tag as 
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-10-17
-- Sources: [Keeping your actions up to date with Dependabot](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/auto-update-actions), [Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference), [Dependabot on GitHub Actions](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-on-actions), [dependabot-core github_actions file_parser.rb](https://github.com/dependabot/dependabot-core/blob/main/github_actions/lib/dependabot/github_actions/file_parser.rb), [Locking action dependencies](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies)
+- Sources: [Keeping your actions up to date with Dependabot](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/auto-update-actions), [Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference), [Dependabot on GitHub Actions](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-on-actions), [dependabot-core github_actions file_parser.rb](https://github.com/dependabot/dependabot-core/blob/main/github_actions/lib/dependabot/github_actions/file_parser.rb), [Locking action dependencies](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies), [Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use), [zizmor audits](https://docs.zizmor.sh/audits/)
 - Related: JSUP-012, JSUP-013, JSUP-014, GHA-009, GHA-010, GHA-013
 
 The options themselves (schedule, groups, `directories`, the 3-day default cooldown since 2026-07-14) are in JSUP-012; auto-merge and triage in JSUP-013 and JSUP-014. For actions specifically:
@@ -286,7 +286,7 @@ The options themselves (schedule, groups, `directories`, the 3-day default coold
 - **What it skips**: `uses: ./…` and `docker://` references (`return if string.start_with?(".", "docker://")`).
 - **No alerts for SHA pins**: "Dependabot only creates alerts for vulnerable actions that use semantic versioning and will not create alerts for actions pinned to SHA values." Security news for a SHA-pinned action reaches you through version updates only.
 - **Cooldown**: GitHub Actions takes `cooldown.default-days` only; zizmor's `dependabot-cooldown` audit "recommends a cooldown of seven days".
-- **Lockfiles**: the docs say Dependabot regenerates the lockfile entry in the same PR for onboarded workflows, but "will **not** onboard a workflow for you". dependabot-core gates it behind the experiment `github_actions_lockfile`; whether that is on for every repo isn't stated.
+- **Lockfiles**: the docs say Dependabot regenerates the lockfile entry in the same PR for onboarded workflows, and "only updates lockfile entries for workflows that are already onboarded". dependabot-core gates it behind the experiment `github_actions_lockfile`; whether that is on for every repo isn't stated.
 - **Its PR runs** get a read-only `GITHUB_TOKEN` and Dependabot secrets only (GHA-013).
 
 ## [GHA-013] `GITHUB_TOKEN` permissions: defaults, the `permissions` key and what the token can't start
@@ -388,7 +388,7 @@ Tested 2026-10-17, GitHub REST API, read-only: two of our repos created on 2026-
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Changelog 2025-11-07: pull_request_target and environment branch protections](https://github.blog/changelog/2025-11-07-actions-pull_request_target-and-environment-branch-protections-changes), [Changelog 2026-06-18: safer checkout defaults](https://github.blog/changelog/2026-06-18-safer-pull_request_target-defaults-for-github-actions-checkout), [Changelog 2026-06-26: read-only cache](https://github.blog/changelog/2026-06-26-read-only-actions-cache-for-untrusted-triggers), [Changelog 2026-09-17: execution protections GA](https://github.blog/changelog/2026-09-17-workflow-execution-protections-in-github-actions-generally-available), [Securely using pull_request_target](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)
+- Sources: [Changelog 2025-11-07: pull_request_target and environment branch protections](https://github.blog/changelog/2025-11-07-actions-pull_request_target-and-environment-branch-protections-changes), [Changelog 2026-06-18: safer checkout defaults](https://github.blog/changelog/2026-06-18-safer-pull_request_target-defaults-for-github-actions-checkout), [Changelog 2026-06-26: read-only cache](https://github.blog/changelog/2026-06-26-read-only-actions-cache-for-untrusted-triggers), [Changelog 2026-09-17: execution protections GA](https://github.blog/changelog/2026-09-17-workflow-execution-protections-in-github-actions-generally-available), [Securely using pull_request_target](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target), [Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
 - Related: GHA-018, GHA-019, GHA-021, GHA-004, SESS-021
 
 | Date | Change |
@@ -487,7 +487,7 @@ zizmor, actionlint and CodeQL all flag template injection (GHA-023).
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-10-17
-- Sources: [Managing GitHub Actions settings for a repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository), [About Actions policies](https://docs.github.com/en/actions/concepts/about-actions-policies), [Controlling workflow execution](https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution), [Changelog 2026-09-17: execution protections GA](https://github.blog/changelog/2026-09-17-workflow-execution-protections-in-github-actions-generally-available), [Changelog 2026-07-28: workflows held for approval](https://github.blog/changelog/2026-07-28-github-actions-holds-potentially-malicious-workflows-for-approval), [Securely using pull_request_target](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)
+- Sources: [Managing GitHub Actions settings for a repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository), [About Actions policies](https://docs.github.com/en/actions/concepts/about-actions-policies), [Controlling workflow execution](https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution), [Changelog 2026-09-17: execution protections GA](https://github.blog/changelog/2026-09-17-workflow-execution-protections-in-github-actions-generally-available), [Changelog 2026-07-28: workflows held for approval](https://github.blog/changelog/2026-07-28-github-actions-holds-potentially-malicious-workflows-for-approval), [Securely using pull_request_target](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target), [Approving workflow runs from forks](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/approve-runs-from-forks)
 - Related: GHA-017, GHA-018, GHA-010, GHA-013
 
 **Fork PR approval** (Settings > Actions > General): "By default, all first-time contributors require approval to run workflows"; stricter options cover first-time contributors or all external contributors. Anyone with a merged commit or PR skips approval. `pull_request_target` runs "will always run, regardless of approval settings". Runs waiting over 30 days "expire and are marked as failed".
@@ -599,7 +599,7 @@ Two rollouts (osrs-tracker/osrs-tracker-web#367, FreekMencke/claude-kb#229) got 
 
 An inline ignore is `# zizmor: ignore[<audit>]` on the flagged line, with the reason in a comment beside it. Don't list a bare file under `rules.<audit>.ignore` in `.github/zizmor.yml`: that ignores that audit's findings in it "regardless of line/column location", later ones too, and a `file.yml:line` entry drifts when lines move.
 
-Tested 2026-10-18, zizmor 1.31.1 and actionlint 1.7.12 via `uvx`: the first four on this repo's workflows; `self-repository` fires on `uses: ./.github/actions/a`, and actionlint fails `uses: $/.github/actions/a` with "invalid format because ref is missing".
+Tested 2026-10-18, zizmor 1.31.1 and actionlint 1.7.12 via `uvx`: the first four on this repo's workflows; `self-repository` fires on `uses: ./.github/actions/a`, and actionlint fails `uses: $/.github/actions/a` with `invalid format because ref is missing`.
 
 ## Recommendations for our setup
 

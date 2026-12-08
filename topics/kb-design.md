@@ -100,7 +100,7 @@ Claude Code writes the HTML, CSS and SVG itself. The loop is explore, pick, tune
 | Mock up screens | `/design <brief>`: "Claude drafts the design as artboards on one canvas and publishes the canvas as a Claude Design artifact" | Select an element and change it; edits save. Each artboard exports as PNG or PDF. "Pick one, tweak it, then have Claude implement it." |
 | Tune | An artifact with "sliders, toggles, or input fields bound to whatever you are adjusting" | Add a "Copy as prompt" button so the chosen values flow back into the session |
 | Build | Code in the repo, with the chosen values recorded as tokens (DESIGN-006) | |
-| Check | Desktop Browser pane ("Claude auto-verifies changes after every edit") or Playwright MCP in the terminal | Measure, don't only look (DESIGN-007) |
+| Check | Desktop Browser pane (Claude "automatically verifies code changes after editing files") or Playwright MCP in the terminal | Measure, don't only look (DESIGN-007) |
 
 Artifacts and `/design` need a claude.ai login (not an API key, gateway token or cloud-provider credential), the Anthropic API rather than Bedrock, Vertex or Foundry, and an interactive session: they're off in `-p`. `/design` needs v2.1.265 per the artifacts page, v2.1.234 per the week-34 notes (INDEX.md Conflicts). If the organization turned the Design template off, "`/design` doesn't draft designs".
 
@@ -184,7 +184,7 @@ Tested (DESIGN-027 to DESIGN-030): whole designs converged; one small choice at 
 
 **Precedence:** "Claude treats your design system as higher precedence than its own choices, and your prompt as higher precedence than both." For `/design` canvases and artifact templates, a Design System artifact does the same job (DESIGN-002).
 
-**What a token block needs:** colours by role (surface, text, accent, borders, states), typefaces and their roles (with the figure style per role, such as tabular for data, DESIGN-034), a type scale, a spacing scale, radii by surface type, shadow rules per kind of surface (DESIGN-041) and motion rules, and real examples. Roles beat raw hexes: Claude can apply "accent for links and primary actions", not "#10b981 somewhere".
+**What a token block needs:** colours by role (surface, text, accent, borders, states), typefaces and their roles (with the figure style per role, such as tabular for data, DESIGN-034), a type scale, a spacing scale, radii by surface type, shadow rules per kind of surface (DESIGN-041) and motion rules, and real examples. Roles beat raw hexes: Claude can apply `accent for links and primary actions`, not "#10b981 somewhere".
 
 **Fonts in artifacts:** Google Fonts is "the one external font source an artifact page can load from"; Claude inlines any other typeface as a `@font-face` data URI with a fallback stack. External images are blocked by the CSP. A private brand font in an artifact therefore costs data-URI tokens on every publish. Google's served files also lack most OpenType features (`case`, `zero`, stylistic sets), so an artifact that needs them inlines the font too (DESIGN-035).
 
@@ -295,7 +295,7 @@ Merged into DSKILL-001 (kb-design-skills.md) on 2026-10-23. Read that file for t
 - Applies to: Claude Code, claude.ai
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Best practices: Give Claude a check to run](https://code.claude.com/docs/en/best-practices), [frontend-design SKILL.md](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md), [Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5), [Get started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)
+- Sources: [Best practices: Give Claude a check to run](https://code.claude.com/docs/en/best-practices), [frontend-design SKILL.md](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md), [Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5), [Get started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design), [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5)
 - Related: DESIGN-007, DESIGN-009, DESIGN-003, DSKILL-001
 
 | Pitfall | Guard |
@@ -303,7 +303,7 @@ Merged into DSKILL-001 (kb-design-skills.md) on 2026-10-23. Read that file for t
 | "Fixed it" with nothing rendered | Ask for "*evidence*: the command it ran and its output, or the screenshot", or measured values (DESIGN-007) |
 | Judging pixels from a screenshot | Measure computed styles; localisation is "approximate" (DESIGN-008) |
 | Drift to Claude's house style on an open brief | Sonnet 5 "might settle into a consistent default visual style": give a spec or ask for directions (DESIGN-004) |
-| Swapping one default for another | "avoid a generic AI look" "mostly swaps one default for another": name the patterns |
+| Swapping one default for another | Opus 5.5: "avoid a generic AI look" "mostly swaps one default for another"; Sonnet 5: generic instructions "tend to shift the model to a different fixed palette": name the patterns |
 | Redesigning when asked to polish | Lock tokens and name what must not change (DESIGN-009) |
 | Animation everywhere | "fade-and-slide-up entrances on each section and hover transitions on every card are the generic default and read as AI-generated" |
 | CSS specificity clashes | "It's easy to generate CSS classes that cancel each other out (especially with a type-based selector like .section and an element-based selector like .cta)", often padding between sections |
@@ -398,7 +398,7 @@ Dark mode keeps the roles and re-picks the tones; it isn't the light palette inv
 - **Radix** ships a separate dark scale per hue (`@import "@radix-ui/colors/blue-dark.css"`, applied by a `.dark` class) with the same step meanings, so a role keeps its step number.
 - **Material** takes another tone of the same palette per role: primary is tone 40 in light and 80 in dark, surface neutral 98 and 6, on-surface neutral 10 and 90.
 - **Leonardo** regenerates the theme at a lower `lightness` with the same contrast ratios.
-- **CSS:** `light-dark(<light>, <dark>)` "works across the latest devices and browser versions" since May 2024, and needs `color-scheme: light dark`, "usually set on the :root pseudo-class". Tailwind's docs show semantic variables redefined under `[data-theme="dark"]`.
+- **CSS:** `light-dark(<light>, <dark>)` is Baseline "Widely available" ("works across many devices and browser versions") since May 2024, and needs `color-scheme: light dark`, "usually set on the :root pseudo-class". Tailwind's docs show semantic variables redefined under `[data-theme="dark"]`.
 
 **For Claude:** define both modes as values of the same role tokens, then check contrast in each mode separately (DESIGN-007); a pair that passes in light often fails in dark.
 
@@ -540,7 +540,7 @@ A checker subagent can run these and return numbers (REPO-021).
 - Applies to: general
 - Confidence: single-source
 - Last verified: 2026-11-15
-- Sources: [Design Creativity Bench, arXiv 2610.11539 (2026-10-08)](https://arxiv.org/abs/2610.11539), [Enabling Creative Exploration for Vibe Design Agents, arXiv 2609.15078 (2026-09-14)](https://arxiv.org/abs/2609.15078), [Interrogating Design Homogenization in Web Vibe Coding, arXiv 2603.13036](https://arxiv.org/abs/2603.13036), [Design2Code, arXiv 2403.03163](https://arxiv.org/abs/2403.03163), [WebDev Arena](https://news.lmarena.ai/webdev-arena)
+- Sources: [Design Creativity Bench, arXiv 2610.11539 (2026-10-08)](https://arxiv.org/html/2610.11539), [Enabling Creative Exploration for Vibe Design Agents, arXiv 2609.15078 (2026-09-14)](https://arxiv.org/html/2609.15078), [Interrogating Design Homogenization in Web Vibe Coding, arXiv 2603.13036](https://arxiv.org/abs/2603.13036), [Design2Code, arXiv 2403.03163](https://arxiv.org/abs/2403.03163), [WebDev Arena](https://news.lmarena.ai/webdev-arena)
 - Related: DESIGN-003, DESIGN-011, DESIGN-025, DESIGN-027
 
 **Design Creativity Bench** (arXiv 2610.11539 v2; "All authors are affiliated with Kombai Inc.", a UI-generation vendor; a preprint): 15 models, 160 designs each over 80 tasks, default prompts. The score is `0.9 S_IA + 0.1 S_colour`, mostly information architecture, with embeddings trained to be "invariant to color systems", so it says little about palette or type.
@@ -548,7 +548,7 @@ A checker subagent can run these and return numbers (REPO-021).
 - Claude Opus 5.5 is in the bottom group on originality (13th of 15, 0.557; ranks 12 to 15 overlap) and 11th on creative range across its own briefs, yet first on meeting brief criteria (99.2%, GPT-6 Astra 99.1%).
 - "No diversity-seeking prompting was attempted", so it can't say whether prompting helps.
 
-**A measured mitigation** (arXiv 2609.15078, Google Labs, a non-Claude generator): propose three specs "with typicality weights", let an external policy sample one, build it. Over 168 prompts, coverage rose "from one option to nearly three", but "These labels do not verify unique rendered designs". Screenshot similarity fell from 0.6765 to about 0.58; judged preference didn't clearly improve, and a production A/B test found "no detectable gains in exports or task completion".
+**A measured mitigation** (arXiv 2609.15078, Google Labs, a non-Claude generator): propose three specs "with typicality weights", let an external policy sample one, build it. Over 168 prompts, coverage rose "from one chosen option to nearly three", but "distinct option labels do not guarantee visually distinct renders". Screenshot similarity fell from 0.6765 to about 0.58; judged preference didn't clearly improve, and a production A/B test found that "neither code exports nor design-tool exports improved", with no gain in task completion.
 
 **Other benchmarks:** Design2Code scores fidelity to a reference screenshot; WebDev Arena ranks pairwise preference. Neither measures diversity.
 
@@ -596,7 +596,7 @@ Tested 2026-10-16, v2.1.296, terminal `-p` launched from desktop WSL, 19:05–19
 - Sources: [CLI reference: --safe-mode, --disable-slash-commands, --tools, --bare](https://code.claude.com/docs/en/cli-reference), [Run Claude Code programmatically: costs when resuming](https://code.claude.com/docs/en/headless), local test
 - Related: DESIGN-027, DESIGN-001, MEM-028, SKILL-048
 
-A prompt test in `claude -p` picks up your CLAUDE.md, plugins (frontend-design), skills and output style unless you strip them. With a claude.ai login `--bare` is out: its help says "Anthropic auth is strictly ANTHROPIC_API_KEY or apiKeyHelper". What worked:
+A prompt test in `claude -p` picks up your CLAUDE.md, plugins (frontend-design), skills and output style unless you strip them. With a claude.ai login `--bare` is out: its help says `Anthropic auth is strictly ANTHROPIC_API_KEY or apiKeyHelper`. What worked:
 
 ```bash
 claude -p "$(cat prompt.txt)" --model claude-sonnet-5-5 --safe-mode --disable-slash-commands \
@@ -706,7 +706,7 @@ Optical sizes are versions of a face drawn for a size. Small ones "have less str
 
 **When they matter:** when one family runs from captions to display sizes: "if we're creating a brand that will require text to be set very small and also very large, optical sizes will undoubtedly be useful." The axis costs bytes: "the font file-size will typically double… it can range between 1.2× and 2.6×". The axis range caps the effect: `opsz` runs 14–32 in Inter, 7–72 in Literata, 9–144 in Fraunces (google/fonts files).
 
-**What browsers do:** nothing to write. `font-optical-sizing: auto` is the initial value, Baseline widely available since 2022-09-24 (web-features 3.43.0). The units differ: OpenType values "can be interpreted as text size, in typographic points"; CSS Fonts 4 expects a value "close to the used value for 'font-size'", clamped to the font's range, and Google's glossary says browsers "match it to the CSS `px` unit". So 16 px text gets `opsz` 16, not 12 (OVERLAPS.md, Resolved conflicts). To choose another value, such as the sturdier body size Google suggests for TV screens, `font-variation-settings: 'opsz' N` is the only route (FONT-023's override caveat applies).
+**What browsers do:** nothing to write. `font-optical-sizing: auto` is the initial value, Baseline widely available since 2022-09-24 (web-features 3.43.0). The units differ: OpenType values "can be interpreted as text size, in typographic points"; CSS Fonts 4 expects a value "close to the used value for 'font-size'", clamped to the font's range, and Google's glossary says browsers "match it to the CSS px unit". So 16 px text gets `opsz` 16, not 12 (OVERLAPS.md, Resolved conflicts). To choose another value, such as the sturdier body size Google suggests for TV screens, `font-variation-settings: 'opsz' N` is the only route (FONT-023's override caveat applies).
 
 Google Fonts serves the axis only when the URL names it (DESIGN-035).
 
@@ -759,7 +759,7 @@ Tested 2026-10-18, fontTools 4.46.0, files from google/fonts: Fraunces (Claude's
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Google Fonts Knowledge: OpenType features in practice](https://fonts.google.com/knowledge/introducing_type/open_type_features_in_practice), [Google Fonts CSS API v2](https://developers.google.com/fonts/docs/css2), [google/fonts](https://github.com/google/fonts)
+- Sources: [Google Fonts Knowledge: OpenType features in practice](https://fonts.google.com/knowledge/introducing_type/open_type_features_in_practice), [the lesson's Markdown source](https://raw.githubusercontent.com/google/fonts/main/cc-by-sa/knowledge/modules/introducing_type/lessons/open_type_features_in_practice/content.md), [Google Fonts CSS API v2](https://developers.google.com/fonts/docs/css2), [google/fonts](https://github.com/google/fonts)
 - Related: DESIGN-032, DESIGN-034, DESIGN-006, FONT-019, FONT-023, OG-003
 
 Google Fonts Knowledge: "non-essential OpenType features *aren't* included in web fonts served via Google Fonts' API; however, the OpenType features are still present in the downloadable fonts, which can then be self-hosted." The lesson's only commit in google/fonts is dated 2022-03-28; the test below shows it still held on 2026-10-18.
@@ -782,7 +782,7 @@ Both served sets fall within `pyftsubset`'s defaults plus `tnum` and `pnum` (FON
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [google-labs-code/design.md README](https://github.com/google-labs-code/design.md/blob/6e5da5382f41edbba9d73b2c62f33f32e9971f15/README.md), [DESIGN.md spec](https://github.com/google-labs-code/design.md/blob/6e5da5382f41edbba9d73b2c62f33f32e9971f15/docs/spec.md), [PHILOSOPHY.md](https://github.com/google-labs-code/design.md/blob/6e5da5382f41edbba9d73b2c62f33f32e9971f15/PHILOSOPHY.md), [@google/design.md on npm](https://www.npmjs.com/package/@google/design.md), [Impeccable `init` and `document`](https://github.com/pbakaus/impeccable/tree/5cb95eea9c96479f57afe0732a45470d30183326/.agent/skills/impeccable/reference)
+- Sources: [google-labs-code/design.md README](https://github.com/google-labs-code/design.md/blob/6e5da5382f41edbba9d73b2c62f33f32e9971f15/README.md), [DESIGN.md spec](https://github.com/google-labs-code/design.md/blob/6e5da5382f41edbba9d73b2c62f33f32e9971f15/docs/spec.md), [PHILOSOPHY.md](https://github.com/google-labs-code/design.md/blob/6e5da5382f41edbba9d73b2c62f33f32e9971f15/PHILOSOPHY.md), [@google/design.md on npm](https://www.npmjs.com/package/@google/design.md), [Impeccable `init`](https://github.com/pbakaus/impeccable/blob/5cb95eea9c96479f57afe0732a45470d30183326/.agent/skills/impeccable/reference/init.md), [Impeccable `document`](https://github.com/pbakaus/impeccable/blob/5cb95eea9c96479f57afe0732a45470d30183326/.agent/skills/impeccable/reference/document.md)
 - Related: DESIGN-006, DSKILL-001, DESIGN-021, DESIGN-037
 
 Google Labs' spec (Apache-2.0, read at commit `6e5da53`, 2026-10-16): "A format specification for describing a visual identity to coding agents." YAML tokens (`colors`, `typography`, `rounded`, `spacing`, `components`, with `{colors.primary}` references) in front matter or fenced blocks, then `##` sections that "can be omitted if they're not relevant to your project, but those present should appear in the sequence listed": Overview (alias Brand & Style), Colors, Typography, Layout (Layout & Spacing), Elevation & Depth (Elevation), Shapes, Components, Do's and Don'ts. "The DESIGN.md format is at version `alpha`… Expect changes." PHILOSOPHY.md: "The token values serve as context and are not rendering instructions." It holds colour, type, shape and spacing; layout only as prose, and no page structure or copy, so it fixes a look, not originality (DESIGN-004).
@@ -803,7 +803,7 @@ Tested 2026-10-23, 0.4.0, Node 24.21.0: our fixture linted clean; VoltAgent's 84
 
 **Docs:** Claude Code loads CLAUDE.md (or `AGENTS.md`) at launch; `@path` imports "are expanded and loaded into context". No Claude Code page, `llms.txt` or DESIGN-006's help articles mention `DESIGN.md` (grepped 2026-10-23).
 
-**Test** (2026-10-23, v2.1.296, Sonnet 5.5, `claude -p` from desktop WSL, 26 runs, $1.72). One 874-byte token set (five hexes, two fonts, 2px radius, no shadows) in one place; one prompt, "Build a one-page website for Spoke & Chain, a bicycle repair shop in Utrecht…"; `--setting-sources project --disable-slash-commands`, tools Read, Write, Edit, Glob, Grep.
+**Test** (2026-10-23, v2.1.296, Sonnet 5.5, `claude -p` from desktop WSL, 26 runs, $1.72). One 874-byte token set (five hexes, two fonts, 2px radius, no shadows) in one place; one prompt, `Build a one-page website for Spoke & Chain, a bicycle repair shop in Utrecht…`; `--setting-sources project --disable-slash-commands`, tools Read, Write, Edit, Glob, Grep.
 
 | Where the tokens were | Applied |
 |---|---|
@@ -891,7 +891,7 @@ A shadow says "this lies over that". Every system shadows what floats: menus, po
 
 **Don't lift** content groups ("don't use to group content when a border or white space would suffice"), inputs and buttons at rest, or a card inside a card. A sticky header gets a hairline: "A border is the default approach for scrolled content". Draw attention with size, contrast or colour; Atlassian allows a raised card for emphasis, "limit to one section or focal point". Hover: Atlassian changes the surface colour or, "sparingly", lifts one level. artifact-design: "the same radius and shadow to every block flattens the hierarchy". Hard offset shadows only in a site that's "actually neobrutalist" (Impeccable).
 
-**The rule for Claude:** a line per kind of surface and layout state, in the tokens and CLAUDE.md or an imported DESIGN.md (DESIGN-006, DESIGN-037). For example: "Cards: none, 1px `--line` border. Menus, popovers: `--shadow-overlay` and a transparent outline. Overlapping screenshots: `--shadow-raised`; stacked: none." freek-mencke-web#43 lacked one: three rounds on the stacked layout.
+**The rule for Claude:** a line per kind of surface and layout state, in the tokens and CLAUDE.md or an imported DESIGN.md (DESIGN-006, DESIGN-037). For example: `Cards: none, 1px --line border. Menus, popovers: --shadow-overlay and a transparent outline. Overlapping screenshots: --shadow-raised; stacked: none.` freek-mencke-web#43 lacked one: three rounds on the stacked layout.
 
 Tested 2026-10-23, v2.1.296, Sonnet 5.5, `claude -p` with DESIGN-028's flags, one prompt, 3 runs per arm, $0.29: without a rule, 3/3 gave all five screenshots one shadow, stacked or not, and nothing else; with a one-line rule, 3/3 used its value. 0/6 added a forced-colours edge (DESIGN-044).
 
@@ -949,7 +949,7 @@ Tested 2026-10-23, tailwindcss@4.3.3, Chromium 156, one page, summed RGB differe
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [CSS Color Adjustment 1 (CR Snapshot, 16 December 2025)](https://www.w3.org/TR/css-color-adjust-1/), [MDN: forced-colors](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors), [Edge blog: styling for forced colors (2020-09-17, read from the Wayback copy)](https://blogs.windows.com/msedgedev/2020/09/17/styling-for-windows-high-contrast-with-new-standards-for-forced-colors/), [Understanding WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), [WCAG 2.2: 2.4.13 Focus Appearance](https://www.w3.org/TR/WCAG22/#focus-appearance), local test
+- Sources: [CSS Color Adjustment 1 (CR Snapshot, 16 December 2025)](https://www.w3.org/TR/css-color-adjust-1/), [MDN: forced-colors](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors), [Edge blog: styling for forced colors (2020-09-17, read from the Wayback copy)](https://blogs.windows.com/msedgedev/2020/09/17/styling-for-windows-high-contrast-with-new-standards-for-forced-colors/), [Understanding WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), [WCAG 2.2: 2.4.13 Focus Appearance](https://www.w3.org/TR/WCAG22/#focus-appearance), local test, [Hallmark craft.md @4f6a46c (community)](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/references/craft.md)
 - Related: ACCESS-014, UIREV-007, DESIGN-041, DESIGN-043, DESIGN-045
 
 Forced colours removes shadows, and a blurred one never reaches 3:1, so it can't be a control's only boundary or its focus indicator.
@@ -971,14 +971,14 @@ Tested 2026-10-23, tailwindcss@4.3.3, playwright@1.64.1, Chromium 156 `forcedCol
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [CSS Backgrounds 3: box-shadow](https://drafts.csswg.org/css-backgrounds-3/#box-shadow), [Filter Effects 1](https://drafts.csswg.org/filter-effects-1/), [MDN: drop-shadow()](https://developer.mozilla.org/en-US/docs/Web/CSS/filter-function/drop-shadow), [CSS Color Adjustment 1: print-color-adjust](https://www.w3.org/TR/css-color-adjust-1/#print-color-adjust), [CSSWG wiki: print backgrounds](https://wiki.csswg.org/ideas/print-backgrounds), [web.dev: simplify paint complexity](https://web.dev/articles/simplify-paint-complexity-and-reduce-paint-areas), local test
+- Sources: [CSS Backgrounds 3: box-shadow](https://drafts.csswg.org/css-backgrounds-3/#box-shadow), [Filter Effects 1](https://drafts.csswg.org/filter-effects-1/), [MDN: drop-shadow()](https://developer.mozilla.org/en-US/docs/Web/CSS/filter-function/drop-shadow), [CSS Color Adjustment 1: print-color-adjust](https://www.w3.org/TR/css-color-adjust-1/#print-color-adjust), [CSSWG wiki: print backgrounds](https://wiki.csswg.org/ideas/print-backgrounds), [web.dev: simplify paint complexity](https://web.dev/articles/simplify-paint-complexity-and-reduce-paint-areas), local test, [MDN: filter](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter)
 - Related: DESIGN-042, DESIGN-044, ANIM-008, CSS-015
 
 `box-shadow` shadows the box, `drop-shadow()` the pixels: the first for cards and rectangular screenshots, the second for transparent PNGs and irregular shapes.
 
 **`box-shadow`:** follows `border-radius`, takes a spread and `inset`, and layers ("the first shadow is on top"). It is "clipped inside the border-box", so it doesn't show through a translucent background and is a rectangle under a transparent image.
 
-**`drop-shadow()`:** "a blurred, offset version of the input image's alpha mask", children and their shadows included. "the `inset` keyword and `spread` parameters are not allowed", and its blur is a "standard deviation instead of blur radius"; `box-shadow`'s blur is twice its standard deviation, so the same number blurs about twice as far. Several `drop-shadow()`s chain: each shadows the result before it. Any `filter` also creates a stacking context and a containing block for fixed and absolute descendants.
+**`drop-shadow()`:** "a blurred, offset version of the input image's alpha mask", children and their shadows included. "the inset keyword and spread parameter are not allowed", and its blur is a "standard deviation instead of blur radius"; `box-shadow`'s blur is twice its standard deviation, so the same number blurs about twice as far. Several `drop-shadow()`s chain: each shadows the result before it. Any `filter` also creates a stacking context and a containing block for fixed and absolute descendants.
 
 **Clipping:** an ancestor's `overflow: hidden` cuts shadows off; leave room or move the clip.
 

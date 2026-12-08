@@ -117,7 +117,7 @@ Both quotes were read on their own pages on 2026-11-15 (the X post is dated 2026
 - **X post, about 2026-02-01:** "Early versions of Claude Code used RAG + a local vector db, but we found pretty quickly that agentic search generally works better. It is also simpler and doesn’t have the same issues around security, privacy, staleness, and reliability."
 - **Hacker News comment, 2025-02-24:** "Right -- Claude Code doesn't use RAG currently. In our testing we found that agentic search out-performed RAG for the kinds of things people use Code for."
 
-Secondary write-ups attribute "It outperformed everything. By a lot." to a 2025 podcast. That quote wasn't traced to a transcript.
+Secondary write-ups attribute `It outperformed everything. By a lot.` to a 2025 podcast. That quote wasn't traced to a transcript.
 
 What the official docs do say is in RETR-002. A grep of `code.claude.com/docs/llms-full.txt` for "agentic search", "semantic search", "vector", "embedding" and "RAG" on 2026-10-20 found no docs page stating why Claude Code has no index.
 
@@ -297,7 +297,7 @@ BM25 matches words, so it misses an entry that describes the same thing in other
 | Haiku's keyword queries, fused | 93 | 93 |
 | Cited entry anywhere in those queries' top 8 | — | 99 |
 
-Example. Hard rewording: "Running a .ts script directly with Node throws a syntax or module-resolution error, though the same code compiles fine with tsc." Haiku searched `node typescript enum decorator`, then `node type stripping enums unsupported`, and found NODE-004.
+Example. Hard rewording: `Running a .ts script directly with Node throws a syntax or module-resolution error, though the same code compiles fine with tsc.` Haiku searched `node typescript enum decorator`, then `node type stripping enums unsupported`, and found NODE-004.
 
 **Why it works:** the model knows the field's vocabulary, so it writes the terms an entry uses. Anthropic makes the same point about BM25 and "unique identifiers or technical terms", and its research agents rewrite queries "short, broad" first.
 
@@ -372,17 +372,17 @@ Andrej Karpathy's "LLM Wiki" gist (created 2026-04-04) describes the pattern thi
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-10-20
-- Sources: [From Local to Global (Microsoft Research)](https://www.microsoft.com/en-us/research/publication/from-local-to-global-a-graph-rag-approach-to-query-focused-summarization/), [microsoft/graphrag](https://github.com/microsoft/graphrag), [GraphRAG-Bench](https://github.com/GraphRAG-Bench/GraphRAG-Benchmark), [LightRAG](https://github.com/HKUDS/LightRAG)
+- Sources: [From Local to Global (Microsoft Research)](https://www.microsoft.com/en-us/research/publication/from-local-to-global-a-graph-rag-approach-to-query-focused-summarization/), [microsoft/graphrag](https://github.com/microsoft/graphrag), [GraphRAG-Bench](https://github.com/GraphRAG-Bench/GraphRAG-Benchmark), [LightRAG](https://github.com/HKUDS/LightRAG), [GraphRAG query engine overview](https://microsoft.github.io/graphrag/query/overview/)
 - Related: RETR-001, RETR-017
 
 GraphRAG builds an entity graph and community summaries with an LLM. It is built for questions about a whole corpus, not for finding one fact.
 
 - **Paper abstract (2024):** "For a class of global sensemaking questions over datasets in the 1 million token range, we show that GraphRAG leads to substantial improvements over a conventional RAG baseline for both the comprehensiveness and diversity of generated answers." It was judged on comprehensiveness and diversity, not on getting single facts right.
-- **Microsoft's README:** "GraphRAG indexing can be an expensive operation, please read all of the documentation to understand the process and costs involved, and start small." Global search is "a resource-intensive method"; local search suits "questions that require an understanding of specific entities".
+- **Microsoft's README and query overview:** "GraphRAG indexing can be an expensive operation, please read all of the documentation to understand the process and costs involved, and start small." Global search is "a resource-intensive method"; local search suits "questions that require an understanding of specific entities".
 - **GraphRAG-Bench (ICLR 2026):** "recent studies report that GraphRAG frequently underperforms vanilla RAG on many real-world tasks".
 - **LightRAG:** reports win rates over GraphRAG on "high-level" questions, judged by an LLM. That is its authors' own evaluation.
 
-Our lookups are local ("which flag", "which version"), and entries already link by hand through `Related:`. A global question ("what changed in Claude Code this month?") is better served by CHANGELOG.md and the topic files' Quick answers.
+Our lookups are local ("which flag", "which version"), and entries already link by hand through `Related:`. A global question (`what changed in Claude Code this month?`) is better served by CHANGELOG.md and the topic files' Quick answers.
 
 ## [RETR-016] Hybrid search in a small Node server
 - Type: tool
@@ -695,10 +695,10 @@ Don't read 100% as accuracy:
 All 40 plugin answers passed their graders, which check that facts are present, not that nothing is wrong. Reading them found:
 
 **Misread, the opposite of the entry (2):**
-- `satori-overflow`: `^0.62.0` "still allows minor bumps on 0.x". OG-001 says it pins the minor.
+- `satori-overflow`: `^0.62.0` `still allows minor bumps on 0.x`. OG-001 says it pins the minor.
 - `ts-latest`: npm "stops with an ERESOLVE error", for a repo already on 6.0.3. TS-011 says that case only warns and writes `^7.0.2`.
 
-**Overstated or merged (4):** "no 2.9.x patch will add it" (KUBE-003 records none so far), Node "24.15+" for the app (the CLI's floor), "some Lambda setups" (all of them, on Node 20 to 24), and "doesn't confirm" a `beforeAll` effect JSTEST-001 states.
+**Overstated or merged (4):** `no 2.9.x patch will add it` (KUBE-003 records none so far), Node "24.15+" for the app (the CLI's floor), "some Lambda setups" (all of them, on Node 20 to 24), and "doesn't confirm" a `beforeAll` effect JSTEST-001 states.
 
 **Route:** all 6 came from the 13 answers through the lookup skill, whose fork runs on Haiku; none from the 25 where Opus read entries directly. On `satori-overflow`, the Haiku fork inverted the claim and direct Opus got it right. It's a lead: the review wasn't blinded, the model picks the route, and skill answers read more entries (mean 4.4 against 1.8). A blind rerun with forced routes didn't reproduce it (RETR-033).
 

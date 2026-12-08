@@ -870,7 +870,7 @@ Merged entries keep their ID and a pointer, so old references still resolve.
 |---|---|---|---|
 | OG-001 | satori 0.37 to 0.42: browser layout defaults, and release notes that skip them | fact | satori, breaking-changes, taffy, box-sizing, upgrades |
 | OG-002 | What satori 0.62 lays out and draws, and what throws | fact | satori, css, grid, stylesheets, colors |
-| OG-003 | satori's fonts: four static formats, no variable fonts | fact | satori, fonts, woff2, variable-fonts, instancer |
+| OG-003 | satori's fonts: four formats, variable fonts as their default instance | fact | satori, fonts, woff2, variable-fonts, instancer |
 | OG-004 | Vercel's and Next.js's OG docs describe an older satori | fact | vercel-og, next-og, imageresponse, satori, docs-drift |
 | OG-005 | SVG to PNG: resvg-js, resvg-wasm or sharp | comparison | resvg-js, resvg-wasm, sharp, librsvg, bundling, webp |
 | OG-006 | Open Graph and X card tags, and X's missing docs | fact | open-graph, twitter-card, og-image, ogp |

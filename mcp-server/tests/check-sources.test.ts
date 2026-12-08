@@ -47,6 +47,12 @@ describe('sourcesByUrl', () => {
     expect([...map.get('https://example.com/a')!]).toEqual(['TST-001', 'TST-002']);
     expect([...map.get('https://example.com/b')!]).toEqual(['TST-001']);
   });
+
+  test("keeps a pair of parentheses in a URL and stops at the link's closing one", () => {
+    const topic = entry('TST-001', '[gsap.context()](https://gsap.com/docs/v3/GSAP/gsap.context().md), npm', 'Body.');
+    const map = sourcesByUrl(new Map([['kb-test.md', topic]]));
+    expect([...map.keys()]).toEqual(['https://gsap.com/docs/v3/GSAP/gsap.context().md']);
+  });
 });
 
 describe('rawUrl', () => {
@@ -137,6 +143,13 @@ describe('findQuote', () => {
     expect(findQuote('use /clear to start fresh … on every later message', source).found).toBe(false);
   });
 
+  test('an editorial insertion in square brackets splits the quote like an ellipsis, a link does not', () => {
+    const lambda = comparable('The base image is not compatible with the RIC for Node.js 24 and later.');
+    expect(findQuote('is not compatible with the RIC [runtime interface client]', lambda).found).toBe(true);
+    expect(findQuote('use [/clear](https://example.com) to start fresh', source).found).toBe(true);
+    expect(findQuote('use /clear [to begin] to start over', source).found).toBe(false);
+  });
+
   test('reports a wording edit as a near match with the passage', () => {
     const hit = findQuote('it wastes tokens on each subsequent message so dont wait', source);
     expect(hit.found).toBe(false);
@@ -215,6 +228,25 @@ describe('run', () => {
     expect(after.pages[0].state).toBe('same');
   });
 
+  test('a PDF and an HTML page with almost no text fail as unreadable, and their quotes count as unread', async () => {
+    const quote = 'this sentence has more than six words';
+    const URL_B = 'https://example.com/b';
+    const root = repo(entry('TST-001', `[A](${URL_A}), [B](${URL_B})`, `It says "${quote}".`));
+    const state = tempDir();
+    const report = await run({
+      ...options(root, state, {}),
+      fetcher: async url =>
+        url === URL_A
+          ? { status: 200, text: `%PDF-1.7 ${quote}`, contentType: 'application/octet-stream' }
+          : { status: 200, text: '<html><body><div id="app">Loading</div></body></html>', contentType: 'text/html' },
+    });
+    expect(report.pages.map(p => [p.state, p.error])).toEqual([
+      ['failed', 'PDF, not read'],
+      ['failed', 'no text in the HTML'],
+    ]);
+    expect(report.quotes[0]).toMatchObject({ total: 1, found: 0, missing: [quote], unreadSources: 2 });
+  });
+
   test('the Claude Code changelog reports only its added bullets', async () => {
     const url = 'https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md';
     const raw = 'https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md';
@@ -283,6 +315,32 @@ describe('run', () => {
     expect(summary(second)).toContain('lost quote TST-001: 1 of 2 quotes found last run');
     const third = await run(options(root, state, { [URL_A]: 'Page: rewritten.' }));
     expect(third.quotes[0].lost).toEqual([]);
+  });
+
+  test('a quote the entry did not have last run and this run does not find is reported as new', async () => {
+    const quote = 'this sentence has more than six words';
+    const added = 'nothing like this appears in that page';
+    const state = tempDir();
+    const page = { [URL_A]: `Page: ${quote}.` };
+    const first = await run(options(repo(entry('TST-001', `[A](${URL_A})`, `It says "${added}".`)), state, page));
+    expect(first.quotes[0].newNotFound).toEqual([]);
+
+    const edited = entry(
+      'TST-001',
+      `[A](${URL_A})`,
+      `It says "${added}", "${quote}" and "another quote the page never had".`,
+    );
+    const fresh = entry('TST-002', `[A](${URL_A})`, `It says "${added}".`);
+    const second = await run(options(repo(edited + fresh), state, page));
+    expect(second.quotes.map(q => [q.id, q.newNotFound])).toEqual([
+      ['TST-001', ['another quote the page never had']],
+      ['TST-002', [added]],
+    ]);
+    expect(summary(second)).toContain('new quote not found TST-001: 1 of 3 quotes');
+
+    const third = await run(options(repo(edited + fresh), state, page));
+    expect(third.quotes.flatMap(q => q.newNotFound)).toEqual([]);
+    expect(third.quotes[0].missing).toEqual([added, 'another quote the page never had']);
   });
 
   test('a page refused with 429 gets a second pass after the others', async () => {

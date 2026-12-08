@@ -67,7 +67,7 @@ Research basis:
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Flux 2.8 GA blog](https://fluxcd.io/blog/2026/02/flux-v2.8.0/), [Flux 2.9 GA blog](https://fluxcd.io/blog/2026/06/flux-v2.9.0/), [flux2 v2.8.0 release](https://github.com/fluxcd/flux2/releases/tag/v2.8.0), [flux2 v2.9.0 release](https://github.com/fluxcd/flux2/releases/tag/v2.9.0), [flux2 v2.9.6 release](https://github.com/fluxcd/flux2/releases/tag/v2.9.6)
+- Sources: [Flux 2.8 GA blog](https://fluxcd.io/blog/2026/02/flux-v2.8.0/), [Flux 2.9 GA blog](https://fluxcd.io/blog/2026/06/flux-v2.9.0/), [flux2 v2.8.0 release](https://github.com/fluxcd/flux2/releases/tag/v2.8.0), [flux2 v2.9.0 release](https://github.com/fluxcd/flux2/releases/tag/v2.9.0), [flux2 v2.9.6 release](https://github.com/fluxcd/flux2/releases/tag/v2.9.6), [Flux releases and support](https://fluxcd.io/flux/releases/)
 - Related: KUBE-002, KUBE-003, KUBE-004, DOCKER-013, INFRA-014
 
 Release dates from `gh api repos/fluxcd/flux2/releases/tags/<tag>`: v2.7.0 2025-09-30, v2.8.0 2026-02-24, v2.9.0 2026-06-30, v2.9.6 2026-10-01, v2.10.0 2026-10-26 (the date of the Flux 2.10 blog post; the release page was not fetched).
@@ -103,7 +103,7 @@ Tested 2026-10-17, flux CLI 2.9.6, Linux amd64: `flux migrate -f manifests --dry
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Flux releases and support](https://fluxcd.io/flux/releases/), [Flux roadmap](https://fluxcd.io/roadmap/), [flux2 v2.9.0 release](https://github.com/fluxcd/flux2/releases/tag/v2.9.0), [Flux installation](https://fluxcd.io/flux/installation/)
+- Sources: [Flux releases and support](https://fluxcd.io/flux/releases/), [Flux roadmap](https://fluxcd.io/roadmap/), [flux2 v2.9.0 release](https://github.com/fluxcd/flux2/releases/tag/v2.9.0), [Flux installation](https://fluxcd.io/flux/installation/), [Flux 2.10 GA blog](https://fluxcd.io/blog/2026/10/flux-v2.10.0/)
 - Related: KUBE-001, KUBE-015, KUBE-016
 
 Flux keeps "release branches for the most recent three minor releases", and "the Flux project offers support only for the latest three minor versions of Kubernetes". The 2.9.0 release notes list Kubernetes `v1.34` (`>= 1.34.1`), `v1.35` and `v1.36`; 2.8.0 listed 1.33 to 1.35.
@@ -188,7 +188,7 @@ Tested 2026-10-17, Gateway API v1.6.3 `standard-install.yaml` (downloaded, grepp
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-10-17
-- Sources: [Gateway API conformance reports v1.6](https://github.com/kubernetes-sigs/gateway-api/tree/main/conformance/reports/v1.6), [Traefik: Kubernetes Gateway provider](https://doc.traefik.io/traefik/reference/install-configuration/providers/kubernetes/kubernetes-gateway/), [Traefik: migrate from NGINX](https://doc.traefik.io/traefik/migrate/nginx-to-traefik/), [Ingress2Gateway 1.0](https://kubernetes.io/blog/2026/03/20/ingress2gateway-1-0-release/), [ingress2gateway](https://github.com/kubernetes-sigs/ingress2gateway), [Five surprising Ingress-NGINX behaviors](https://kubernetes.io/blog/2026/02/27/ingress-nginx-before-you-migrate/)
+- Sources: [Gateway API conformance reports v1.6](https://github.com/kubernetes-sigs/gateway-api/tree/main/conformance/reports/v1.6), [Traefik: Kubernetes Gateway provider](https://doc.traefik.io/traefik/reference/install-configuration/providers/kubernetes/kubernetes-gateway/), [Traefik: migrate from NGINX](https://doc.traefik.io/traefik/migrate/nginx-to-traefik/), [Ingress2Gateway 1.0](https://kubernetes.io/blog/2026/03/20/ingress2gateway-1-0-release/), [ingress2gateway](https://github.com/kubernetes-sigs/ingress2gateway), [Five surprising Ingress-NGINX behaviors](https://kubernetes.io/blog/2026/02/27/ingress-nginx-before-you-migrate/), [Traefik: Kubernetes Ingress NGINX provider](https://doc.traefik.io/traefik/reference/install-configuration/providers/kubernetes/kubernetes-ingress-nginx/)
 - Related: KUBE-006, KUBE-007, KUBE-009
 
 Two routes off ingress-nginx:
@@ -258,7 +258,7 @@ Alloy, which embeds Prometheus code, took the same changes in v1.11.0 ("Promethe
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Loki: upgrade](https://grafana.com/docs/loki/latest/setup/upgrade/), [Loki: deployment modes](https://grafana.com/docs/loki/latest/get-started/deployment-modes/)
+- Sources: [Loki: upgrade](https://grafana.com/docs/loki/latest/setup/upgrade/), [Loki: deployment modes](https://grafana.com/docs/loki/latest/get-started/deployment-modes/), [Loki: upgrade (next)](https://grafana.com/docs/loki/next/setup/upgrade/)
 - Related: KUBE-013, KUBE-014
 
 Loki 3.0.0 was published 2024-04-08; on 2026-10-17 the release lines are v3.7.8 (2026-09-17) and v3.6.18 (2026-10-15).
@@ -604,7 +604,7 @@ Changing the CNI on a running cluster is an outage; we switched while building a
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Ubuntu WSL docs: time synchronisation](https://documentation.ubuntu.com/wsl/stable/explanation/time-sync/), [Ubuntu Server: serve NTP with chrony](https://documentation.ubuntu.com/server/how-to/networking/serve-ntp-with-chrony/), [fwupd `fwupd-refresh.timer`](https://github.com/fwupd/fwupd/blob/main/data/motd/fwupd-refresh.timer), [journalctl(1)](https://github.com/systemd/systemd/blob/main/man/journalctl.xml), FreekMencke/fremen-cluster `host/bootstrap.sh` and `.claude/skills/server-health/` (private)
+- Sources: [Ubuntu WSL docs: time synchronisation](https://documentation.ubuntu.com/wsl/stable/explanation/time-sync/), [Ubuntu Server: serve NTP with chrony](https://documentation.ubuntu.com/server/how-to/networking/serve-ntp-with-chrony/), [fwupd `fwupd-refresh.timer`](https://github.com/fwupd/fwupd/blob/main/data/motd/fwupd-refresh.timer), [journalctl(1)](https://www.freedesktop.org/software/systemd/man/latest/journalctl.html), FreekMencke/fremen-cluster `host/bootstrap.sh` and `.claude/skills/server-health/` (private)
 - Related: KUBE-016, KUBE-017
 
 Three things that tripped a bootstrap script and health check written for Ubuntu 24.04, on an Ubuntu 26.04 VPS image (2026-10-21):

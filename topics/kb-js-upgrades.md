@@ -104,7 +104,7 @@ So after any bump, run `npm ls --all`; `--strict-peer-deps` helps only for requi
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Nest CLI usages: nest upgrade](https://docs.nestjs.com/cli/usages), [nest-cli upgrade.command.ts at 12.0.8](https://github.com/nestjs/nest-cli/blob/12.0.8/commands/upgrade.command.ts), [ESLint configuration migration guide](https://eslint.org/docs/latest/use/configure/migration-guide), [Migrate to ESLint v10](https://eslint.org/docs/latest/use/migrate-to-10.0.0), [ESLint version support](https://eslint.org/version-support/), [Vitest migration guide](https://vitest.dev/guide/migration), [Jest migration guide](https://jestjs.io/docs/migration-guide), [nodejs/userland-migrations](https://github.com/nodejs/userland-migrations), [Node.js blog: v22 to v24 migrations](https://nodejs.org/en/blog/migrations/v22-to-v24)
+- Sources: [Nest CLI usages: nest upgrade](https://docs.nestjs.com/cli/usages), [nest-cli upgrade.command.ts at 12.0.8](https://github.com/nestjs/nest-cli/blob/12.0.8/commands/upgrade.command.ts), [ESLint configuration migration guide](https://eslint.org/docs/latest/use/configure/migration-guide), [Migrate to ESLint v10](https://eslint.org/docs/latest/use/migrate-to-10.0.0), [ESLint version support](https://eslint.org/version-support/), [Vitest migration guide](https://vitest.dev/guide/migration), [Jest migration guide](https://jestjs.io/docs/migration-guide), [nodejs/userland-migrations](https://github.com/nodejs/userland-migrations), [Node.js blog: v22 to v24 migrations](https://nodejs.org/en/blog/migrations/v22-to-v24), [nodejs/userland-migrations: v22-to-v24 recipe](https://raw.githubusercontent.com/nodejs/userland-migrations/main/recipes/v22-to-v24/README.md)
 - Related: NG-010, JSUP-004, JSUP-008
 
 Run the vendor's tool first; each says it isn't the whole job.
@@ -126,7 +126,7 @@ Run the vendor's tool first; each says it isn't the whole job.
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Tools reference: LSP tool behavior](https://code.claude.com/docs/en/tools-reference), [Best practices: Run sessions in parallel](https://code.claude.com/docs/en/best-practices), [ast-grep FAQ](https://ast-grep.github.io/advanced/faq.html), [ts-morph: renaming](https://ts-morph.com/manipulation/renaming), [How is Google using AI for internal code migrations?](https://arxiv.org/abs/2501.06972)
+- Sources: [Tools reference: LSP tool behavior](https://code.claude.com/docs/en/tools-reference), [Best practices: Run sessions in parallel](https://code.claude.com/docs/en/best-practices), [ast-grep FAQ](https://ast-grep.github.io/advanced/faq.html), [ts-morph: renaming](https://ts-morph.com/manipulation/renaming), [How is Google using AI for internal code migrations?](https://arxiv.org/html/2501.06972)
 - Related: JSUP-005, JSUP-006, JSUP-007, ORCH-012, TOK-041
 
 Pick the tool by what the change needs to know.
@@ -160,7 +160,7 @@ Tested 2026-10-17, Claude Code 2.1.296: this session's LSP tool schema offers ni
 | Rules and tests | YAML rules with `fix`, `ast-grep scan`, `ast-grep test` | A script | Transform module `(fileInfo, api, options)` |
 
 Gotchas:
-- ast-grep: `-r` means `--rewrite` in `run` but `--rule` in `scan`; "Make sure your pattern is valid code that tree-sitter can parse". 0.51.0 prints "`sg` is deprecated. Use `ast-grep` instead.", while the quick start still offers `sg`. The ast-grep org publishes a search-only MCP server and a Claude Code plugin (`ast-grep/agent-skill`).
+- ast-grep: `-r` means `--rewrite` in `run` but `--rule` in `scan`; "Make sure your pattern is valid code that tree-sitter can parse". 0.51.0 prints a deprecation notice for `sg` (use `ast-grep` instead), while the quick start still offers `sg`. The ast-grep org publishes a search-only MCP server and a Claude Code plugin (`ast-grep/agent-skill`).
 - ts-morph re-parses after each manipulation: "Analyze then Manipulate". `rename()` skips comments and strings by default. It bundles TypeScript 6.0, so it can't drive TypeScript 7 (TS-009).
 - jscodeshift: last commit 2026-10-13, so maintained.
 
@@ -188,12 +188,12 @@ Re-run discovery afterwards: zero remaining sites is the done-when.
 - Applies to: general
 - Confidence: single-source
 - Last verified: 2026-11-15
-- Sources: [How is Google using AI for internal code migrations? (arXiv 2501.06972)](https://arxiv.org/abs/2501.06972), [Migrating Code At Scale With LLMs At Google (arXiv 2504.09691)](https://arxiv.org/abs/2504.09691), [Airbnb: Accelerating large-scale test migration with LLMs](https://airbnb.tech/ai-ml/accelerating-large-scale-test-migration-with-llms/), [How Anthropic runs large-scale code migrations with Claude Code](https://claude.com/blog/ai-code-migration)
+- Sources: [How is Google using AI for internal code migrations? (arXiv 2501.06972)](https://arxiv.org/html/2501.06972), [Migrating Code At Scale With LLMs At Google (arXiv 2504.09691)](https://arxiv.org/html/2504.09691), [Airbnb: Accelerating large-scale test migration with LLMs](https://airbnb.tech/ai-ml/accelerating-large-scale-test-migration-with-llms/), [How Anthropic runs large-scale code migrations with Claude Code](https://claude.com/blog/ai-code-migration)
 - Related: JSUP-004, JSUP-006, REPO-019
 
 Each is the company's own report, so each figure is single-source.
 
-- **Google, 2025-01-12** (an experience report, "not a research study"): the LLM generates edits; finding and validating them stay "mostly" deterministic. In a JUnit3 to JUnit4 migration, "5,359 files modifying more than 149,000 lines of code in 3 months", "~87% of the code generated by AI ended up committed without any change"; "The bottleneck in the process was the speed at which engineers could review the changes."
+- **Google, 2025-01-12** (an experience report, "not a research study"): the LLM generates edits; finding and validating them stay "mostly" deterministic. In a JUnit3 to JUnit4 migration, "5,359 files modifying more than 149,000 lines of code in 3 months", ~"87% of the code generated by AI ended up committed without any change"; "The bottleneck in the process was the speed at which engineers could review the changes."
 - **Google, 2025-04-13**: 39 migrations over twelve months, "595 code changes with 93,574 edits… 74.45% of the code changes and 69.46% of the edits were generated by the LLM". Validation ran cheapest first (AST parse, build, test), then human review. The "50% time savings is based on developer perception", and developers handled 25.55% of changes by hand.
 - **Airbnb**: "nearly 3.5K React component test files from Enzyme to … React Testing Library" in 6 weeks against an estimated 1.5 years; each file moved through a state machine of validated steps with retries; 75% in four hours, 97% after four days of tuning, the rest by hand.
 - **Anthropic, 2026-07-16**: language ports with a "judge" in place first, a rulebook, a mechanical, resumable work queue and adversarial review. It points framework upgrades to the code-modernization plugin (REPO-019).
@@ -301,7 +301,7 @@ Our three app repos follow the patterns: npm security-only (limit 0 with `applie
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Automating Dependabot with GitHub Actions](https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/automate-dependabot-with-actions), [Troubleshooting Dependabot on GitHub Actions](https://docs.github.com/en/code-security/reference/supply-chain-security/troubleshoot-dependabot/dependabot-on-actions), [Changelog 2021-10-06: Dependabot runs respect `permissions`](https://github.blog/changelog/2021-10-06-github-actions-workflows-triggered-by-dependabot-prs-will-respect-permissions-key-in-workflows/), [dependabot/fetch-metadata README](https://github.com/dependabot/fetch-metadata/blob/main/README.md)
+- Sources: [Automating Dependabot with GitHub Actions](https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/automate-dependabot-with-actions), [Troubleshooting Dependabot on GitHub Actions](https://docs.github.com/en/code-security/reference/supply-chain-security/troubleshoot-dependabot/dependabot-on-actions), [Changelog 2021-10-06: Dependabot runs respect `permissions`](https://github.blog/changelog/2021-10-06-github-actions-workflows-triggered-by-dependabot-prs-will-respect-permissions-key-in-workflows/), [dependabot/fetch-metadata README](https://github.com/dependabot/fetch-metadata/blob/main/README.md), [Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
 - Related: JSUP-012, JSUP-014, SESS-024, SURF-002
 
 GitHub's example "automerges all patch updates to `my-dependency`": on `pull_request` with `permissions: contents: write, pull-requests: write`, a job limited to `dependabot[bot]` runs `dependabot/fetch-metadata` and, when `update-type == 'version-update:semver-patch'`, `gh pr merge --auto --merge "$PR_URL"`.
@@ -338,7 +338,7 @@ Dependabot rebases its own conflicting PRs, but stops after 30 days unmerged, or
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Models overview](https://platform.claude.com/docs/en/about-claude/models/overview), [Best practices: Write a specific prompt](https://code.claude.com/docs/en/best-practices), [Vitest migration guide source](https://github.com/vitest-dev/vitest/blob/main/docs/guide/migration/index.md), [docs.nestjs.com/llms.txt](https://docs.nestjs.com/llms.txt)
+- Sources: [Models overview](https://platform.claude.com/docs/en/about-claude/models/overview), [Best practices: Write a specific prompt](https://code.claude.com/docs/en/best-practices), [Vitest migration guide source](https://github.com/vitest-dev/vitest/blob/main/docs/guide/migration/index.md), [docs.nestjs.com/llms.txt](https://docs.nestjs.com/llms.txt), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: ORCH-026, TS-015, TOK-090, TOK-095, TOK-096, PROMPT-020, JSUP-001
 
 Opus 5.5, Sonnet 5.5 and Haiku 5.5 list "Reliable knowledge cutoff" and "Training data cutoff" as Jun 2026. Since then: TypeScript 7.0.2 (2026-07-08), Dependabot's default cooldown (2026-07-14), ESLint 9's end of life (2026-08-06), Nest CLI 12 with `nest upgrade` (2026-08-27), Vitest 5 (2026-09-03). Treat a remembered API, flag or default as a lead.
