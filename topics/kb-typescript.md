@@ -18,7 +18,7 @@ Prefix: TS. Researched 2026-10-17 against the TypeScript team's announcements, t
 | How do I run 7.0 for type-checking while tools keep 6.0? | Alias `typescript` to `@typescript/typescript6` and add `"@typescript/native": "npm:typescript@^7.0.2"`: `tsc` is 7.0, `tsc6` and `require("typescript")` are 6.0. | TS-010 |
 | Does Claude Code's `typescript-lsp` plugin work with TypeScript 7? | Not on 7 itself: it starts typescript-language-server, which needs a `lib/tsserver.js` that neither 7.0 nor the `@typescript/typescript6` alias has. Keep a real `typescript@6.0.x`, or point an LSP config at `tsc --lsp --stdio`. | TS-012 |
 | Which tsconfig flags matter for Node's type stripping? | `erasableSyntaxOnly` (5.8; rejects enums, namespaces with code, parameter properties, `import =`), `verbatimModuleSyntax` (5.0), `allowImportingTsExtensions` (5.0), `rewriteRelativeImportExtensions` (5.7). 6.0 and 7.0 didn't change their defaults. | TS-013 |
-| When is TypeScript 7.1, with the new API, due? | The 7.1 iteration plan says beta 2026-10-06, RC 2026-11-10, stable 2026-11-24; the beta had slipped and wasn't on npm on 2026-10-17. Feature releases come every 3 to 4 months. | TS-014 |
+| When is TypeScript 7.1, with the new API, due? | Beta shipped 2026-10-20 and the RC (`7.1.1-rc`) on 2026-12-04; stable is undated ("2026-12-??" in the plan on 2026-12-08). Feature releases come every 3 to 4 months. | TS-014 |
 | Where should an agent check the current version and a package's peer range? | `npm view typescript dist-tags`, `npm view <pkg>@<version> peerDependencies`, the iteration-plan issue and the TypeScript blog. Not GitHub Releases (late re-tags) or the wiki Roadmap (stale since 2021). | TS-015 |
 
 ## Index
@@ -138,7 +138,7 @@ TypeScript 6.0 deprecated these, and reports each as an error until you set `"ig
 
 The announcement: "these deprecations can be ignored by setting "ignoreDeprecations": "6.0" in your tsconfig; however, note that TypeScript 7.0 will not support any of these deprecated options." The errors link `https://aka.ms/ts6`, which redirects to the 6.0 Migration Guide issue, where the TypeScript team posts a fix per option. The experimental `ts5to6` tool rewrites `baseUrl` and `rootDir`.
 
-Tested 2026-10-17, typescript@6.0.3, Node 24.21.0: `target: es5`, `moduleResolution: node`, `baseUrl` and `esModuleInterop: false` gave `TS5107`/`TS5101` "is deprecated and will stop functioning in TypeScript 7.0", exit 2; adding `"ignoreDeprecations": "6.0"` gave exit 0.
+Tested 2026-10-17, typescript@6.0.3, Node 24.21.0: `target: es5`, `moduleResolution: node`, `baseUrl` and `esModuleInterop: false` gave `TS5107`/`TS5101` `is deprecated and will stop functioning in TypeScript 7.0`, exit 2; adding `"ignoreDeprecations": "6.0"` gave exit 0.
 
 ## [TS-005] What 7.0 removes outright, and other 7.0 differences
 - Type: fact
@@ -220,7 +220,7 @@ Tested 2026-10-17, typescript@7.0.2, Node 24.21.0: `Object.keys(require("typescr
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Announcing TypeScript 7.0: TypeScript and Embedded Languages](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/), [Angular: version compatibility](https://angular.dev/reference/versions), [An update on Angular's TypeScript 7-powered compiler](https://blog.angular.dev/an-update-on-angulars-typescript-7-powered-compiler-9619a35e2b0a), [typescript-eslint#10940](https://github.com/typescript-eslint/typescript-eslint/issues/10940), [nest-cli#3478](https://github.com/nestjs/nest-cli/pull/3478), [ts-jest#5366](https://github.com/kulshekhar/ts-jest/issues/5366), [typedoc#3098](https://github.com/TypeStrong/typedoc/issues/3098), [ts-morph#1621](https://github.com/dsherret/ts-morph/issues/1621)
+- Sources: [Announcing TypeScript 7.0: TypeScript and Embedded Languages](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/), [Angular: version compatibility](https://angular.dev/reference/versions), [An update on Angular's TypeScript 7-powered compiler](https://blog.angular.dev/an-update-on-angulars-typescript-7-powered-compiler-9619a35e2b0a), [typescript-eslint#10940](https://github.com/typescript-eslint/typescript-eslint/issues/10940), [nest-cli#3478](https://github.com/nestjs/nest-cli/pull/3478), [ts-jest#5366](https://github.com/kulshekhar/ts-jest/issues/5366), [typedoc#3098](https://github.com/TypeStrong/typedoc/issues/3098), [ts-morph#1621](https://github.com/dsherret/ts-morph/issues/1621), [Vite: features](https://raw.githubusercontent.com/vitejs/vite/v8.3.4/docs/guide/features.md)
 - Related: TS-008, TS-010, TS-011, JSTOOL-004
 
 Peer ranges from `npm view <pkg>@<latest> peerDependencies` on 2026-10-17, with each project's statement:
@@ -228,10 +228,10 @@ Peer ranges from `npm view <pkg>@<latest> peerDependencies` on 2026-10-17, with 
 | Tool | TypeScript range | Status on 7.0 |
 |---|---|---|
 | `@angular/compiler-cli`, `@angular/build` 22.2.3 (and 22.3.0-next.2) | `>=6.0 <6.1` | Angular's blog (2026-09-25): its compiler "cannot work with a Go-compiled version of TypeScript"; a new one (`ngp`) will use 7.1's APIs. See `kb-angular.md`. |
-| `typescript-eslint` 8.71.2 (and canary) | `>=4.8.4 <6.1.0` | Throws "typescript-eslint does not support TS 7.0." Native support is a draft (typescript-eslint#12803, adding `projectService.EXPERIMENTAL_backend`, open on 2026-10-17) for 7.1; see JSTOOL-004. |
+| `typescript-eslint` 8.71.2 (and canary) | `>=4.8.4 <6.1.0` | Throws `typescript-eslint does not support TS 7.0.` Native support is a draft (typescript-eslint#12803, adding `projectService.EXPERIMENTAL_backend`, open on 2026-10-17) for 7.1; see JSTOOL-004. |
 | `@nestjs/cli` 12.0.8 | dependency `~6.0.2` | Exits with "does not expose the programmatic compiler API that the Nest CLI requires" (fail-fast since #3478). |
 | `ts-jest` 29.4.15 | `>=4.3 <7` | Owner: 7 works "only through the documented side-by-side aliases". |
-| `typedoc` 0.28.20 | up to `6.0.x` | "TypeDoc does not yet support TS 7." |
+| `typedoc` 0.28.20 | up to `6.0.x` | TypeDoc does not yet support TS 7. |
 | `ts-morph` 28.0.0 | bundles TypeScript 6.0.2 | A native backend is in progress, unreleased. |
 | Volar tools (Vue, Astro, MDX, Svelte) | — | "will need to continue using TypeScript 6.0 for now". |
 | `tsdown` 0.23.1 | `^5 \|\| ^6 \|\| ^7` (optional) | Accepts 7. |
@@ -334,20 +334,20 @@ Tested 2026-10-17, typescript@7.0.2, Node 24.21.0: with `erasableSyntaxOnly`, an
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-10-17
-- Sources: [TypeScript 7.1 Iteration Plan (microsoft/TypeScript#63703)](https://github.com/microsoft/TypeScript/issues/63703), [Announcing TypeScript 7.0: The Road Forward](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/), [Progress on TypeScript 7 (December 2025)](https://devblogs.microsoft.com/typescript/progress-on-typescript-7-december-2025/), [Transition to 6.0 Maintenance Mode (microsoft/TypeScript#62963)](https://github.com/microsoft/TypeScript/issues/62963)
+- Sources: [TypeScript 7.1 Iteration Plan (microsoft/TypeScript#63703)](https://github.com/microsoft/TypeScript/issues/63703) ([comments](https://api.github.com/repos/microsoft/TypeScript/issues/63703/comments?per_page=100)), [Announcing TypeScript 7.0: The Road Forward](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/), [Progress on TypeScript 7 (December 2025)](https://devblogs.microsoft.com/typescript/progress-on-typescript-7-december-2025/), [Transition to 6.0 Maintenance Mode (microsoft/TypeScript#62963)](https://github.com/microsoft/TypeScript/issues/62963)
 - Related: TS-001, TS-008, TS-015
 
 Cadence: after 7.0 the team expects "new featureful versions published every 3-4 months", each planned in an iteration-plan issue with beta, RC and stable dates.
 
-TypeScript 7.1 (plan by the TypeScript team, dates last changed 2026-09-05):
+TypeScript 7.1 (plan by the TypeScript team, read 2026-12-08; on 2026-10-17 it said beta 2026-10-06, RC 2026-11-10, stable 2026-11-24):
 
-| Milestone | Planned |
-|---|---|
-| 7.1 Beta | 2026-10-06 |
-| 7.1 RC | 2026-11-10 |
-| 7.1 Stable | 2026-11-24 |
+| Milestone | Planned now | Shipped |
+|---|---|---|
+| 7.1 Beta | 2026-10-06 | 2026-10-20, `7.1.0-beta` |
+| 7.1 RC | 2026-12-01 | 2026-12-04, `7.1.1-rc` |
+| 7.1 Stable | "2026-12-??" | not yet |
 
-- The beta slipped ("we'll be at least a few days late on beta", 2026-10-05); a `release-7.1` branch with version `7.1.0-beta` was created 2026-10-16, but on 2026-10-17 npm had only `7.1.0-dev` builds.
+- The beta slipped ("we'll be at least a few days late on beta", 2026-10-05) and reached npm on 2026-10-20. The RC slipped too ("We pushed the RC until Thanksgiving", 2026-11-26) and shipped 2026-12-04 (`npm view typescript 'time[7.1.1-rc]'`). On 2026-12-08 `latest` was still 7.0.2.
 - 7.1's plan includes "Stabilize API" (Content Mapper, Emit and Language Service APIs), `es2026` for `lib` and `target`, and replacing VS Code's existing API integrations. Tools in TS-009 wait for this API, then need their own releases.
 
 TypeScript 6.0 was the last JavaScript-based release: "we do not intend to release a TypeScript 6.1, though we may have patch releases (e.g. 6.0.1, 6.0.2) under rarer circumstances" (December 2025). Patches come only for "security issues", "high-severity regressions" and "high-severity fixes related to 6.0/7.0 compatibility". No end date for 6.0 patches is published.
@@ -377,14 +377,14 @@ npm ls typescript                                      # every package in the tr
 
 ## Recommendations for our setup
 
-1. **Stay on TypeScript 6.0.x in osrs-tracker-web, osrs-tracker-api and freek-mencke-web** until Angular, typescript-eslint and the Nest CLI accept 7, which waits for TypeScript 7.1's API (planned 2026-11-24) and then their own releases. Already in place: web and freek-mencke-web take npm updates by hand, and api's Dependabot ignores `typescript >=6.1.0`. Its note and skill name typescript-eslint and the Nest CLI as the blockers, with no 6.1 expected, since 2026-10-18 (osrs-tracker/osrs-tracker-api#184). (TS-009, TS-011, TS-014)
+1. **Stay on TypeScript 6.0.x in osrs-tracker-web, osrs-tracker-api and freek-mencke-web** until Angular, typescript-eslint and the Nest CLI accept 7, which waits for TypeScript 7.1's API (RC out 2026-12-04, stable undated on 2026-12-08) and then their own releases. Already in place: web and freek-mencke-web take npm updates by hand, and api's Dependabot ignores `typescript >=6.1.0`. Its note and skill name typescript-eslint and the Nest CLI as the blockers, with no 6.1 expected, since 2026-10-18 (osrs-tracker/osrs-tracker-api#184). (TS-009, TS-011, TS-014)
 2. **Won't do for now: add 7.0 next to 6.0 for faster type-checks in those repos.** It saves 1 to 2 seconds a run on our sizes (TS-007), Angular templates still need `ng build`, and the alias hides `tsserver.js` from Claude Code's LSP plugin (TS-012). Revisit when 7.1 ships. (TS-007, TS-010, TS-012)
 3. **Done 2026-10-16: claude-kb's `mcp-server/` type-checks with typescript ~7.0.2** (FreekMencke/claude-kb#151): it runs by type stripping and nothing in it imports the compiler API. (TS-008, TS-013)
 4. **When a repo does move to 7:** check `npm ls typescript` against TS-009, and recheck TS-012 for the LSP plugin first. (TS-009, TS-012, TS-015)
 
 ## Open questions
 
-- When the 7.1 beta and stable ship, and when Angular (`ngp`), typescript-eslint (#12803), the Nest CLI, ts-jest and typedoc release 7.1 support. Looked in: the 7.1 plan, each project's tracking issue (TS-009), npm on 2026-10-17.
+- When 7.1 stable ships (beta 2026-10-20, RC 2026-12-04), and when Angular (`ngp`), typescript-eslint (#12803), the Nest CLI, ts-jest and typedoc release 7.1 support. Looked in: the 7.1 plan, each project's tracking issue (TS-009), npm on 2026-10-17.
 - Whether Claude Code's LSP support can start `tsc --lsp --stdio` from a plugin's `lspServers` config, and how well its features work against TypeScript 7. Not tested; the official plugin starts typescript-language-server.
 - How long 6.0.x keeps getting patches: the December 2025 post and #62963 give criteria, not an end date.
 - Whether npm's choice of `.bin/tsc` when a real `typescript@6` and an aliased `typescript@7` both provide it is stable across npm versions (TS-010). Tested on npm 11.19.0 only; `kb-npm.md` covers npm 12.

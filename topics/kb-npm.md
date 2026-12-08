@@ -202,7 +202,7 @@ Dependabot won't do the re-approval: dependabot-core runs every npm install with
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [About access tokens](https://docs.npmjs.com/about-access-tokens), [Creating and viewing access tokens](https://docs.npmjs.com/creating-and-viewing-access-tokens), [npm token docs v12](https://docs.npmjs.com/cli/v12/commands/npm-token), [GitHub changelog 2025-09-29](https://github.blog/changelog/2025-09-29-strengthening-npm-security-important-changes-to-authentication-and-token-management), [2025-12-09](https://github.blog/changelog/2025-12-09-npm-classic-tokens-revoked-session-based-auth-and-cli-token-management-now-available), [2026-07-31](https://github.blog/changelog/2026-07-31-restricting-npm-bypass-2fa-granular-access-tokens), [2026-09-18](https://github.blog/changelog/2026-09-18-stage-only-npm-tokens-for-safer-automation)
+- Sources: [About access tokens](https://docs.npmjs.com/about-access-tokens), [Creating and viewing access tokens](https://docs.npmjs.com/creating-and-viewing-access-tokens), [npm token docs v12](https://docs.npmjs.com/cli/v12/commands/npm-token), [GitHub changelog 2025-09-29](https://github.blog/changelog/2025-09-29-strengthening-npm-security-important-changes-to-authentication-and-token-management), [2025-12-09](https://github.blog/changelog/2025-12-09-npm-classic-tokens-revoked-session-based-auth-and-cli-token-management-now-available), [2026-07-31](https://github.blog/changelog/2026-07-31-restricting-npm-bypass-2fa-granular-access-tokens), [2026-09-18](https://github.blog/changelog/2026-09-18-stage-only-npm-tokens-for-safer-automation), [npm login](https://docs.npmjs.com/cli/v12/commands/npm-login)
 - Related: NPM-009, NPM-010, NPM-011
 
 An old `NPM_TOKEN` that fails is probably a classic token: on 2025-12-09 "We've permanently revoked all existing npm classic tokens". The docs: "only Granular access tokens are supported. Legacy access tokens have been removed."
@@ -376,12 +376,12 @@ Before publishing:
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [npm ci docs v12](https://docs.npmjs.com/cli/v12/commands/npm-ci), [package-lock.json docs v12](https://docs.npmjs.com/cli/v12/configuring-npm/package-lock-json), [npm/cli `lib/commands/ci.js`](https://github.com/npm/cli/blob/latest/lib/commands/ci.js), [npm CLI CHANGELOG](https://raw.githubusercontent.com/npm/cli/latest/CHANGELOG.md), [npm/cli#10043](https://github.com/npm/cli/issues/10043)
+- Sources: [npm ci docs v12](https://docs.npmjs.com/cli/v12/commands/npm-ci), [package-lock.json docs v12](https://docs.npmjs.com/cli/v12/configuring-npm/package-lock-json), [npm/cli `lib/commands/ci.js`](https://github.com/npm/cli/blob/latest/lib/commands/ci.js), [npm CLI CHANGELOG](https://raw.githubusercontent.com/npm/cli/latest/CHANGELOG.md), [npm/cli#10043](https://github.com/npm/cli/issues/10043), [npm/cli#8767](https://github.com/npm/cli/issues/8767)
 - Related: NPM-017, NPM-019, JSUP-010, JSUP-011
 
 `npm ci` is a frozen install for CI:
 - "The project **must** have an existing `package-lock.json`."
-- "If dependencies in the package lock do not match those in `package.json`, `npm ci` will exit with an error, instead of updating the package lock." The message names each mismatch: "Missing: name@version from lock file" or "Invalid: lock file's a@x does not satisfy a@y".
+- "If dependencies in the package lock do not match those in `package.json`, `npm ci` will exit with an error, instead of updating the package lock." The message names each mismatch: "Missing: name@version from lock file" or `Invalid: lock file's a@x does not satisfy a@y`.
 - "It will never write to `package.json` or `package-lock.json`", installs only whole projects, and removes `node_modules` first.
 
 `npm install` resolves and rewrites the lock as needed, so a lock that `install` accepts can still fail `ci`. Usual causes:
@@ -493,7 +493,7 @@ Fixes, from npm's warning and docs:
 
 Claude Code's docs now cover npm 12's default: the setup page points npm 12 users to "Fix an npm 12 install" in the troubleshooting page, which offers the native installer or adding Claude Code to `allow-scripts` in the user npm config (read 2026-11-01). CI that installs Claude Code with npm, such as claude-skills' validate workflow on Node 22 (npm 10.9.9), is unaffected until its npm reaches 12.
 
-Tested 2026-10-17, npm 12.2.0, Node 24.21.0, WSL2, `@anthropic-ai/claude-code@2.1.302` into a scratch prefix: npm warned "1 package had install scripts blocked"; `claude --version` printed "Error: claude native binary not installed." and exited 1. Reinstalled with `--allow-scripts=@anthropic-ai/claude-code`, it printed "2.1.302 (Claude Code)". Tested the same day on npm 11.19.0 with `strict-allow-scripts=true` in the user npmrc: the global install failed with `ESTRICTALLOWSCRIPTS` (exit 1) instead of installing a broken `claude`, and adding `allow-scripts=@anthropic-ai/claude-code` to that npmrc let it install and run.
+Tested 2026-10-17, npm 12.2.0, Node 24.21.0, WSL2, `@anthropic-ai/claude-code@2.1.302` into a scratch prefix: npm warned `1 package had install scripts blocked`; `claude --version` printed "Error: claude native binary not installed." and exited 1. Reinstalled with `--allow-scripts=@anthropic-ai/claude-code`, it printed "2.1.302 (Claude Code)". Tested the same day on npm 11.19.0 with `strict-allow-scripts=true` in the user npmrc: the global install failed with `ESTRICTALLOWSCRIPTS` (exit 1) instead of installing a broken `claude`, and adding `allow-scripts=@anthropic-ai/claude-code` to that npmrc let it install and run.
 
 ## Recommendations for our setup
 

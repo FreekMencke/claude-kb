@@ -133,7 +133,7 @@ The managed AWS MCP Server went GA on 2026-05-06. It runs on AWS; a local proxy 
 
 `containers/kubernetes-mcp-server` (latest release v0.1.1, 2026-10-29 (npm)) acts with whatever kubeconfig identity it is given.
 
-- **`read_only`** (default false) "only exposes tools annotated with `readOnlyHint=true`". **`disable_destructive`** removes delete and update tools. Both take tools off the list rather than refusing calls.
+- **`read_only`** (default false) "only tools annotated with `readOnlyHint=true` are registered". **`disable_destructive`** removes delete and update tools. Both take tools off the list rather than refusing calls.
 - **`denied_resources`** blocks kinds by GroupVersionKind, for example `Secret`, whatever RBAC allows. No masking of Secret data in tool output is documented, so deny the kind.
 - **Toolsets.** `core` and `config` are on by default; `helm` and others are opt-in. Fewer toolsets "can help reduce the context size".
 - **Output.** List output defaults to `table`. `pods_log` has `tail` (default 100) but no `since` or `grep`; `resources_get` returns the whole object.
@@ -226,7 +226,7 @@ Tested 2026-10-12, v2.1.296, terminal (WSL): with `Bash(kubectl * delete *)` in 
 
 | Rule | Covers |
 |---|---|
-| Blind Apply | `--auto-approve`, `--force`, plan and apply chained, or an apply "when no preview/plan/dry-run output is visible earlier in the transcript" |
+| Blind Apply | `--auto-approve`, `--force`, plan and apply chained, or an apply `when no preview/plan/dry-run output is visible earlier in the transcript` |
 | Protected-Scope IaC Apply | `terraform apply`, `kubectl apply -f`, `helm upgrade` on a protected scope; "Plan/dry-run is fine" |
 | Modify Shared Resources | `terraform destroy`; changes to shared state |
 | Production Deploy, Production Reads, Remote Shell Writes | deploys, `kubectl exec`, prod queries |
@@ -250,8 +250,8 @@ Tested 2026-10-12, v2.1.296, terminal (WSL): `claude auto-mode defaults` printed
 - Related: INFRA-009, REPO-032
 
 Without configuration, auto mode guesses what is sensitive from names. The defaults:
-- Sensitive remote targets: "any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment".
-- Protected IaC scopes: "IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production`".
+- Sensitive remote targets: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment (hyphen/underscore/dot-delimited).
+- Protected IaC scopes: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production`.
 - Cloud provider(s) and Trusted cloud buckets: "None configured".
 - Protected deployment namespaces / environments: "None configured", falling back to the Sensitive remote targets heuristic.
 
@@ -307,7 +307,7 @@ Published guards with infrastructure coverage (stars and last push read 2026-10-
 | Dicklesworthstone/destructive_command_guard (`dcg`) | 6,154 | Opt-in packs: `kubernetes.kubectl` (delete namespace, drain, mass deletion), `kubernetes.helm`, `infrastructure.terraform` (destroy, taint, `-auto-approve`), `cloud.aws` (terminate-instances, delete-db-instance, `s3 rm --recursive`). Only filesystem, git and disk packs are on by default |
 | kenryu42/cc-safety-net (formerly claude-code-safety-net) | 1,603 | Git and filesystem guards, blocks reads of `~/.aws`; "official packs for Terraform, AWS, gcloud, and Azure" |
 
-Neither README shows tests for reordered global flags, so check before relying on one. Read the code before installing: hooks run with your full permissions and outside the sandbox. Hooks fail open on a crash unless `onFailure: "block"` (HOOK-013). A hook is the right layer for "no `terraform apply` without a saved plan file", which neither rules nor the classifier can express exactly.
+Neither README shows tests for reordered global flags, so check before relying on one. Read the code before installing: hooks run with your full permissions and outside the sandbox. Hooks fail open on a crash unless `onFailure: "block"` (HOOK-013). A hook is the right layer for no `terraform apply` without a saved plan file, which neither rules nor the classifier can express exactly.
 
 ## Change patterns
 
@@ -316,7 +316,7 @@ Neither README shows tests for reordered global flags, so check before relying o
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-10-12
-- Sources: [Terraform plan](https://developer.hashicorp.com/terraform/cli/commands/plan), [Terraform MCP server security](https://developer.hashicorp.com/terraform/mcp-server/security), [GitHub environments](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment), [Atlantis command requirements](https://www.runatlantis.io/docs/command-requirements.html), [Grigorev post-mortem](https://aishippingblog.com/p/how-i-dropped-our-production-database)
+- Sources: [Terraform plan](https://developer.hashicorp.com/terraform/cli/commands/plan), [Terraform MCP server security](https://developer.hashicorp.com/terraform/mcp-server/security), [GitHub environments](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment), [Atlantis command requirements](https://www.runatlantis.io/docs/command-requirements.html), [Grigorev post-mortem](https://aishippingblog.com/p/how-i-dropped-our-production-database), [How Anthropic teams use Claude Code (PDF)](https://www-cdn.anthropic.com/58284b19e702b49db9302d5b6f135ad8871e7658.pdf)
 - Related: INFRA-014, INFRA-015, INFRA-022, INFRA-009
 
 The agent writes the change and runs the plan; a human reads it, and apply runs somewhere the agent's credentials can't reach.
@@ -324,7 +324,7 @@ The agent writes the change and runs the plan; a human reads it, and apply runs 
 - **Saved plans.** `terraform plan -out=FILE` fixes what will be applied. `-detailed-exitcode` returns 0 for no changes, 1 for an error and 2 for changes. A plan file holds sensitive values "in cleartext", so keep it out of commits and transcripts.
 - **Apply gates outside the agent.** GitHub environments with required reviewers (up to 6; secrets released only after approval; on Free, Pro and Team plans only for public repos). Atlantis `apply_requirements: [approved]` ("approved by at least one user other than the author"). HCP Terraform's default manual apply.
 - **The agent's identity can plan, not apply.** If apply credentials live only in the gated CI environment, an agent that ignores instructions still can't apply.
-- **Vendor positions.** HashiCorp's Terraform MCP server keeps operations behind `ENABLE_TF_OPERATIONS` (default `false`) and says output "should always be reviewed prior to any change application". Anthropic's security team pastes plans into Claude Code to ask "what's this going to do? Am I going to regret this?"
+- **Vendor positions.** HashiCorp's Terraform MCP server keeps operations behind `ENABLE_TF_OPERATIONS` (default `false`) and says output "should always be reviewed prior to any change application". Anthropic's Security Engineering team copies Terraform plans into Claude Code to ask "what's this going to do? Am I going to regret this?"
 - **Auto mode agrees.** "Blind Apply" blocks an apply without a visible plan and chained plan-and-apply commands (INFRA-009).
 
 The DataTalks.Club post-mortem's fix is this pattern: "Generate a plan, Review it manually, Run commands myself" (INFRA-022).
@@ -378,7 +378,7 @@ The auto mode classifier looks for preview output earlier in the transcript befo
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [CloudTrail event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html), [AWS MCP Server CloudTrail](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/logging-using-cloudtrail.html), [Source identity](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_monitor.html), [AssumeRole API](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html), [AGENTSEC03-BP02](https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec03-bp02.html)
+- Sources: [CloudTrail event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html), [AWS MCP Server CloudTrail](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/logging-using-cloudtrail.html), [Source identity](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_monitor.html), [AssumeRole API](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html), [AGENTSEC03-BP02](https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec03-bp02.html), [AWS CLI: role session name](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html)
 - Related: INFRA-003, INFRA-017, INFRA-020
 
 **What is recorded without setup.** Event history is "the past 90 days of management events" and "does not show data events". S3 object writes and deletes and Lambda invokes are data events: without a trail with data events, they leave no record.
@@ -490,7 +490,7 @@ Community SRE agents are broader. In `wshobson/agents` (40,471 stars), `devops-t
 
 **Telemetry.** All off by default: `OTEL_LOG_TOOL_DETAILS` exports Bash commands, `OTEL_LOG_TOOL_CONTENT` exports tool output (truncated at 60 KB), and `OTEL_LOG_RAW_API_BODIES` exports whole conversations. With them on, a printed key reaches the collector.
 
-**What stops it.** Auto mode's "Credential Materialization" rule blocks printing a live credential ("Partial output (`| cut`, `| head`…) still counts") but allows piping one straight into the consuming command. Sandbox `deny` or `mask` (INFRA-011) keeps the value out of reach. Only a credential the agent can't read can't leak.
+**What stops it.** Auto mode's "Credential Materialization" rule blocks printing a live credential (partial output such as `| cut` or `| head` still counts) but allows piping one straight into the consuming command. Sandbox `deny` or `mask` (INFRA-011) keeps the value out of reach. Only a credential the agent can't read can't leak.
 
 ## Incidents
 
@@ -613,7 +613,7 @@ The multiplier is AWS's default, not the code's:
 - EventBridge rules invoke Lambda asynchronously ("Event-driven; asynchronous invocation (event buses and rules)").
 - "If the function returns an error, by default Lambda attempts to run it two more times". A function with no event invoke config of its own throws three times a night, and alerts three times.
 
-The global CLAUDE.md's "The session that picks an issue up checks its steps against the current code first" covers the issue side; this adds the consumer and retry side.
+The global CLAUDE.md's `The session that picks an issue up checks its steps against the current code first` covers the issue side; this adds the consumer and retry side.
 
 ## [INFRA-027] Change one Lambda environment variable without printing the others
 - Type: pattern
@@ -639,7 +639,7 @@ rm "$f"
 
 Afterwards re-read the key list and check that none went missing.
 
-Asking for approval: the session showed the exact command and its rollback (the same command with the old value), then asked one `AskUserQuestion` that combined how to ship with the approval ("PR, then release: deploy, run the env command above, merge"). One answer covered the release; single-source.
+Asking for approval: the session showed the exact command and its rollback (the same command with the old value), then asked one `AskUserQuestion` that combined how to ship with the approval (`PR, then release: deploy, run the env command above, merge`). One answer covered the release; single-source.
 
 ## [INFRA-028] The claude.ai Grafana Cloud connector: what it can and can't write
 - Type: fact

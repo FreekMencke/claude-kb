@@ -96,7 +96,7 @@ Patch versions arrive without a deploy. Each function has a runtime update mode:
 - Sources: [Building with Node.js: Experimental Node.js features](https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html), [Node.js 26 preview feedback issue](https://github.com/aws/aws-lambda-nodejs-runtime-interface-client/issues/198), `/var/runtime/bootstrap` in `public.ecr.aws/lambda/nodejs:22`, `:24` and `:26-preview`
 - Related: NODE-010, NODE-011, NEST-003, NEST-014, LAMBDA-005
 
-Upstream Node has loaded ES modules through `require()` by default since 20.19 and 22.12 (NODE-010). Lambda turns that off. Its docs list `--no-experimental-require-module` for "Node.js 20, Node.js 22, Node.js 24" and `--no-experimental-detect-module` for 22 and 24. The bootstrap script in each image adds both flags unless `NODE_OPTIONS` contains the re-enabling flag, because the feature "is not compatible with the RIC [runtime interface client]". The `nodejs26.x` preview does the same, which the docs' table doesn't say, and also adds `--no-experimental-ffi` ("on by default as of 26.9.0").
+Upstream Node has loaded ES modules through `require()` by default since 20.19 and 22.12 (NODE-010). Lambda turns that off. Its docs list `--no-experimental-require-module` for "Node.js 20, Node.js 22, Node.js 24" and `--no-experimental-detect-module` for 22 and 24. The bootstrap script in each image adds both flags unless `NODE_OPTIONS` contains the re-enabling flag, because the bootstrap's own comment calls the feature `not compatible with the RIC` (runtime interface client). The `nodejs26.x` preview does the same, which the docs' table doesn't say, and also adds `--no-experimental-ffi` (`on by default as of 26.9.0`).
 
 Re-enabling: `NODE_OPTIONS=--experimental-require-module`, and "Lambda detects this override and removes the corresponding disable flag". But "Functions that use experimental features aren't eligible for the Lambda Service Level Agreement (SLA) or AWS Support." A bundle (LAMBDA-005) or an ESM handler needs neither.
 
@@ -112,13 +112,13 @@ Tested 2026-10-17, AWS base images built 2026-10-15 (Node 22.23.3, 24.21.0, 26.1
 - Sources: [Define Lambda Event Function handler in Node.js](https://docs.aws.amazon.com/lambda/latest/dg/nodejs-handler.html), [Using Node.js ES modules and top-level await in AWS Lambda](https://aws.amazon.com/blogs/compute/using-node-js-es-modules-and-top-level-await-in-aws-lambda/)
 - Related: LAMBDA-003, LAMBDA-007, NEST-014
 
-"Lambda supports both ES module and CommonJS handlers" and "recommends using ES modules as it supports top-level await". Init work started with top-level `await` finishes during init; otherwise it "typically run[s] during the first function invoke", which "can cause unexpected behavior or errors". `.mjs` is ESM, `.cjs` CommonJS, and `.js` follows the nearest `package.json` `type`; automatic detection is off (LAMBDA-003). The handler setting `index.handler` names the file and its export.
+"Lambda supports both ES module and CommonJS handlers" and "recommends using ES modules as it supports top-level await". Init work started with top-level `await` finishes during init; otherwise those tasks "typically run during the first function invoke", which "can cause unexpected behavior or errors". `.mjs` is ESM, `.cjs` CommonJS, and `.js` follows the nearest `package.json` `type`; automatic detection is off (LAMBDA-003). The handler setting `index.handler` names the file and its export.
 
 "Callback-based function handlers are only supported up to Node.js 22." On `nodejs24.x` a handler declared as `(event, context, callback)` fails at init, so a move from 22 to 24 breaks it even if the code never calls `callback`. Write `export const handler = async (event, context) => { … }` and return or throw.
 
 This settles the NEST-014 conflict: Nest's serverless example (`nodejs22.x`, a `callback` argument) can't move to `nodejs24.x` as written, and `@codegenie/serverless-express` 5.0.0, which needs Node 24, dropped callbacks.
 
-Tested 2026-10-17, AWS base images built 2026-10-15 under `aws-lambda-rie`: a callback handler on `:24` failed init with `Runtime.CallbackHandlerDeprecated` ("AWS Lambda has removed support for callback-based function handlers starting with Node.js 24"). On `:22` it returned its result and logged a warning that `AWS_LAMBDA_NODEJS_DISABLE_CALLBACK_WARNING` silences. An `.mjs` handler with top-level `await` ran on `:24`.
+Tested 2026-10-17, AWS base images built 2026-10-15 under `aws-lambda-rie`: a callback handler on `:24` failed init with `Runtime.CallbackHandlerDeprecated` (`AWS Lambda has removed support for callback-based function handlers starting with Node.js 24`). On `:22` it returned its result and logged a warning that `AWS_LAMBDA_NODEJS_DISABLE_CALLBACK_WARNING` silences. An `.mjs` handler with top-level `await` ran on `:24`.
 
 ## [LAMBDA-005] Bundling a small function with esbuild: CJS or ESM output, and SAM and CDK defaults
 - Type: pattern

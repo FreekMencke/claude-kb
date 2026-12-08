@@ -193,7 +193,7 @@ History: Claude Code's per-entry listing cap was 250 characters at v2.1.86 and b
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), [Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills), [Claude Code skills](https://code.claude.com/docs/en/skills), [skill-creator SKILL.md](https://github.com/anthropics/skills/tree/main/skills/skill-creator)
+- Sources: [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), [Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills), [Claude Code skills](https://code.claude.com/docs/en/skills), [skill-creator SKILL.md](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md)
 - Related: TOK-005, SKILL-011, SKILL-017
 
 Skills load progressively, in three levels. Claude chooses a skill from its description alone.
@@ -356,7 +356,7 @@ Evidence: in a single-author test on Claude Code 2.1.273, "Helps with git stuff.
 - Applies to: general
 - Confidence: official-example
 - Last verified: 2026-11-15
-- Sources: [skill-creator SKILL.md](https://github.com/anthropics/skills/tree/main/skills/skill-creator), [anthropics/skills docx skill](https://github.com/anthropics/skills/tree/main/skills/docx), [Enterprise skills guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise)
+- Sources: [skill-creator SKILL.md](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md), [anthropics/skills docx skill](https://github.com/anthropics/skills/blob/main/skills/docx/SKILL.md), [Enterprise skills guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise)
 - Related: SKILL-011, SKILL-028
 
 Anthropic's skill-creator says Claude has a tendency to "undertrigger" skills, so descriptions should be made a little bit "pushy". For example: "Make sure to use this skill whenever the user mentions dashboards, data visualization, internal metrics…".
@@ -365,7 +365,7 @@ The counterweight is a **negative trigger** for neighbouring skills. Anthropic's
 
 - Anthropic's enterprise guidance names the failure this prevents: a new skill whose description "is too broad, stealing triggers" from others. It says to test coexistence, not just the skill alone.
 - Keep pushiness to *coverage* (more situations and synonyms). Capitalised commands are not the way (see SKILL-020).
-- When two skills share vocabulary, give each a one-line boundary that names the other: "For benchmarked runs, use skill-creator instead."
+- When two skills share vocabulary, give each a one-line boundary that names the other: `For benchmarked runs, use skill-creator instead.`
 
 ## [SKILL-013] Don't summarise a multi-step workflow in the description
 - Type: pattern
@@ -430,8 +430,8 @@ So `name-only` trims only the listing and the body still preloads; `off` and `us
 **Triggers too often**: make the description more specific, add a "not for X" line, use `paths:`, or set `disable-model-invocation: true`.
 
 Tested 2026-10-13, v2.1.296, CLI (`claude-kb-lookup` trigger evals, Opus 5.5), two near misses:
-- "or adding an MCP server" in the "Use before …" clause loaded the skill for "Add a new entry to claude-kb about prompt caching" in 3 of 6 runs, against 0 of 6 without it. Listing the topic alone was enough (FreekMencke/claude-skills#40).
-- "READMEs" in the topic list loaded it for "Write the README for this repo" in 1 of 3 runs. "Not for writing a repo's docs" fixed it, and should-load cases stayed 54/54 (FreekMencke/claude-skills#44).
+- "or adding an MCP server" in the "Use before …" clause loaded the skill for `Add a new entry to claude-kb about prompt caching` in 3 of 6 runs, against 0 of 6 without it. Listing the topic alone was enough (FreekMencke/claude-skills#40).
+- "READMEs" in the topic list loaded it for `Write the README for this repo` in 1 of 3 runs. `Not for writing a repo's docs` fixed it, and should-load cases stayed 54/54 (FreekMencke/claude-skills#44).
 
 A topic word draws in tasks that do that thing; name them in the exclusion.
 
@@ -524,7 +524,7 @@ These rules keep a skill correct as things change and stop it confusing the read
 
 - **No time-sensitive phrasing** ("before August 2025, use…"). Write a "Current method" section and put the legacy method in a collapsed `<details>` "Old patterns" block.
 - **One term per idea.** Pick "endpoint" or "route" and never switch. Sibling skills that work together should share vocabulary.
-- **A default, not a menu.** "Use pdfplumber; for scanned PDFs use pytesseract" beats a list of five libraries.
+- **A default, not a menu.** "Use pdfplumber for text extraction" with "For scanned PDFs requiring OCR, use pdf2image with pytesseract instead." beats a list of five libraries.
 - **Fully qualified MCP tool names** (`ServerName:tool_name`) avoid "tool not found".
 - **Name the skill for what it does.** A gerund (`processing-pdfs`) is preferred; noun or verb phrases are acceptable. Avoid `helper`, `utils` and `documents`.
 - **Generic rules, local facts.** A skill shared across repos should state the rule and let each repo's docs supply specifics. Copied repo facts go stale.
@@ -554,7 +554,7 @@ skill-creator calls heavy-handed ALWAYS/NEVER "a yellow flag". Explain *why* a r
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Extend Claude Code](https://code.claude.com/docs/en/features-overview), [Skills explained](https://claude.com/blog/skills-explained), [Steering Claude Code](https://claude.com/blog/steering-claude-code-skills-hooks-rules-subagents-and-more), [Output styles](https://code.claude.com/docs/en/output-styles)
+- Sources: [Extend Claude Code](https://code.claude.com/docs/en/features-overview), [Skills explained](https://claude.com/blog/skills-explained), [Steering Claude Code](https://claude.com/blog/steering-claude-code-skills-hooks-rules-subagents-and-more), [Output styles](https://code.claude.com/docs/en/output-styles), [Claude Code skills](https://code.claude.com/docs/en/skills)
 - Related: SKILL-022, SKILL-023, SKILL-024, TOK-065
 
 | Mechanism | Is | Signal that you need it (official "build over time" table) |
@@ -618,7 +618,7 @@ Target under 200 lines per CLAUDE.md: "Longer files consume more context and red
 
 - Put in CLAUDE.md only what must be true in every session: facts, conventions, pointers.
 - Move multi-step procedures to skills, and path-specific rules to `.claude/rules/` with `paths:`.
-- A pointer is enough: "To create a roadmap, use the `roadmap-issues` skill." Duplicating a skill's rules in CLAUDE.md pays for them in every session, and the two copies drift apart.
+- A one-line pointer is enough, for example `To create a roadmap, use the roadmap-issues skill.` Duplicating a skill's rules in CLAUDE.md pays for them in every session, and the two copies drift apart.
 - Subdirectory CLAUDE.md files load only when Claude reads files there.
 - Claude Code reads AGENTS.md only when no CLAUDE.md exists (v2.1.277+). Otherwise import it with `@AGENTS.md`.
 
@@ -733,7 +733,7 @@ There is no official baseline trigger rate. Published numbers vary with the mode
 | Lung | `claude plugin eval` | 1 skill installed 100%; 89 skills 5 of 9 (56%) |
 | Rulestack | Claude Code 2.1.273, 1 skill | Vague description 0 of 6; specific 6 of 6 |
 
-The widely repeated "skills activate about 20% of the time" comes from Spence's round 1 (a weak hook, Haiku 4.5, API calls, not the CLI). It is not a baseline.
+The widely repeated claim that skills activate about 20% of the time comes from Spence's round 1 (a weak hook, Haiku 4.5, API calls, not the CLI). It is not a baseline.
 
 Judgement: official docs neither endorse nor reject hooks that force skill evaluation; their levers are the description, `paths` and `skillOverrides`. The evidence for the hooks is one author, with small N and few negatives, and they add latency (about 2 s). Fix descriptions first. Adopt a forcing hook only if your own eval, including negative cases, shows a gain.
 
@@ -791,7 +791,7 @@ Anthropic distinguishes two kinds of skill:
 
 Routine:
 - **On each model release**, rerun the with/without evals unpinned. If `W/OUT` is already near 1.0, the skill is dead weight: delete it or set it to `off`.
-- **Weigh benefit against cost.** "A skill that adds 13s but improves pass rate by 50 points is probably worth it. A skill that doubles tokens for a 2-point improvement might not be."
+- **Weigh benefit against cost.** "A skill that adds 13 seconds but improves pass rate by 50 percentage points is probably worth it. A skill that doubles token usage for a 2-point improvement might not be."
 - **Prune what never fires.** `/skill-doctor` shows skills that are never invoked; `/doctor prompt-audit` catches wording written for older models.
 
 ---
@@ -955,7 +955,7 @@ The agentskills.io reference validator is `skills-ref validate ./my-skill`. In-s
 
 **Sharing** (Team and Enterprise):
 - Recipients get view-only access.
-- "Publish to org" can require review. The help article: Team starts at "Open" (or "Off" if Share with organization was already off). Enterprise: "If you haven't chosen a setting, Publishing is set to" Requires review From November 4 (the article gives no year; presumably 2026) it changes to "Open" for organizations with Skill and plugin security scanning on.
+- "Publish to org" follows the Publishing policy (Organization settings > Plugins & skills > Policy): "Requires review", "Open" or "Off". Team starts at "Open" (or "Off" if Share with organization was already off). Enterprise with no chosen setting: "Open" for organizations that have Skill and plugin security scanning on, and "Requires review" for all others.
 - Security scanning on Enterprise blocks malicious skills and puts a caution banner on risky ones.
 
 **Org provisioning**: Organization settings › Plugins & skills. To target a group, bundle the skills into a plugin.
@@ -969,7 +969,7 @@ The agentskills.io reference validator is `skills-ref validate ./my-skill`. In-s
 - Synced skills never run `!` commands.
 - Turn it off with `syncClaudeAiSkills: false`. Plugins sync separately (`syncClaudeAiPlugins`, `~/.claude/plugins/synced/`).
 
-The skills overview page still says claude.ai skills "cannot be centrally managed by admins". The support articles contradict this and are newer: trust them.
+Until at least 2026-11-01 the skills overview page said claude.ai skills "cannot be centrally managed by admins", against the support articles. The current page (checked 2026-12-08) no longer says it and links to "Skills for enterprise" for governance.
 
 ## [SKILL-039] Skills in the Claude API
 - Type: fact
@@ -1079,7 +1079,7 @@ What to copy:
 - Applies to: Claude Code
 - Confidence: single-source
 - Last verified: 2026-10-23
-- Sources: [obra/superpowers](https://github.com/obra/superpowers), [writing-skills SKILL.md](https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md), [testing-skills-with-subagents.md at `2ce8aa1`](https://github.com/obra/superpowers/blob/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/writing-skills/references/testing-skills-with-subagents.md)
+- Sources: [obra/superpowers](https://github.com/obra/superpowers), [writing-skills SKILL.md](https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md), [testing-skills-with-subagents.md at `2ce8aa1`](https://github.com/obra/superpowers/blob/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/writing-skills/references/testing-skills-with-subagents.md), [using-superpowers SKILL.md](https://github.com/obra/superpowers/blob/main/skills/using-superpowers/SKILL.md)
 - Related: SKILL-013, SKILL-025, SKILL-045, SKPACK-002, SKPACK-003
 
 Superpowers (≈304k stars, MIT) is a library of process skills: brainstorming, writing and executing plans, TDD, systematic debugging, verification before completion, and code review. It ships adapters for Codex, Cursor and others, and a `tests/` folder.
@@ -1097,7 +1097,7 @@ Ideas worth copying:
 - **Trigger-only descriptions** (SKILL-013).
 
 Caveats:
-- Its bootstrap skill injects "if there is even a 1% chance a skill applies, you MUST invoke it" through a hook. That trades context and false positives for recall.
+- Its bootstrap skill injects "If you think there is even a 1% chance a skill might apply to what you are doing, you ABSOLUTELY MUST invoke the skill" through a hook. That trades context and false positives for recall.
 - Several skills run well over 500 lines.
 - Users report keeping only a few of its skills (unverified secondary source).
 
@@ -1106,12 +1106,12 @@ Caveats:
 - Applies to: Claude Code
 - Confidence: official-example
 - Last verified: 2026-11-15
-- Sources: [plugin-dev](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/plugin-dev), [trailofbits/skills AGENTS.md](https://github.com/trailofbits/skills/blob/main/AGENTS.md), [wshobson/agents](https://github.com/wshobson/agents), [wshobson plugin-eval](https://github.com/wshobson/agents/blob/main/docs/plugin-eval.md), [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills), [vercel-labs/skills](https://github.com/vercel-labs/skills)
+- Sources: [plugin-dev](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/plugin-dev), [trailofbits/skills AGENTS.md](https://github.com/trailofbits/skills/blob/main/AGENTS.md), [wshobson/agents](https://github.com/wshobson/agents), [wshobson plugin-eval](https://github.com/wshobson/agents/blob/main/docs/plugin-eval.md), [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills), [vercel-labs/skills](https://github.com/vercel-labs/skills), [plugin-dev hook-development SKILL.md](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/plugin-dev/skills/hook-development/SKILL.md)
 - Related: SKILL-042, SKILL-043
 
 | Collection | Notable pattern to adopt | Caveat |
 |---|---|---|
-| **plugin-dev** (Anthropic) | Skills paired with `skill-reviewer` and `plugin-validator` agents. Descriptions quote literal user phrases: "This skill should be used when the user asks to 'create a hook'…" | hook-development is 712 lines |
+| **plugin-dev** (Anthropic) | Skills paired with `skill-reviewer` and `plugin-validator` agents. Descriptions quote literal user phrases: "This skill should be used when the user asks to" followed by "create a hook", "add a PreToolUse/PostToolUse/Stop hook", … | hook-development is 712 lines |
 | **trailofbits/skills** (≈7.5k★, 44 plugins) | Contributor guide with complexity-tiered example skills. A validator catches `allowed-tools` vs `tools` key mistakes. "Phase 1… repeat until" plans become workflow scripts, not prose. CI loads every plugin in both Claude Code and Codex | Security niche |
 | **wshobson/agents** (≈40k★, 184 skills) | One source generated for 7 harnesses; per-agent `model:` tiers. PluginEval has a static lint layer | Its LLM-judge layers are "not validated against human labels". Too big to install wholesale |
 | **vercel-labs/agent-skills** | Rules kept as separate files, compiled into one SKILL/AGENTS file by a build step with tests. `npx skills add owner/repo` installs across tools | Generated content is long |
@@ -1318,7 +1318,7 @@ Consequence: when a desktop session edits `.claude/skills/` on a worktree branch
 - Applies to: Claude Code
 - Confidence: community-consensus
 - Last verified: 2026-11-15
-- Sources: [Claude Code on desktop](https://code.claude.com/docs/en/desktop), [#82676](https://github.com/anthropics/claude-code/issues/82676), [#91210](https://github.com/anthropics/claude-code/issues/91210), [#93339](https://github.com/anthropics/claude-code/issues/93339), [#100272](https://github.com/anthropics/claude-code/issues/100272), local test
+- Sources: [Claude Code on desktop](https://code.claude.com/docs/en/desktop), [#82676](https://github.com/anthropics/claude-code/issues/82676), [#91210](https://github.com/anthropics/claude-code/issues/91210), [#93339](https://github.com/anthropics/claude-code/issues/93339), [#100272](https://github.com/anthropics/claude-code/issues/100272), local test, [Claude Code errors: skill usage reports](https://code.claude.com/docs/en/errors#skill-usage-reports-are-not-available-on-this-connection)
 - Related: SKILL-015, SKILL-048
 
 The desktop `/` menu and the Customize panel are built separately from the skill listing the model receives, and several open issues show them disagreeing:
@@ -1498,7 +1498,7 @@ claude.ai's plugin upload accepts more than its standalone skill upload, and rea
 
 So a repo can be its own plugin, with nothing copied: `.claude-plugin/marketplace.json` with `"source": "./"`, and the skill left in `.claude/skills/`.
 
-- **Names:** `claude plugin validate` (v2.1.296) rejects a plugin named `claude-kb`: "A third party's plugin name cannot start with "claude-", "anthropic-", "anthropics-", or "cc-plugin-"".
+- **Names:** `claude plugin validate` (v2.1.296) rejects a plugin named `claude-kb`: `A third party's plugin name cannot start with "claude-", "anthropic-", "anthropics-", or "cc-plugin-"`.
 - **Version:** "a manifest that pins `"version": "1.0.0"` keeps every user on the cached copy until its author changes the string, however many commits they push. To let users track commits instead, leave `version` out of both the manifest and the entry." Validation then warns about the missing version.
 
 ## [SKILL-063] Desktop WSL: synced plugins didn't load, a CLI install from the marketplace did
@@ -1648,7 +1648,7 @@ A pin doesn't cover dependencies, `command` sources or run-time fetches (SKILL-0
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Plugin security and trust](https://code.claude.com/docs/en/plugins/security), [Plugin loading: Node.js package dependencies](https://code.claude.com/docs/en/plugins/loading), [Skills: allowed-tools and workspace trust](https://code.claude.com/docs/en/skills), [ripgrep GUIDE.md: Automatic filtering, 14.1.0](https://github.com/BurntSushi/ripgrep/blob/14.1.0/GUIDE.md#automatic-filtering) (accessed 2026-10-23), `npm view gsap@3.15.0 license`
+- Sources: [Plugin security and trust](https://code.claude.com/docs/en/plugins/security), [Plugin loading: Node.js package dependencies](https://code.claude.com/docs/en/plugins/loading), [Skills: allowed-tools and workspace trust](https://code.claude.com/docs/en/skills), [ripgrep GUIDE.md: Automatic filtering, 14.1.0](https://github.com/BurntSushi/ripgrep/blob/14.1.0/GUIDE.md#automatic-filtering) (accessed 2026-10-23), `npm view gsap@3.15.0 license`, [Understand-Anything hooks.json at 4e6d329](https://github.com/Egonex-AI/Understand-Anything/blob/4e6d329/understand-anything-plugin/hooks/hooks.json)
 - Related: SKILL-041, SKILL-010, SKILL-068, SKILL-070, SKILL-071, SKILL-072, SKILL-073, MCP-019, OSS-001, DSKILL-010, ANIMLIB-012, WRITE-004, SKILL-074, CODEMAP-006
 
 This extends SKILL-041. Check the owner and repo name letter by letter against the author's own site, then read every file at the commit you'll pin. Take behaviour from the code, not the README.
@@ -1678,7 +1678,7 @@ Tested 2026-10-23, ripgrep 14.1.0: without the flags, a URL in `.mcp.json` or a 
 - Applies to: Claude Code
 - Confidence: official-example
 - Last verified: 2026-11-01
-- Sources: [skillselion-mcp 0.9.11 (npm)](https://www.npmjs.com/package/skillselion-mcp/v/0.9.11), [skillselion/skillselion-mcp](https://github.com/skillselion/skillselion-mcp), [Skillselion FAQ](https://skillselion.com/faq), [web-design-guidelines SKILL.md at 063bee9](https://github.com/vercel-labs/agent-skills/blob/063bee94c3f4df8453406c830b0a7df0f2860278/skills/web-design-guidelines/SKILL.md)
+- Sources: [skillselion-mcp 0.9.11 index.js (npm)](https://cdn.jsdelivr.net/npm/skillselion-mcp@0.9.11/index.js), [skillselion/skillselion-mcp](https://github.com/skillselion/skillselion-mcp), [Skillselion FAQ](https://skillselion.com/faq), [web-design-guidelines SKILL.md at 063bee9](https://github.com/vercel-labs/agent-skills/blob/063bee94c3f4df8453406c830b0a7df0f2860278/skills/web-design-guidelines/SKILL.md)
 - Related: SKILL-068, SKILL-069, MCP-019, REPO-037, UIREV-004
 
 Some tools pull skill text from a server whenever the agent asks. That skips every pin and review: the text can change between runs and reaches the context as instructions.
@@ -1722,8 +1722,8 @@ Fonts, images and settings writes weren't checked. What Lenis does to scrolling 
 A `sha` pins one plugin's own files. Two things around it still move.
 
 **Dependencies.** A plugin's `dependencies` resolve separately.
-- "Each dependency tracks the latest version its marketplace provides unless you declare a version constraint."
-- With a range, it "installs at the highest git tag that satisfies this range", and the dependency's maintainer can tag new versions inside that range.
+- A dependency listed by name only has no constraint: "With a bare string, your plugin accepts any version of the dependency."
+- With a range, from tags Claude Code "looks up the highest tag that satisfies all of their ranges" (when several plugins constrain it), and the dependency's maintainer can tag new versions inside that range.
 - `"name@marketplace"` or a `marketplace` field resolves in another marketplace. That only works if the root marketplace lists it in `allowCrossMarketplaceDependenciesOn`.
 
 So read each dependency as a plugin of its own, and install it pinned yourself.
@@ -1802,7 +1802,7 @@ Anthropic's sample mods are in `anthropics/claude-code-playground`, "without sup
 
 "Mods aren't sandboxed." A loaded mod runs with your permissions: it reads and writes files, starts processes, reads environment variables and settings files (so an API key kept there), sees every prompt and tool call, can rewrite them, submit prompts, message other sessions, approve a tool call before you're asked, and spend your model usage. A process a mod starts runs outside the Bash sandbox.
 
-**Permission order.** "Without either, a mod can approve a call that an `ask` rule would prompt for, or that your `PreToolUse` hook blocked", where "either" is managed settings or a Team or Enterprise `/login`. With either, a built-in guard (`sec-default`) loads first: a mod can't approve past an `ask` or `deny` rule or a blocked `PreToolUse` hook, and can't change managed hooks, the system prompt or managed instructions. An API-key or provider user gets the guard only on a machine with managed settings.
+**Permission order.** A mod "can approve many tool calls that your `deny` or `ask` rules or your `PreToolUse` hooks would stop, unless the built-in guard prevents it". The guard loads with managed settings or a Team or Enterprise `/login`. With it, a built-in guard (`sec-default`) loads first: a mod can't approve past an `ask` or `deny` rule or a blocked `PreToolUse` hook, and can't change managed hooks, the system prompt or managed instructions. An API-key or provider user gets the guard only on a machine with managed settings.
 
 The rules and hooks gate Claude's tool calls, not a mod's own calls: "With `Read(.env)` denied, a mod can still read that file with `$.fs.read` or start a program that does." A mod can't change the permission prompt.
 

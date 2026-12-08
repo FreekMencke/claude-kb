@@ -267,7 +267,7 @@ Tested 2026-10-18, Node 24.21.0:
 - With `secure: true` behind a proxy, set `trust proxy` (WEBSEC-006).
 
 **Browser defaults:**
-- MDN's guide says a cookie without `SameSite` "is treated as `Lax` by default". The Set-Cookie page says only "Some browsers". The compat data agrees with the Set-Cookie page: Lax-by-default is in Chrome 80 and Edge 86, behind a preference in Firefox and absent in Safari. Set `SameSite` explicitly.
+- MDN's guide and Set-Cookie page now both say only that some browsers treat a cookie without `SameSite` as `Lax`. The compat data agrees: Lax-by-default is in Chrome 80 and Edge 86, behind a preference in Firefox and absent in Safari. Set `SameSite` explicitly.
 
 **What to send:**
 - An auth cookie: `HttpOnly; Secure; SameSite=Lax; Path=/`, named `__Host-…`. That prefix requires `Secure`, an HTTPS origin, `Path=/` and no `Domain`. `__Secure-` requires only `Secure`.

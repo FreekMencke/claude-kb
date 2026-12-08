@@ -110,7 +110,7 @@ Tested 2026-10-17, `@nestjs/core`, `common` and `platform-express` 12.1.3, TypeS
 
 Fix in your own `rspack.config.js`: add an `IgnorePlugin` whose list carries the `.js` forms (osrs-tracker-api does this).
 
-Tested 2026-10-17, `@nestjs/cli` 12.0.8, `@rspack/core` 2.2.9, Nest 12.1.3, Node 24.21.0: with the default config the build compiled (7 KB `main.js`, dependencies external). With `externals: {}` it failed: "Module not found: Can't resolve '@nestjs/websockets/socket-module.js'" and the same for `microservices-module.js`. No upstream issue was found (`gh search issues` in nestjs/nest-cli and nestjs/nest for `socket-module.js`).
+Tested 2026-10-17, `@nestjs/cli` 12.0.8, `@rspack/core` 2.2.9, Nest 12.1.3, Node 24.21.0: with the default config the build compiled (7 KB `main.js`, dependencies external). With `externals: {}` it failed: `Module not found: Can't resolve '@nestjs/websockets/socket-module.js'` and the same for `microservices-module.js`. No upstream issue was found (`gh search issues` in nestjs/nest-cli and nestjs/nest for `socket-module.js`).
 
 ## [NEST-005] What Nest 11 changed (2025-01): Express 5, Node 20, hook order, Keyv, config precedence
 - Type: fact
@@ -134,7 +134,7 @@ Tested 2026-10-17, `@nestjs/cli` 12.0.8, `@rspack/core` 2.2.9, Nest 12.1.3, Node
 - Applies to: general
 - Confidence: official-example
 - Last verified: 2026-11-15
-- Sources: [Nest CLI usages: nest upgrade](https://docs.nestjs.com/cli/usages) ([raw](https://raw.githubusercontent.com/nestjs/docs.nestjs.com/master/content/cli/usages.md)), [nest-cli 12.0.8 `upgrade.command.ts`](https://github.com/nestjs/nest-cli/blob/12.0.8/commands/upgrade.command.ts), [nestjs/schematics 12.0.7 `src/lib/upgrade/`](https://github.com/nestjs/schematics/tree/12.0.7/src/lib/upgrade)
+- Sources: [Nest CLI usages: nest upgrade](https://docs.nestjs.com/cli/usages) ([raw](https://raw.githubusercontent.com/nestjs/docs.nestjs.com/master/content/cli/usages.md)), [nest-cli 12.0.8 `upgrade.command.ts`](https://github.com/nestjs/nest-cli/blob/12.0.8/commands/upgrade.command.ts), [nestjs/schematics 12.0.7 `src/lib/upgrade/`](https://github.com/nestjs/schematics/tree/12.0.7/src/lib/upgrade), [nestjs/schematics 12.0.7 `preconditions.step.ts`](https://github.com/nestjs/schematics/blob/12.0.7/src/lib/upgrade/steps/preconditions.step.ts), [nestjs/schematics 12.0.7 `dependencies.step.ts`](https://github.com/nestjs/schematics/blob/12.0.7/src/lib/upgrade/steps/dependencies.step.ts)
 - Related: JSUP-003, NEST-001, NEST-002, JSTEST-009
 
 `nest upgrade` (alias `update`; flags `--dry-run`, `--skip-install`, `--tag`, `--observe`/`--no-observe`, `-c`) runs the `upgrade` schematic of `@nestjs/schematics`. Read at 12.0.7, not run:
@@ -164,7 +164,7 @@ From the docs and the source:
 - Errors are 400 with `message: ["<path>: <issue>"]`; `errorHttpStatusCode` and `exceptionFactory` change that. Async schemas are awaited; `__proto__`, `prototype` and `constructor` keys are stripped first.
 - `@nestjs/swagger` converts schemas exposing `~standard.jsonSchema` ("Zod 4.2 and later") itself.
 
-Tested 2026-10-17, Nest 12.1.3, zod 4.6.7, CommonJS, Node 24.21.0: `@Param('id', { schema: z.coerce.number() })` gave the number 42; `abc` gave 400 "Invalid input: expected number, received NaN"; a body with `qty: "3"` and an extra key came back as `{"name":"xy","qty":3}`.
+Tested 2026-10-17, Nest 12.1.3, zod 4.6.7, CommonJS, Node 24.21.0: `@Param('id', { schema: z.coerce.number() })` gave the number 42; `abc` gave 400 `Invalid input: expected number, received NaN`; a body with `qty: "3"` and an extra key came back as `{"name":"xy","qty":3}`.
 
 ## [NEST-008] class-validator or a Standard Schema library for a Nest 12 app
 - Type: comparison

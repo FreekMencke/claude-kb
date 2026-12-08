@@ -336,7 +336,7 @@ Guides that mention the `#` shortcut, MEMORY.md in the system prompt, or rules l
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Memory: auto memory](https://code.claude.com/docs/en/memory), [Claude directory](https://code.claude.com/docs/en/claude-directory), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
+- Sources: [Memory: auto memory](https://code.claude.com/docs/en/memory), [Claude directory](https://code.claude.com/docs/en/claude-directory), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [Claude directory, archived 2026-07-17](https://web.archive.org/web/20260717074343id_/https://code.claude.com/docs/en/claude-directory.md)
 - Related: MEM-014, MEM-017, TOK-004
 
 Auto memory (v2.1.59+, on by default in local sessions) is notes Claude writes for itself. The docs name four kinds, recorded as `type` in each file's frontmatter:
@@ -349,7 +349,7 @@ Auto memory (v2.1.59+, on by default in local sessions) is notes Claude writes f
 
 **Layout:** `MEMORY.md` holds one line per memory; each memory is its own file. Claude Code stamps an ISO `modified` time on any file with frontmatter (v2.1.214+).
 
-Tested 2026-10-12, v2.1.296, `claude -p` on Haiku: "Remember for future sessions: the FIGWORD is MANGO" created `figword_mango.md` with frontmatter `name`, `description` and `metadata: {node_type: memory, type: user, originSessionId, modified}`, a body with **Why:** and **How to apply:** lines, and an index line in MEMORY.md. So `-p` runs write memory too.
+Tested 2026-10-12, v2.1.296, `claude -p` on Haiku: `Remember for future sessions: the FIGWORD is MANGO` created `figword_mango.md` with frontmatter `name`, `description` and `metadata: {node_type: memory, type: user, originSessionId, modified}`, a body with **Why:** and **How to apply:** lines, and an index line in MEMORY.md. So `-p` runs write memory too.
 
 ## [MEM-014] Auto memory recall: index at start, topic files on demand
 - Type: fact
@@ -361,7 +361,7 @@ Tested 2026-10-12, v2.1.296, `claude -p` on Haiku: "Remember for future sessions
 
 - **At start:** "the first 200 lines or 25KB of `MEMORY.md`, whichever comes first, load at session start". The rest is not loaded (limits in TOK-004).
 - **Topic files:** not loaded at startup; "Claude reads them on demand using its standard file tools when it needs the information." The interface shows "Recalled 2 memories" or "Saved 2 memories".
-- **Undocumented selection step (unverified):** the v2.1.296 binary holds a side-query prompt that returns "a list of filenames for the memories that will clearly be useful… (up to 5)", judged "based on their name and description". The CHANGELOG mentions "memory recall" (v2.1.288) but no doc describes it. No embedding search either way.
+- **Undocumented selection step (unverified):** the v2.1.296 binary holds a side-query prompt that returns `a list of filenames for the memories that will clearly be useful… (up to 5)`, judged `based on their name and description`. The CHANGELOG mentions "memory recall" (v2.1.288) but no doc describes it. No embedding search either way.
 - **Keeping the index small:** after a write near a limit, Claude Code reminds Claude to "keep one line per entry, move detail into topic files, and merge or drop stale entries". Over a limit, the write succeeds but returns an error telling Claude to rewrite the index (v2.1.210+).
 - **Retention:** memory files are excluded from the `cleanupPeriodDays` sweep; they stay until edited or deleted.
 - **After compaction:** re-injected from disk (MEM-003).
@@ -445,7 +445,7 @@ Auto memory is the narrowest channel. It is machine-local ("not shared across ma
 **Documented:** nothing expires memory. There is the `modified` timestamp, which "shows how current the fact is, both to you and to Claude when it reads the memory back", the index-size reminder to "merge or drop stale entries" (MEM-014), and editing files yourself via `/memory`.
 
 **Undocumented, in the v2.1.296 binary (unverified):**
-- A system-prompt line: "Memory records can become stale over time… verify that the memory is still correct… If a recalled memory conflicts with current information, trust what you observe now". It's an instruction, not a check.
+- A system-prompt line: `Memory records can become stale over time… verify that the memory is still correct… If a recalled memory conflicts with current information, trust what you observe now`. It's an instruction, not a check.
 - "Auto-dream" consolidation: an `autoDreamEnabled` setting ("overrides the server-side default") and defaults `minHours:24,minSessions:5`. It isn't in the settings docs or CHANGELOG; Managed Agents documents the same idea as "dreams" (duplicates merged, "stale or contradicted entries replaced").
 
 An open issue reports months-old memory loading with "no freshness indication, no expiry" (#85075).
@@ -453,7 +453,7 @@ An open issue reports months-old memory loading with "no freshness indication, n
 How memories go stale, seen in ours (MEM-035):
 - **Finished work** kept as a `project` memory ("tracking issue #78 (done 2026-10-07)").
 - **Duplicates** of a skill or CLAUDE.md line, which then drift apart; the docs' "Claude may pick one arbitrarily" applies.
-- **Environment facts** tied to a version ("after each desktop app update, follow up").
+- **Environment facts** tied to a version (`after each desktop app update, follow up`).
 - **Rules stuck in the wrong repo**: a preference saved while working in one repo never loads in another.
 
 Mitigation (our practice, not documented guidance): when a piece of work ends, delete its `project` memories and promote recurring `feedback` to CLAUDE.md or the skill (MEM-017).
@@ -513,7 +513,7 @@ Neither looks at auto memory. Nothing built in audits MEMORY.md for duplicates o
 - Applies to: Claude Code
 - Confidence: official-example
 - Last verified: 2026-11-15
-- Sources: [claude-md-management plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management), [Memory](https://code.claude.com/docs/en/memory)
+- Sources: [claude-md-management plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management), [claude-md-improver SKILL.md](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-md-management/skills/claude-md-improver/SKILL.md), [Memory](https://code.claude.com/docs/en/memory)
 - Related: MEM-021, MEM-023, SKILL-022, MEM-012
 
 Anthropic's plugin in `claude-plugins-official` (v1.0.0) has two parts:
@@ -604,7 +604,7 @@ Claude Code already has the Codex split (MEM-017) and a `modified` timestamp. It
 |---|---|---|---|
 | Terminal, desktop Code tab | Yes | Yes ("Desktop and CLI read the same configuration files") | Yes, shared |
 | Desktop with WSL | Yes | The distro's (process "execute[s] inside the distribution"; not stated outright) | The distro's `~/.claude/projects/` |
-| `claude -p` | Yes, "the same context an interactive session would" | Yes | Yes, and it writes (MEM-013); not with `--bare` |
+| `claude -p` | Yes, "discovers and loads them as an interactive session would" | Yes | Yes, and it writes (MEM-013); not with `--bare` |
 | Cloud session | Yes, "Part of the clone" | "No… Lives on your machine" | Not documented; local files are "not shared across machines or cloud environments" |
 | Cloud scheduled task (formerly routine) | Clone of the repo, as cloud sessions | No | Not documented |
 | `claude-code-action` | Root CLAUDE.md: "Claude reads it on every run" | Runner's home only | Not documented |

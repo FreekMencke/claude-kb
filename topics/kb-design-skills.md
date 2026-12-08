@@ -184,7 +184,7 @@ One skill's substitute is another's ban: stacking two narrows the space without 
 A catalogue removes the model's default only if something outside the model picks from it, and keeps picking differently.
 
 - **Fit first, then chance.** Hallmark's `deal` ranks themes by prompt keywords (rarer ones weigh more) plus 2 for the genre, and breaks ties with a random seeded by the prompt, a per-project salt and the date. A prompt that names its subject meets that subject's theme first (Vellum carries "bakery", Cobalt "webhooks"); with no keyword hit, the same-genre themes tie and chance picks. The log (last 3 themes blocked), `--reroll` and a new day change the deal.
-- **By hand, the model takes the obvious match.** Using Hallmark's no-Node fallback, Sonnet 5.5 took Cobalt for the webhook brief 4 times of 4 and Garden 3 of 4 for the bakery; one run took Vellum "because it's the one the skill ties to 'bakery'" (DSKILL-013).
+- **By hand, the model takes the obvious match.** Using Hallmark's no-Node fallback, Sonnet 5.5 took Cobalt for the webhook brief 4 times of 4 and Garden 3 of 4 for the bakery; one run took Vellum `because it's the one the skill ties to 'bakery'` (DSKILL-013).
 - **The catalogue ages.** Hallmark's roadmap: "Cream or off-white paper on its own, pill-shaped buttons, near-black with one acid accent and the hairline broadsheet now read as generated looks… the catalog needs a decision".
 - **A lookup is a catalogue with no deal:** ui-ux-pro-max maps a product type to one style and palette (DSKILL-005).
 
@@ -195,7 +195,7 @@ What worked in our tests and in huashu-design's design is variety from outside t
 - Applies to: Claude Code
 - Confidence: official-example
 - Last verified: 2026-11-02
-- Sources: [Impeccable registry.rs @e89e3ad](https://github.com/pbakaus/impeccable/blob/e89e3ad/crates/foundation/src/registry.rs), [Impeccable CLI-CONTRACT.md](https://github.com/pbakaus/impeccable/blob/e89e3ad/docs/CLI-CONTRACT.md), [Hallmark sloplint.mjs @4f6a46c](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/scripts/sloplint.mjs), [Hallmark sloplint-render.mjs](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/scripts/sloplint-render.mjs), [Hallmark gates.md](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/references/gates.md)
+- Sources: [Impeccable registry.rs @e89e3ad](https://github.com/pbakaus/impeccable/blob/e89e3ad/crates/foundation/src/registry.rs), [Impeccable CLI-CONTRACT.md](https://github.com/pbakaus/impeccable/blob/e89e3ad/docs/CLI-CONTRACT.md), [Hallmark sloplint.mjs @4f6a46c](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/scripts/sloplint.mjs), [Hallmark sloplint-render.mjs](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/scripts/sloplint-render.mjs), [Hallmark gates.md](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/references/gates.md), [Impeccable hooks.md @e89e3ad](https://github.com/pbakaus/impeccable/blob/e89e3ad/skill/reference/hooks.md)
 - Related: DESIGN-007, DESIGN-017, DSKILL-004, DSKILL-003, DSKILL-014, WRITE-002, WRITE-004
 
 Read, not run. Both report findings; neither generates a fix.
@@ -253,7 +253,7 @@ Read from source at the pinned commits, 2026-10-23. Four of the five also instal
 - Sources: [Taste README and CHANGELOG](https://github.com/Leonxlnx/taste-skill/blob/12af471/CHANGELOG.md), [Taste research.md §11](https://github.com/Leonxlnx/taste-skill/blob/12af471/skills/taste-skill/references/research.md), [Hallmark ROADMAP.md](https://github.com/Nutlope/hallmark/blob/4f6a46c/ROADMAP.md), GitHub releases API, local test
 - Related: TOK, DSKILL-013, DSKILL-002
 
-**Cost.** Only Taste states one: "A build takes roughly 30 to 45 minutes and a few hundred thousand tokens", most of it "finding or drawing pictures". Hallmark lists "Measure a build" as a roadmap item. Measured in DSKILL-013 (text only, no scripts, Sonnet 5.5, 8 runs per skill): Hallmark read 388k input tokens a build on average (mostly cache reads), $0.52–0.67, 167 s; ui-ux-pro-max 61k, $0.18–0.33; frontend-design 34k, $0.13–0.16. Hallmark's page build loads seven reference files (about 110 KB) on top of SKILL.md.
+**Cost.** Only Taste states one: a full run "takes an agent roughly 30 to 45 minutes and a few hundred thousand tokens", most of it "finding or drawing pictures". Hallmark lists "Measure a build" as a roadmap item. Measured in DSKILL-013 (text only, no scripts, Sonnet 5.5, 8 runs per skill): Hallmark read 388k input tokens a build on average (mostly cache reads), $0.52–0.67, 167 s; ui-ux-pro-max 61k, $0.18–0.33; frontend-design 34k, $0.13–0.16. Hallmark's page build loads seven reference files (about 110 KB) on top of SKILL.md.
 
 **Does it pay?** Taste's own blind test, model jurors, with "The skill… revised after each round": 6.6 vs 7.7, 7.1 vs 8.0, 7.5 vs 7.5, 6.9 vs 7.9, 7.7 vs 7.8 (skill vs no skill); the last round won 2 of 3 briefs and sits within "about half a point of noise". Its clear result: "the final builds measured 0 FAIL each; the baselines measured 8 to 13 FAIL each", on its own inspector.
 
@@ -283,7 +283,7 @@ Tested 2026-10-23, v2.1.296, `-p` from desktop WSL, 06:34–06:45 UTC: 24 runs, 
 - Applies to: Claude Code
 - Confidence: single-source
 - Last verified: 2026-11-02
-- Sources: [Hallmark SKILL.md and interaction-and-states.md](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/references/interaction-and-states.md), [huashu-design SKILL.md](https://github.com/alchaincyf/huashu-design/blob/798c423/SKILL.md), [Impeccable animate.md and harden.md](https://github.com/pbakaus/impeccable/blob/e89e3ad/plugin/skills/impeccable/reference/animate.md), [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [NN/g: response time limits](https://www.nngroup.com/articles/response-times-3-important-limits/)
+- Sources: [Hallmark SKILL.md](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/SKILL.md), [Hallmark craft.md](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/references/craft.md), [Hallmark interaction-and-states.md](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/references/interaction-and-states.md), [huashu-design SKILL.md](https://github.com/alchaincyf/huashu-design/blob/798c423/SKILL.md), [Impeccable animate.md and harden.md](https://github.com/pbakaus/impeccable/blob/e89e3ad/plugin/skills/impeccable/reference/animate.md), [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [NN/g: response time limits](https://www.nngroup.com/articles/response-times-3-important-limits/)
 - Related: DESIGN-004, DESIGN-007, DESIGN-017, DESIGN-030, ACCESS-014, DSKILL-008, DSKILL-011, UIPAT-001, UIPAT-004, ANIM-013
 
 **Don't install any of the five** (DSKILL-010, DSKILL-015). Borrow ideas in our own words:

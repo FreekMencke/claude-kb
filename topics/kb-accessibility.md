@@ -93,7 +93,7 @@ axe's only WCAG 2.2 rule is `target-size`, off by default (ACCESS-005); the rest
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Directive (EU) 2019/882 (EUR-Lex)](https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng), read as [the Publications Office XHTML](https://publications.europa.eu/resource/celex/32019L0882), [Dutch implementing act, Stb. 2024, 87](https://zoek.officielebekendmakingen.nl/stb-2024-87.html), [its commencement decree, Stb. 2024, 341](https://zoek.officielebekendmakingen.nl/stb-2024-341.html)
+- Sources: [Directive (EU) 2019/882 (EUR-Lex)](https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng), read as [the Publications Office XHTML](https://publications.europa.eu/resource/cellar/6eb3ceb5-8905-11e9-9369-01aa75ed71a1.0006.03/DOC_1), [Dutch implementing act, Stb. 2024, 87](https://zoek.officielebekendmakingen.nl/stb-2024-87.html), [its commencement decree, Stb. 2024, 341](https://zoek.officielebekendmakingen.nl/stb-2024-341.html)
 - Related: ACCESS-004, ACCESS-001
 
 Not legal advice: national laws transpose the Directive and are what applies.
@@ -117,7 +117,7 @@ Our reading, not the Directive's words: a site that concludes no consumer contra
 
 **v3.2.1** ("EN 301 549 V3.2.1 (2021-03)", WCAG 2.1) is cited under the Web Accessibility Directive 2016/2102, which covers public-sector sites and apps, by Implementing Decision (EU) 2021/1339 of 11 August 2021; the withdrawal of v2.1.2 applied "from 12 February 2022".
 
-**v4.1.1** ("EN 301 549 V4.1.1 (2026-09)", a "HARMONISED EUROPEAN STANDARD") was adopted 2026-08-24 and published 2026-09-02. Its foreword: "the requirements of clauses 9, 10 and 11 have all been updated to align with the WCAG 2.2 recommendation" (its reference pairs "W3C Recommendation (12 December 2024) / ISO/IEC 40500:2025", though W3C says the ISO text is the October 2023 one); Annex ZB maps it to the EAA, and "Once the present document is cited in the Official Journal of the European Union under that Directive", conforming gives "a presumption of conformity".
+**v4.1.1** ("EN 301 549 V4.1.1 (2026-09)", a "HARMONISED EUROPEAN STANDARD") was adopted 2026-08-24 and published 2026-09-02. Its foreword: "the requirements of clauses 9, 10 and 11 have all been updated to align with the WCAG 2.2 recommendation" (its reference pairs "W3C® Recommendation (12 December 2024)/ISO/IEC 40500:2025", though W3C says the ISO text is the October 2023 one); Annex ZB maps it to the EAA, and "Once the present document is cited in the Official Journal of the European Union under that Directive", conforming gives "a presumption of conformity".
 
 **When it's cited**, two forecasts:
 - Deque (vendor blog, 2026-09-08): "on track to be cited in the journal around November 30, 2026".
@@ -270,10 +270,10 @@ Tested 2026-10-17, `angular-eslint@22.6.0`, `eslint@10.13.0`, Node 24.21.0, on a
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Angular: accessibility best practices, focus management after navigation](https://raw.githubusercontent.com/angular/angular/main/adev/src/content/best-practices/a11y.md), `@angular/router@22.2.3` package (npm), [Helsinki accessibility model: SPAs](https://saavutettavuusmalli.hel.fi/en/toteutus-ja-ohjelmistotestaus/single-page-applications-spas-notes-on-accessibility/), [Gatsby: user testing of client-side routing (2019-07-11)](https://www.gatsbyjs.com/blog/2019-07-11-user-testing-accessible-client-routing/)
+- Sources: [Angular: accessibility best practices, focus management after navigation](https://raw.githubusercontent.com/angular/angular/main/adev/src/content/best-practices/a11y.md), [`@angular/router@22.2.3` `types/router.d.ts`](https://unpkg.com/@angular/router@22.2.3/types/router.d.ts) (npm), [Helsinki accessibility model: SPAs](https://saavutettavuusmalli.hel.fi/en/toteutus-ja-ohjelmistotestaus/single-page-applications-spas-notes-on-accessibility/), [Gatsby: user testing of client-side routing (2019-07-11)](https://www.gatsbyjs.com/blog/2019-07-11-user-testing-accessible-client-routing/)
 - Related: ACCESS-013, ACCESS-015, JSTEST-011, UIPAT-012, UIPAT-015
 
-**Angular doesn't do it.** Its guide: "When using Angular routing, you should decide where page focus goes upon navigation. Use the `NavigationEnd` event from the `Router` service to know when to update focus." "You should avoid situations where focus returns to the `body` element after a route change." The router guides say nothing more, and `@angular/router@22.2.3`'s bundles contain no "focus" (grep of the npm tarball). Only the experimental `withExperimentalPlatformNavigation()` mentions native "scroll and focus restoration" ("should not be used in production").
+**Angular doesn't do it.** Its guide: "When using Angular routing, you should decide where page focus goes upon navigation… Use the `NavigationEnd` event from the `Router` service to know when to update focus." "You should avoid situations where focus returns to the `body` element after a route change." The router guides say nothing more, and `@angular/router@22.2.3`'s bundles contain no "focus" (grep of the npm tarball). Only the experimental `withExperimentalPlatformNavigation()` mentions native "scroll and focus restoration" ("should not be used in production").
 
 **Where to.** No W3C page specifies it. Angular's example focuses the main heading; Gatsby's 2019 user testing with Fable Tech Labs found "Focusing on a heading was found to be the best experience" (community source, small sample); Helsinki's public-sector model suggests the top of the page or the skip link. A heading needs `tabindex="-1"` to take focus. A typed version of Angular's example (its own calls `.focus()` on an untyped `querySelector` result):
 

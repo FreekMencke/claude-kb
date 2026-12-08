@@ -89,7 +89,7 @@ To try it without the listing and hook cost: `specify init --integration claude 
 - Applies to: Claude Code
 - Confidence: official-example
 - Last verified: 2026-11-15
-- Sources: [converge command template](https://github.com/github/spec-kit/blob/2a23a84/templates/commands/converge.md), [Spec Kit README](https://github.com/github/spec-kit/blob/2a23a84/README.md), [Spec Kit installation](https://github.com/github/spec-kit/blob/2a23a84/docs/installation.md)
+- Sources: [converge command template](https://github.com/github/spec-kit/blob/2a23a84/templates/commands/converge.md), [Spec Kit README](https://github.com/github/spec-kit/blob/2a23a84/README.md), [Spec Kit installation](https://github.com/github/spec-kit/blob/2a23a84/docs/installation.md), [Claude Code best practices](https://code.claude.com/docs/en/best-practices)
 - Related: SDD-009, FLOW-003, REPO-048, PROMPT-027, ORCH-039
 
 Two Spec Kit steps work on their own, outside the framework:
@@ -99,7 +99,7 @@ Two Spec Kit steps work on their own, outside the framework:
 
 Why it's worth borrowing: the checker can't "fix" the gap itself, so it can't paper over a missed requirement. Its findings become tasks that the next implement pass picks up. That is Anthropic's own advice in another form: "use a subagent to review the rate limiter diff against SPEC.md, check every requirement is implemented and the listed edge cases have tests, report gaps" (Claude Code best practices). Pair it with REPO-048's verify-before-acting and PROMPT-027's evidence-before-claims.
 
-A plain-prompt version for a session with a `SPEC.md`: "Compare the diff against SPEC.md. Don't edit code. List each requirement or edge case that is missing or untested as a task, or say Converged."
+A plain-prompt version for a session with a `SPEC.md`: `Compare the diff against SPEC.md. Don't edit code. List each requirement or edge case that is missing or untested as a task, or say Converged.`
 
 ## [SDD-004] OpenSpec: delta specs, archive, and telemetry on by default
 - Type: fact
@@ -142,7 +142,7 @@ GSD Core itself is a large surface: 64 agent files, 72 commands and 29 hook scri
 - Applies to: Claude Code
 - Confidence: official-example
 - Last verified: 2026-10-30
-- Sources: [BMAD-METHOD README](https://github.com/bmad-code-org/BMAD-METHOD/blob/61e01f8/README.md), [BMAD docs index](https://github.com/bmad-code-org/BMAD-METHOD/blob/61e01f8/docs/index.md)
+- Sources: [BMAD-METHOD README](https://github.com/bmad-code-org/BMAD-METHOD/blob/61e01f8/README.md), [BMAD docs index](https://github.com/bmad-code-org/BMAD-METHOD/blob/61e01f8/docs/index.md), [BMAD-METHOD repository](https://github.com/bmad-code-org/BMAD-METHOD/tree/61e01f8)
 - Related: SDD-001, SDD-008
 
 BMad ("Breakthrough Method for Agile Ai Driven Development") ships on two lines, per its README: "The stable release is **v6.12**, installed by the npm installer and frozen aside from bug fixes. **V7** is in preview alpha on this branch: its skills, install path, and docs change often." npm `latest` was 6.12.4 on 2026-10-30.
@@ -247,7 +247,7 @@ Both support SDD-009: small iterative steps with a short spec, not a framework's
 - Sources: [Kiro: Specs](https://kiro.dev/docs/specs.md), [Kiro: Requirements-First workflow](https://kiro.dev/docs/specs/feature-specs/requirements-first.md)
 - Related: SDD-001, SDD-010, FLOW-003
 
-AWS's Kiro is an agent product with spec-driven development built in. Its docs now list "the Kiro IDE, the Kiro CLI, on the web, on mobile (iOS)".
+AWS's Kiro is an agent product with spec-driven development built in. Its specs page now has IDE, CLI, Web and Mobile columns for which spec features each supports.
 
 - "Every spec generates three key files": "**requirements.md** (or **bugfix.md**) - Captures user stories, acceptance criteria, or bug analysis in structured notation"; "**design.md** - Documents technical architecture, sequence diagrams, and implementation considerations"; "**tasks.md** - Provides a detailed implementation plan with discrete, trackable tasks".
 - Bugfix specs record "current/expected/unchanged behavior" in `bugfix.md`, a lighter path than a feature spec for the small-bug case Böckeler hit (SDD-010).

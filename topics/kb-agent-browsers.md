@@ -91,9 +91,9 @@ Confounds: Haiku only, the CLI unnamed in the prompt, the session's own skills l
 
 An MCP server's tools are listed to the model as browser tools; the CLI is reached through Bash and a skill the model must choose to load. In the BROWSER-002 runs (same prompt, "Using the browser, …", Haiku 5.5, v2.1.314):
 
-- **Bash allowed only as `Bash(playwright-cli:*)`:** 2 of 5 CLI runs first tried `curl` to check the server, were refused, and stopped with "no browser tools are available in this session". Neither loaded the skill. All 5 MCP runs succeeded.
+- **Bash allowed only as `Bash(playwright-cli:*)`:** 2 of 5 CLI runs first tried `curl` to check the server, were refused, and stopped with `no browser tools are available in this session`. Neither loaded the skill. All 5 MCP runs succeeded.
 - **Bash allowed in full:** 1 of 5 CLI runs fetched the HTML with `curl` and read the confirmation text out of the page's script instead of rendering it; the answer was right but no browser ran. Two runs ran `cd /tmp` first, so their snapshots landed outside the project, and one found and pointed the CLI at the installed Chromium itself.
-- Several CLI answers began "the built-in browser tools weren't available".
+- Several CLI answers began `the built-in browser tools weren't available`.
 
 So with the CLI, name it in the prompt or the CLAUDE.md line ("check pages with `playwright-cli`"), and allow the shell commands it needs around it. With MCP, "use the browser" is enough.
 
@@ -169,7 +169,7 @@ Start it without the data it sends by default (BROWSER-006):
 }
 ```
 
-Pin the version instead of `@latest`. Use it when a question is about why a page is slow or what the console says (WEB-011 used it for Lighthouse); for "click through and check the page", Playwright MCP is enough (BROWSER-008).
+Pin the version instead of `@latest`. Use it when a question is about why a page is slow or what the console says (WEB-011 used it for Lighthouse); for `click through and check the page`, Playwright MCP is enough (BROWSER-008).
 
 ## [BROWSER-008] Which browser tool for which job
 - Type: recommendation

@@ -69,7 +69,7 @@ The split that matters is how each gets into context: through a hook every sessi
 - Applies to: Claude Code
 - Confidence: official-example
 - Last verified: 2026-11-01
-- Sources: [superpowers hooks.json and session-start](https://github.com/obra/superpowers/tree/2ce8aa1/hooks), [ponytail plugin.json](https://github.com/DietrichGebert/ponytail/blob/96608e0/.claude-plugin/plugin.json), [ponytail-activate.js](https://github.com/DietrichGebert/ponytail/blob/96608e0/hooks/ponytail-activate.js), [ECC hooks.json](https://github.com/affaan-m/ECC/blob/b38be6a/hooks/hooks.json), [agent-skills CONTRIBUTING.md](https://github.com/addyosmani/agent-skills/blob/eb07f19/CONTRIBUTING.md)
+- Sources: [superpowers hooks.json and session-start](https://github.com/obra/superpowers/tree/2ce8aa1/hooks), [ponytail plugin.json](https://github.com/DietrichGebert/ponytail/blob/96608e0/.claude-plugin/plugin.json), [ponytail-activate.js](https://github.com/DietrichGebert/ponytail/blob/96608e0/hooks/ponytail-activate.js), [ECC hooks.json](https://github.com/affaan-m/ECC/blob/b38be6a/hooks/hooks.json), [agent-skills CONTRIBUTING.md](https://github.com/addyosmani/agent-skills/blob/eb07f19/CONTRIBUTING.md), [using-superpowers SKILL.md](https://github.com/obra/superpowers/blob/2ce8aa1/skills/using-superpowers/SKILL.md), [Best practices](https://code.claude.com/docs/en/best-practices)
 - Related: SKPACK-001, SKPACK-013, SKILL-069, HOOK-001, PROMPT-004, BROWSER-006
 
 Read from the hook files at the pinned commits; not run.
@@ -109,7 +109,7 @@ Ponytail 5 against no skill:
 - Correctness and safety: "Less code did not cost correctness or safety. It did not add any either: the three arms are level."
 - Replies: a blind Sonnet 5.5 judge preferred no skill 106 to 82 ("p=0.09"), so not a clear win on readability.
 
-Caveats: one model, the author's own tasks and judge; "Bash is disabled for every arm", and "Only the 18 surgical tasks have hidden checks". **Independent rerun:** JetBrains (80 paired SkillsBench tasks, `claude-sonnet-5` at medium, Claude Code 2.1.201, ponytail v4.8.4) measured "−15% code, −10.3% cost" against an advertised −54% and −20%, found "no quality difference", and saw "−31%" on big builds. Read it as "cuts code and cost without measured harm", not "better code".
+Caveats: one model, the author's own tasks and judge; "Bash is disabled for every arm", and "Only the 18 surgical tasks have hidden checks". **Independent rerun:** JetBrains (80 paired SkillsBench tasks, `claude-sonnet-5` at medium, Claude Code 2.1.201, ponytail v4.8.4) measured "−15% code, −10.3% cost" against an advertised −54% and −20%, found "no quality difference", and saw "−31%" on big builds. Read it as cuts code and cost without measured harm, not better code.
 
 ## [SKPACK-005] Evidence for the other packs
 - Type: fact
@@ -217,7 +217,7 @@ mattpocock's `pr` skill, credited to HumanLayer's `show-me`, writes a PR body le
 - **Door:** "Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors."
 - **Blast Radius:** "<one-word description>": "the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc."
 
-Two lines cost a reviewer nothing to read and answer the question they ask first: how bad is it if this is wrong? They fit any PR template, and pair with ponytail's "what I skipped or didn't check" line (SKPACK-008) as the honesty section of a description.
+Two lines cost a reviewer nothing to read and answer the question they ask first: how bad is it if this is wrong? They fit any PR template, and pair with ponytail's line on what was skipped or not checked (SKPACK-008) as the honesty section of a description.
 
 ## [SKPACK-011] Context load against cognitive load
 - Type: pattern
@@ -267,8 +267,8 @@ Our judgement from the entries above; the packs make no claim about this.
 - Ponytail has the best evidence (SKPACK-004), but its hooks also nudge settings writes and run a mod; its rules work without them.
 
 **Borrow** (each is a few lines):
-1. Grilling's rounds, default answers and "facts are looked up, never asked" (SKPACK-006) for the scoping step of planning and orchestration skills, with interview-me's no-interviews-when-unattended rule (SKPACK-007).
-2. "End with what you skipped or did not check, and any risk" (SKPACK-008) as a reply rule.
+1. Grilling's rounds, default answers and facts are looked up, never asked (SKPACK-006) for the scoping step of planning and orchestration skills, with interview-me's no-interviews-when-unattended rule (SKPACK-007).
+2. "Every reply ends with what was skipped or not checked and any risk you should know" (SKPACK-008) as a reply rule.
 3. Agreed test seams and the three anti-patterns (SKPACK-009) for test-writing rules.
 4. Door and blast radius lines (SKPACK-010) for PR descriptions.
 

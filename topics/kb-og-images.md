@@ -15,7 +15,7 @@ Research basis:
 |---|---|---|
 | Does satori need `display: flex` on every `div`, and does it do grid? | Not since 0.37.0–0.38.1 (2026-10-08): Taffy replaced Yoga, elements take browser `display` defaults (block), and `display: grid` works. `display: table` still throws. | OG-001, OG-002 |
 | I upgraded satori and the card's layout moved: why? | 0.37.0, 0.38.1 and 0.42.0 (all 2026-10-08) changed layout defaults (block layout, `flex-shrink: 1`, `position: static`, `box-sizing: content-box`, no border without a style), and their release notes don't list it. Set `boxSizing: 'border-box'` and render every card before merging a bump. | OG-001 |
-| Which font files does satori load? | Static TTF, OTF, WOFF and WOFF2 (WOFF2 since 0.55.0). Not variable fonts: they throw in 0.62.0 (vercel/satori#162, open since 2022). Instance them with `fonttools varLib.instancer`. At least one font is required. | OG-003 |
+| Which font files does satori load? | TTF, OTF, WOFF and WOFF2 (WOFF2 since 0.55.0). Variable fonts throw in 0.62.0 and earlier (vercel/satori#162, still open) but render as their default instance since 0.63.0 (2026-10-19, vercel/satori#946); other axes aren't applied. Instance them with `fonttools varLib.instancer` for a weight. At least one font is required. | OG-003 |
 | Next.js and Vercel docs say flexbox only and no WOFF2: true? | For `@vercel/og` and `next/og`, which bundle satori 0.33.5 and 0.29.0; not for satori 0.62.0 itself. | OG-004 |
 | resvg-js, resvg-wasm or sharp for the PNG? | All work. resvg-js and resvg-wasm 2.6.2 both bundle resvg 0.34.0 (2023); resvg-js can't be bundled (`.node` file), resvg-wasm can, at about twice the time. sharp needs `node_modules` and can't draw satori's unconverted colours or GIFs. | OG-005 |
 | Can a satori card embed WebP or AVIF images? | No: WebP drew nothing in resvg-js, resvg-wasm or sharp, and AVIF made satori throw (tested). Embed PNG or JPEG. | OG-005 |
@@ -32,7 +32,7 @@ Research basis:
 |---|---|---|---|
 | OG-001 | satori 0.37 to 0.42: browser layout defaults, and release notes that skip them | fact | satori, breaking-changes, taffy, box-sizing, upgrades |
 | OG-002 | What satori 0.62 lays out and draws, and what throws | fact | satori, css, grid, stylesheets, colors |
-| OG-003 | satori's fonts: four static formats, no variable fonts | fact | satori, fonts, woff2, variable-fonts, instancer |
+| OG-003 | satori's fonts: four formats, variable fonts as their default instance | fact | satori, fonts, woff2, variable-fonts, instancer |
 | OG-004 | Vercel's and Next.js's OG docs describe an older satori | fact | vercel-og, next-og, imageresponse, satori, docs-drift |
 | OG-005 | SVG to PNG: resvg-js, resvg-wasm or sharp | comparison | resvg-js, resvg-wasm, sharp, librsvg, bundling, webp |
 | OG-006 | Open Graph and X card tags, and X's missing docs | fact | open-graph, twitter-card, og-image, ogp |
@@ -79,7 +79,7 @@ satori 0.62.0 (2026-10-16) "uses Taffy to lay out Flexbox, Grid and block layout
 - `display: table`, `ruby` and two-value `display` "aren't supported and throw"; `subgrid` throws.
 - By default "an invalid or unsupported declaration in an inline style throws an error, which fails the whole render"; `onStyleError` turns that into a callback. Declarations in stylesheets are dropped like in browsers.
 - `:hover`-style pseudo-classes never match; React hooks don't run; `<link>` and `<script>` aren't loaded.
-- No fonts: "No fonts are loaded. At least one font is required to calculate the layout." (tested).
+- No fonts: `No fonts are loaded. At least one font is required to calculate the layout.` (tested).
 
 **Colours:** "Satori converts the colors that SVG renderers may not support to `rgb()` and `rgba()`. Sharp, for example, draws most of them black": `oklch()`, `lab()`, `color-mix()`, `light-dark()` (always the light colour), relative colours and space-separated `rgb()`. `convertColors: false` keeps them.
 
@@ -87,7 +87,7 @@ satori 0.62.0 (2026-10-16) "uses Taffy to lay out Flexbox, Grid and block layout
 
 Tested 2026-10-17, satori@0.62.0, Node 24.21.0: `display: 'grid'` with `repeat(3, 1fr)` laid out six cells; a `<style>` rule applied through `className`; `display: 'table'` threw "Invalid value for CSS property "display"".
 
-## [OG-003] satori's fonts: four static formats, no variable fonts
+## [OG-003] satori's fonts: four formats, variable fonts as their default instance
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
@@ -95,9 +95,9 @@ Tested 2026-10-17, satori@0.62.0, Node 24.21.0: `display: 'grid'` with `repeat(3
 - Sources: [satori README, Fonts](https://raw.githubusercontent.com/vercel/satori/main/README.md), [satori 0.55.0 release](https://github.com/vercel/satori/releases/tag/0.55.0), [vercel/satori#162](https://github.com/vercel/satori/issues/162), [vercel/satori#946](https://github.com/vercel/satori/pull/946)
 - Related: OG-002, OG-004, FONT-006, FONT-018, FONT-019
 
-"Satori supports four font formats: TTF, OTF, WOFF and WOFF2. You must specify the font if any text is rendered with Satori, and pass the font data as ArrayBuffer (web) or Buffer (Node.js)". WOFF2 arrived in 0.55.0 (2026-10-13); before that, TTF, OTF and WOFF only. Each `fonts` entry names a family, a `weight` and a `style`; pass one file per weight. The README advises defining the font array once at module scope "for better performance".
+"Satori supports four font formats: TTF, OTF, WOFF and WOFF2. Variable fonts are rendered as their default instance, e.g. the regular weight. You must specify the font if any text is rendered with Satori, and pass the font data as ArrayBuffer (web) or Buffer (Node.js)". WOFF2 arrived in 0.55.0 (2026-10-13); before that, TTF, OTF and WOFF only. Each `fonts` entry names a family, a `weight` and a `style`; pass one file per weight. The README advises defining the font array once at module scope "for better performance".
 
-**Variable fonts don't load.** vercel/satori#162, "Requiring a variable font causes a type error", open since 2022-10-11: opentype.js's `fvar` parser throws. An open fix, vercel/satori#946 (2026-10-16), would draw the default instance only: "Applying `font-weight` and other axes to the outlines would be the next step." Workaround: cut static instances with `fonttools varLib.instancer` (FONT-006), or ship the family's static TTFs. Subsetting keeps the card fonts small; FONT-019 lists the `pyftsubset` defaults that drop features, and FONT-018 the licence terms for a modified font.
+**Variable fonts: default instance only since 0.63.0.** Up to satori 0.62.0 they threw: vercel/satori#162, "Requiring a variable font causes a type error", open since 2022-10-11, because opentype.js's `fvar` parser failed. vercel/satori#946 (merged 2026-10-19, in 0.63.0; `latest` was 0.64.3 on 2026-12-08) draws the default instance, usually the regular weight, and synthesizes other weights; its text says applying `font-weight` and other axes "would be the next step". For a real weight, cut static instances with `fonttools varLib.instancer` (FONT-006), or ship the family's static TTFs. Subsetting keeps the card fonts small; FONT-019 lists the `pyftsubset` defaults that drop features, and FONT-018 the licence terms for a modified font.
 
 satori shapes text with HarfBuzz (since 0.33.0), so kerning, `fontFeatureSettings` and `fontVariantNumeric: 'tabular-nums'` work; when a weight or style is missing it synthesizes bold and italic (0.49.0).
 
@@ -118,7 +118,7 @@ Vercel's page (front matter `last_updated: 2026-06-16`) and Next.js's `ImageResp
 
 That is true of what they ship, not of satori 0.62.0. `npm view @vercel/og@1.0.3 dependencies` (2026-09-22) gives `satori` `0.33.5` and `@resvg/resvg-wasm` `2.4.1`; Next.js canary compiles `@vercel/og` 1.0.1, which pins satori `0.29.0`. Grid and block layout arrived in satori 0.37.0 and WOFF2 in 0.55.0 (OG-001, OG-003).
 
-So an agent reading these pages for a plain satori server gets limits that no longer apply, and one using `next/og` must not take satori's README as its feature list. The 500 KB bundle cap is a Vercel Function limit; a self-hosted Node server has none. Other `@vercel/og` facts: "By default, `@vercel/og` only has the Noto Sans font included", and responses carry `'cache-control': 'public, immutable, no-transform, max-age=31536000'` (OG-009).
+So an agent reading these pages for a plain satori server gets limits that no longer apply, and one using `next/og` must not take satori's README as its feature list. The 500 KB bundle cap is a Vercel Function limit; a self-hosted Node server has none. Other `@vercel/og` facts: "By default, `@vercel/og` only has the Geist font included. Earlier versions of `@vercel/og` included Noto Sans instead", and responses carry `'cache-control': 'public, immutable, no-transform, max-age=31536000'` (OG-009).
 
 ## [OG-005] SVG to PNG: resvg-js, resvg-wasm or sharp
 - Type: comparison
@@ -154,7 +154,7 @@ Tested 2026-10-17, Node 24.21.0, WSL2 x64: mean of 20 renders of one 1200×630 c
 
 ogp.me: "The four required properties for every page are" `og:title`, `og:type`, `og:image` and `og:url`, as `<meta property="og:…" content="…">`. `og:image` takes structured properties `:url`, `:secure_url`, `:type`, `:width`, `:height` and `:alt` ("If the page specifies an og:image it should specify og:image:alt"), each after its root tag. For several images, repeat the tag: "The first tag (from top to bottom) is given preference during conflicts."
 
-**X cards** use `name=` rather than `property=`. `twitter:card` is "one of "summary", "summary_large_image", "app", or "player"", and "the "last" one in sequence will take priority". The card processor "first checks for the Twitter-specific property, and if not present, falls back to the supported Open Graph property", so `og:title`, `og:description` and `og:image` cover the rest; a page with OG tags and no `twitter:card` "may" get a `summary` card. The markup table says "Either twitter:site or twitter:site:id is required", while the card pages mark `twitter:site` "No".
+**X cards** use `name=` rather than `property=`. `twitter:card` is "one of 'summary', 'summary_large_image', 'app', or 'player'", and "the 'last' one in sequence will take priority". The card processor "first checks for the Twitter-specific property, and if not present, falls back to the supported Open Graph property", so `og:title`, `og:description` and `og:image` cover the rest; a page with OG tags and no `twitter:card` "may" get a `summary` card. The markup table says "Either twitter:site or twitter:site:id is required", while the card pages mark `twitter:site` "No".
 
 **The docs are gone.** On 2026-10-17 the developer.x.com card pages answered `307` to `https://docs.x.com/`, the docs.x.com path answered `404`, and docs.x.com's `llms.txt` has no card pages. Cite the Wayback copies, and treat them as the last published spec.
 

@@ -72,7 +72,7 @@ Changes that turn a green suite red or hide output:
 
 There's no codemod; the guide has a copyable agent prompt ("Fetch the migration guide from https://vitest.dev/guide/migration.md… If the current version is lower than Vitest 4, apply changes from earlier migration guides first").
 
-Tested 2026-10-17, vitest@5.0.5, Node 24.21.0: with no config, a module-level `vi.fn()` called in two tests counted 1 call in the second; an unawaited `expect(Promise.resolve(2)).resolves.toBe(2)` failed with "Promise returned by `expect(actual).resolves.toBe(expected)` was not awaited".
+Tested 2026-10-17, vitest@5.0.5, Node 24.21.0: with no config, a module-level `vi.fn()` called in two tests counted 1 call in the second; an unawaited `expect(Promise.resolve(2)).resolves.toBe(2)` failed because the promise returned by `expect(actual).resolves.toBe(expected)` was not awaited.
 
 ## [JSTEST-002] Vitest 4.0: breaking changes from 3.x, and the upgrade path
 - Type: fact
@@ -142,14 +142,14 @@ What it overrides in that config (plugins.ts): it deletes `test.projects` and `t
 
 **Real browser:** install a provider (`npm install --save-dev @vitest/browser-playwright playwright`, or the WebdriverIO one), then set `browsers` in angular.json or run `ng test --browsers=chromiumHeadless`. "Tests run in a headed browser by default. If the `CI` environment variable is set, headless mode is used instead." Vitest's case for it: jsdom and happy-dom "only simulate a browser environment… false positives or negatives in test results may occur". Its limits: no native `alert`/`confirm`, and no `vi.spyOn` on an imported module namespace (`vi.mock(path, { spy: true })` instead). On 2026-10-17 `@vitest/browser-webdriverio` latest was 5.0.0 while Vitest was 5.0.5.
 
-**`vi.mock` with a relative path throws** under the builder, in either mode: the setup file `vitest-mock-patch` raises "The "vi.mock" and related methods are not supported for relative imports with the Angular unit-test system. Please use Angular TestBed for mocking dependencies." Package specifiers still work. Agents reach for `vi.mock('./service')` by habit: point them at TestBed providers.
+**`vi.mock` with a relative path throws** under the builder, in either mode: the setup file `vitest-mock-patch` raises `The "vi.mock" and related methods are not supported for relative imports with the Angular unit-test system. Please use Angular TestBed for mocking dependencies.` Package specifiers still work. Agents reach for `vi.mock('./service')` by habit: point them at TestBed providers.
 
 ## [JSTEST-006] The Jasmine-to-Vitest refactor: what it leaves for you
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Migrating to Vitest](https://angular.dev/guide/testing/migrating-to-vitest) ([source at v22.2.3](https://raw.githubusercontent.com/angular/angular/v22.2.3/adev/src/content/guide/testing/migrating-to-vitest.md)), [refactor/jasmine-vitest schematic at v22.2.3](https://github.com/angular/angular-cli/tree/v22.2.3/packages/schematics/angular/refactor/jasmine-vitest)
+- Sources: [Migrating to Vitest](https://angular.dev/guide/testing/migrating-to-vitest) ([source at v22.2.3](https://raw.githubusercontent.com/angular/angular/v22.2.3/adev/src/content/guide/testing/migrating-to-vitest.md)), [refactor/jasmine-vitest todo-notes.ts at v22.2.3](https://raw.githubusercontent.com/angular/angular-cli/v22.2.3/packages/schematics/angular/refactor/jasmine-vitest/utils/todo-notes.ts)
 - Related: NG-009, NG-010, JSTEST-005
 
 NG-009 has how to run `migrate-karma-to-vitest` and `ng g @schematics/angular:refactor-jasmine-vitest`, and the docs-against-CHANGELOG disagreement on whether the refactor is experimental. What it converts: `fit`/`fdescribe` to `.only`, `xit`/`xdescribe` to `.skip`, `spyOn` to `vi.spyOn`, `jasmine.createSpy` to `vi.fn`, `jasmine.objectContaining`/`any` to `expect.*`, and `fail()`. It doesn't install packages, edit angular.json or delete `karma.conf.js`, and the guide says it "does not handle complex or nested spy scenarios".
@@ -192,14 +192,14 @@ Nest injects constructor dependencies by their `design:paramtypes` metadata. esb
 
 The limit, in Vite's docs: "This option is only partially supported. Full support requires type inference by the TypeScript compiler", and Oxc's: it "will fallback to `Object` type if it cannot calculate the type of the decorator metadata." A parameter typed with a class works; one typed with a type alias, a union or an `import type` gets `Object`, and Nest can't resolve it. Use the class type or an explicit `@Inject(token)`.
 
-Tested 2026-10-17, vitest@5.0.5, vite@8.3.4, @nestjs/core and @nestjs/testing 12.1.3, Node 24.21.0, tsconfig with `experimentalDecorators` and `emitDecoratorMetadata`, no plugin: `Test.createTestingModule` injected a same-file class and a class imported from another file; a parameter typed `type Alias = OtherDep` got `design:paramtypes` `[Object]` and failed with "Nest can't resolve dependencies of the ByAlias (?)". With `emitDecoratorMetadata: false` the metadata was missing and injection failed (after clearing the cache: JSTEST-003). osrs-tracker-api runs this way, without `unplugin-swc`.
+Tested 2026-10-17, vitest@5.0.5, vite@8.3.4, @nestjs/core and @nestjs/testing 12.1.3, Node 24.21.0, tsconfig with `experimentalDecorators` and `emitDecoratorMetadata`, no plugin: `Test.createTestingModule` injected a same-file class and a class imported from another file; a parameter typed `type Alias = OtherDep` got `design:paramtypes` `[Object]` and failed with `Nest can't resolve dependencies of the ByAlias (?)`. With `emitDecoratorMetadata: false` the metadata was missing and injection failed (after clearing the cache: JSTEST-003). osrs-tracker-api runs this way, without `unplugin-swc`.
 
 ## [JSTEST-009] Jest 30: experimental ESM, `require(esm)` and upgrade traps
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Jest: ECMAScript Modules](https://jestjs.io/docs/ecmascript-modules) ([raw at v30.5.2](https://raw.githubusercontent.com/jestjs/jest/v30.5.2/docs/ECMAScriptModules.md)), [Upgrading to Jest 30](https://jestjs.io/docs/upgrading-to-jest30), [Jest CHANGELOG at v30.5.2](https://raw.githubusercontent.com/jestjs/jest/v30.5.2/CHANGELOG.md), [Nest migration guide](https://docs.nestjs.com/migration-guide), npm registry
+- Sources: [Jest: ECMAScript Modules](https://jestjs.io/docs/ecmascript-modules) ([raw at v30.5.2](https://raw.githubusercontent.com/jestjs/jest/v30.5.2/docs/ECMAScriptModules.md)), [Upgrading to Jest 30](https://jestjs.io/docs/upgrading-to-jest30), [Jest CHANGELOG at v30.5.2](https://raw.githubusercontent.com/jestjs/jest/v30.5.2/CHANGELOG.md), [Nest migration guide](https://docs.nestjs.com/migration-guide), npm registry, [ts-jest: ESM support](https://raw.githubusercontent.com/kulshekhar/ts-jest/main/website/docs/guides/esm-support.md)
 - Related: JSTEST-007, NPM-014, TS-009, NODE-010
 
 `jest` latest is 30.5.2 (2026-09-18). "Jest ships with **experimental** support for ECMAScript Modules (ESM)": run `node --experimental-vm-modules`, and set `transform: {}` or a transformer that emits ESM. "the hoisting of `jest.mock` calls that happens in CJS won't work for ESM": use `jest.unstable_mockModule` ("this API is still work in progress") and then `await import()`.
@@ -215,7 +215,7 @@ Upgrade traps from the Jest 30 guide that agents write from habit: removed alias
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Playwright release notes](https://playwright.dev/docs/release-notes), [Timeouts](https://playwright.dev/docs/test-timeouts), [Retries](https://playwright.dev/docs/test-retries), [Best practices](https://playwright.dev/docs/best-practices), [Command line](https://playwright.dev/docs/test-cli) (all raw from microsoft/playwright `docs/src/` at v1.64.1), npm registry, [Playwright: Page.waitForTimeout](https://playwright.dev/docs/api/class-page#page-wait-for-timeout)
+- Sources: [Playwright release notes](https://playwright.dev/docs/release-notes), [Timeouts](https://playwright.dev/docs/test-timeouts), [Retries](https://playwright.dev/docs/test-retries), [Best practices](https://playwright.dev/docs/best-practices), [Command line](https://playwright.dev/docs/test-cli) (all raw from microsoft/playwright `docs/src/` at v1.64.1), npm registry, [Playwright: Page.waitForTimeout](https://playwright.dev/docs/api/class-page#page-wait-for-timeout), [Playwright: TestConfig workers](https://playwright.dev/docs/api/class-testconfig)
 - Related: JSTEST-011, JSTEST-012
 
 `@playwright/test` was 1.64.1 on 2026-10-14 (1.64.0 on 2026-10-07; latest on 2026-11-15 is 1.65.1), engines `node >=20`. 1.64 forwards `screen` from device descriptors ("`window.screen` and media queries now see the emulated screen size"; opt out with `screen: undefined`), which can change responsive snapshots.
@@ -329,7 +329,7 @@ jq -r '.files | to_entries[] | .key as $f | .value.mutants[]
   reports/mutation/mutation.json
 ```
 
-Brief the agent: "Each line is a change to the code that no test noticed. Add or tighten assertions so each fails; don't change the source. If a mutant can't change behaviour (an equivalent mutant), say so instead of writing a test for it." Then rerun Stryker on the same files with `--mutate`. No Stryker doc or widely used tool covers this loop (searched 2026-10-17); it's our pattern.
+Brief the agent: `Each line is a change to the code that no test noticed. Add or tighten assertions so each fails; don't change the source. If a mutant can't change behaviour (an equivalent mutant), say so instead of writing a test for it.` Then rerun Stryker on the same files with `--mutate`. No Stryker doc or widely used tool covers this loop (searched 2026-10-17); it's our pattern.
 
 Tested 2026-10-17, @stryker-mutator/core 10.0.0, jq on WSL2: the command listed the four survivors of JSTEST-013's run, for example `src/price.ts:10:10 ArithmeticOperator -> price + tax(price)`.
 
@@ -361,12 +361,12 @@ Checks, cheapest first:
 - Applies to: Claude Code
 - Confidence: official-example
 - Last verified: 2026-11-01
-- Sources: [Claude Code best practices: Write a specific prompt](https://code.claude.com/docs/en/best-practices), [Vitest: Writing tests with AI](https://vitest.dev/guide/learn/writing-tests-with-ai)
+- Sources: [Claude Code best practices: Write a specific prompt](https://code.claude.com/docs/en/best-practices), [Vitest: Writing tests with AI](https://vitest.dev/guide/learn/writing-tests-with-ai), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: FLOW-002, FLOW-011, FLOW-012, JSTEST-016, SKPACK-009
 
 FLOW-002 has Anthropic's test-driven steps. When writing the test first pays off:
 - **Bug fixes:** always. Best practices' prompt: "write a failing test that reproduces it, then fix it". A test that failed before the fix and passes after is the evidence FLOW-011 asks for, and a test written after the fix can't show it ever caught the bug.
-- **Behaviour you can state as inputs and outputs** (parsers, validators, pricing rules, a pipe): give the cases up front. Best practices: "say what "fixed" looks like up front" (its "user@example.com is true, invalid is false" example was there until at least 2026-10-17 and gone by 2026-10-30).
+- **Behaviour you can state as inputs and outputs** (parsers, validators, pricing rules, a pipe): give the cases up front. Best practices: "say what "fixed" looks like up front" (its example cases, `user@example.com` is true and `invalid` is false, were there until at least 2026-10-17 and gone by 2026-10-30).
 - **Unattended or long runs:** committed tests give `/goal` or a Stop hook a condition to stop on (FLOW-012). Best practices: "for runs nobody's watching, `/goal` or a `Stop` hook enforces it".
 
 When it doesn't: exploratory UI, prototypes and layout work, where a screenshot or browser check is the signal (FLOW-014), and refactors already covered by a suite.

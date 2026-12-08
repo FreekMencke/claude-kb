@@ -100,7 +100,7 @@ Cost: one Python process per Bash, Grep, Read and Glob call ("~170ms warm"), plu
 - Applies to: Claude Code
 - Confidence: single-source
 - Last verified: 2026-11-02
-- Sources: [graphify BENCHMARKS.md](https://github.com/Graphify-Labs/graphify/blob/32e5efe/BENCHMARKS.md)
+- Sources: [graphify BENCHMARKS.md](https://github.com/Graphify-Labs/graphify/blob/32e5efe/BENCHMARKS.md), [graphify README](https://github.com/Graphify-Labs/graphify/blob/32e5efe/README.md)
 - Related: CODEMAP-002, CODEMAP-009, TOK-084, RETR-010, TOK-020
 
 The only head-to-head against grep among these tools. BENCHMARKS.md, "Last updated: 2026-07-05":
@@ -171,7 +171,7 @@ For a claude.ai Project, a compressed pack is one way to fit a repo into project
 - Applies to: Claude Code
 - Confidence: official-example
 - Last verified: 2026-11-01
-- Sources: [serena LICENSE](https://github.com/oraios/serena/blob/ede329a/LICENSE), [serena README](https://github.com/oraios/serena/blob/ede329a/README.md), [serena-agent on PyPI](https://pypi.org/project/serena-agent/)
+- Sources: [serena LICENSE](https://github.com/oraios/serena/blob/ede329a/LICENSE), [serena README](https://github.com/oraios/serena/blob/ede329a/README.md), [serena-agent on PyPI](https://pypi.org/project/serena-agent/), [Claude Code: manage costs](https://code.claude.com/docs/en/costs)
 - Related: TOK-084, TOK-041, OSS-001, TS-012
 
 TOK-084 covers Serena's tools; this adds its version and licence. PyPI `serena-agent` 2.1.0 was uploaded 2026-10-19.

@@ -126,11 +126,11 @@ Node only removes types; "any TypeScript features that involve _replacing_ TypeS
 
 | Written | Result |
 |---|---|
-| `enum`, `const enum` | `ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX`: "TypeScript enum is not supported in strip-only mode" |
+| `enum`, `const enum` | `ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX`: `TypeScript enum is not supported in strip-only mode` |
 | `namespace N { export const x = 1 }` | same error, "namespace declaration"; a types-only namespace works (docs) |
 | `constructor(public x: number)` | same error, "parameter property" |
 | `@decorator` | `SyntaxError: Invalid or unexpected token`; "not transformed and will result in a parser error" |
-| `import { Type } from './t.ts'` without `type` | "does not provide an export named" at runtime: write `import type` |
+| `import { Type } from './t.ts'` without `type` | `does not provide an export named` at runtime: write `import type` |
 | `import './t'` | `ERR_MODULE_NOT_FOUND`: extensions are mandatory, write `./t.ts` |
 | `.tsx`, JSX | parser error: "`.tsx` files are unsupported" |
 | a `.ts` file under `node_modules` | `ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING` |
@@ -302,7 +302,7 @@ Changed in 26.0.0:
 
 Still warning on 24 and 26, not removed: `url.parse()` is DEP0169, "Application (non-`node_modules` code only)" since v24.0.0, so your code warns and dependencies don't (use `new URL()`); the 24.0.0 release notes call it a "Runtime deprecation". Also `node:punycode` (DEP0040) and `new Buffer()` (DEP0005).
 
-Tested 2026-10-17: on node@26.12.0 `typeof localStorage` was `'undefined'`, with "ExperimentalWarning: localStorage is not available because --localstorage-file was not provided." On 24.22.0 and 26.12.0, `url.parse()` printed DEP0169 when called from the app's own file and nothing when called from a package under `node_modules`.
+Tested 2026-10-17: on node@26.12.0 `typeof localStorage` was `'undefined'`, with `ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.` On 24.22.0 and 26.12.0, `url.parse()` printed DEP0169 when called from the app's own file and nothing when called from a package under `node_modules`.
 
 ## [NODE-013] Bundled undici: fetch versions, HTTP/2 on 26, and when to install undici
 - Type: fact

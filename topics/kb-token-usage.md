@@ -175,7 +175,7 @@ Confidence note: the figures are our local measurement; community captures (Syst
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Memory](https://code.claude.com/docs/en/memory), [Costs](https://code.claude.com/docs/en/costs), [Best practices: Tell Claude what it can't see](https://code.claude.com/docs/en/best-practices)
+- Sources: [Memory](https://code.claude.com/docs/en/memory), [Costs](https://code.claude.com/docs/en/costs), [Best practices: Tell Claude what it can't see](https://code.claude.com/docs/en/best-practices), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: TOK-065, TOK-031, SKILL-024, REPO-045
 
 Target: "under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence." (Memory). Best practices tests each line with "1. Could it find this by reading the code? 2. Would it actually go and look? If both are yes, leave it out." It said "Would removing this cause Claude to make mistakes?" until at least 2026-10-14 and dropped it by 2026-10-30.
@@ -360,24 +360,24 @@ The `statusLine` command gets JSON on stdin. Configure it with `{"statusLine": {
 
 | Field | What it holds |
 |---|---|
-| `context_window.used_percentage` | Input + cache tokens only, not output |
-| `context_window.remaining_percentage` | Remaining share of the window |
+| `context_window.used_percentage` | Input + cache tokens only, not output; a share of the auto-compact window (see below) |
+| `context_window.remaining_percentage` | "`100` minus `used_percentage`", so also against the auto-compact window |
 | `context_window.context_window_size` | 200000 or 1000000 |
 | `context_window.current_usage` | Per-type split. Null before the first call and right after `/compact`. |
 | `cost.total_cost_usd` | List-price estimate. Resets on `/clear`. |
-| `rate_limits.five_hour` / `rate_limits.seven_day` | `used_percentage`, `resets_at`. Pro and Max only, after the first response. |
+| `rate_limits.five_hour` / `rate_limits.seven_day` | `used_percentage`, `resets_at`. Pro, Max and Ultra, or behind a Claude apps gateway with a spend limit; after the first response. |
 | `prompt_cache` (v2.1.251+) | `warm`, `ttl`, `expires_at`, `hit_ratio`, `misses`, `last_miss_cause` |
 
 A minimal one-liner: `jq -r '"[\(.model.display_name)] \(.context_window.used_percentage // 0)% ctx · 5h \(.rate_limits.five_hour.used_percentage // "-")%"'`. This covers most of what community status lines offer (TOK-082).
 
-With `CLAUDE_CODE_AUTO_COMPACT_WINDOW` set, "The status line's `used_percentage` measures against the model's full context window, so while the variable is set, that percentage doesn't indicate when compaction will run." (Model config).
+Since v2.1.336, in a local session `used_percentage` is `total_input_tokens` as a percentage of the auto-compact window (so `CLAUDE_CODE_AUTO_COMPACT_WINDOW` moves it), or of `context_window_size` when auto-compact is off. Before v2.1.336 it was a percentage of `context_window_size`. For the full window, calculate `total_input_tokens * 100 / context_window_size` (Status line).
 
 ## [TOK-012] OpenTelemetry metrics for teams
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Monitoring usage](https://code.claude.com/docs/en/monitoring-usage), [Costs](https://code.claude.com/docs/en/costs)
+- Sources: [Monitoring usage](https://code.claude.com/docs/en/monitoring-usage), [Costs](https://code.claude.com/docs/en/costs), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: TOK-018
 
 Turn it on with `CLAUDE_CODE_ENABLE_TELEMETRY=1`, then set `OTEL_METRICS_EXPORTER` (otlp, prometheus or console), `OTEL_LOGS_EXPORTER` and `OTEL_EXPORTER_OTLP_ENDPOINT`.
@@ -651,7 +651,7 @@ In Claude Code the equivalents are a skill script that processes data and prints
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Best practices: Keep cost and context down](https://code.claude.com/docs/en/best-practices), [Best practices: Steer the session](https://code.claude.com/docs/en/best-practices), [Costs: manage context proactively](https://code.claude.com/docs/en/costs)
+- Sources: [Best practices: Keep cost and context down](https://code.claude.com/docs/en/best-practices), [Best practices: Steer the session](https://code.claude.com/docs/en/best-practices), [Costs: manage context proactively](https://code.claude.com/docs/en/costs), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: TOK-008, TOK-031, TOK-070
 
 Official guidance:
@@ -676,7 +676,7 @@ Steering the summary:
 - `/compact Focus on code samples and API usage` tells the summarizer what to keep.
 - A `# Compact instructions` section in CLAUDE.md applies every time. It is advisory: the summarizer sees CLAUDE.md as context, and the heading itself made no difference in our test.
 
-Tested 2026-10-12, v2.1.296, -p (Haiku 5.5), `claude -p --resume <id> "/compact"` (compaction works in `-p`), one run per cell: "When summarizing: start the summary with the exact line `MARKER: …`" was followed under both `# Compact instructions` and a neutral `# Notes` heading. The bare "Start with the exact line `MARKER: …`" was ignored under both. Write compact instructions that say they are for the summary; the heading alone doesn't scope them.
+Tested 2026-10-12, v2.1.296, -p (Haiku 5.5), `claude -p --resume <id> "/compact"` (compaction works in `-p`), one run per cell: `When summarizing: start the summary with the exact line MARKER: …` was followed under both `# Compact instructions` and a neutral `# Notes` heading. The bare `Start with the exact line MARKER: …` was ignored under both. Write compact instructions that say they are for the summary; the heading alone doesn't scope them.
 
 What survives (the docs' "After compaction" table):
 - System prompt and output style still apply. Project-root CLAUDE.md, unscoped rules and auto memory are "re-injected from disk", as is a plan-mode plan; git status is read fresh.
@@ -766,7 +766,7 @@ Confidence note: the share of rebuilds is our local measurement (single-source).
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Best practices: Know what subagents cost](https://code.claude.com/docs/en/best-practices), [Sub-agents: isolate high-volume operations](https://code.claude.com/docs/en/sub-agents#isolate-high-volume-operations), [Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- Sources: [Best practices: Know what subagents cost](https://code.claude.com/docs/en/best-practices), [Sub-agents: isolate high-volume operations](https://code.claude.com/docs/en/sub-agents#isolate-high-volume-operations), [Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [Best practices, archived 2026-10-14](https://web.archive.org/web/20261014213940/https://code.claude.com/docs/en/best-practices)
 - Related: TOK-006, TOK-009, TOK-036, ORCH-020, ORCH-034, TOK-103
 
 The reason changed. Until at least 2026-10-14 best practices said "Since context is your fundamental constraint, use subagents to keep research out of it." By 2026-10-30 its "What you can stop doing" table lists "Use subagents to protect your context window": "Running out of context is rarely the problem anymore. Subagents are still great for parallel work, keeping noisy output out of your way, and independent review, but each of those costs extra tokens." Delegate to keep cost and noise down, not to save the window.
@@ -1071,7 +1071,7 @@ Good fits: evals, bulk classification or extraction, nightly jobs, re-verifying 
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Effort](https://platform.claude.com/docs/en/build-with-claude/effort), [Thinking cost](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost), [Extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking), [Costs](https://code.claude.com/docs/en/costs)
+- Sources: [Effort](https://platform.claude.com/docs/en/build-with-claude/effort), [Thinking cost](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost), [Extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking), [Costs](https://code.claude.com/docs/en/costs), [Model configuration](https://code.claude.com/docs/en/model-config)
 - Related: TOK-017, TOK-053, ORCH-028, TOK-115
 
 **Effort** (`output_config.effort`):
@@ -1385,14 +1385,14 @@ Context-threshold hooks exist. ykdojo's `check-context.sh` is a Stop hook that "
 - Sources: [rtk-ai/rtk](https://github.com/rtk-ai/rtk), [mksglu/context-mode](https://github.com/mksglu/context-mode), [JetBrains: RTK tested](https://blog.jetbrains.com/ai/2026/07/rtk-claude-code-token-savings/), [Quesma: RTK cost benchmark](https://quesma.com/blog/does-rtk-make-ai-coding-cheaper/), [arXiv 2610.22732](https://arxiv.org/abs/2610.22732)
 - Related: TOK-042, TOK-009, TOK-113, TOK-117, SKPACK-004
 
-**RTK** (about 83k stars, v0.51.0 on 2026-10-02, created Jan 2026):
-- A Rust proxy that compresses command output. A PreToolUse hook (`rtk init -g`) rewrites Bash calls, e.g. `git status` becomes `rtk git status`.
+**RTK** (about 83k stars, v0.51.0 on 2026-10-02):
+- A Rust proxy that compresses command output. A PreToolUse hook (`rtk init -g`) rewrites Bash calls (`git status` becomes `rtk git status`).
 - Its README now says "up to 90% smaller" Bash output; the 60–90%, pytest −90% and cargo build −80% figures it gave on 2026-10-14 are gone.
 - Its README's caveats: it measures Bash output only, estimates tokens as bytes/4, and doesn't touch Read or Grep (not found in the README on 2026-11-15).
 
 **context-mode** (about 26.8k stars):
 - A plugin that routes tool output through sandboxed MCP `ctx_*` tools, indexes it, and returns summaries, steered by hooks.
-- Claims "99.4% of output bytes saved (median of 36 rows with 10 KB or more of raw output)" in its own 2026-11-01 bench.
+- Claims "the plugin's median reply is 99.4% smaller than the raw output" on its 36 bench rows with 10 KB or more of raw output, in its own 2026-11-01 bench.
 - License is ELv2, not OSI open source.
 
 **RTK, measured independently:**
@@ -1400,14 +1400,14 @@ Context-threshold hooks exist. ykdojo's `check-context.sh` is a Stop hook that "
 - Quesma (2026-09-11; Terminal-Bench 2.1, 1,740 attempts): "With RTK, costs fell by 5% for Fable and rose by 5% for DeepSeek" on the total bill, but per task "Fable was 1% more expensive, with no clear difference from zero", and pass rates were slightly lower: "We do not recommend RTK as a generic cost-saving tool."
 - TokenEconomizer paper (comparison arm, 277 SWE-Bench tasks): −8.9% to +4.5%; Claude Code −1.1%, −3.6% (TOK-117).
 
-**context-mode** has no independent measurement (searched 2026-10-16). Both tools follow the official hook-filtering pattern (TOK-042); hold any savings claim to paired per-task cost (TOK-113). Try one only where Bash output really dominates.
+**context-mode** has no independent measurement (2026-10-16). Both follow the official hook-filtering pattern (TOK-042); hold any savings claim to paired per-task cost (TOK-113). Try one only where Bash output dominates.
 
 ## [TOK-084] Code-index MCP servers (Serena, claude-context, code-review-graph)
 - Type: tool
 - Applies to: Claude Code
 - Confidence: unverified
 - Last verified: 2026-11-15
-- Sources: [oraios/serena](https://github.com/oraios/serena), [zilliztech/claude-context](https://github.com/zilliztech/claude-context), [tirth8205/code-review-graph](https://github.com/tirth8205/code-review-graph), [TokenEconomizer paper (arXiv 2610.22732)](https://arxiv.org/abs/2610.22732)
+- Sources: [oraios/serena](https://github.com/oraios/serena), [zilliztech/claude-context](https://github.com/zilliztech/claude-context), [tirth8205/code-review-graph](https://github.com/tirth8205/code-review-graph), [TokenEconomizer paper (arXiv 2610.22732)](https://arxiv.org/html/2610.22732)
 - Related: TOK-041, TOK-085, TOK-117, CODEMAP-001, CODEMAP-004, CODEMAP-008
 
 **Serena** (about 30k stars):
@@ -1495,7 +1495,7 @@ WebFetch answers through a second model: "For most pages, Claude doesn't see the
 - **Subagent:** "Your session can use the subagent when you're signed in with a claude.ai account on Claude Code v2.1.287 or later"; it runs on the model that Haiku's alias points to. Without it, "the model that Claude Code uses for background tasks reads the page".
 - **Quote limits (single-source):** a 2025-10 runtime inspection (mikhail.io) found a Haiku pass told to "Enforce a strict 125-character maximum for quotes from any source document" on non-preapproved domains, so never cite a WebFetch "quote" as exact wording. Since v2.1.299, page reads "pick their effort as web searches do" (CHANGELOG). [claude-code#95127](https://github.com/anthropics/claude-code/issues/95127) (open, no maintainer reply) reports the truncation invisible to the extraction step.
 
-Tested 2026-10-12, v2.1.296, Claude Code on WSL (subagent session): WebFetch of the raw `CHANGELOG.md` (986,110 characters by `curl`) answered from characters 0–100,000 only (2.1.296 to 2.1.287, 714 of 8,789 lines), missed a variable further down, and ended with "the final 886110 were not read — to read on, call WebFetch again with the same url and offset: 100000".
+Tested 2026-10-12, v2.1.296, Claude Code on WSL (subagent session): WebFetch of the raw `CHANGELOG.md` (986,110 characters by `curl`) answered from characters 0–100,000 only (2.1.296 to 2.1.287, 714 of 8,789 lines), missed a variable further down, and ended with `the final 886110 were not read — to read on, call WebFetch again with the same url and offset: 100000`.
 
 ## [TOK-088] Preapproved docs pages come back raw, and big results go to a file
 - Type: fact
@@ -1509,7 +1509,7 @@ For a "built-in set of preapproved documentation domains" WebFetch fetches witho
 
 Tested 2026-10-12, v2.1.296, Claude Code on WSL (subagent session):
 - `code.claude.com/docs/en/settings` (57,985 bytes as `.md`): WebFetch ignored the prompt and returned the page byte-for-byte identical to `curl …/settings.md`. `tools-reference` (81,007 bytes) did the same.
-- Both results were over Claude Code's inline limit, so the conversation got "Output too large (56.6KB). Full output saved to: …" with a 2KB preview; the rest costs tokens only if Claude reads the file. MCP results over 50,000 characters are documented to work the same way.
+- Both results were over Claude Code's inline limit, so the conversation got `Output too large (56.6KB). Full output saved to: …` with a 2KB preview; the rest costs tokens only if Claude reads the file. MCP results over 50,000 characters are documented to work the same way.
 - `env-vars` (169,065 bytes, over the 100,000-character window) was summarized: it answered the prompt from the first 100,000 characters.
 
 So on Claude docs, WebFetch under 100,000 characters already gives full text, and the size check is what decides whether you get the page or a summary.
@@ -1602,9 +1602,9 @@ Tested 2026-10-12, v2.1.296, Claude Code on WSL (subagent session): each result 
 - Sources: WebSearch tool schema in Claude Code v2.1.296 (no docs page); [Tools reference: WebSearch tool behavior](https://code.claude.com/docs/en/tools-reference#websearch-tool-behavior)
 - Related: TOK-092, TOK-094, TOK-099
 
-WebSearch takes a required `mode`. The tool's own description, the only source: `standard` is "the normal web search: quick and cheap; right for straightforward lookups (reference facts, official pages, documentation, well-known people, places and topics) and simple follow-up lookups"; `extended` is "a thorough, fresh search at several times the cost and latency." Neither the tools reference, the env-vars page nor the CHANGELOG mentions the modes (grepped 2026-10-12), so "several times" is unquantified and it isn't documented whether an extended call counts as one call against the session budget.
+WebSearch takes a required `mode`. The tool's own description, the only source: `standard` is `the normal web search: quick and cheap; right for straightforward lookups (reference facts, official pages, documentation, well-known people, places and topics) and simple follow-up lookups`; `extended` is `a thorough, fresh search at several times the cost and latency.` Neither the tools reference, the env-vars page nor the CHANGELOG mentions the modes (grepped 2026-10-12), so "several times" is unquantified and it isn't documented whether an extended call counts as one call against the session budget.
 
-Tested 2026-10-12, v2.1.296, Claude Code on WSL (subagent session), one call each, query "context7 MCP server free tier rate limits API key 2026":
+Tested 2026-10-12, v2.1.296, Claude Code on WSL (subagent session), one call each, query `context7 MCP server free tier rate limits API key 2026`:
 - `standard`: 9 links, 6 of them duplicates of two articles; said it couldn't find the numbers and pointed to the official plans page.
 - `extended`: 10 distinct, more on-topic links, and more figures, which disagreed with each other (100 requests a day, 1,000 calls a month, "unlimited") and all came from third-party pages.
 
@@ -1642,14 +1642,14 @@ How Claude Code's WebSearch is metered on a subscription isn't documented (Open 
 - Sources: [upstash/context7](https://github.com/upstash/context7), [Context7 plans](https://context7.com/plans), [Library updates](https://context7.com/docs/library-updates), [Data privacy](https://context7.com/docs/security/data-privacy), [Upstash benchmark](https://upstash.com/blog/context7-vs-web-search-benchmark)
 - Related: TOK-096, TOK-097, TOK-098, TOK-020
 
-context7 (about 62.9k stars, `@upstash/context7-mcp@4.3.0` on 2026-10-09) serves indexed snippets of library docs through two tools: `resolve-library-id`, then `query-docs`. Both descriptions say "Do not call this tool more than 3 times per question". The old `tokens` parameter is gone from the current schema.
+context7 (about 62.9k stars, `@upstash/context7-mcp@4.3.0` on 2026-10-09) serves indexed snippets of library docs through two tools: `resolve-library-id`, then `query-docs`. Both descriptions say `Do not call this tool more than 3 times per question`. The old `tokens` parameter is gone from the current schema.
 
 - **Plan limits:** both calls are API calls. Free: "blocked after reaching the monthly limit of 1,000 API calls", plus "20 bonus API calls each day while you're blocked". Pro: "$10 per seat per month", 2,000 calls per seat, "then $5 per 1,000 additional calls". Without a key: "Low rate limits".
 - **Freshness:** a request triggers a background refresh when docs are older than a popularity threshold ("Top 100: 1 day", Top 1,000: 15 days, Top 5,000: 30 days, others 45 days), and only for libraries "requested recently". The request that triggers it gets the old docs.
 - **Privacy:** only the query and library name are sent; queries are stored anonymously.
 - **Vendor benchmark (Upstash, 2026-05-27):** "reduced cost by 34.56% and total token usage by 36.81%" against WebSearch/WebFetch over 100 queries; no accuracy data.
 
-Tested 2026-10-12, v2.1.296, Claude Code on WSL (subagent session): a lookup on `/websites/code_claude` cost two calls and about 2k tokens (about 2.5k characters to resolve, about 5k returned). Its WebFetch section predated v2.1.290 ("truncated to a fixed character limit", no 100,000 figure or `offset`), and an irrelevant Read-tool block came first. WebFetch of the same page returned the current text (TOK-088).
+Tested 2026-10-12, v2.1.296, Claude Code on WSL (subagent session): a lookup on `/websites/code_claude` cost two calls and about 2k tokens (about 2.5k characters to resolve, about 5k returned). Its WebFetch section predated v2.1.290 (`truncated to a fixed character limit`, no 100,000 figure or `offset`), and an irrelevant Read-tool block came first. WebFetch of the same page returned the current text (TOK-088).
 
 ## [TOK-096] Anthropic's docs MCP servers
 - Type: tool
@@ -1661,7 +1661,7 @@ Tested 2026-10-12, v2.1.296, Claude Code on WSL (subagent session): a lookup on 
 
 Both Anthropic docs sites expose a search MCP server, so neither needs context7:
 
-- **Claude Platform docs:** `llms.txt` says "Connect an MCP client to https://platform.claude.com/docs/mcp (Streamable HTTP transport) to search and read these docs." Its own instructions scope it to the API, SDKs and Managed Agents, "not Claude Code or the Agent SDK". Tools include `search_docs` (`limit` default 10), `get_navigation` and `get_doc`.
+- **Claude Platform docs:** `llms.txt` says "Connect an MCP client to https://platform.claude.com/docs/mcp (Streamable HTTP transport) to search and read these docs." Its own instructions scope it to the API, SDKs and Managed Agents, `not Claude Code or the Agent SDK`. Tools include `search_docs` (`limit` default 10), `get_navigation` and `get_doc`.
 - **Claude Code docs:** not in `llms.txt`, but every page's `Link` header points to `/docs/.well-known/mcp/server-card.json`. That card names a Mintlify server, "Claude Code Docs Docs MCP", with `search_claude_code_docs` and `query_docs_filesystem_claude_code_docs` (shell-like `head`/`cat` on page paths), no authentication.
 
 Tested 2026-10-12 with `curl` JSON-RPC from Claude Code v2.1.296 on WSL (no MCP client): `search_claude_code_docs` for "WebFetch offset 100,000 characters unread" returned 10 page sections, 39,969 characters (roughly 10k tokens), led by the current WebFetch section with the 100,000-character text that context7 lacked (TOK-095). A research subagent's `initialize` on the platform server returned `claude-platform-docs`.
@@ -1707,7 +1707,7 @@ Rough cost per lookup from our 2026-10-12 tests (4 characters per token, one sam
 | How to use library X | context7 | About 2k over two calls; may be weeks stale |
 | Read a page under 100,000 characters | WebFetch (raw on preapproved docs, else a summary) | Summary: hundreds; raw: up to 25k, or a file pointer |
 | Find sources on an open question | WebSearch `standard` | Under 1k per call, plus a fetch per source read |
-| Survey community practice, or a thin standard result | WebSearch `extended` | Somewhat more; "several times the cost and latency" |
+| Survey community practice, or a thin standard result | WebSearch `extended` | Somewhat more; `several times the cost and latency` |
 
 Rules that follow:
 - **Quote only from full text.** A WebFetch summary or a search answer is a lead, not a source (TOK-087, TOK-092).
@@ -1762,7 +1762,7 @@ Anthropic's patterns:
 
 What to ask for, per claim: the URL, the exact quoted wording for any number, default or version, how it was read (curl + grep, or a fetch), and "not verified" where it couldn't. Access dates are our rule (CLAUDE.md), not Anthropic's. Keep the report under about 1,500 words; bulky downloads stay in the subagent's scratch folder, where the lead can grep them.
 
-**The lead re-checks the claims it publishes.** In this topic's research (2026-10-12) the lead spot-checked about ten quotes with `grep` on the curled pages: all held. But one subagent reported "code.claude.com has no MCP server card (404)" from the wrong path, while the page's `Link` header named one that works (TOK-096). Absence claims and claims that change an entry are the ones to verify first.
+**The lead re-checks the claims it publishes.** In this topic's research (2026-10-12) the lead spot-checked about ten quotes with `grep` on the curled pages: all held. But one subagent reported `code.claude.com has no MCP server card (404)` from the wrong path, while the page's `Link` header named one that works (TOK-096). Absence claims and claims that change an entry are the ones to verify first.
 
 ## [TOK-102] Anti-patterns: research tools
 - Type: anti-pattern
@@ -1833,11 +1833,11 @@ Tested 2026-10-16, desktop Code tab on WSL, v2.1.299: four parallel subagents wr
 - Sources: [Subagents](https://code.claude.com/docs/en/sub-agents), [Tools reference](https://code.claude.com/docs/en/tools-reference), [Hooks: SubagentStop](https://code.claude.com/docs/en/hooks), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: TOK-013, TOK-103, ORCH-007, ORCH-006
 
-Since 2.1.198, "Subagents now run in the background by default", and "A background subagent's results reach Claude as a completion notification in a later turn." The notification names an `output_file`. For a Bash background task that file is the output, which Claude reads with `Read` (`TaskOutput` was "Removed in v2.1.277"). For a subagent it is `tasks/<agentId>.output`, a symlink to the transcript `subagents/agent-<agentId>.jsonl`. The launch result says: "Do NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context."
+Since 2.1.198, "Subagents now run in the background by default", and "A background subagent's results reach Claude as a completion notification in a later turn." The notification names an `output_file`. For a Bash background task that file is the output, which Claude reads with `Read` (`TaskOutput` was "Removed in v2.1.277"). For a subagent it is `tasks/<agentId>.output`, a symlink to the transcript `subagents/agent-<agentId>.jsonl`. The launch result says: `Do NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context.`
 
-Where the report arrives: in the notification's result, or, in auto mode (v2.1.271+), as a separate hand-back message from the `SubagentHandback` tool. The notification then says "This agent's report was delivered to you as a message from …".
+Where the report arrives: in the notification's result, or, in auto mode (v2.1.271+), as a separate hand-back message from the `SubagentHandback` tool. The notification then says `This agent's report was delivered to you as a message from …`.
 
-The docs give no size rule for a subagent's result. In our tests a 40,225-character report arrived whole in `claude -p`. In an interactive auto-mode session, a 50,709-byte report arrived as "Output too large (49.5KB). Full output saved to: …/tool-results/….txt" with "Preview (first 2KB)", matching 2.1.51's "Tool results larger than 50K characters are now persisted to disk".
+The docs give no size rule for a subagent's result. In our tests a 40,225-character report arrived whole in `claude -p`. In an interactive auto-mode session, a 50,709-byte report arrived as `Output too large (49.5KB). Full output saved to: …/tool-results/….txt` with "Preview (first 2KB)", matching 2.1.51's "Tool results larger than 50K characters are now persisted to disk".
 
 Tested 2026-10-16: desktop Code tab on WSL, v2.1.299: each agent's `.output` in the session's `tasks/` folder was a symlink to its transcript, while a Bash background task's was a regular file. `claude -p`, v2.1.296: the Agent call was backgrounded (`task_started` with `is_backgrounded: true`), although sub-agents.md then said fork mode is off in `-p` (on by default from v2.1.302).
 
@@ -1853,7 +1853,7 @@ Confidence note: the symlink and the warning are observed harness behaviour, not
 
 Write a handoff file so the lead can read only the part it needs:
 - **Status and a summary of at most about ten lines first**, within 2,000 characters: a large Bash result is previewed as "the first 2,000 characters", and a reader may `head` the file.
-- **A contents list.** For skill reference files: "For reference files longer than 100 lines, include a table of contents at the top. This ensures Claude can see the full scope of available information even when previewing with partial reads." Claude "might use commands like `head -100` to preview content rather than reading entire files".
+- **A contents list.** For skill reference files: "For reference files longer than 100 lines, include a table of contents at the top. This ensures Claude can see the full scope of available information even when previewing with partial reads." Claude "might use commands such as `head -100` to preview content rather than reading entire files".
 - **Fixed, unique `##` headings**, so `grep -n '^#'` gives an outline with line numbers and `Read` with `offset` and `limit` fetches one section.
 - **Lines, not blobs.** Read can't page one long line: 2.1.287 fixed Claude "being told to page large MCP results saved as JSON with Read's offset and limit, which cannot split one long line". A whole-file read past the limit returns "a truncated first page with a "PARTIAL view" notice" (2.1.145) unless Claude passes `allow_large` (2.1.296).
 - **One claim per line with its source**, raw excerpts last.
@@ -1870,7 +1870,7 @@ Confidence note: the quoted rules are official for skill files and Read; applyin
 
 | Anti-pattern | Instead |
 |---|---|
-| Asking Explore or Plan to write the report | They have "read-only tools; Write and Edit are denied"; use a general-purpose or custom agent |
+| Asking Explore or Plan to write the report | Their tools: "includes Bash and MCP tools; excludes Edit, Write, and NotebookEdit"; use a general-purpose or custom agent |
 | Asking a subagent to write `report.md`, `summary.md` or `findings.md` | The Write is refused (test below); ask for an inline return, or name the file for its content |
 | Two subagents writing one file | One file each; VoltAgent: "a single writer per file", "write to a temp path, then swap" |
 | Trusting a file left by an earlier run | A run-scoped folder, or an identity first line (superpowers' ledger) |
@@ -1880,9 +1880,9 @@ Confidence note: the quoted rules are official for skill files and Read; applyin
 | A `SubagentStop` gate on `last_assistant_message` in auto mode | Match `SubagentHandback`: its `tool_input.message` is the report; `last_assistant_message` "is not the delivered report" (v2.1.271+) |
 | Handoff files under `.git/` or `.claude/` | Protected paths prompt, and a background subagent can't answer |
 
-Tested 2026-10-16, one Write per name, desktop Code tab on WSL (v2.1.299, auto mode) and `claude -p` (v2.1.296): subagent writes of `report.md`, `summary.md`, `analysis.md` and `findings*.md` failed with "Subagents should return findings as text, not write report files."; `notes.md`, `x-summary.md`, `probe-report.md` and `.txt` files were written. Undocumented: treat it as Anthropic's preference, not a filter to rename around.
+Tested 2026-10-16, desktop Code tab on WSL (v2.1.299, auto mode) and `claude -p` (v2.1.296): subagent writes of `report.md`, `summary.md`, `analysis.md` and `findings*.md` failed with `Subagents should return findings as text, not write report files.`; `notes.md`, `x-summary.md`, `probe-report.md` and `.txt` files were written. Undocumented: treat it as Anthropic's preference, not a filter to rename around.
 
-Tested 2026-10-16, v2.1.296, `claude -p`, n=2: with `CLAUDE_CODE_MAX_OUTPUT_TOKENS=4000`, a 40,000-character inline return was cut three times ("Output token limit hit. Resume directly"), and the parent got only the last segment (6,209 and 6,023 characters), status `completed`.
+Tested 2026-10-16, v2.1.296, `claude -p`, n=2: with `CLAUDE_CODE_MAX_OUTPUT_TOKENS=4000`, a 40,000-character inline return was cut three times (`Output token limit hit. Resume directly`), and the parent got only the last segment (6,209 and 6,023 characters), status `completed`.
 
 ## [TOK-108] What the Bash tool does to a script's output
 - Type: fact
@@ -1931,7 +1931,7 @@ Confidence note: a synthesis; Anthropic's rules are written for tools and valida
 - Related: TOK-108, TOK-111, HOOK-003
 
 - **`CLAUDECODE=1`**: set "in subprocesses Claude Code spawns (Bash and PowerShell tools, tmux sessions, hook commands, status line commands, stdio MCP server subprocesses). IDE extensions also set this in their integrated terminals", so a person may be typing.
-- **`CLAUDE_CODE_CHILD_SESSION=1`** (v2.1.172+): "only set by Claude Code itself when it launches a subprocess and not by IDE extensions"; not set for stdio MCP servers. The CLI-hints page: "Emit the tag only when `CLAUDECODE` or `CLAUDE_CODE_CHILD_SESSION` is set".
+- **`CLAUDE_CODE_CHILD_SESSION=1`** (v2.1.172+): "set only in subprocesses Claude Code itself starts", not by IDE extensions; not set for stdio MCP servers. The CLI-hints page: "Emit the tag only when `CLAUDECODE` or `CLAUDE_CODE_CHILD_SESSION` is set".
 - **`CLAUDE_CODE_SESSION_ID`** correlates a script with the session.
 - **`AI_AGENT`**: CHANGELOG only, 2.1.120, "so `gh` can attribute traffic to Claude Code"; gh checks it first. **`CLAUDE_CODE_ENTRYPOINT`** is undocumented; gh: "it's not documented so we don't want to rely on it too heavily".
 - **Not set**: `NO_COLOR`, `PAGER`, `GIT_PAGER`, `CI`. Claude Code relies on stdout not being a terminal; 2.1.295 fixed background sessions "inheriting `FORCE_COLOR=3`, which put color escape codes into the output Claude reads". `NO_COLOR` in settings `env` reaches "only subprocesses". Codex, by contrast, forces `NO_COLOR=1`, `TERM=dumb` and `PAGER=cat`; Gemini CLI sets `GEMINI_CLI=1` and `PAGER=cat` and strips ANSI.
@@ -1974,7 +1974,7 @@ Our largest Bash outputs were `git diff` and `gh`, not test runs (TOK-042), so q
 Requests Claude Code sends without a typed prompt:
 - **Prompt suggestions**: "a short request to the model your session is using after Claude responds", "mostly cache reads plus a few output tokens", skipped when "The prompt cache is cold". Off: `CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=false` or `promptSuggestionEnabled: false`.
 - **`!` commands** (since 2.1.186): Claude replies to the output, and "The response costs the same as sending a normal prompt." `respondToBashCommands: false` adds the output without a reply.
-- **Idle compaction**: a long conversation left idle is compacted "shortly before its prompt cache expires" (default threshold 200,000 tokens, after "about 54 minutes"); `idleCompaction: false` turns it off.
+- **Idle compaction**: a long conversation left idle is compacted "before its one-hour prompt cache expires" (default threshold 200,000 tokens, after "about 54 minutes"); `idleCompaction: false` turns it off.
 - **Model switch** (2.1.301): "a conversation too long for the new model is now summarized by the previous model first".
 - **Auto-mode classifier**: billed only where Claude Code runs it locally; `CLAUDE_CODE_AUTO_MODE_SERVER=0` opts into that "(the local classifier then counts toward usage)" (2.1.281).
 - **Housekeeping**: `--resume` summaries and `/usage` status checks, "typically under $0.04 per session".
@@ -2004,7 +2004,7 @@ Take: a plain "be concise" instruction (PROMPT-024) gets most of the saving; hol
 - Applies to: general
 - Confidence: community-consensus
 - Last verified: 2026-11-15
-- Sources: [JetBrains Research: efficient context management](https://blog.jetbrains.com/research/2025/12/efficient-context-management/), [Gemini CLI configuration](https://github.com/google-gemini/gemini-cli/blob/b25669d84e1a404e30c176d779e732e25dafcec0/docs/reference/configuration.md), [Codex config schema](https://github.com/openai/codex/blob/b5115cdd669d37a8635a9742851e97ba4fb1d42c/codex-rs/core/config.schema.json), [Factory: evaluating compression](https://factory.com/news/evaluating-compression)
+- Sources: [JetBrains Research: efficient context management](https://blog.jetbrains.com/research/2025/12/efficient-context-management/), [Gemini CLI configuration](https://github.com/google-gemini/gemini-cli/blob/b25669d84e1a404e30c176d779e732e25dafcec0/docs/reference/configuration.md), [Codex config schema](https://github.com/openai/codex/blob/b5115cdd669d37a8635a9742851e97ba4fb1d42c/codex-rs/core/config.schema.json), [Factory: evaluating compression](https://factory.com/news/evaluating-compression), [Costs: expected cache rebuilds](https://code.claude.com/docs/en/costs)
 - Related: TOK-038, TOK-031, TOK-085, TOK-042
 
 Dropping old tool outputs while keeping recent turns is the best-measured way to trim an agent's context, and Claude Code doesn't expose it as a setting.
@@ -2052,7 +2052,7 @@ Scope: 31 auto compactions in 23 sessions, from R1 (2026-10-12 12:13 UTC) to 202
 - Applies to: Claude Code
 - Confidence: single-source
 - Last verified: 2026-10-30
-- Sources: [TokenEconomizer paper (arXiv 2610.22732)](https://arxiv.org/abs/2610.22732), [README at 1deb887](https://github.com/microsoft/TokenEconomizer/blob/1deb887bb6816188e24580f8812e65288af5757c/README.md), [PLUGIN.md at 1deb887](https://github.com/microsoft/TokenEconomizer/blob/1deb887bb6816188e24580f8812e65288af5757c/docs/PLUGIN.md), [yoDEV test (in Spanish)](https://dev.to/yodev_grego/tokeneconomizer-el-plugin-de-microsoft-para-claude-code-codex-y-copilot-cli-que-recorto-un-31-por-163p)
+- Sources: [TokenEconomizer paper (arXiv 2610.22732)](https://arxiv.org/html/2610.22732), [README at 1deb887](https://github.com/microsoft/TokenEconomizer/blob/1deb887bb6816188e24580f8812e65288af5757c/README.md), [PLUGIN.md at 1deb887](https://github.com/microsoft/TokenEconomizer/blob/1deb887bb6816188e24580f8812e65288af5757c/docs/PLUGIN.md), [yoDEV test (in Spanish)](https://dev.to/yodev_grego/tokeneconomizer-el-plugin-de-microsoft-para-claude-code-codex-y-copilot-cli-que-recorto-un-31-por-163p)
 - Related: TOK-083, TOK-084, TOK-113, TOK-118, TOK-119, TOK-020
 
 TokenEconomizer (Microsoft Research and UC Berkeley; Apache-2.0; created 2026-10-13, 1,712 stars on 2026-10-30) is a hook plugin for Claude Code, Codex, Copilot CLI and Pi that learns from a repo's past sessions. Supported on Claude Code 2.1.300 to 2.1.310. The paper's 18.4–30.9% saving (277 SWE-Bench tasks, 3 seeds) measures a research stack, and PLUGIN.md lists how the plugin differs.
@@ -2074,7 +2074,7 @@ Deny rules are its pruning channel. Tested 2026-10-30, v2.1.296, `claude -p`: ba
 - Applies to: Claude Code
 - Confidence: single-source
 - Last verified: 2026-10-30
-- Sources: [TokenEconomizer paper (arXiv 2610.22732), sections 2.2 and Appendix B](https://arxiv.org/abs/2610.22732), [PLUGIN.md at 1deb887](https://github.com/microsoft/TokenEconomizer/blob/1deb887bb6816188e24580f8812e65288af5757c/docs/PLUGIN.md)
+- Sources: [TokenEconomizer paper (arXiv 2610.22732), sections 2.2 and Appendix B](https://arxiv.org/html/2610.22732), [PLUGIN.md at 1deb887](https://github.com/microsoft/TokenEconomizer/blob/1deb887bb6816188e24580f8812e65288af5757c/docs/PLUGIN.md)
 - Related: TOK-117, TOK-119, TOK-020, TOK-042
 
 The paper's profile of unmodified runs shows three recurring costs. Sample: Claude Code, Opus 4.8 at high effort, 60 SWE-Bench tasks across 6 repos, one run each. The authors use it to motivate their tool.

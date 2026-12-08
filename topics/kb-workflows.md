@@ -64,7 +64,7 @@ Prefix: FLOW. Researched 2026-10-12 on Claude Code v2.1.296 and the docs live th
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-10-30
-- Sources: [Permission modes: Analyze before you edit with plan mode](https://code.claude.com/docs/en/permission-modes), [Best practices](https://code.claude.com/docs/en/best-practices), [Claude Code best practices, 2025 post (archived 2025-08-01)](https://web.archive.org/web/20250801000000/https://www.anthropic.com/engineering/claude-code-best-practices)
+- Sources: [Permission modes: Analyze before you edit with plan mode](https://code.claude.com/docs/en/permission-modes), [Best practices](https://code.claude.com/docs/en/best-practices), [Claude Code best practices, 2025 post (archived 2025-08-01)](https://web.archive.org/web/20250801000000/https://www.anthropic.com/engineering/claude-code-best-practices), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: FLOW-005, FLOW-006, FLOW-011, ORCH-047
 
 Explore, plan, implement, commit is still a sound workflow for unfamiliar or risky changes, but it is no longer Anthropic's stated default. Best practices taught it as four phases ("Separate research and planning from implementation to avoid solving the wrong problem") until at least 2026-10-14; the rewrite live on 2026-10-30 doesn't mention plan mode and opens with "your first plain prompt in a fresh session already does the right thing". Its levers are now context, a check to run and hooks (FLOW-011).
@@ -84,7 +84,7 @@ Note: the engineering-blog URL now serves the docs page. Its TDD and screenshot 
 - Applies to: Claude Code
 - Confidence: official-example
 - Last verified: 2026-10-30
-- Sources: [Claude Code best practices, 2025 post (archived 2025-08-01)](https://web.archive.org/web/20250801000000/https://www.anthropic.com/engineering/claude-code-best-practices), [Best practices: Tell Claude what it can't see](https://code.claude.com/docs/en/best-practices), [Costs: work efficiently on complex tasks](https://code.claude.com/docs/en/costs), [superpowers test-driven-development](https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md)
+- Sources: [Claude Code best practices, 2025 post (archived 2025-08-01)](https://web.archive.org/web/20250801000000/https://www.anthropic.com/engineering/claude-code-best-practices), [Best practices: Tell Claude what it can't see](https://code.claude.com/docs/en/best-practices), [Costs: work efficiently on complex tasks](https://code.claude.com/docs/en/costs), [superpowers test-driven-development](https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: FLOW-011, FLOW-018, ORCH-039, PROMPT-028
 
 TDD was "an Anthropic-favorite workflow for changes that are easily verifiable with unit, integration, or end-to-end tests" in the 2025 post. The best-practices page has no TDD section (checked 2026-10-14 and 2026-10-30), so it is historical Anthropic guidance (hence official-example, not official-docs).
@@ -112,7 +112,7 @@ Committing the tests first (step 3) makes "don't modify the tests" checkable wit
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Best practices: Brainstorm with Claude first, Review against your spec](https://code.claude.com/docs/en/best-practices), [feature-dev plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev)
+- Sources: [Best practices: Brainstorm with Claude first, Review against your spec](https://code.claude.com/docs/en/best-practices), [feature-dev plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev), [Best practices, archived 2026-07-15](https://web.archive.org/web/20260715084717id_/https://code.claude.com/docs/en/best-practices.md), [Permission modes](https://code.claude.com/docs/en/permission-modes)
 - Related: FLOW-005, FLOW-007, TOK-030, SESS-031, SKPACK-006, SKPACK-007, SDD-009
 
 "When you don't know exactly what you want yet, you don't have to work it all out before you prompt. Ask Claude to interview you instead." The docs' prompt (2026-10-30):
@@ -137,7 +137,7 @@ Variants:
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-10-30
-- Sources: [Best practices: Give Claude a check to run](https://code.claude.com/docs/en/best-practices), [Costs: work efficiently on complex tasks](https://code.claude.com/docs/en/costs), [Claude in Chrome](https://code.claude.com/docs/en/chrome), [Claude Code best practices, 2025 post (archived 2025-08-01)](https://web.archive.org/web/20250801000000/https://www.anthropic.com/engineering/claude-code-best-practices)
+- Sources: [Best practices: Give Claude a check to run](https://code.claude.com/docs/en/best-practices), [Costs: work efficiently on complex tasks](https://code.claude.com/docs/en/costs), [Claude in Chrome](https://code.claude.com/docs/en/chrome), [Claude Code best practices, 2025 post (archived 2025-08-01)](https://web.archive.org/web/20250801000000/https://www.anthropic.com/engineering/claude-code-best-practices), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: FLOW-011, FLOW-014, REPO-021, TOK-043
 
 Give Claude a target image and a way to see its own output, then let it iterate. Best practices (2026-10-30) lists "A [browser screenshot] next to the mockup" among the checks Claude can run, says to "paste the screenshot of the design or the error into the prompt", and to ask for evidence: "the command it ran and its output, or the screenshot." Costs: "Give verification targets: Include test cases, paste screenshots, or define expected output in your prompt."
@@ -155,7 +155,7 @@ Cost caveat: every screenshot stays in context and is re-read on every later tur
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Best practices](https://code.claude.com/docs/en/best-practices), [Costs: work efficiently on complex tasks](https://code.claude.com/docs/en/costs), [Goal](https://code.claude.com/docs/en/goal)
+- Sources: [Best practices](https://code.claude.com/docs/en/best-practices), [Costs: work efficiently on complex tasks](https://code.claude.com/docs/en/costs), [Goal](https://code.claude.com/docs/en/goal), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: FLOW-001, FLOW-003, FLOW-012, ORCH-047, ORCH-021
 
 A synthesis of the docs' rules into one decision:
@@ -446,7 +446,7 @@ Forking copies checkpoint backups too, so a branch can still rewind.
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Best practices: Steer the session](https://code.claude.com/docs/en/best-practices), [Best practices: What you can stop doing](https://code.claude.com/docs/en/best-practices), [Effective context engineering (2025-09-29)](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [Troubleshooting](https://code.claude.com/docs/en/troubleshooting)
+- Sources: [Best practices: Steer the session](https://code.claude.com/docs/en/best-practices), [Best practices: What you can stop doing](https://code.claude.com/docs/en/best-practices), [Effective context engineering (2025-09-29)](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [Troubleshooting](https://code.claude.com/docs/en/troubleshooting), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: FLOW-021, FLOW-023, TOK-030, ORCH-037
 
 Signs, each with its source:
@@ -612,7 +612,7 @@ A scheduled fire runs only skills Claude may invoke itself; `/verify` and built-
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Costs: background token usage](https://code.claude.com/docs/en/costs), [Prompt caching: cache lifetime](https://code.claude.com/docs/en/prompt-caching), [Scheduled tasks: jitter](https://code.claude.com/docs/en/scheduled-tasks), [claude-code-system-prompts (ScheduleWakeup, ccVersion 2.1.284)](https://github.com/Piebald-AI/claude-code-system-prompts)
+- Sources: [Costs: background token usage](https://code.claude.com/docs/en/costs), [Prompt caching: cache lifetime](https://code.claude.com/docs/en/prompt-caching), [Scheduled tasks: jitter](https://code.claude.com/docs/en/scheduled-tasks), [claude-code-system-prompts, ScheduleWakeup 1-hour TTL guidance (ccVersion 2.1.284)](https://raw.githubusercontent.com/Piebald-AI/claude-code-system-prompts/main/system-prompts/tool-description-schedulewakeup-delay-guidance-1-hour-cache-ttl.md), [5-minute TTL guidance](https://raw.githubusercontent.com/Piebald-AI/claude-code-system-prompts/main/system-prompts/tool-description-schedulewakeup-delay-guidance-5-minute-cache-ttl.md)
 - Related: TOK-034, TOK-052, FLOW-024, FLOW-027
 
 Every wake-up is a model turn over the whole conversation. Costs page: "a session-scoped scheduled task fires on its interval even while the session is idle, sending your full context each time"; the same holds for cross-session messages and `/goal` check-ins. A waiting command costs nothing until it exits.
@@ -652,7 +652,7 @@ Ways to be told, or to let Claude act, when external work changes. The desktop a
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Interactive mode: keyboard shortcuts](https://code.claude.com/docs/en/interactive-mode), [Best practices: Steer the session](https://code.claude.com/docs/en/best-practices), [Claude Code CHANGELOG 2.1.73](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
+- Sources: [Interactive mode: keyboard shortcuts](https://code.claude.com/docs/en/interactive-mode), [Best practices: Steer the session](https://code.claude.com/docs/en/best-practices), [Claude Code CHANGELOG 2.1.73](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: FLOW-021, FLOW-031, FLOW-016
 
 `Esc` "stop[s] the current response or tool call mid-turn so you can redirect. Claude keeps the work done so far. If you have messages queued, Claude Code sends them next." Best practices: "`Esc` stops Claude mid-action and keeps everything up to that point, so you can redirect without losing work", and "Watch the first minute, press `Esc` the moment Claude drifts". It said "Correct Claude as soon as you notice it going off track" until at least 2026-10-14; the 2026-10-30 rewrite keeps the idea in those words.
@@ -706,7 +706,7 @@ TOK-033 covers `/btw` as a context saver; this is the steering angle.
 - "While the conversation's prompt cache is warm, a side question costs little beyond the answer itself."
 - In VS Code it's a panel (extension v2.1.227+).
 
-Use it to check what Claude is doing or assuming ("which file are you editing and why?") before deciding whether to interrupt. A real course change needs a queued message or `Esc`, since `/btw` can't reach the main turn.
+Use it to check what Claude is doing or assuming (`which file are you editing and why?`) before deciding whether to interrupt. A real course change needs a queued message or `Esc`, since `/btw` can't reach the main turn.
 
 `/model` and `/effort` aren't queued: after any cache warning, they apply "to the next request it makes in that turn", so you can raise effort mid-task. `/fast` applies from the next turn.
 

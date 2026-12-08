@@ -123,7 +123,7 @@ The sibling repos `osrs-tracker-api`, `osrs-tracker-aws` and `osrs-tracker-packa
 - Applies to: Claude Code
 - Confidence: single-source
 - Last verified: 2026-11-15
-- Sources: [conventions-reviewer.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/3c76cc21fa71c6c955ce707a2f2ae5042e1a93ac/.claude/agents/conventions-reviewer.md) at `3c76cc2`, read 2026-10-12
+- Sources: [conventions-reviewer.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/3c76cc21fa71c6c955ce707a2f2ae5042e1a93ac/.claude/agents/conventions-reviewer.md) at `3c76cc2`, read 2026-10-12, [osrs-tracker-web SKILL.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/3c76cc21fa71c6c955ce707a2f2ae5042e1a93ac/.claude/skills/osrs-tracker-web/SKILL.md)
 - Related: REPO-001, REPO-003
 
 ```yaml
@@ -153,7 +153,7 @@ model: sonnet
 - Applies to: Claude Code
 - Confidence: single-source
 - Last verified: 2026-11-15
-- Sources: local transcripts in `~/.claude/projects/` (all repos), analysed 2026-10-12; [SKILL.md "Release" step 2](https://github.com/osrs-tracker/osrs-tracker-web/blob/3c76cc21fa71c6c955ce707a2f2ae5042e1a93ac/.claude/skills/osrs-tracker-web/SKILL.md)
+- Sources: local transcripts in `~/.claude/projects/` (all repos), analysed 2026-10-12; [SKILL.md "Release" step 2](https://github.com/osrs-tracker/osrs-tracker-web/blob/3c76cc21fa71c6c955ce707a2f2ae5042e1a93ac/.claude/skills/osrs-tracker-web/SKILL.md), [conventions-reviewer.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/3c76cc21fa71c6c955ce707a2f2ae5042e1a93ac/.claude/agents/conventions-reviewer.md)
 - Related: REPO-002, REPO-024, REPO-026, REPO-054
 
 **Triggers in use:**
@@ -396,7 +396,7 @@ What a subagent starts with, including `omitClaudeMd`: see ORCH-007 (merged ther
 |---|---|---|---|---|
 | Local CLI/desktop (trusted) | Yes | Yes | Yes, if installed on the machine | Yes |
 | Desktop worktree session | From the **main checkout** (SKILL-053) | Same | Yes | Yes |
-| Cloud session / routine, one repo | Yes, outside a project's threads: "subagents defined in your repo's `.claude/agents/` load automatically." | Yes | **No**: "A cloud session doesn't install the plugins a repository turns on under `enabledPlugins`" | No (claude.ai skills enabled one by one and `<name>@synced` marketplace plugins yes, SKILL-060) |
+| Cloud session / routine, one repo | Yes, outside a project's threads: "Subagents defined in your repo's `.claude/agents/` directory load automatically." | Yes | **No**: the docs said until at least 2026-11-15 "A cloud session doesn't install the plugins a repository turns on under `enabledPlugins`"; now "The session doesn't add the marketplaces a repository lists under `extraKnownMarketplaces`" (Anthropic-hosted) | No (claude.ai skills enabled one by one and `<name>@synced` marketplace plugins yes, SKILL-060) |
 | Cloud session, several repos | Yes | No (only `enabledPlugins`/`extraKnownMarketplaces` are read) | No | No |
 | `claude-code-action` on a PR | Yes, **restored from the base branch** | From base | Via the `plugins` input | No |
 | `--add-dir` directory | Skills (live), agents and commands (restart) | No: only `enabledPlugins`/`extraKnownMarketplaces` | — | — |
@@ -461,7 +461,7 @@ Generic role agents from collections duplicate the built-ins and usually lack a 
 1. **Point at the rules; don't copy them.** Anthropic's code-review agents get CLAUDE.md paths. The managed reviewer reads CLAUDE.md and `REVIEW.md`. Copies in the agent drift from the source.
 2. **Quote the rule.** "Clear, unambiguous CLAUDE.md violations where you can quote the exact rule being broken".
 3. **Honour scoping.** A CLAUDE.md applies only to files at or below its directory.
-4. **Honour silencing.** Don't flag rules "explicitly silenced in the code (lint ignore)".
+4. **Honour silencing.** Don't flag rules "explicitly silenced in the code (e.g., via a lint ignore comment)".
 5. **Don't flag what the linter catches.** The lint hook and CI already run (REPO-047).
 
 Prompt skeleton:
@@ -480,7 +480,7 @@ Template: template T1.
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Best practices: Give Claude a check to run](https://code.claude.com/docs/en/best-practices), [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local), [Skills: Run skills in a subagent](https://code.claude.com/docs/en/skills), [code-review command](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-review/commands/code-review.md), [pr-review-toolkit code-reviewer](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/pr-review-toolkit/agents/code-reviewer.md)
+- Sources: [Best practices: Give Claude a check to run](https://code.claude.com/docs/en/best-practices), [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local), [Skills: Run skills in a subagent](https://code.claude.com/docs/en/skills), [code-review command](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-review/commands/code-review.md), [pr-review-toolkit code-reviewer](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/pr-review-toolkit/agents/code-reviewer.md), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: ORCH-039, ORCH-042, REPO-047, template T2
 
 **Purpose:** find defects the author's context is blind to. Best practices: `/code-review` uses "a fresh subagent that never saw your conversation. It isn't swayed by the reasoning that produced the code." (Its "A fresh context improves code review…" was gone by 2026-10-30.)
@@ -510,7 +510,7 @@ Not style, not "potential issues that depend on specific inputs or state". "If y
 - Applies to: Claude Code
 - Confidence: official-example
 - Last verified: 2026-11-15
-- Sources: [pr-test-analyzer](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit/agents), [code-modernization test-engineer](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-modernization/agents), [wshobson test-automator](https://github.com/wshobson/agents)
+- Sources: [pr-test-analyzer](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit/agents), [code-modernization test-engineer](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/agents/test-engineer.md), [wshobson test-automator](https://github.com/wshobson/agents)
 - Related: ORCH-022, ORCH-030
 
 There are two different jobs:
@@ -538,7 +538,7 @@ Start with the built-ins:
 - The `security-guidance` plugin: regex warnings on edit and an LLM review at turn end, on Opus by default.
 - `anthropics/claude-code-security-review` for CI. It is only for trusted PRs: "not hardened against prompt injection attacks".
 
-A repo security agent adds value only for **repo-specific threat rules**, such as "every HTML-sending path calls `applyCspNonce`", "no writes to disk at runtime" or "no IDs in a public repo". Those rules often fit inside the conventions reviewer's rules source instead.
+A repo security agent adds value only for **repo-specific threat rules**, such as "every HTML-sending path calls `applyCspNonce`", `no writes to disk at runtime` or `no IDs in a public repo`. Those rules often fit inside the conventions reviewer's rules source instead.
 
 If you write one, copy two official designs:
 - **Tight scope.** The security-review command's allowed tools are `Bash(git diff:*)`, `git status`, `git log`, `git show`, `Read`, `Glob`, `Grep`, `LS` and `Task`. No web, no writes.
@@ -551,10 +551,10 @@ Model: Opus 5.5 `high` for discovery. `security-guidance` has three layers (rege
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Routines](https://code.claude.com/docs/en/routines), [comment-analyzer](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit/agents), [VoltAgent documentation-engineer](https://github.com/VoltAgent/awesome-claude-code-subagents)
+- Sources: [Routines](https://code.claude.com/docs/en/routines), [comment-analyzer](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/pr-review-toolkit/agents/comment-analyzer.md), [VoltAgent documentation-engineer](https://github.com/VoltAgent/awesome-claude-code-subagents)
 - Related: REPO-030, SKILL-024
 
-**Official shape.** Anthropic's routines page lists "docs drift" as an example routine: weekly, it "scans merged PRs since the last run, flags documentation that references changed APIs, and opens update PRs". The closest official agent is pr-review-toolkit's `comment-analyzer`. It covers code comments only, with sections "Critical (factually wrong) / Improvement / Recommended Removals", and ends "You analyze and provide feedback only".
+**Official shape.** Anthropic's routines page lists "docs drift" as an example routine: weekly, it "scans merged PRs since the last run, flags documentation that references changed APIs, and opens update PRs". The closest official agent is pr-review-toolkit's `comment-analyzer`. It covers code comments only, with sections Critical (factually wrong), Improvement and Recommended Removals, and ends "You analyze and provide feedback only".
 
 **No dedicated published agent.** None was found for checking CLAUDE.md or skill files against code (unverified beyond the collections searched). Community `documentation-engineer` agents are generic and have write tools.
 
@@ -569,7 +569,7 @@ Model: Opus 5.5 `high` for discovery. `security-guidance` has three layers (rege
 - Applies to: Claude Code
 - Confidence: official-example
 - Last verified: 2026-11-15
-- Sources: [code-modernization agents](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-modernization/agents), [Commands: /batch](https://code.claude.com/docs/en/commands), [VoltAgent dependency-manager](https://github.com/VoltAgent/awesome-claude-code-subagents)
+- Sources: [code-modernization agents](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-modernization/agents), [version-delta-analyst](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/agents/version-delta-analyst.md), [Commands: /batch](https://code.claude.com/docs/en/commands), [VoltAgent dependency-manager](https://github.com/VoltAgent/awesome-claude-code-subagents)
 - Related: ORCH-012
 
 **Plain version bumps** belong to Dependabot or Renovate, not an agent. Community "dependency-manager" agents (Haiku, with write tools) add little.
@@ -730,7 +730,7 @@ Official example, which blocks finishing until tests pass:
 ```
 
 **Limits:**
-- **A hook can't run a named `.claude/agents/` agent.** It can only return a `reason` that makes Claude spawn one ("Run the conventions-reviewer on the diff"). That pattern is unverified.
+- **A hook can't run a named `.claude/agents/` agent.** It can only return a `reason` that makes Claude spawn one (`Run the conventions-reviewer on the diff`). That pattern is unverified.
 - **Stop hooks fire on every turn end.** After eight consecutive continuations Claude Code overrides the next block (`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`); the count resets each time Claude calls a tool. Keep the checks cheap and narrowly matched.
 - **`PostToolUse` can't block** ("the tool already ran"). It can add context, for example after `Bash` with `"if": "Bash(gh pr create *)"`.
 
@@ -842,7 +842,7 @@ steps:
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-10-14
-- Sources: [Code review](https://code.claude.com/docs/en/code-review), [Launch post](https://claude.com/blog/code-review)
+- Sources: [Code review](https://code.claude.com/docs/en/code-review), [Launch post](https://claude.com/blog/code-review), [Code review: pull requests](https://code.claude.com/docs/en/code-review-pull-requests), [Customize Code Review](https://code.claude.com/docs/en/code-review-customize)
 - Related: REPO-045, REPO-049, TOK-120
 
 **Availability.** Anthropic-hosted PR review, a research preview for **Team and Enterprise**. It is not available with ZDR or HIPAA. An Owner enables it, and it needs the Claude GitHub App.
@@ -854,19 +854,19 @@ steps:
 Fork PRs are reviewed only by comment.
 
 **How it reviews:**
-- Multiple agents analyse in parallel, then "a verification step checks candidates against actual code behavior to filter out false positives".
+- Multiple agents analyse in parallel, then "a verification step checks the candidate findings against the code and filters out false positives".
 - Results are deduplicated and ranked. The launch post (2026-03-09): "the average review takes around 20 minutes". The docs give no duration (checked 2026-10-30).
 - Markers: 🔴 Important, 🟡 Nit, 🟣 Pre-existing.
-- "The check run always completes with a neutral conclusion so it never blocks merging". Its details end with a `bughunter-severity` JSON your own CI can gate on.
+- "The check run concludes as neutral, or as skipped after some pushes that keep the earlier result". Its details end with a `bughunter-severity` JSON your own CI can gate on.
 
 **Configuration:**
-- It reads CLAUDE.md, where new violations become nits.
-- `REVIEW.md` at the repo root holds review-only rules: severity definitions, a nit cap, skip paths, repo checks, the verification bar, re-review convergence. Rules there "land more reliably than the same rules in a long CLAUDE.md", but "a long REVIEW.md dilutes the rules that matter most".
-- Local `/code-review` "doesn't read REVIEW.md."
+- It reads CLAUDE.md and flags clear violations "at whichever severity level fits the issue".
+- `REVIEW.md` at the repo root holds review-only rules: severity definitions, a nit cap, skip paths, repo checks, an evidence bar; keep it to "instructions that change review behavior". (Docs until at least 2026-10-14 said such rules "land more reliably" than in a long CLAUDE.md; gone.)
+- Local `/code-review` "also follows your root `REVIEW.md`" (v2.1.333+).
 
-**Cost.** Billed as usage credits outside plan limits. A monthly cap can be set. The launch post: reviews "generally average $15–25, scaling with PR size and complexity". The docs give no figure (checked 2026-10-30), and the review level also moves the cost, so use a pilot's own average (TOK-120).
+**Cost.** Billed as usage credits outside plan limits. A monthly cap can be set. The launch post: reviews "generally average $15–25, scaling with PR size and complexity". The docs give no figure (checked 2026-10-30); the review level also moves cost, so use a pilot's average (TOK-120).
 
-**For solo Pro/Max users** it isn't available. Use the action (REPO-027) or local review. REVIEW.md's structure is still a good model for a reviewer's rules file (REPO-049).
+**Solo Pro/Max users** can't use it: use the action (REPO-027) or local review. REVIEW.md still models a reviewer's rules file (REPO-049).
 
 ## [REPO-030] Scheduled repo agents
 - Type: comparison
@@ -1044,7 +1044,7 @@ A ready hook script is in template T1.
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Permissions](https://code.claude.com/docs/en/permissions), [Sandboxing](https://code.claude.com/docs/en/sandboxing), [action security.md](https://github.com/anthropics/claude-code-action/blob/main/docs/security.md), [GitHub Actions](https://code.claude.com/docs/en/github-actions), [Permission modes](https://code.claude.com/docs/en/permission-modes)
+- Sources: [Permissions](https://code.claude.com/docs/en/permissions), [Sandboxing](https://code.claude.com/docs/en/sandboxing), [action security.md](https://github.com/anthropics/claude-code-action/blob/main/docs/security.md), [GitHub Actions](https://code.claude.com/docs/en/github-actions), [Permission modes](https://code.claude.com/docs/en/permission-modes), [osrs-tracker-aws conventions-reviewer.md](https://github.com/osrs-tracker/osrs-tracker-aws/blob/8b01209a8c19ffccfdf7234ac33119ae1b9f731c/.claude/agents/conventions-reviewer.md)
 - Related: TOK-044, REPO-035, REPO-038
 
 **Locally:**
@@ -1119,7 +1119,7 @@ A ready hook script is in template T1.
 - Applies to: general
 - Confidence: official-example
 - Last verified: 2026-12-02
-- Sources: [code-modernization agents](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-modernization/agents), [claude-security scan-verifier](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/scan-verifier.md), [Security](https://code.claude.com/docs/en/security)
+- Sources: [code-modernization agents](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-modernization/agents), [legacy-analyst](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/agents/legacy-analyst.md), [claude-security scan-verifier](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/scan-verifier.md), [Security](https://code.claude.com/docs/en/security)
 - Related: REPO-037, template T1
 
 **The official pattern.** Anthropic's newer official agents state it in the prompt:
@@ -1237,7 +1237,7 @@ Update 2026-10-18: the `@osrs-tracker/*` packages moved to osrs-tracker-packages
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-11-15
-- Sources: [Best practices: Tell Claude what it can't see, Keep CLAUDE.md short](https://code.claude.com/docs/en/best-practices), [Memory](https://code.claude.com/docs/en/memory), [Customize Code Review](https://code.claude.com/docs/en/code-review-customize), [Large codebases](https://code.claude.com/docs/en/large-codebases)
+- Sources: [Best practices: Tell Claude what it can't see, Keep CLAUDE.md short](https://code.claude.com/docs/en/best-practices), [Memory](https://code.claude.com/docs/en/memory), [Customize Code Review](https://code.claude.com/docs/en/code-review-customize), [Large codebases](https://code.claude.com/docs/en/large-codebases), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: TOK-065, SKILL-021, SKILL-024, REPO-045
 
 The general rules are in TOK-065 and SKILL-021. What is specific to repos with agents:
@@ -1264,7 +1264,7 @@ The general rules are in TOK-065 and SKILL-021. What is specific to repos with a
 - Applies to: general
 - Confidence: community-consensus
 - Last verified: 2026-11-15
-- Sources: [Memory](https://code.claude.com/docs/en/memory), [Best practices: Keep CLAUDE.md short](https://code.claude.com/docs/en/best-practices), [IFScale, arXiv 2507.11538](https://arxiv.org/abs/2507.11538), [HumanLayer: writing a good CLAUDE.md](https://www.humanlayer.dev/blog/writing-a-good-claude-md), [Copilot response customization](https://docs.github.com/en/copilot/concepts/prompting/response-customization)
+- Sources: [Memory](https://code.claude.com/docs/en/memory), [Best practices: Keep CLAUDE.md short](https://code.claude.com/docs/en/best-practices), [IFScale, arXiv 2507.11538](https://arxiv.org/abs/2507.11538), [HumanLayer: writing a good CLAUDE.md](https://www.humanlayer.dev/blog/writing-a-good-claude-md), [Copilot response customization](https://docs.github.com/en/copilot/concepts/prompting/response-customization), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: TOK-003, SKILL-024, REPO-044
 
 **Size, from the docs:**
@@ -1295,7 +1295,7 @@ The general rules are in TOK-065 and SKILL-021. What is specific to repos with a
 - Applies to: Claude Code
 - Confidence: official-example
 - Last verified: 2026-11-15
-- Sources: [pr-review-toolkit agents](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit/agents), [feature-dev agents](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev/agents), [code-review command](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-review/commands/code-review.md), [claude-security agents](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-security/agents), [Subagents](https://code.claude.com/docs/en/sub-agents)
+- Sources: [pr-review-toolkit agents](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit/agents), [feature-dev agents](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev/agents), [code-review command](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-review/commands/code-review.md), [claude-security agents](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-security/agents), [Subagents](https://code.claude.com/docs/en/sub-agents), [pr-review-toolkit code-reviewer.md](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/pr-review-toolkit/agents/code-reviewer.md)
 - Related: ORCH-042, REPO-047, REPO-049
 
 | Reviewer | tools | model | Filter |
@@ -1352,7 +1352,7 @@ The single most effective noise control in official reviewers is an explicit exc
 - Applies to: general
 - Confidence: official-example
 - Last verified: 2026-11-01
-- Sources: [code-review command](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-review/commands/code-review.md), [claude-security scan-verifier](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/scan-verifier.md), [scan-researcher](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/scan-researcher.md), [Code review](https://code.claude.com/docs/en/code-review), [/dedupe command](https://github.com/anthropics/claude-code/tree/main/.claude/commands)
+- Sources: [code-review command](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-review/commands/code-review.md), [claude-security scan-verifier](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/scan-verifier.md), [scan-researcher](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/scan-researcher.md), [Code review](https://code.claude.com/docs/en/code-review), [/dedupe command](https://github.com/anthropics/claude-code/tree/main/.claude/commands), [Customize Code Review](https://code.claude.com/docs/en/code-review-customize)
 - Related: ORCH-039, ORCH-046, REPO-047
 
 Four official designs, from cheap to thorough:
@@ -1375,7 +1375,7 @@ Four official designs, from cheap to thorough:
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-10-14
-- Sources: [Code review](https://code.claude.com/docs/en/code-review), [Codex GitHub review](https://learn.chatgpt.com/docs/third-party/github), [pr-review-toolkit](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit/agents), [code-modernization architecture-critic](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-modernization/agents), REPO-002
+- Sources: [Code review](https://code.claude.com/docs/en/code-review), [Codex GitHub review](https://learn.chatgpt.com/docs/third-party/github), [pr-review-toolkit](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit/agents), [code-modernization architecture-critic](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/agents/architecture-critic.md), REPO-002, [Customize Code Review](https://code.claude.com/docs/en/code-review-customize), [Code review: pull requests](https://code.claude.com/docs/en/code-review-pull-requests)
 - Related: REPO-047, REPO-050
 
 | Scheme | Levels | Notes |
@@ -1387,11 +1387,11 @@ Four official designs, from cheap to thorough:
 | osrs-tracker `conventions-reviewer` | breaks / violates / check | Defined by consequence (fails CI, refetches), the best-defined of these |
 
 What works, across sources:
-- **Define each level by consequence, not adjective.** Our reviewer's "breaks = fails CI, throws, refetches on hydration" is the right form. Community "Critical/High" without definitions isn't (REPO-051).
-- **Cap the low tier.** "report at most five Nits per review… plus N more". Codex drops everything below P1.
+- **Define each level by consequence, not adjective.** Our reviewer's `breaks` means fails CI, throws, refetches on hydration is the right form. Community "Critical/High" without definitions isn't (REPO-051).
+- **Cap the low tier.** "Report at most five Nits per review.". Codex drops everything below P1.
 - **Separate "can't confirm" from findings.** Our **check** tier does this; since 2026-10-12 it is capped at 3 items, each naming the one command or URL that settles it (osrs-tracker/osrs-tracker-web#221). Without a cap it was the bulk of the output (REPO-003).
-- **Converge on re-review.** "after the first review, suppress new nits and post Important findings only."
-- **Don't block merges on model severity alone.** Managed review's check run is always neutral.
+- **Converge on re-review.** Managed review does it itself: a later review "focuses on what changed since the last review and posts fewer" nits and pre-existing findings.
+- **Don't block merges on model severity alone.** Managed review's check run concludes "as neutral, or as skipped after some pushes that keep the earlier result", and GitHub counts both as passing.
 
 ## [REPO-050] Structured findings and a verdict line
 - Type: pattern
@@ -1429,7 +1429,7 @@ Managed Code Review does the same for machines with its `bughunter-severity: {"n
 - Applies to: Claude Code
 - Confidence: community-consensus
 - Last verified: 2026-11-15
-- Sources: [wshobson/agents](https://github.com/wshobson/agents) (40.4k★), [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (25.7k★), [contains-studio/agents](https://github.com/contains-studio/agents) (12.4k★), [lst97/claude-code-sub-agents](https://github.com/lst97/claude-code-sub-agents) (1.7k★), [iannuttall/claude-agents](https://github.com/iannuttall/claude-agents) (2.0k★), [0xfurai/claude-code-subagents](https://github.com/0xfurai/claude-code-subagents) (1.0k★); stars via GitHub API 2026-10-12
+- Sources: [wshobson/agents](https://github.com/wshobson/agents) (40.4k★), [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (25.7k★), [contains-studio/agents](https://github.com/contains-studio/agents) (12.4k★), [lst97/claude-code-sub-agents](https://github.com/lst97/claude-code-sub-agents) (1.7k★), [iannuttall/claude-agents](https://github.com/iannuttall/claude-agents) (2.0k★), [0xfurai/claude-code-subagents](https://github.com/0xfurai/claude-code-subagents) (1.0k★); stars via GitHub API 2026-10-12, [lst97 code-reviewer.md](https://github.com/lst97/claude-code-sub-agents/blob/main/agents/quality-testing/code-reviewer.md)
 - Related: SKILL-045, REPO-013, REPO-046
 
 Weaknesses seen in about 22 reviewer and specialist files read from these collections:

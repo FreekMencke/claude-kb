@@ -91,7 +91,7 @@ Our sorting; the README itself marks only the copy section.
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [README at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/README.md), [AGENTS.md at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/AGENTS.md), [command.md at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/command.md), [axe-core 4.14.0 meta-viewport check](https://raw.githubusercontent.com/dequelabs/axe-core/v4.14.0/lib/checks/mobile/meta-viewport.json), [WebKit: new interaction behaviors in iOS 10](https://webkit.org/blog/7367/new-interaction-behaviors-in-ios-10/), [Understanding 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), [APG: button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
+- Sources: [README at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/README.md), [AGENTS.md at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/AGENTS.md), [command.md at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/command.md), [axe-core 4.14.0 meta-viewport check](https://raw.githubusercontent.com/dequelabs/axe-core/v4.14.0/lib/checks/mobile/meta-viewport.json), [WebKit: new interaction behaviors in iOS 10](https://webkit.org/blog/7367/new-interaction-behaviors-in-ios-10/), [Understanding 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), [APG: button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/), [WCAG 3.0 working draft](https://www.w3.org/TR/wcag-3.0/)
 - Related: DESIGN-017, ACCESS-005, ACCESS-009, UIREV-002
 
 **Contradictions:**
@@ -218,7 +218,7 @@ Tested 2026-10-23, `playwright@1.64.1` (Chromium 156.0.8078.4, WebKit 27.2) and 
 - Applies to: general
 - Confidence: single-source
 - Last verified: 2026-10-23
-- Sources: [Capeleti et al., arXiv 2506.16345 (INTERACT 2025)](https://arxiv.org/abs/2506.16345), [Duan et al., arXiv 2403.13139 (CHI 2024)](https://arxiv.org/abs/2403.13139), [Platt et al., arXiv 2512.04262 (VL/HCC 2025)](https://arxiv.org/abs/2512.04262), [Zhong et al., arXiv 2507.02306](https://arxiv.org/abs/2507.02306), [NN/g: AI for UX: getting started (2023-11-03)](https://www.nngroup.com/articles/ai-ux-getting-started/)
+- Sources: [Capeleti et al., arXiv 2506.16345 (INTERACT 2025)](https://arxiv.org/abs/2506.16345), [Duan et al., arXiv 2403.13139 (CHI 2024)](https://arxiv.org/html/2403.13139), [Platt et al., arXiv 2512.04262 (VL/HCC 2025)](https://arxiv.org/abs/2512.04262), [Zhong et al., arXiv 2507.02306](https://arxiv.org/html/2507.02306), [NN/g: AI for UX: getting started (2023-11-03)](https://www.nngroup.com/articles/ai-ux-getting-started/)
 - Related: UIREV-008, UIREV-012, DESIGN-025
 
 Each a single study; none on a Claude 5 model.

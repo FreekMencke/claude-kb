@@ -156,7 +156,7 @@ Environment:
 | Invalid or schema-failing JSON | Non-blocking error | Blocks; stderr is the reason | Non-blocking error |
 | Plain text or nothing | Success | Blocks; stderr is the reason | Non-blocking error |
 
-- **Exit 1 doesn't block.** "Exit code 1 without valid JSON output is a non-blocking error unless the hook is one whose failure blocks the action, even though 1 is the conventional Unix failure code. If your hook is meant to enforce a policy, use `exit 2`." The official validator example's comments still describe exit 1 as user-only feedback, consistent with this.
+- **Exit 1 doesn't block.** "Exit code 1 without valid JSON output is a non-blocking error unless the hook is one whose failure blocks the action. To enforce a policy, use `exit 2`." (1 is the conventional Unix failure code.) The official validator example's comments still describe exit 1 as user-only feedback, consistent with this.
 - **Exit 0 with no output on PreToolUse is "no decision", not approval**: the normal permission flow continues.
 - **Stdout:** for most events it goes to the debug log only. On `UserPromptSubmit`, `UserPromptExpansion`, `SessionStart` and `PostModelSwitch` plain stdout becomes context Claude sees.
 - **Stderr:** Claude never sees it on exit 0. On exit 2 it is the block reason, shown as `PreToolUse:Bash hook error: [<command>]: <stderr>`. A non-blocking error shows the first stderr line in the transcript.
@@ -236,7 +236,7 @@ How to write it:
 - Sources: [Hooks reference: SessionStart](https://code.claude.com/docs/en/hooks#sessionstart)
 - Related: HOOK-007, HOOK-029, HOOK-003
 
-SessionStart takes only `command` and `mcp_tool` handlers, and `mcp_tool` hooks are skipped at launch because MCP servers aren't connected yet. "SessionStart runs on every session, so keep these hooks fast."
+SessionStart takes only `command` and `mcp_tool` handlers, and `mcp_tool` hooks are skipped at launch because MCP servers aren't connected yet. It fires on `startup`, `resume`, `clear`, `compact` and `fork`, so keep these hooks fast (the hooks page no longer says so, 2026-12-08).
 
 Outputs:
 - Plain stdout or `additionalContext`: added to Claude's context.
@@ -245,7 +245,7 @@ Outputs:
 - `watchPaths`: absolute paths to watch for `FileChanged`.
 - `reloadSkills: true`: re-scan skill directories after the hooks finish, for skills the hook just installed.
 
-Timing: interactive sessions run SessionStart hooks in the background so you can type at once, but "Claude's first response still waits for the hooks to finish". A slow SessionStart hook delays every first answer.
+Timing: interactive sessions run SessionStart hooks in the background so you can type at once, but Claude Code "sends your prompt once the synchronous SessionStart hooks finish" (`Esc` takes the prompt back into the input meanwhile). A slow SessionStart hook delays every first answer.
 
 `CLAUDE_ENV_FILE` (SessionStart, Setup, CwdChanged, FileChanged): append `export VAR=…` lines and later Bash commands see them. Use `>>` so you don't overwrite other hooks' lines. CwdChanged/FileChanged variables are cleared at the next CwdChanged. The documented direnv pattern is `direnv export bash > "$CLAUDE_ENV_FILE"` on SessionStart and CwdChanged.
 
@@ -294,7 +294,7 @@ Choosing:
 
 **Cost:** the docs give no per-hook price. Tested 2026-10-12, v2.1.296, `claude -p --output-format json`, Haiku session, 3–5 runs per variant:
 - The background model was `claude-haiku-5-5`, even with the session on Sonnet.
-- A **Stop** prompt hook sends the conversation ("Based on the conversation transcript above…"), uncached: +14k cache-write tokens on a short session, +42k after adding about 30k tokens, adding about 1–2 s per turn end. Its cost is in `total_cost_usd` and `modelUsage`, not the top-level `usage`.
+- A **Stop** prompt hook sends the conversation (`Based on the conversation transcript above…`), uncached: +14k cache-write tokens on a short session, +42k after adding about 30k tokens, adding about 1–2 s per turn end. Its cost is in `total_cost_usd` and `modelUsage`, not the top-level `usage`.
 - A **UserPromptSubmit** prompt hook sees little context: about +0.5k tokens, under 1 s.
 - An **agent** hook added 1–2 s; its tokens appeared nowhere in the JSON output.
 
@@ -351,9 +351,9 @@ Set an explicit, tight `timeout` on anything on a hot path; the 10-minute defaul
 - Sources: [Hooks reference: block the action when a hook fails](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails), [Claude Code CHANGELOG 2.1.295](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: HOOK-004, HOOK-012, HOOK-024
 
-"On most events, when a hook fails or times out, Claude Code still carries out the action. A policy hook with a wrong path or a crashing script then lets everything through." A missing script exits 127, which is just a `hook error` notice: "a mistyped path in `settings.json` means the hook never runs."
+"On most events, when a hook fails or times out, Claude Code still carries out the action. A policy hook with a wrong path or a crashing script then lets everything through." A missing script exits 127, which is just a `hook error` notice: a `No such file or directory` "message for your script's path means the hook didn't run".
 
-`"onFailure": "block"` (v2.1.295+, `command` and `http` only) turns these into a block:
+`"onFailure": "block"` (v2.1.295+, on `command`, `http` and, from v2.1.328, `mcp_tool` hooks) turns these into a block:
 - can't start (missing script or executable),
 - exit code other than 0 or 2, even with JSON that allows,
 - HTTP connection failure or non-2xx,
@@ -366,7 +366,7 @@ With it set, a failure does what exit 2 does on that event; on PermissionRequest
 
 Already blocked without `onFailure`: a PreToolUse or PermissionRequest hook whose matching fails or whose tool input can't be serialized to JSON (v2.1.288), and on Windows one with no shell set when Git for Windows is missing (v2.1.299). Since v2.1.299 an action a plugin hook can block is refused when the hook can't be handed it or can't hand back its answer; the hooks page still calls such failures non-blocking (INDEX Conflicts).
 
-When to use it: a hook that is the **only** guard for something that matters (secrets, production). Not for a convenience hook on every Bash call: if its script breaks, every Bash call is blocked until you fix it. Test the first run either way.
+When to use it: a hook that is the **only** guard for something that matters (secrets, production). Not for a convenience hook on every Bash call: a broken script then blocks every call. Test the first run either way.
 
 ## [HOOK-014] Parallel runs, deduplication and combined decisions
 - Type: fact
@@ -376,7 +376,7 @@ When to use it: a hook that is the **only** guard for something that matters (se
 - Sources: [Hooks reference: hook handler fields](https://code.claude.com/docs/en/hooks#hook-handler-fields), [Hooks guide: combine results from multiple hooks](https://code.claude.com/docs/en/hooks-guide#combine-results-from-multiple-hooks)
 - Related: HOOK-006, HOOK-016, REPO-006
 
-- **Parallel.** "its matching hooks run in parallel". Every hook "runs to completion before Claude Code merges the results"; one hook's deny doesn't stop a sibling's side effects (a logger still logs).
+- **Parallel.** "its matching hooks run in parallel". One hook's deny doesn't stop a sibling's side effects: in the guide's example, "The log entry is still written because the logging hook already ran."
 - **Dedup.** The same handler in several settings files runs once. "A plugin's or skill's copy of the same handler stays separate."
 - **Merging.** PreToolUse: most restrictive wins, `deny` > `defer` > `ask` > `allow`. `additionalContext` from every hook is delivered.
 - **`updatedInput` isn't merged.** With several rewriting hooks, "Claude Code doesn't merge the rewrites or guarantee which rewrite the tool runs with. Avoid having more than one hook rewrite the same tool's input."
@@ -620,7 +620,7 @@ After editing hooks: open `/hooks`, then run one capped `-p` probe with `--debug
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-10-14
-- Sources: [Hooks reference: security considerations](https://code.claude.com/docs/en/hooks#security-considerations), [Permissions: what runs before you trust a folder](https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder), [Sandboxing: what runs outside the sandbox](https://code.claude.com/docs/en/sandboxing)
+- Sources: [Hooks reference: security considerations](https://code.claude.com/docs/en/hooks#security-considerations), [Permissions: what runs before you trust a folder](https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder), [Sandboxing: what runs outside the sandbox](https://code.claude.com/docs/en/sandboxing), [Plugin security](https://code.claude.com/docs/en/plugins/security)
 - Related: REPO-007, HOOK-026, HOOK-017
 
 "Command hooks execute shell commands with your full user permissions. They can modify, delete, or access any files your user account can access."
@@ -846,7 +846,7 @@ Confidence note: read from each vendor's docs on 2026-10-12; defaults there may 
 A plugin can also register hooks as **JavaScript functions** that Claude Code calls in its own process; such a plugin is a **mod**. Mods can draw in the interface (panes, status bands) as well as act on events (`tool.check`, `prompt.submit`, `agent.spawn`, …). The settings hooks in this file "keep working alongside mods".
 
 What matters for hook authors:
-- A mod's `tool.check` answers **after** permission rules and PreToolUse hooks, and with managed settings or a Team or Enterprise `/login` as the session's credential "A call that a `PreToolUse` hook blocked stays blocked, whichever settings file the hook comes from." With neither, "the mod can approve a call that a deny rule refuses or a `PreToolUse` hook blocked."
+- A mod's `tool.check` answers **after** permission rules and PreToolUse hooks, and with managed settings or a Team or Enterprise `/login` as the session's credential "A call that a `PreToolUse` hook blocked stays blocked, whichever settings file the hook comes from." With neither, "the mod can approve a call that a `PreToolUse` hook blocked, and some calls that a deny rule refuses."
 - `disableAllHooks` also disables mods.
 - Most hook-related CHANGELOG lines from 2.1.288 to 2.1.296 are about mods, not settings hooks; check which kind an entry means.
 

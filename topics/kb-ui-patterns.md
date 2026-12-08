@@ -97,7 +97,7 @@ Its progress-indicator article: "Use a progress indicator for any action that ta
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [NN/g: Skeleton screens 101](https://www.nngroup.com/articles/skeleton-screens/), [Atlassian: Skeleton](https://atlassian.design/components/skeleton/usage), [Carbon: Loading pattern](https://carbondesignsystem.com/patterns/loading-pattern/), [Primer React Spinner source (`3a71047`)](https://raw.githubusercontent.com/primer/react/main/packages/react/src/Spinner/Spinner.tsx), [Angular: `@defer` (v22.2.3)](https://raw.githubusercontent.com/angular/angular/v22.2.3/adev/src/content/guide/templates/defer.md), [React: Suspense](https://react.dev/reference/react/Suspense), [Understanding 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html), [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines)
+- Sources: [NN/g: Skeleton screens 101](https://www.nngroup.com/articles/skeleton-screens/), [Atlassian: Skeleton](https://atlassian.design/components/skeleton/usage), [Carbon: Loading pattern](https://carbondesignsystem.com/patterns/loading-pattern/), [Primer React Spinner source (`3a71047`)](https://raw.githubusercontent.com/primer/react/main/packages/react/src/Spinner/Spinner.tsx), [Angular: `@defer` (v22.2.3)](https://raw.githubusercontent.com/angular/angular/v22.2.3/adev/src/content/guide/templates/defer.md), [React: Suspense](https://react.dev/reference/react/Suspense), [Understanding 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html), [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines), [Atlassian: Spinner](https://atlassian.design/components/spinner/usage)
 - Related: UIPAT-001, UIPAT-002, UIPAT-015, ACCESS-014
 
 **Prevents** layout shift when content arrives, and a loader that flashes on a fast response.
@@ -147,7 +147,7 @@ NN/g keeps skeletons "exclusively for full-page loads"; Atlassian, Carbon and Po
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Atlassian: Section message](https://atlassian.design/components/section-message/usage), [Carbon: Empty states pattern (error management)](https://carbondesignsystem.com/patterns/empty-states-pattern/), [web.dev: Offline UX design guidelines](https://web.dev/articles/offline-ux-design-guidelines), [NN/g: Error-message guidelines](https://www.nngroup.com/articles/error-message-guidelines/), [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines)
+- Sources: [Atlassian: Section message](https://atlassian.design/components/section-message/usage), [Carbon: Empty states pattern (error management)](https://carbondesignsystem.com/patterns/empty-states-pattern/), [web.dev: Offline UX design guidelines](https://web.dev/articles/offline-ux-design-guidelines), [NN/g: Error-message guidelines](https://www.nngroup.com/articles/error-message-guidelines/), [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines), [GOV.UK: Error message](https://raw.githubusercontent.com/alphagov/govuk-design-system/main/src/components/error-message/index.md)
 - Related: UIPAT-001, UIPAT-011, UIPAT-013, UIPAT-015
 
 **Prevents** one failed request blanking a whole page, and messages that leave no next step.
@@ -269,7 +269,7 @@ Announce a failed section through the status region; `role="alert"` is for an er
 
 GOV.UK: "Many browsers will autofill password inputs, even when the `autocomplete` attribute is missing or set to `off`." Use `one-time-code` on code fields, with `inputmode="numeric"` as GOV.UK's example does. Search boxes and fields not about the user need no token.
 
-**Input types:** GOV.UK: "Do not use `<input type="number">` unless your user research shows that there's a need for it"; use `inputmode="numeric"` or `"decimal"`. "Do not disable copy and paste" (on password and code fields, WCAG 3.3.8 needs it). `spellcheck="false"` for emails, names and reference numbers.
+**Input types:** GOV.UK: "Do not use `<input type="number">` unless your user research shows that there’s a need for it"; use `inputmode="numeric"` or `"decimal"`. "Do not disable copy and paste" (on password and code fields, WCAG 3.3.8 needs it). `spellcheck="false"` for emails, names and reference numbers.
 
 **Check:** axe's `autocomplete-valid` (tags `wcag21aa`, `wcag135`) checks that a present value "is correct and suitable"; it can't tell that an email field lacks one. Matching tokens to fields is a review step.
 
@@ -278,7 +278,7 @@ GOV.UK: "Many browsers will autofill password inputs, even when the `autocomplet
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-10-23
-- Sources: [GOV.UK: Error message](https://raw.githubusercontent.com/alphagov/govuk-design-system/main/src/components/error-message/index.md), [GOV.UK: Button](https://raw.githubusercontent.com/alphagov/govuk-design-system/main/src/components/button/index.md), [NN/g: Error-message guidelines](https://www.nngroup.com/articles/error-message-guidelines/), [Polaris: Error messages](https://raw.githubusercontent.com/Shopify/polaris/main/polaris.shopify.com/content/content/error-messages.mdx), [Polaris: Button](https://raw.githubusercontent.com/Shopify/polaris/main/polaris.shopify.com/content/components/actions/button.mdx), [Atlassian: Error messages](https://atlassian.design/foundations/content/designing-messages/error-messages), [Atlassian: Button](https://atlassian.design/components/button/usage), [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines)
+- Sources: [GOV.UK: Error message](https://raw.githubusercontent.com/alphagov/govuk-design-system/main/src/components/error-message/index.md), [GOV.UK: Button](https://raw.githubusercontent.com/alphagov/govuk-design-system/main/src/components/button/index.md), [NN/g: Error-message guidelines](https://www.nngroup.com/articles/error-message-guidelines/), [Polaris: Error messages](https://raw.githubusercontent.com/Shopify/polaris/main/polaris.shopify.com/content/content/error-messages.mdx), [Polaris: Button](https://raw.githubusercontent.com/Shopify/polaris/main/polaris.shopify.com/content/components/actions/button.mdx), [Atlassian: Error messages](https://atlassian.design/foundations/content/designing-messages/error-messages), [Atlassian: Button](https://atlassian.design/components/button/usage), [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines), [GOV.UK: Text input](https://raw.githubusercontent.com/alphagov/govuk-design-system/main/src/components/text-input/index.md), [Polaris: Inline error](https://raw.githubusercontent.com/Shopify/polaris/main/polaris.shopify.com/content/components/selection-and-input/inline-error.mdx)
 - Related: UIPAT-004, UIPAT-005, UIPAT-008, WRITE-006
 
 **Prevents** messages that say something failed but not how to fix it (WCAG 3.3.3), and buttons whose result is a guess.
@@ -290,7 +290,7 @@ GOV.UK: "Many browsers will autofill password inputs, even when the `autocomplet
 - Avoid "invalid" (GOV.UK, NN/g, Polaris), "oops" and blame ("you forgot").
 - Not by colour alone (WCAG 1.4.1): text, and an icon or "Error:" prefix.
 
-**Where they differ:** GOV.UK and Atlassian drop "please" and "sorry"; Atlassian prefers "we" to "you"; Polaris prefers the passive for inline errors ("Store name is required", not "You didn't enter a store name"), where GOV.UK uses an instruction ("Enter…"). Default for agents: GOV.UK's instruction style, the most complete set of templates. Vercel's "Something went wrong—try again or contact support" sits in its "Vercel-specific" section.
+**Where they differ:** GOV.UK and Atlassian drop "please" and "sorry"; Atlassian prefers "we" to "you"; Polaris prefers the passive for inline errors ("Store name is required", not "You didn’t enter a store name"), where GOV.UK uses an instruction ("Enter…"). Default for agents: GOV.UK's instruction style, the most complete set of templates. Vercel's "Something went wrong—try again or contact support" sits in its "Vercel-specific" section.
 
 **Button labels:** a verb naming the result, in sentence case. GOV.UK's set: "Start now", "Continue" (nothing saved) or "Save and continue", "Confirm and send", "Sign out"; "'Continue', not 'Next'" on question pages. Atlassian: "Start with the verb and specify what is being acted on"; not "OK". Polaris: {verb}+{noun} ("Create order") except common actions ("Save", "Cancel"). A busy label keeps the verb ("Saving…").
 
