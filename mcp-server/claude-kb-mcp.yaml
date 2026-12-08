@@ -41,7 +41,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: claude-kb-mcp
-          image: freekmencke/claude-kb-mcp@sha256:d7b0221b65832bbc64a613d0e6d9c0e4cf21da8f7f018e8ee6b9df2aef361197
+          image: freekmencke/claude-kb-mcp@sha256:1be55771a1d2eaa4c7303126e8ae7e704cc15ecc224c041a9ab4e71a5708fb1d
           imagePullPolicy: IfNotPresent
           env:
             - name: KB_LINK
