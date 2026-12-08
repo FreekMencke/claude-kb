@@ -7,7 +7,8 @@
  * --hosts keeps only URLs on those hosts, and only entries citing nothing else for the quote check.
  * Prints counts, URLs and entry IDs. Third-party text stays in the state directory (default: the git-ignored
  * evals/results/sources/, in Actions a cache and an artifact): hashes.json, quotes.json (the quotes the last run found),
- * text/<hash of the URL>.txt and report.json with diffs and near matches. Never commit it; the repo is public.
+ * quotes-seen.json (every quote each entry had), text/<hash of the URL>.txt and report.json with diffs and near matches.
+ * Never commit it; the repo is public.
  * A quote that isn't found is reported, never failed: the misses mix wording edits with examples, prompts and paraphrase.
  *
  * Our own rather than changedetection.io (a long-running service with a browser) or urlwatch (Python, a config per URL):
@@ -15,7 +16,7 @@
  * is most of this file. Node built-ins only, like check-kb.ts.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
@@ -23,7 +24,8 @@ import { entries, readText, words } from './kb-parse.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCES_LINE = /^- Sources:(.*)$/m;
-const URL_IN_LINE = /https?:\/\/[^\s)>\]]+/g;
+// A pair of parentheses can be part of the URL, as in gsap.com's `gsap.matchMedia().md`; the link's own `)` can't
+const URL_IN_LINE = /https?:\/\/(?:[^\s()<>\]]|\([^\s()]*\))+/g;
 const MIN_QUOTE_WORDS = 6;
 const NEAR_MATCH = 0.8;
 const FETCH_TIMEOUT_MS = 30_000;
@@ -31,6 +33,9 @@ const PER_HOST = 3;
 // A line that changed on this many pages of one host in a run is the site's furniture (navigation, footer, a sidebar of
 // recent posts), not the page. Measured 2026-11-09 against 2026-11-02: 1,052 of 2,970 pages changed, 632 without it.
 const SITE_WIDE_PAGES = 5;
+// Less text than this in an HTML page is a shell that JavaScript fills in (Material 3, Apple's HIG, Google Fonts
+// Knowledge, webstatus.dev: 19 to 89 characters on 2026-12-08) or a bot wall, not a page that could hold a quote
+const MIN_HTML_TEXT = 100;
 // Changes too often for a hash to mean anything: 718 new bullets in 14 versions after 2.1.299 (2026-10-30)
 const CHANGELOG_URL = 'https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md';
 
@@ -40,6 +45,9 @@ export interface Fetched {
   contentType: string;
 }
 export type Fetcher = (url: string) => Promise<Fetched>;
+
+/** A page the check can't read as text at all, so it can't answer for a quote either way. */
+class Unreadable extends Error {}
 
 export interface StoredPage {
   hash: string;
@@ -175,9 +183,10 @@ export function findQuote(
   quote: string,
   source: string,
 ): { found: boolean; near?: { ratio: number; passage: string } } {
-  // An ellipsis joins fragments of one sentence: each has to be there, the short ones say nothing
+  // An ellipsis joins fragments of one sentence, and so does an editorial insertion such as "the RIC [runtime interface
+  // client]" (a link's `](` is not one): each fragment has to be there, the short ones say nothing
   const fragments = quote
-    .split(/\s*(?:\.\.\.|…|\[\.\.\.\])\s*/)
+    .split(/\s*(?:\.\.\.|…|\[[^\]]*\](?!\())\s*/)
     .map(comparable)
     .filter(f => words(f).length >= 3);
   if (!fragments.length) return { found: true };
@@ -276,6 +285,11 @@ export interface QuoteResult {
   missing: string[];
   /** Quotes the last run found and this one didn't: the sign that a source stopped saying what the entry quotes. */
   lost: string[];
+  /**
+   * Quotes the entry didn't have at the last run (a new entry, or a new quote in an edited one) that this run doesn't
+   * find: the sign that an entry quotes something its sources don't say. Empty on a run with no earlier state.
+   */
+  newNotFound: string[];
   unreadSources: number;
 }
 
@@ -324,6 +338,12 @@ export async function run(options: Options): Promise<Report> {
   const foundBefore: Record<string, string[]> = existsSync(quotesFile)
     ? JSON.parse(readFileSync(quotesFile, 'utf8'))
     : {};
+  // Every quote each entry had, found or not, kept apart from quotes.json so a state from before it still reads
+  const seenFile = join(state, 'quotes-seen.json');
+  const seenBefore: Record<string, string[]> | undefined = existsSync(seenFile)
+    ? JSON.parse(readFileSync(seenFile, 'utf8'))
+    : undefined;
+  const seen: Record<string, string[]> = { ...seenBefore };
   const fresh = new Map<string, string>();
 
   const read = async (url: string): Promise<string> => {
@@ -336,10 +356,13 @@ export async function run(options: Options): Promise<Report> {
       page = await attempt();
     }
     if (page.status >= 400) throw new Error(page.status === 599 ? page.text.slice(0, 120) : `HTTP ${page.status}`);
+    // Its text is in compressed streams; reading it would need a PDF library, and this file uses Node built-ins only
+    if (/pdf/i.test(page.contentType) || page.text.startsWith('%PDF')) throw new Unreadable('PDF, not read');
     const plain = normalise(page.text, page.contentType);
     const text = new URL(raw).hostname === 'github.com' ? withoutCounters(plain) : plain;
     // A bot wall can answer 200 with nothing in it, which mustn't replace a page we could read
     if (!text) throw new Error('empty page');
+    if (/html/i.test(page.contentType) && text.length < MIN_HTML_TEXT) throw new Unreadable('no text in the HTML');
     return text;
   };
 
@@ -370,8 +393,9 @@ export async function run(options: Options): Promise<Report> {
     } catch (error) {
       result.state = 'failed';
       result.error = error instanceof Error ? error.message : String(error);
-      // A page that was readable last time still answers for the quote check
-      if (existsSync(textFile(url))) fresh.set(url, readFileSync(textFile(url), 'utf8'));
+      // A page that was readable last time still answers for the quote check; one the check can't read never was
+      if (error instanceof Unreadable) rmSync(textFile(url), { force: true });
+      else if (existsSync(textFile(url))) fresh.set(url, readFileSync(textFile(url), 'utf8'));
     }
   };
 
@@ -421,6 +445,7 @@ export async function run(options: Options): Promise<Report> {
         near: [],
         missing: [],
         lost: [],
+        newNotFound: [],
         unreadSources: cited.length - readable.length,
       };
       const found: string[] = [];
@@ -432,14 +457,17 @@ export async function run(options: Options): Promise<Report> {
           continue;
         }
         if (foundBefore[id]?.includes(quote)) result.lost.push(quote);
+        else if (seenBefore && !seenBefore[id]?.includes(quote)) result.newNotFound.push(quote);
         if (hit.near) result.near.push({ quote, ratio: hit.near.ratio, passage: hit.near.passage });
         else result.missing.push(quote);
       }
       report.quotes.push(result);
       foundBefore[id] = found;
+      seen[id] = quotes;
     }
   }
   writeFileSync(quotesFile, JSON.stringify(foundBefore, null, 0));
+  writeFileSync(seenFile, JSON.stringify(seen, null, 0));
   report.pages.sort((a, b) => (a.url < b.url ? -1 : 1));
   writeFileSync(join(state, 'report.json'), JSON.stringify(report, null, 1));
   return report;
@@ -508,6 +536,8 @@ export function summary(report: Report): string[] {
     lines.push(`site-wide ${host}: ${rows.length} lines left out of the diffs`);
   for (const q of quoted.filter(q => q.lost.length))
     lines.push(`lost quote ${q.id}: ${q.lost.length} of ${q.total} quotes found last run`);
+  for (const q of quoted.filter(q => q.newNotFound.length))
+    lines.push(`new quote not found ${q.id}: ${q.newNotFound.length} of ${q.total} quotes`);
   for (const q of quoted.filter(q => q.near.length))
     lines.push(`near match ${q.id}: ${q.near.length} of ${q.total} quotes`);
   return lines;
