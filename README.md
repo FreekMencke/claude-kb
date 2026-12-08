@@ -319,7 +319,7 @@ first write's result. Its measure is the `kb-usage.ts` row for real sessions, du
 A cloud scheduled task (formerly a routine, ORCH-017), "claude-kb re-verification" at
 [claude.ai/code/routines](https://claude.ai/code/routines), runs at 08:00 Europe/Brussels on the 1st and 15th of each month
 on Sonnet 5.5. A targeted run checks, in order: entries with a quote the weekly [source check](scripts/check-sources.ts)
-stopped finding since the previous run, entries without a quote of 6+ words that cite a changed page which lost lines, the
+stopped finding since the previous run or a new quote it doesn't find (`newNotFound`), entries without a quote of 6+ words that cite a changed page which lost lines, the
 site-wide lines of each host, entries with failed quotes, new claude-code CHANGELOG bullets, the 50 entries with the most inbound
 `Related` links, and a random 5% of the other official-docs and official-example entries. It falls back to a full run of every
 official-docs and official-example entry on the 1st of each quarter, or when it can't read a report or the reports have
