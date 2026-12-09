@@ -337,7 +337,7 @@ Ranked by impact against effort. Both apps are Angular 22 SSR on Express 5 behin
 
 1. Done 2026-10-18: osrs-tracker-web sends pages as `no-cache`, not `no-store`, so they can use the bfcache (osrs-tracker/osrs-tracker-web#357; WEBPERF-004, WEBPERF-005, WEBPERF-012).
 2. **Don't add Speculation Rules** to either app for now: they're Chromium-only, they speculate only full navigations where both apps use the Angular Router, and prerender runs analytics and SSR on the server for pages nobody may visit. Revisit for a multi-page site. WEBPERF-006, WEBPERF-007.
-3. **Opened 2026-12-09: measure INP with attribution before optimising** (osrs-tracker/osrs-tracker-web#550): send the subparts and `interactionTarget` from `web-vitals/attribution`, then pick fixes by subpart. WEBPERF-001 to WEBPERF-003.
+3. **Done 2026-12-09: INP subparts and target sent to GA4** (osrs-tracker/osrs-tracker-web#551). WEBPERF-001 to WEBPERF-003.
 4. **Keep compression in Traefik with `br` first, and don't add zstd or Express `compression`**: both apps already do this. Revisit precompressed brotli-11 bundles only if bundle size matters. WEBPERF-013, WEBPERF-014.
 5. **Images**: when an image-heavy page arrives, use `NgOptimizedImage` with `priority` on the LCP image and AVIF or WebP files made at build time. WEBPERF-008, WEBPERF-010, WEBPERF-011.
 6. **Early Hints**: not worth it now. The pages come from an in-memory page cache or a fast render, and the critical font is preloaded in the HTML. WEBPERF-009.
