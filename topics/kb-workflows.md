@@ -727,7 +727,7 @@ Read 2026-10-12: global CLAUDE.md, user settings, claude-skills at `ed6c8ba`, an
 | Evidence (FLOW-015) | Compact instructions keep verify results; global CLAUDE.md "Reporting work": name the verify command and its result | Doesn't ask to show the output |
 | Stuck (FLOW-021) | `handoff` skill: state, dead ends, `/clear`; global CLAUDE.md: stop after two failed fixes | None |
 | Plan mode (FLOW-006–009) | `defaultMode: auto`; Opus at `high` for research; `showClearContextOnPlanAccept: true` | None |
-| Waiting (FLOW-024) | Poll mergeability, then `gh pr checks --watch` as a background command (global CLAUDE.md); "don't watch CD"; a parent waits on its spawned sessions' PRs with `subscribe_pr_activity`, and a repo's own landing script wins (wording proposed 2026-12-09, FreekMencke/claude-kb#396) | The web and api repo skills still watch in the foreground (osrs-tracker/osrs-tracker-web#327, osrs-tracker/osrs-tracker-api#180) |
+| Waiting (FLOW-024) | Poll mergeability, then `gh pr checks --watch` as a background command (global CLAUDE.md); "don't watch CD"; a parent waits on its spawned sessions' PRs with `subscribe_pr_activity`, and a repo's own landing script wins (in `~/.claude/CLAUDE.md` since 2026-12-09, FreekMencke/claude-kb#396) | The web and api repo skills still watch in the foreground (osrs-tracker/osrs-tracker-web#327, osrs-tracker/osrs-tracker-api#180) |
 | Notifications (FLOW-029) | `agentPushNotifEnabled: true` | Needs Remote Control connected |
 | Browser checks (FLOW-014) | Playwright plugin; `browser-checker` agent in web | Chrome isn't an option on WSL |
 
