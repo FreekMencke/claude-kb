@@ -233,9 +233,9 @@ For reference pages people scan (READMEs, this knowledge base), keep headings, l
 
 Ranked by impact against effort.
 
-1. **Add WRITE-009's seven lines to the global CLAUDE.md**, next to the existing PR and commit guidance. 239 tokens, tested on Sonnet 5.5 (WRITE-008). The global CLAUDE.md isn't in a repo here, so the owner applies it.
+1. **Done 2026-12-09: WRITE-009's lines are in the global CLAUDE.md** ("Writing for people"), applied by the owner's go-ahead. WRITE-008, WRITE-009.
 2. Decision: **don't install humanizer**, and don't copy its examples (WRITE-004).
-3. **Consider a Vale rule for GOV.UK's 25-word sentences and words-to-avoid in this knowledge base's CI** (WRITE-006, DOC-014). An issue in FreekMencke/claude-kb if wanted.
+3. **Opened 2026-12-09: a non-blocking Vale check for sentence length and words to avoid** (FreekMencke/claude-kb#399). WRITE-006, DOC-014.
 
 ## Open questions
 

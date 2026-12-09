@@ -276,7 +276,7 @@ Ranked by impact against effort. Checked 2026-10-17 through the read-only AWS MC
 1. **Keep the runtime, architecture and bundling** (LAMBDA-001, LAMBDA-003, LAMBDA-005, LAMBDA-011). `nodejs24.x` is supported to 2028-04-30, arm64 is the cheaper architecture, and a CommonJS bundle doesn't depend on `require(esm)`, which Lambda keeps off.
 2. **Keep each scheduled function's retry setting explicit, next to its deploy script** (LAMBDA-010, INFRA-026): `MaximumRetryAttempts` 0 for a function that alerts or isn't idempotent, so a failure alerts once, not three times. Check it when adding a function.
 3. **Delete a function's log group with the function** (LAMBDA-011): a group Lambda created keeps its logs forever unless retention was set.
-4. **Move to `nodejs26.x` at GA, not during the preview** (LAMBDA-001, LAMBDA-003): GA came on 2026-11-20 (LAMBDA-001); the preview had no SLA, and Temporal was missing from it. The bundles need no change for `require(esm)`. Recheck NODE's Node 26 checklist, and LAMBDA-003 on the GA image first.
+4. **Done 2026-11-23: the Lambdas run `nodejs26.x`** (osrs-tracker/osrs-tracker-aws#180), after GA on 2026-11-20. LAMBDA-001, LAMBDA-003.
 5. **Won't do now: move the scheduled rules to EventBridge Scheduler** (LAMBDA-009). The jobs run on fixed UTC times, the rules work, and Scheduler would add an execution role per schedule for no gain. Use Scheduler for a new job that needs local time or a one-off run.
 6. **Won't do now: Lambda Web Functions for our HTTP APIs** (LAMBDA-008). They run as containers on the cluster; Web Functions launched on 2026-10-12 with `nodejs24.x` only and one EU region, and our APIs are always on.
 
