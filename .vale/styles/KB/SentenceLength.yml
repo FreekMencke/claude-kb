@@ -1,0 +1,6 @@
+extends: occurrence
+message: "Sentence has more than 40 words; split it (GOV.UK says 25, WRITE-006)."
+level: warning
+scope: sentence & ~table & ~list & ~heading
+max: 40
+token: '\b[\w’'']+\b'

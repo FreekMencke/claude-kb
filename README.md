@@ -194,6 +194,7 @@ building, such as which breakpoints or a component's padding, ask the lookup ski
 | [OVERLAPS.md](OVERLAPS.md) | Resolved conflicts, overlaps kept on purpose, merges, similar-but-distinct pairs |
 | [CHANGELOG.md](CHANGELOG.md) | What changed, newest first |
 | [CLAUDE.md](CLAUDE.md) | This knowledge base's research rules on top of the `research` skill, and the entry format |
+| [.vale.ini](.vale.ini), [.vale/styles/KB](.vale/styles/KB) | Advisory Vale rules for `topics/kb-*.md`: sentences over 40 words and GOV.UK's words to avoid (WRITE-006). `check.yml` runs them without failing the PR; run `vale topics/kb-*.md` locally with Vale 3.30.0 |
 | [scripts/check-kb.ts](scripts/check-kb.ts) | Format and consistency check; `--write` regenerates ENTRIES.md and fills INDEX.md's entry counts. Node 22.18 or later runs it as is, so cloud sessions' Node 22 does too (SURF-027) |
 | [scripts/kb-usage.ts](scripts/kb-usage.ts) | How the knowledge base is really used, from local transcripts: sessions, routes, searches, reads and ranks per period and topic. Prints counts only; query text goes to the ignored `evals/results/usage/` |
 | [scripts/check-sources.ts](scripts/check-sources.ts), [.github/workflows/sources.yml](.github/workflows/sources.yml) | Weekly: which cited pages changed, by hash, and which entries' quotes their sources still hold. Third-party text stays in an Actions cache and artifact |
