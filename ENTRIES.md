@@ -186,6 +186,7 @@ Merged entries keep their ID and a pointer, so old references still resolve.
 | CAPI-071 | API trace delivery and counting tokens from spans | fact | opentelemetry, delivery, tokens, destinations |
 | CAPI-072 | Rate Limits API: reading limits and overriding them per workspace | fact | rate-limits, admin-api, workspaces |
 | CAPI-073 | MCP tunnels: private MCP servers without inbound ports | comparison | mcp-tunnels, mcp, cloudflare, private-network |
+| CAPI-074 | Agent SDK 0.3.317 to 0.3.340: breaking changes and new controls | fact | agent-sdk, breaking-changes, permissions, hooks, mcp |
 
 ## Codebase maps and knowledge graphs for agents (`topics/kb-code-maps.md`, CODEMAP)
 
@@ -516,6 +517,7 @@ Merged entries keep their ID and a pointer, so old references still resolve.
 | HOOK-034 | Hooks in other coding agents | comparison | cursor, codex, gemini, copilot |
 | HOOK-035 | Plugin mods versus settings hooks | fact | mods, plugins |
 | HOOK-036 | Our hooks today (osrs-tracker repos, user settings) | fact | our-setup, osrs-tracker |
+| HOOK-037 | `PreSkillShellCommand`: gate a skill's injected shell commands | fact | preskillshellcommand, skills, safety |
 
 ## Agents with cloud and cluster access (`topics/kb-infra-agents.md`, INFRA)
 
@@ -798,6 +800,7 @@ Merged entries keep their ID and a pointer, so old references still resolve.
 | MEM-033 | Do memory servers beat plain files? | recommendation | community, evidence, cost |
 | MEM-034 | Our instruction files and memory, measured | fact | our-setup, measurement |
 | MEM-035 | Our auto memory: misplaced and stale entries | comparison | our-setup, auto-memory, staleness |
+| MEM-036 | Tell the model what memory is for, not what to record | recommendation | auto-memory, research, instructions |
 
 ## NestJS 12 backends: Express 5, MongoDB driver 7 (`topics/kb-nestjs.md`, NEST)
 
@@ -932,6 +935,7 @@ Merged entries keep their ID and a pointer, so old references still resolve.
 | ORCH-048 | Workflow or orchestrator skill: who holds the plan | recommendation | workflows, skills, orchestrator |
 | ORCH-049 | Workflow cost: size guideline, ultracode and reruns | fact | workflows, ultracode, cost |
 | ORCH-050 | Workflows in `claude -p`, the Agent SDK and `claude-code-action` | fact | workflows, headless, permissions, github-actions |
+| ORCH-051 | Opus 5: delegate only big independent work, never self-verification | recommendation | opus-5, delegation, verification, subagents |
 
 ## Open-source licensing and repo hygiene (`topics/kb-oss-licensing.md`, OSS)
 
@@ -1209,6 +1213,7 @@ Merged entries keep their ID and a pointer, so old references still resolve.
 | SKILL-091 | Organisation policy for mods: which managed setting stops what | comparison | mods, managed-settings, allow-managed-mods-only, disable-sideload-flags |
 | SKILL-092 | Gaps in mod controls, running your own mods and writing a policy mod | pattern | mods, policy-mod, prepend-plugins, http-fetch |
 | SKILL-093 | Mods: render sites, control props and what each surface ignores | fact | mods, elements, render-sites, surfaces |
+| SKILL-094 | Skills from MCP servers (public beta) | fact | mcp, skills, beta, permissions, trust |
 
 ## Spacing and alignment: scales, proximity, padding, rhythm, text and icon alignment (`topics/kb-spacing.md`, SPACE)
 
@@ -1622,6 +1627,11 @@ Merged entries keep their ID and a pointer, so old references still resolve.
 | FLOW-031 | Queued messages and send-now | fact | steering, queue |
 | FLOW-032 | `/btw`, `/model` and `/effort` while Claude works | fact | steering, btw, model, effort |
 | FLOW-033 | Our setup against these findings | comparison | our-setup, global-claude-md, skills |
+| FLOW-034 | Code Mode: what it is, how to turn it on, where it runs | fact | code-mode, repl, surfaces, experimental |
+| FLOW-035 | Code Mode: permissions, hooks, sandbox and resume | fact | code-mode, permissions, hooks, sandbox, resume |
+| FLOW-036 | Auto mode in `claude -p` and SDK runs: unchecked actions fail the run | fact | auto-mode, headless, exit-code, agent-sdk |
+| FLOW-037 | Auto mode's safety check moves to the server | fact | auto-mode, classifier, hooks, mcp, browser |
+| FLOW-038 | `acceptEdits` asks before `mv` (v2.1.340) | fact | permission-modes, acceptedits, headless, conflict |
 
 ## Writing that doesn't read as AI-generated (`topics/kb-writing.md`, WRITE)
 

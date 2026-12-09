@@ -11,14 +11,15 @@ Prefix: FLOW. Researched 2026-10-12 on Claude Code v2.1.296 and the docs live th
 | How do I make Claude keep going until a check passes? | In one prompt ("run the tests and fix failures"); across a session with `/goal <condition>`; deterministically with a Stop hook; or with a reviewer that didn't write the code (`/code-review`). The options go "from Claude deciding for itself all the way to Claude Code enforcing it". | FLOW-011, FLOW-012, HOOK-031, ORCH-039 |
 | Is plan mode read-only? | For edits, yes until you approve. Shell commands still run: with auto mode available, the classifier approves them instead of prompting (`useAutoModeDuringPlan`, default on). Plans are files in `~/.claude/plans/`. | FLOW-006, FLOW-008 |
 | Which model and effort should I plan with? | No official advice. Plan on the session's strongest model at `high` (Opus 5.5 for us); `opusplan` plans on Opus and executes on Sonnet. The Plan subagent inherits the session model. | FLOW-009 |
-| What do checkpoints not undo? | Bash side effects (`rm`, `mv`, migrations, git, deploys), most subagent edits, edits by you or other sessions (a restore can even discard them in files Claude edited), and symlinked or hard-linked files. Git is the permanent net. | FLOW-017, FLOW-018 |
-| How long do checkpoints last? | 100 most recent per session; snapshots are swept about 30 days after the session last saved one (`cleanupPeriodDays`). They survive `--resume`. | FLOW-016 |
+| What do checkpoints not undo, and how long do they last? | Bash side effects (`rm`, `mv`, migrations, git, deploys), most subagent edits, edits by you or other sessions (a restore can even discard them in files Claude edited), and symlinked or hard-linked files; Git is the permanent net. The 100 most recent per session are kept, swept about 30 days after the session last saved one (`cleanupPeriodDays`); they survive `--resume`. | FLOW-016, FLOW-017, FLOW-018 |
 | My session is going in circles. What now? | After two failed corrections: rewind to before the wrong turn, or `/clear` with a better prompt or a handoff. Raise effort if Claude skipped steps; switch model if it tried properly and still failed. | FLOW-020, FLOW-021, FLOW-022 |
 | What's the cheapest way to wait on CI or a deploy? | One background command that exits when the state changes (`run_in_background`), which wakes Claude once. Monitor for a stream of events. `/loop` and cron cost a full-context turn per wake-up. | FLOW-024, FLOW-025, FLOW-028 |
 | How long can a background command, a Monitor or a `/loop` run? | Background Bash: no limit in a local interactive session; 30 min default, 2 h max in unattended runs (10 min in `-p`). Monitor: 5 min default, 30 min max. `/loop`: expires after 7 days. | FLOW-025, FLOW-026, FLOW-027 |
 | What happens to a message I send while Claude works? | It's queued and handed to Claude as soon as the current tool calls finish, inside the same turn. `Ctrl+Enter` sends now. `Esc` interrupts and keeps the work done so far. | FLOW-030, FLOW-031 |
 | How do I ask something without polluting context? | `/btw <question>`: sees the conversation, has no tools, never enters history, and runs while Claude works. Press `f` to fork it into a subagent with tools. | FLOW-032, TOK-033 |
 | Does Claude Code detect loops by itself? | Only narrow guards: the Stop-hook block cap (8), `/goal`'s no-progress stop, auto mode pausing after 3 blocks in a row or 20 in total, and the autocompact thrash stop. Nothing catches the same failed fix repeated. | FLOW-023 |
+| What is Code Mode and where does it run? | An experimental opt-in (v2.1.323+): Claude writes JavaScript that calls its tools through one `REPL` tool. `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` in the shell or user settings; interactive terminal only, and `claude -p` ignores it (tested on v2.1.340). Permission rules and `PreToolUse` hooks still see each call; auto mode reviews the code, not each call. | FLOW-034, FLOW-035 |
+| Why did my scripted `claude -p` run exit 1, or leave files unmoved? | Since v2.1.337 a run in auto mode exits 1 with `is_error: true` when auto mode couldn't check an action (`CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` opts out). Since v2.1.340 `acceptEdits` no longer covers `mv`: in `-p` the `mv` is denied and the run still exits 0, so add `Bash(mv *)`. Auto mode's check is moving to the server (FLOW-037). | FLOW-036, FLOW-038, FLOW-037 |
 | How does our setup compare? | Strong on verify commands, handoffs, PR polling, a reporting rule, a stop-after-two-failures rule and a background CI wait (global CLAUDE.md). Gaps: the web and api repo skills still watch checks in the foreground. | FLOW-033 |
 
 ## Index
@@ -58,6 +59,11 @@ Prefix: FLOW. Researched 2026-10-12 on Claude Code v2.1.296 and the docs live th
 | FLOW-031 | Queued messages and send-now | fact | steering, queue |
 | FLOW-032 | `/btw`, `/model` and `/effort` while Claude works | fact | steering, btw, model, effort |
 | FLOW-033 | Our setup against these findings | comparison | our-setup, global-claude-md, skills |
+| FLOW-034 | Code Mode: what it is, how to turn it on, where it runs | fact | code-mode, repl, surfaces, experimental |
+| FLOW-035 | Code Mode: permissions, hooks, sandbox and resume | fact | code-mode, permissions, hooks, sandbox, resume |
+| FLOW-036 | Auto mode in `claude -p` and SDK runs: unchecked actions fail the run | fact | auto-mode, headless, exit-code, agent-sdk |
+| FLOW-037 | Auto mode's safety check moves to the server | fact | auto-mode, classifier, hooks, mcp, browser |
+| FLOW-038 | `acceptEdits` asks before `mv` (v2.1.340) | fact | permission-modes, acceptedits, headless, conflict |
 
 ## [FLOW-001] Explore, plan, implement, commit
 - Type: pattern
@@ -733,6 +739,100 @@ Read 2026-10-12: global CLAUDE.md, user settings, claude-skills at `ed6c8ba`, an
 
 `handoff` already refuses to `/clear` while background work runs: correct, because background Bash and monitors aren't restored on resume (FLOW-025).
 
+## [FLOW-034] Code Mode: what it is, how to turn it on, where it runs
+- Type: fact
+- Applies to: Claude Code
+- Confidence: official-docs
+- Last verified: 2026-12-09
+- Sources: [Code Mode](https://code.claude.com/docs/en/code-mode), [Environment variables](https://code.claude.com/docs/en/env-vars), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
+- Related: FLOW-035, CAPI-007, TOK-002, SURF-019
+
+Code Mode is an experimental opt-in, added in v2.1.323, in which Claude writes JavaScript that makes its tool calls, run by one `REPL` tool: "With Code Mode, Claude writes a piece of JavaScript that makes the tool calls, and Claude Code runs that code in your session." It suits "tasks that take many related tool calls".
+
+**Turning it on.** `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` in the shell or in `~/.claude/settings.json` `env`. A project's settings files don't count, "so a repository you clone can't turn on Code Mode for you". `0` in managed settings blocks it for an organization.
+
+**Requirements** (docs): v2.1.323 or later; a subscription, Console account or cloud provider (v2.1.331+); no HIPAA or zero data retention; "Claude Opus 5.5, Sonnet 5.5, Haiku 5.5, or Fable 5.2"; the native build; and, for surface, "an interactive `claude` session in a terminal. Code Mode doesn't work with the VS Code panel, the Desktop app, or cloud sessions". Subagents with a `tools` list need `REPL` added. Code that Claude waits for "stops after ten minutes"; background code "can run for up to two hours".
+
+**Remote Control.** The page lists it as unavailable; CHANGELOG 2.1.339: "Added Remote Control, `/background` and `/fork` to Code Mode" (newer; INDEX.md Conflicts).
+
+**Cost.** No measurement of Code Mode exists. Anthropic's code-execution post cut one API agent's example "from 150,000 tokens to 2,000 tokens"; that isn't Claude Code.
+
+Tested 2026-12-09, v2.1.340 (reader B: v2.1.334), `claude -p` on Haiku 5.5 from a clean environment: with the variable set, the init tool list had no `REPL`, and Claude used Bash as without it. `-p` ignores the variable without a warning. Yet the CHANGELOG mentions "Code Mode sessions in the Agent SDK and `claude -p`" (2.1.332); the docs name no route there.
+
+## [FLOW-035] Code Mode: permissions, hooks, sandbox and resume
+- Type: fact
+- Applies to: Claude Code
+- Confidence: official-docs
+- Last verified: 2026-12-09
+- Sources: [Code Mode](https://code.claude.com/docs/en/code-mode), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
+- Related: FLOW-034, HOOK-006, HOOK-013, FLOW-037
+
+**Rules and hooks still see each call.** "To control tool calls in the code, write `deny` and `ask` permission rules and `PreToolUse` hooks under the tool's usual name, such as `Bash`". A hook matching `REPL` reads the script from `tool_input.code`; a `PostToolUse` hook on `REPL` checks or redacts what the code returns. Since v2.1.328, `UserPromptSubmit` hooks no longer run on scripts' output. An `ask` rule on `REPL` lets you read each script before it runs.
+
+**Hook failures.** Since v2.1.329 a `PreToolUse` hook that errors no longer refuses a script's tool call, as outside Code Mode; set `onFailure` to `block` "on a command, HTTP or MCP tool hook that must refuse" (HOOK-013).
+
+**Auto mode reviews code, not calls.** "the classifier reviews each piece of code before it runs, not each tool call. It doesn't see values computed at run time", so keep rules or hooks for the calls you must control.
+
+**Sandbox.** It covers the shell commands code runs only: "The JavaScript itself and its file, web, and MCP tool calls run outside the sandbox."
+
+**Resume.** The page: "With Code Mode off, Claude Code refuses to resume the session." CHANGELOG 2.1.339: "Changed resuming a Code Mode session where Code Mode is off: it usually moves to the ordinary tools for good instead of being refused" (newer; INDEX.md Conflicts). Script variables don't survive a resume, and since 2.1.332 Claude is told so.
+
+**Fixes worth knowing.** 2.1.334 stopped counting a script's tool calls toward the context size, which had caused early compaction; 2.1.340 lets a slow file read or edit run up to 5 minutes instead of stopping at 20 seconds. In telemetry, calls made from code carry `tool_use_id` values starting `repl_` or `toolu_cc_`.
+
+## [FLOW-036] Auto mode in `claude -p` and SDK runs: unchecked actions fail the run
+- Type: fact
+- Applies to: Claude Code, Claude API
+- Confidence: official-docs
+- Last verified: 2026-12-09
+- Sources: [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [Environment variables](https://code.claude.com/docs/en/env-vars), [Permission modes](https://code.claude.com/docs/en/permission-modes), [Agent SDK TypeScript CHANGELOG](https://github.com/anthropics/claude-agent-sdk-typescript/blob/main/CHANGELOG.md)
+- Related: FLOW-037, FLOW-038, ORCH-014, ORCH-050, CAPI-012
+
+**Which runs are in auto mode.** "In Claude Code v2.1.302 or later, `claude -p` and Agent SDK runs with no permission mode set start in Manual mode", where calls needing approval are denied. A run is in auto mode only when `--permission-mode auto` or `permissions.defaultMode` selects it. That setting reaches `-p` from user or managed settings (tested below); "`auto` and `bypassPermissions` don't take effect from project or local settings", so a repository can't put your scripts in auto mode.
+
+**The 2.1.337 change.** "Changed `claude -p` and SDK runs to end with `is_error: true` and exit 1 when auto mode could not check an action; set `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` to opt out". The variable is read "from the launch environment only", and even with it, "`claude -p` can still exit with code 1 if auto mode's safety check doesn't run for the session". A fan-out that used to finish can now fail, which means an action went unreviewed.
+
+**2.1.339** "Changed auto mode to ask you in more cases, instead of refusing, when its safety check can't run". In `-p` nobody answers, so check the denials and exit code.
+
+**SDK.** TypeScript 0.3.337 adds `auto_mode_unchecked` (`no_check_in_session` or `no_verdict`) to `permission_denials` entries; the result is still a `success` message, with `is_error: true`; 0.3.339 adds `askWhenAutoModeCannotCheck`, sending such actions to `canUseTool` instead of refusing them: "Set it only if a person answers". 0.3.337 also makes auto mode read a message marked `origin: { kind: 'human' }` with the question it answers: "set it only on text that a person typed" (ORCH-050).
+
+Tested 2026-12-09, v2.1.340, `claude -p` on Haiku 5.5 with no `--permission-mode`: the init message reported the mode set in `~/.claude/settings.json`. Not tested: an unchecked action.
+
+## [FLOW-037] Auto mode's safety check moves to the server
+- Type: fact
+- Applies to: Claude Code
+- Confidence: official-docs
+- Last verified: 2026-12-09
+- Sources: [Permission modes: server-side classifier review](https://code.claude.com/docs/en/permission-modes), [Hooks reference: PreToolUse updatedInput in auto mode](https://code.claude.com/docs/en/hooks), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
+- Related: FLOW-036, FLOW-023, HOOK-006, INFRA-009, REPO-032
+
+**Server review.** "In auto mode, Claude Code can ask the server to check the actions that the decision order sends for review, as part of the session's model requests, in place of sending its own classifier requests." It covers direct API connections (interactive v2.1.271+ on Pro to Team, v2.1.278+ on Enterprise and API accounts; `-p` v2.1.278+; SDK and desktop v2.1.281+), cloud providers, gateways and cloud sessions. `/status` shows it as `Auto mode server`. Otherwise "classifier requests go to Claude Sonnet 5". An action the server gives no verdict for is denied.
+
+**The built-in check is ending.** 2.1.339 "Added a warning that auto mode's built-in safety check is ending, in sessions that connect to Anthropic directly or through a gateway and don't get the server-side check that replaces it". No date is given.
+
+**Hooks that rewrite input.** "When your hook returns `updatedInput` with no `permissionDecision` in auto mode, Claude Code can deny the changed call. The server reviewed the input Claude wrote, not the input your hook returned." The denial reads `a hook changed this call's input after auto mode reviewed it`. 2.1.339 adds a warning "about what will change for hooks that edit tool input" once the built-in check ends, without saying what; 2.1.340 "Fixed auto mode refusing many actions that one of your hooks had changed".
+
+**Browser actions.** 2.1.340: "Changed auto mode to block browser and simulator actions from MCP servers, such as Playwright clicks, when its safety check flags them, even if a rule allows them". An allow rule for a Playwright MCP tool no longer guarantees the click.
+
+**Smaller 2.1.339 changes.** The one-time question before the first read outside the working directories is gone; `permissions.blockReadsOutsideWorkingDirectories` still blocks such reads.
+
+## [FLOW-038] `acceptEdits` asks before `mv` (v2.1.340)
+- Type: fact
+- Applies to: Claude Code, Claude API
+- Confidence: official-docs
+- Last verified: 2026-12-09
+- Sources: [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [Agent SDK TypeScript CHANGELOG](https://github.com/anthropics/claude-agent-sdk-typescript/blob/main/CHANGELOG.md), [Permission modes](https://code.claude.com/docs/en/permission-modes)
+- Related: FLOW-036, ORCH-014, REPO-032, FLOW-017
+
+CHANGELOG 2.1.340: "Changed accept edits mode to ask before every `mv`; headless, background and scheduled runs in that mode now need an allow rule such as `Bash(mv *)`". Agent SDK TypeScript 0.3.340: "Changed the `acceptEdits` permission mode to no longer cover `mv`: it goes to `canUseTool` unless a rule such as `Bash(mv *)` allows it".
+
+The permission-modes page, read the same day, still says "`acceptEdits` mode auto-approves common filesystem Bash commands: `mkdir`, `touch`, `rm`, `rmdir`, `mv`, `cp`, and `sed`". The permissions, headless, settings-reference and Agent SDK permissions pages also still list `mv`. The CHANGELOG is newer and the test below matches it (INDEX.md Conflicts).
+
+On 2026-12-09, 2.1.340 was on npm's `next` tag only (`latest` 2.1.337, `stable` 2.1.332: `npm view @anthropic-ai/claude-code dist-tags`), so most installs get this with a later update.
+
+**Why it bites scripts.** A denied `mv` doesn't fail a `-p` run: the result is `success`, `is_error` stays false and the process exits 0, with the call listed in `permission_denials`. A script that renames or moves files in `acceptEdits` silently leaves them where they were, unless it adds an allow rule or reads `permission_denials`. Interactive sessions get a prompt instead.
+
+Tested 2026-12-09, v2.1.340, `claude -p --permission-mode acceptEdits --setting-sources project` on Haiku 5.5 in a scratch folder under `/tmp` (a folder under `~/.claude` is refused as a sensitive path, which hides the result): `mv a.txt b.txt` was denied (`This command requires approval`), exit 0, `is_error: false`; `cp c.txt d.txt` ran; with `--allowedTools "Bash(mv *)"` the `mv` ran.
+
 ## Recommendations for our setup
 
 Ranked by impact against effort.
@@ -744,6 +844,8 @@ Ranked by impact against effort.
 5. **Keep planning on Opus 5.5 at `high`; don't adopt `opusplan`** (decision). Our design-heavy sessions implement on Opus anyway, and the switch costs a cache rebuild. FLOW-009.
 6. **Don't turn on desktop "Auto-merge when ready"** (decision): it squash-merges, while our repos merge with `--merge`. "Auto-fix CI" is fine to try. FLOW-029, SURF-002; the same decision is `kb-surfaces.md` recommendation 5.
 7. **Done 2026-10-13: the `handoff` skill mentions `/branch` and rewind** for one bad detour (FreekMencke/claude-skills#38). FLOW-019, FLOW-021.
+8. **Scripted runs read the result, not only the exit code** (proposed line for the Scripted Claude runs section of `~/.claude/CLAUDE.md`, for the owner to apply): `A scripted claude -p run that moves or renames files in acceptEdits allows Bash(mv *); every scripted run checks permission_denials, and in auto mode treats exit 1 as an action auto mode couldn't check, not a flake to retry.` Since v2.1.340 a denied `mv` leaves the run at exit 0, and since v2.1.337 an unchecked action in auto mode fails it. None of our scripted runs is affected today: claude-kb's retrieval evals set no permission mode, and no repo here has a `claude-code-action` workflow (read 2026-12-09), so no issue in another repo. FLOW-036, FLOW-038.
+9. **Keep the Code Mode line in `~/.claude/CLAUDE.md`; its `env -i` clause is our own observation** (decision): the docs don't mention a clean environment for a session launched from a Remote Control session, and a `-p` probe can't test it because `-p` ignores Code Mode. Re-test interactively before relying on it. Its `-p` and Remote Control parts match FLOW-034.
 
 ## Open questions
 
@@ -755,3 +857,6 @@ Ranked by impact against effort.
 - **Is a "step back and list hypotheses" prompt measurably better** than `/clear` with a better prompt? No source compares them (FLOW-021).
 - **Does `/plan open` (CHANGELOG 2.1.119) still exist?** The commands page documents only `/plan [description]`.
 - **Does the Plan subagent run on Opus under `opusplan`?** It "inherits from the main conversation"; not tested.
+- **Does a Code Mode session started from a remote-controlled session need `env -i`?** Not in the docs; untested interactively (FLOW-034).
+- **When does auto mode's built-in check end, and what changes for hooks that edit tool input?** CHANGELOG 2.1.339 warns of both with no date or details (FLOW-037).
+- **Does an unchecked action in a `-p` run in auto mode still exit 1 on `latest`?** Untested: it needs the safety check to be unavailable (FLOW-036).

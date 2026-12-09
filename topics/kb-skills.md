@@ -20,7 +20,7 @@ Prefix `SKILL`. Researched 2026-10-12 against Claude Code 2.1.296. Re-verified 2
 | Do skills and plugins load in desktop-app Code sessions, including WSL? | Local and Cloud: claude.ai skills yes, delivered by the app as a plugin. Desktop WSL: claude.ai skills and `<name>@synced` plugins no (local tests), so symlink the skills you need into the distro's `~/.claude/skills` and install plugins with the distro's CLI (`claude plugin install <plugin>@<marketplace name>`); those load although the docs say no, but the plugin UI is missing. To check, ask the model to list its skills after the first message; the `/` menu and Customize panel are unreliable. | SKILL-049, SKILL-050, SKILL-052, SKILL-054, SKILL-056, SKILL-063 |
 | Where should skills live with desktop and WSL? | WSL uses the distro's Linux `~/.claude`; Windows and WSL share no skills, plugins, settings or credentials. Keep skills in a git repo on the distro filesystem, symlinked per skill into the distro's `~/.claude/skills`, plus repo `.claude/skills`. | SKILL-051, SKILL-056 |
 | Where do I find community skills, which collections are worth studying, and what do installs and stars prove? | Worth studying: anthropics/skills (skill-creator, docx/pdf), obra/superpowers (testing discipline), plugin-dev, trailofbits/skills. Only Anthropic's directory has human review (and `claude-community` is SHA-pinned); skills.sh runs automated partner audits. The awesome-claude-skills lists and skillselion are for discovery only. A skills.sh install count is deduplicated `npx skills add` telemetry, not quality, and partner audit badges often disagree. | SKILL-042 to SKILL-044, SKILL-064, SKILL-065 |
-| How do I vet, pin and update a third-party skill? | Read hooks, `bin/`, scripts, network calls and telemetry, settings writes, `allowed-tools`, embedded instructions, hidden Unicode (it reaches the model; grep given) and the licence. Pin a full commit and diff before you move it; a pin doesn't cover a plugin's dependencies or `command` source. `skills update`/`check` reinstall with no diff, and a symlink to a clone you `git pull` changes the skill mid-session. | SKILL-069, SKILL-068, SKILL-066, SKILL-072, SKILL-073 |
+| How do I vet, pin and update a third-party skill? | Read hooks, `bin/`, scripts, network calls and telemetry, settings writes, `allowed-tools`, embedded instructions, hidden Unicode (it reaches the model; grep given) and the licence. Pin a full commit and diff before you move it; a pin doesn't cover a plugin's dependencies or `command` source. `skills update`/`check` reinstall with no diff, and a symlink to a clone you `git pull` changes the skill mid-session. Skills from MCP servers (beta, v2.1.331+) skip that: in auto mode the classifier loads them unread, and the server can change them later. | SKILL-069, SKILL-068, SKILL-066, SKILL-072, SKILL-073, SKILL-094 |
 
 ## Index
 
@@ -119,6 +119,7 @@ Prefix `SKILL`. Researched 2026-10-12 against Claude Code 2.1.296. Re-verified 2
 | SKILL-091 | Organisation policy for mods: which managed setting stops what | comparison | mods, managed-settings, allow-managed-mods-only, disable-sideload-flags |
 | SKILL-092 | Gaps in mod controls, running your own mods and writing a policy mod | pattern | mods, policy-mod, prepend-plugins, http-fetch |
 | SKILL-093 | Mods: render sites, control props and what each surface ignores | fact | mods, elements, render-sites, surfaces |
+| SKILL-094 | Skills from MCP servers (public beta) | fact | mcp, skills, beta, permissions, trust |
 
 ---
 
@@ -150,7 +151,7 @@ my-skill/
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-09
 - Sources: [Agent Skills specification](https://agentskills.io/specification), [Claude Code skills](https://code.claude.com/docs/en/skills), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: SKILL-003, SKILL-014, SKILL-040
 
@@ -164,7 +165,7 @@ Fields from the open standard work everywhere. Claude Code adds many more, which
 | `when_to_use` | Claude Code | Extra trigger text, counted in the same 1,536-char cap |
 | `disable-model-invocation`, `user-invocable`, `paths` | Claude Code | Invocation control; see SKILL-014 |
 | `argument-hint`, `arguments` | Claude Code | `/` autocomplete hint; named `$args` |
-| `model`, `effort` | Claude Code | Model and effort for the invoking turn only |
+| `model`, `effort` | Claude Code | `model`: only when you type `/name`; "When Claude runs the skill, the session keeps its model" (v2.1.330). `effort`: "for the rest of the current turn", and the subagent's with `context: fork` |
 | `context: fork`, `agent`, `background` | Claude Code | Run as a subagent; see SKILL-009 |
 | `hooks`, `disallowed-tools`, `shell` | Claude Code | Session hooks from invocation on; remove tools; `bash` or `powershell` for `!` injection |
 
@@ -175,7 +176,7 @@ Fields from the open standard work everywhere. Claude Code adds many more, which
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-09
 - Sources: [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), [Agent Skills specification](https://agentskills.io/specification), [Claude Code skills](https://code.claude.com/docs/en/skills)
 - Related: SKILL-002, TOK-005
 
@@ -185,6 +186,8 @@ The limits differ by surface, so write to the strictest: a name of up to 64 char
 |---|---|---|---|
 | `name` | ≤64 chars; lowercase letters, digits and hyphens; no XML tags; must not contain "anthropic" or "claude" | ≤64; no leading, trailing or double hyphen; must match the folder | Defaults to the folder name; names over 256 chars are ignored, and since v2.1.299 so are names with hidden or direction-changing characters, `<` or `>` |
 | `description` | 1–1,024 chars, no XML tags | 1–1,024 | Listing truncates `description` + `when_to_use` at 1,536 chars (`skillListingMaxDescChars`) |
+
+Since v2.1.340, "skills, commands, and agents from a project or plugin" don't load "if the frontmatter at the top of their file is over 64 KB; `/status` names the file" (CHANGELOG only; the skills page doesn't state it, 2026-12-09).
 
 History: Claude Code's per-entry listing cap was 250 characters at v2.1.86 and became 1,536 at v2.1.105. Community posts quoting "250 characters" are out of date.
 
@@ -242,7 +245,7 @@ How to write for this:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-09
 - Sources: [Claude Code skills](https://code.claude.com/docs/en/skills), [Plugin loading](https://code.claude.com/docs/en/plugins/loading), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: SKILL-033, SKILL-038
 
@@ -257,7 +260,7 @@ How to write for this:
 
 - When names collide: enterprise beats personal, which beats project. A skill beats a `.claude/commands/` file with the same name. Plugin skills are namespaced and never collide.
 - Edits to skill directories reload live. A newly created top-level `skills/` folder needs `/reload-skills`.
-- Reserved names: `synced`, and outside a plugin `anthropic-skills` or a name starting `anthropic-skills:`. v2.1.282 also reserved `claude-ai`; v2.1.283 reverted that.
+- Reserved names: `synced`, and outside a plugin `anthropic-skills` or a name starting `anthropic-skills:`. v2.1.282 also reserved `claude-ai`; v2.1.283 reverted that. Where `/ship` is available, a skill or command of yours named `ship`, `ship-local` or `steward` doesn't load; since v2.1.332, nor does one named `computer-use` on a Mac with computer use on.
 - Cloud sessions don't see personal `~/.claude/skills`.
 - The cross-tool `.agents/skills/` directory isn't in the docs' list. A 2026-10-12 probe was blocked by auto mode, so whether Claude Code reads it is still untested (see Open questions).
 
@@ -1831,13 +1834,13 @@ Tested 2026-10-30, v2.1.296, WSL terminal: `claude plugin test` in an empty fold
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
-- Sources: [Troubleshoot plugins](https://code.claude.com/docs/en/plugins/troubleshooting), [Create a Claude Code plugin](https://code.claude.com/docs/en/plugins/create)
+- Last verified: 2026-12-09
+- Sources: [Troubleshoot plugins](https://code.claude.com/docs/en/plugins/troubleshooting), [Create a Claude Code plugin](https://code.claude.com/docs/en/plugins/create), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: SKILL-033, SKILL-034, SKILL-079, SKILL-060
 
 1. `/plugin`, **Installed**: is it listed and enabled? `claude plugin list` prints the same with version, scope and status.
 2. The **Errors** tab names the cause; most messages in the troubleshooting page come from it.
-3. Installed this session? Run `/reload-plugins`; it prints `Reloaded:` with counts. When activating would invalidate the prompt cache (a plugin MCP server or the LSP tool changes), it says so and needs `/reload-plugins --force`, or a new session.
+3. Installed this session? Since v2.1.339 "open sessions" load "newly installed plugins on their own, instead of asking or waiting for `/reload-plugins`" (v2.1.337 for one installed from another terminal or a SessionStart hook). On older versions, or if it's still missing, run `/reload-plugins`; it prints `Reloaded:` with counts. When activating would invalidate the prompt cache (a plugin MCP server or the LSP tool changes), it says so and needs `/reload-plugins --force`, or a new session.
 
 Traps:
 - **Enabled but not installed:** "A repository's settings can enable a plugin for everyone who opens it, but they don't install it." Run `claude plugin install <name>@<marketplace> --scope project`, then reload.
@@ -2138,6 +2141,26 @@ Limits on redraws and element counts are in SKILL-087; these are the rules that 
 - In Desktop and VS Code a `Link` draws as plain text unless `href` is https or `http://localhost` with no `@`.
 - `Raster` and `Image` are terminal-only.
 - `Svg` is Desktop and VS Code, up to 131,072 characters.
+
+## [SKILL-094] Skills from MCP servers (public beta)
+- Type: fact
+- Applies to: Claude Code
+- Confidence: official-docs
+- Last verified: 2026-12-09
+- Sources: [MCP: use skills from MCP servers](https://code.claude.com/docs/en/mcp), [Claude Code skills: skills from MCP servers](https://code.claude.com/docs/en/skills), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
+- Related: SKILL-070, SKILL-007, SKILL-014, SKILL-048, MCP-004
+
+An MCP server can now hand Claude Code skills. "MCP skills are in public beta and require Claude Code v2.1.331 or later" (both pages); the CHANGELOG lists "Added skills from MCP servers (beta)" under 2.1.332. "A skill's name is `<server>:<skill>`."
+
+**What doesn't apply.** "Claude Code ignores `allowed-tools`, `disallowed-tools`, `hooks`, `model`, `effort`, `context`, `agent`, `background`, `shell`, `paths`, and `metadata`"; `!` commands don't run, `@` references aren't attached and `${CLAUDE_PROJECT_DIR}` isn't substituted.
+
+**Where.** Terminal, JetBrains and local Desktop sessions, with "a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later" on a direct connection with feature-flag fetching. Not in "cloud sessions, `claude -p`, `claude remote-control` server mode, GitHub Actions, and the Agent SDK", nor via cloud providers, a custom `ANTHROPIC_BASE_URL` or `apiKeyHelper`. On by default with `/login` on Pro, Max or Ultra; off on Team and Enterprise until the organization turns them on.
+
+**Trust.** In auto mode "The classifier decides whether the skill loads, without reading it." In Manual or `acceptEdits` you get a prompt; **Allow this version** holds "until the server changes the skill's files". Deny with `Skill(mcp__docs__*)` or `Skill(docs:pdf)`; an allow rule works for user, local and managed servers, "but not for connectors, `.mcp.json` servers, or plugin servers". "Anthropic doesn't scan skills from other connectors or servers, including Directory servers added with `claude mcp add`", and "Servers can change skills at any time."
+
+Limits: 100 skills per server; scanned skills at most "100 KB per text file, 400 KB per skill".
+
+This is the official form of what SKILL-070 warns about: skill text that a server can change after you approved it.
 
 ## Recommendations for our setup
 

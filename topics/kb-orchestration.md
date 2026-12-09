@@ -13,7 +13,7 @@ How to split work across several Claude agents, which mechanism to use for it, a
 | How do I set a subagent's model and effort, and what wins? | Model: the per-call `model` parameter wins, then frontmatter `model`, then `CLAUDE_CODE_SUBAGENT_MODEL`, then the main model. `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` together with `CLAUDE_CODE_SUBAGENT_MODEL` overrides all of them (v2.1.257+); FORCE alone puts subagents on the main model. Effort: `CLAUDE_CODE_EFFORT_LEVEL` wins, then the per-call `effort` parameter, then frontmatter `effort`, then the session `/effort`. The 5.5 models default to `medium` in Claude Code. | ORCH-003, ORCH-004, ORCH-028 |
 | Effort or model: which should I change first? | Effort. Anthropic: "sweep effort on your current model first, because most workloads end there". | ORCH-028, ORCH-029 |
 | How much does multi-agent cost? | About 3–10× the tokens of a single agent (the 15× figure is against chat, from the 2025 research system). Agent teams use about 7× in plan mode. Ten parallel sessions burn quota about 10× as fast. | ORCH-020 |
-| When does parallelizing pay off? | Independent, read-heavy work: research, review, search, competing hypotheses, or disjoint files with a test oracle. It doesn't pay off for sequential chains, shared files or open design. | ORCH-021, ORCH-022, ORCH-023 |
+| When does parallelizing pay off? | Independent, read-heavy work: research, review, search, competing hypotheses, or disjoint files with a test oracle. It doesn't pay off for sequential chains, shared files or open design. On Opus 5, don't spawn subagents to re-check its own work (Anthropic's guide). | ORCH-021, ORCH-022, ORCH-023, ORCH-051 |
 | Subagents, agent view, agent teams or workflows? | Subagents for side tasks that return a summary. Agent view for independent tasks you hand off. Agent teams (experimental) when workers must talk to each other. Dynamic workflows for dozens of agents or cross-checked results. A workflow takes no mid-run input, so multi-wave feature work stays with the `parallel-code-orchestrator` skill. | ORCH-001, ORCH-048 |
 | How do I stop parallel agents from editing the same files? | Put each writer in its own worktree (`isolation: worktree`), give every file one owner, and keep shared files (changelog, registries) with the orchestrator. | ORCH-009, ORCH-024 |
 | How should results come back? | As a short structured report (status, files, verify result, about 1–2k tokens). Put bulky output in files or the diff, never in the orchestrator's context. | ORCH-034, ORCH-035 |
@@ -76,6 +76,7 @@ How to split work across several Claude agents, which mechanism to use for it, a
 | ORCH-048 | Workflow or orchestrator skill: who holds the plan | recommendation | workflows, skills, orchestrator |
 | ORCH-049 | Workflow cost: size guideline, ultracode and reruns | fact | workflows, ultracode, cost |
 | ORCH-050 | Workflows in `claude -p`, the Agent SDK and `claude-code-action` | fact | workflows, headless, permissions, github-actions |
+| ORCH-051 | Opus 5: delegate only big independent work, never self-verification | recommendation | opus-5, delegation, verification, subagents |
 
 ---
 
@@ -138,8 +139,8 @@ Gotchas:
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
-- Sources: [Subagents – choose a model](https://code.claude.com/docs/en/sub-agents), [Model config](https://code.claude.com/docs/en/model-config), [Agent teams](https://code.claude.com/docs/en/agent-teams), [Workflows](https://code.claude.com/docs/en/workflows)
+- Last verified: 2026-12-09
+- Sources: [Subagents – choose a model](https://code.claude.com/docs/en/sub-agents), [Model config](https://code.claude.com/docs/en/model-config), [Agent teams](https://code.claude.com/docs/en/agent-teams), [Workflows](https://code.claude.com/docs/en/workflows), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: ORCH-004, ORCH-005, ORCH-030
 
 Claude Code resolves a subagent's model in this order, first match wins:
@@ -155,7 +156,7 @@ Other surfaces:
 - **Teammates:** the model named in the spawn prompt, then the definition, then the env var, then the lead's model. A teammate's model is fixed at spawn.
 - **Forks:** always use the main model.
 
-A model given at spawn overrides the model a repo agent pins in its file. To keep a pinned reviewer on its own model, don't pass `model` when spawning it. Unset subagents inherit the session model, which is often the most expensive, so set `model` on every spawn ([superpowers](https://github.com/obra/superpowers) gives the same advice). Applies to Claude Code and the Agent SDK.
+A model given at spawn overrides the model a repo agent pins in its file. To keep a pinned reviewer on its own model, don't pass `model` when spawning it. v2.1.339: "Claude is now less likely to pick a costlier model than your session's without being asked" when it launches a subagent. Unset subagents inherit the session model, which is often the most expensive, so set `model` on every spawn ([superpowers](https://github.com/obra/superpowers) gives the same advice). Applies to Claude Code and the Agent SDK.
 
 ## [ORCH-004] Subagent effort resolution order
 - Type: fact
@@ -202,18 +203,18 @@ Explore and Plan list their tools as "includes Bash and MCP tools; excludes Edit
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
-- Sources: [Subagents](https://code.claude.com/docs/en/sub-agents), [Env vars](https://code.claude.com/docs/en/env-vars), [SDK subagents](https://code.claude.com/docs/en/agent-sdk/subagents)
+- Last verified: 2026-12-09
+- Sources: [Subagents](https://code.claude.com/docs/en/sub-agents), [Env vars](https://code.claude.com/docs/en/env-vars), [SDK subagents](https://code.claude.com/docs/en/agent-sdk/subagents), [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5)
 - Related: ORCH-007, ORCH-008, ORCH-037
 
 Limits and defaults:
-- **Concurrency:** 20 running subagents by default (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`, v2.1.217+). Past the cap the spawn fails with `Concurrent subagent limit reached`. There is no limit on the total over a session. Ultracode sessions are exempt.
+- **Concurrency:** "at least 20" running subagents by default (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`, v2.1.217+). Past the cap the spawn fails with `Concurrent subagent limit reached`. There is no limit on the total over a session. Ultracode sessions are exempt.
 - **Nesting:** "a subagent can spawn subagents of its own, up to three layers below the main conversation" (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`, default 3; `1` turns nesting off). The default changed several times (5, then 1, then 3 since v2.1.219), so "subagents can't spawn subagents" is outdated.
 - **Background:** fork mode is on by default in interactive terminal sessions (v2.1.232+) and everywhere from v2.1.302. In interactive terminal, VS Code and desktop sessions on your machine, "Claude also can't wait for a subagent"; in `-p` and the SDK, "Claude can wait, on its own judgment or when you ask." `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` forces the foreground.
 - **Background tool set:** background subagents get a reduced built-in tool set with no `AskUserQuestion`. Their permission prompts surface in the main session.
 - **Never available to subagents:** `AskUserQuestion`, plan-mode tools, `ScheduleWakeup` and `Workflow`.
 
-The SDK docs warn that Opus 5 "delegates to subagents more readily than earlier models", so set the depth and concurrency caps on Opus 5-class runs. A worker that spawns its own fan-out multiplies cost without the orchestrator seeing it.
+The SDK docs warn that Opus 5 "delegates to subagents more readily than earlier models", so set the depth and concurrency caps on Opus 5-class runs. The Opus 5 guide: "Claude Code adds a delegation instruction of its own on Claude Opus 5 only when you use its `claude_code` system prompt preset"; with a custom or omitted system prompt, write one yourself. A worker that spawns its own fan-out multiplies cost without the orchestrator seeing it.
 
 ## [ORCH-007] What a subagent sees and what it returns
 - Type: fact
@@ -400,14 +401,14 @@ All processes share one plan or API rate limit.
 - Type: tool
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-09
 - Sources: [SDK subagents](https://code.claude.com/docs/en/agent-sdk/subagents), [SDK cost tracking](https://code.claude.com/docs/en/agent-sdk/cost-tracking), [SDK sessions](https://code.claude.com/docs/en/agent-sdk/sessions), [SDK agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop)
 - Related: ORCH-003, ORCH-006, ORCH-038
 
 **Defining subagents:** pass `agents: {name: AgentDefinition}` and include `"Agent"` in `allowedTools`. Older SDKs and the init tool list call it `Task`, so match both. `AgentDefinition` takes `model`, `effort`, `maxTurns`, `tools`, `background`, `permissionMode` and `skills`; `omitClaudeMd` exists in TypeScript only. The built-in `general-purpose` agent always exists unless `CLAUDE_AGENT_SDK_DISABLE_BUILTIN_AGENTS=1` is set.
 
 **Caps:**
-- `maxBudgetUsd` covers subagents and refuses new spawns with `Budget limit reached`. Docs: "Setting a budget is a good default for production agents."
+- `maxBudgetUsd` covers subagents: at the cap "spawning another subagent fails with `Budget limit reached`, and Claude Code stops any background subagents still running". Spend can pass the cap by up to one response plus what running subagents spend before they stop. Docs: "Setting a budget is a good default for production agents."
 - `maxTurns`.
 - Depth and concurrency env vars, passed through the `env` option. In TypeScript, spread `process.env` because the option replaces the environment.
 - Hitting a cap yields a `ResultMessage` with subtype `error_max_turns` or `error_max_budget_usd`.
@@ -565,8 +566,8 @@ The practical consequence is to keep a feature and its tests in the same unit. A
 - Type: pattern
 - Applies to: general
 - Confidence: community-consensus
-- Last verified: 2026-11-15
-- Sources: [Cognition – Multi-Agents: What's Actually Working (2026-04-22)](https://cognition.ai/blog/multi-agents-working), [Run agents in parallel](https://code.claude.com/docs/en/agents), [Superpowers SDD](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md), [C compiler](https://www.anthropic.com/engineering/building-c-compiler)
+- Last verified: 2026-12-09
+- Sources: [Cognition – Multi-Agents: What's Actually Working (2026-04-22)](https://cognition.ai/blog/multi-agents-working), [Run agents in parallel](https://code.claude.com/docs/en/agents), [Superpowers SDD](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md), [C compiler](https://www.anthropic.com/engineering/building-c-compiler), [The components of agent memory (2026-11-06)](https://www.anthropic.com/research/components-of-agent-memory)
 - Related: ORCH-009, ORCH-024, ORCH-045
 
 The safest default is to parallelize reading and keep writing single-threaded, or partitioned by file. Cognition (2026): "multi-agent systems work best today when writes stay single-threaded and the additional agents contribute intelligence rather than actions." Superpowers: "Never dispatch multiple implementation subagents in parallel (conflicts)."
@@ -579,6 +580,8 @@ The safest default is to parallelize reading and keep writing single-threaded, o
 3. There is an oracle, a test suite or reference implementation, that tells each writer when it is done.
 
 Anthropic's 16-agent C compiler had all three and still saw frequent merge conflicts. It stalled when all agents hit the same Linux-kernel bug and overwrote each other's fixes, and recovered once a known-good oracle (GCC) let each agent work on different files.
+
+Anthropic's memory post (2026-11-06) adds a measurement: agents writing one shared wiki page kept "41 of 57 facts" because "agents had overwritten one another's work"; "one agent per contract, each writing its own page and quoting terms word for word" kept 57 of 57. The fix also changed what agents were told to write, so it doesn't isolate the single-writer effect.
 
 ## [ORCH-024] Cutting work into truly independent units
 - Type: pattern
@@ -639,7 +642,7 @@ Other pricing details:
 - Batch is 50% off.
 - Knowledge cutoff for all four is June 2026.
 - Haiku 5.5 launched 2026-10-07; Sonnet 5.5 on 2026-09-28.
-- Older models still offered include Opus 5 and Opus 4.5–4.8 ($5/$25), Sonnet 5 ($2/$10), Sonnet 4.6 ($3/$15) and Haiku 4.5 ($1/$5). Sonnet 4.5 retires 2026-11-30.
+- Older models still offered include Opus 5 and Opus 4.5–4.8 ($5/$25), Sonnet 5 ($2/$10), Sonnet 4.6 ($3/$15) and Haiku 4.5 ($1/$5). Sonnet 4.5 retired 2026-11-30; Opus 4.5 retires 2027-01-22 (CAPI-003).
 - Claude Code on Bedrock, Vertex or Foundry resolves aliases to older models (ORCH-031).
 
 ## [ORCH-027] Anthropic's model-choice guidance
@@ -899,11 +902,13 @@ Interactive Claude Code has no per-spawn dollar cap. Bound cost there through mo
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
-- Sources: [Best practices: Give Claude a check to run, What you can stop doing](https://code.claude.com/docs/en/best-practices), [Coordination patterns](https://claude.com/blog/multi-agent-coordination-patterns), [Cognition 2026](https://cognition.ai/blog/multi-agents-working), [Code-review plugin](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-review/commands/code-review.md), [Best practices, archived 2026-10-14](https://web.archive.org/web/20261014213940/https://code.claude.com/docs/en/best-practices), [Superpowers SDD skill](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md)
-- Related: ORCH-022, ORCH-042, ORCH-046
+- Last verified: 2026-12-09
+- Sources: [Best practices: Give Claude a check to run, What you can stop doing](https://code.claude.com/docs/en/best-practices), [Coordination patterns](https://claude.com/blog/multi-agent-coordination-patterns), [Cognition 2026](https://cognition.ai/blog/multi-agents-working), [Code-review plugin](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-review/commands/code-review.md), [Best practices, archived 2026-10-14](https://web.archive.org/web/20261014213940/https://code.claude.com/docs/en/best-practices), [Superpowers SDD skill](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md), [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5)
+- Related: ORCH-022, ORCH-042, ORCH-046, ORCH-051
 
 The most broadly endorsed multi-agent pattern for coding is a separate reviewer. Best practices: "A fresh reviewer does help, because it hasn't seen your reasoning, which is a different thing from delegating", and `/code-review` "isn't swayed by the reasoning that produced the code". (The page said "A fresh context improves code review since Claude won't be biased toward code it just wrote" until at least 2026-10-14 and dropped it by 2026-10-30.) Cognition (2026) found the clean-context reviewer one of the few multi-agent flows that works.
+
+Self-checking through a subagent differs: ORCH-051.
 
 Rules:
 - **Give the reviewer criteria, not "is it good?".** "A verifier told only to check whether output is good… will rubber-stamp the generator's output."
@@ -1124,6 +1129,24 @@ Tested 2026-10-17, v2.1.296, terminal `claude -p` on Haiku 5.5, no `Workflow` ru
 
 ---
 
+## [ORCH-051] Opus 5: delegate only big independent work, never self-verification
+- Type: recommendation
+- Applies to: Claude Code, Claude API
+- Confidence: official-docs
+- Last verified: 2026-12-09
+- Sources: [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5), [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), [Best practices](https://code.claude.com/docs/en/best-practices)
+- Related: ORCH-039, ORCH-006, ORCH-021, PROMPT-031
+
+Claude's Opus 5 prompting guide gives this delegation instruction for harnesses: "Delegate to a subagent only for large tasks that are genuinely independent and parallelizable, such as a wide multi-file investigation. Do not delegate work you can finish yourself in a handful of tool calls, and do not use subagents to verify or double-check your own work. If one subagent can complete the task, use one rather than several, and keep spawn counts low."
+
+On verification it goes further: "Claude Opus 5 verifies its own work without being told to." Instructions such as "use a subagent to verify" should go, because they "cause over-verification on Claude Opus 5, and removing them reduces wasted tokens with no loss in quality". Re-check prompts ("double-check your answer") "add cost without improving results".
+
+**How this fits ORCH-039.** The same guide credits Opus 5 with "effective writer-verifier patterns", and Claude Code's best practices keep the fresh reviewer: "A fresh reviewer does help, because it hasn't seen your reasoning". So the line targets a model checking its own answer through a subagent, not a separate reviewer of finished work with criteria. That reading is ours; the guide doesn't compare the two (INDEX.md Conflicts).
+
+**Who gets the instruction.** "Claude Code adds a delegation instruction of its own on Claude Opus 5 only when you use its `claude_code` system prompt preset"; an SDK app with a custom or omitted system prompt should add one, with the depth, concurrency and budget caps (ORCH-006, ORCH-015).
+
+The Opus 5.5 prompting page (read 2026-12-09) doesn't repeat the line, so for our Opus 5.5 sessions it's a lead: drop `verify with a subagent` lines in briefs, and keep reviewer agents that read a diff they didn't write.
+
 ## Recommendations for our setup
 
 Ranked by impact against effort.
@@ -1133,6 +1156,7 @@ Ranked by impact against effort.
 13. **Done 2026-10-12, checked 2026-10-18: a user-level `Explore` override on Haiku** (read-only tools, `model: haiku`, `effort: medium`), kept: no misses in the main thread over 2 runs (FreekMencke/claude-kb#49). Drop it if searches start missing things. ORCH-005, ORCH-033.
 15. **Don't enable agent teams globally.** *(Risk avoidance.)* Enabling them changes what named subagent spawns do. Turn them on per session, only for research and review work. Evidence: ORCH-010.
 16. **Keep `parallel-code-orchestrator` a skill; save a workflow only for a fan-out we repeat.** *(Low effort, when the need comes up.)* A reviewer per changed file merged into one ranked summary is the first candidate: ask Claude to write it as a workflow, then save the run with `s`. Evidence: ORCH-048, ORCH-049.
+17. **No `verify with a subagent` lines in briefs; keep reviewer agents** (decision, 2026-12-09): the Opus 5 guide says such lines cause over-verification; a fresh reviewer of a finished diff stays (ORCH-039). The Opus 5.5 page says neither, so revisit if a 5.5 page or measurement does. ORCH-051.
 
 ## Open questions
 

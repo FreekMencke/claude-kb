@@ -32,7 +32,7 @@ Research basis:
 | Which request settings return 400 on the 5.5 models? | `budget_tokens`, non-default `temperature`/`top_p`/`top_k`, assistant prefill and `computer_20251124` (API and Google Cloud) on all of them. Forced `tool_choice` (`any`, `tool`) on Opus 5.5, Sonnet 5.5 and Fable 5.1. `thinking: disabled` on Opus 5.5, Sonnet 5.5 and Fable 5.1. Editing history before a replayed thinking block (always on Fable 5.2, Mythos 5.2 and Mythos 5.1; possible elsewhere, CAPI-016). | CAPI-001, CAPI-002 |
 | How do I force a tool call on Opus 5.5 or Sonnet 5.5? | You can't: use `tool_choice: auto`, say in the user turn when to call it, and mark the tool `strict: true`, or use structured outputs for a JSON answer. Haiku 5.5 still accepts forced tool choice, but then skips thinking. | CAPI-004 |
 | Can I turn thinking off? | Haiku 5.5 and Opus 5: `disabled` at `high` effort or below. Sonnet 5.5: `between_tools` (up-front thinking off; `xhigh` and `max` return 400). Opus 5.5 and Fable 5.1: no, lower the effort instead. Check `capabilities.thinking.types.disabled` in the Models API. To show progress between tool calls use `display: "updates"` (beta `thinking-display-updates-2026-08-18`). | CAPI-001, CAPI-003, CAPI-019, CAPI-020 |
-| Is a dateless ID like `claude-sonnet-5-5` an alias, and which models retire next? | No: from the 4.6 generation on a dateless ID is a pinned snapshot; only older models have aliases that point to the latest dated snapshot. Sonnet 4.5 (`claude-sonnet-4-5-20250929`) retires 2026-11-30, replacement `claude-sonnet-5-5`. The deprecations page lists every date, with at least 60 days' notice; the Console's Usage export shows which keys still call a model. | CAPI-003 |
+| Is a dateless ID like `claude-sonnet-5-5` an alias, and which models retire next? | No: from the 4.6 generation on a dateless ID is a pinned snapshot; only older models have aliases that point to the latest dated snapshot. Sonnet 4.5 retired 2026-11-30 (calls now return an error); Opus 4.5 (`claude-opus-4-5-20251101`) retires 2027-01-22, replacement `claude-opus-5-5`. The deprecations page lists every date, with at least 60 days' notice; the Console's Usage export shows which keys still call a model. | CAPI-003 |
 | What limits do strict tools and structured outputs have, and what isn't guaranteed? | 20 strict tools, 24 optional parameters and 16 union-typed parameters per request in total; no recursive schemas or numeric and string-length constraints; a 180-second compile timeout. Listed as stable on Amazon Bedrock; whether every Bedrock model accepts `strict` is unverified. Output isn't guaranteed on `stop_reason: refusal` or `max_tokens`, an enum can come back in another capitalisation, and it returns 400 with citations and can't be combined with prefill. | CAPI-004, CAPI-005 |
 | Which stop reasons must my code handle? | `end_turn`, `max_tokens`, `stop_sequence`, `tool_use`, `pause_turn` (server tools), `refusal` (HTTP 200, read `stop_details`) and `model_context_window_exceeded`. | CAPI-008 |
 | Does the TypeScript SDK retry, and when must I stream? | 2 retries by default (connection errors, 408, 409, 429, 5xx) and a 10-minute timeout. It throws on a non-streaming request expected to run past about 10 minutes: stream, and call `stream.finalMessage()` if you only want the whole message. | CAPI-009 |
@@ -122,6 +122,7 @@ Research basis:
 | CAPI-071 | API trace delivery and counting tokens from spans | fact | opentelemetry, delivery, tokens, destinations |
 | CAPI-072 | Rate Limits API: reading limits and overriding them per workspace | fact | rate-limits, admin-api, workspaces |
 | CAPI-073 | MCP tunnels: private MCP servers without inbound ports | comparison | mcp-tunnels, mcp, cloudflare, private-network |
+| CAPI-074 | Agent SDK 0.3.317 to 0.3.340: breaking changes and new controls | fact | agent-sdk, breaking-changes, permissions, hooks, mcp |
 
 ---
 
@@ -174,14 +175,15 @@ Haiku 5.5 counts the same text as about 30% more tokens than Haiku 4.5: recount 
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-09
 - Sources: [Model IDs and versioning](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions), [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations), [Models overview: Using the Models API](https://platform.claude.com/docs/en/models/overview), [Release notes](https://platform.claude.com/docs/en/release-notes/overview)
 - Related: ORCH-026, ORCH-031
 
 **IDs.** From the 4.6 generation on, IDs are dateless (`claude-{name}-{major}[-{minor}]`), and "the dateless ID is the canonical model ID for that release. It maps to a single, fixed model snapshot." Only older models have aliases (`claude-sonnet-4-5`) that resolve "to the most recent dated snapshot". Weights stay fixed, but serving infrastructure can change observable behaviour.
 
-**Schedule** (deprecations page, 2026-10-17):
-- `claude-sonnet-4-5-20250929` was deprecated 2026-09-30 and retires 2026-11-30; the replacement is `claude-sonnet-5-5`.
+**Schedule** (deprecations page, 2026-12-09):
+- `claude-sonnet-4-5-20250929` and `claude-sonnet-4-5` retired 2026-11-30: "All requests to this model on the Claude API will now return an error" (release notes). The replacement is `claude-sonnet-5-5`.
+- `claude-opus-4-5-20251101` (and `claude-opus-4-5`) was deprecated 2026-11-23 and retires 2027-01-22; the replacement is `claude-opus-5-5`.
 - Opus 4.1 retired 2026-08-05; Sonnet 4 and Opus 4 retired 2026-06-15.
 - `claude-haiku-4-5-20251001` is Active, "Not sooner than October 15, 2026": that date has passed with no deprecation notice.
 - The 5.5 models: "Not sooner than" 2027-09-22 (Opus), 2027-09-28 (Sonnet) and 2027-10-07 (Haiku).
@@ -1703,6 +1705,33 @@ Tunnels connect private-network MCP servers to Claude with outbound traffic only
 **Reach:** Managed Agents and the Messages API MCP connector only. "MCP tunnels created through the Console are not available as connectors in claude.ai."
 
 **Against exposing the server directly:** tunnels remove the public endpoint and add two containers, a Cloudflare dependency and a research-preview service. The pages don't compare them; this is our reading.
+
+## [CAPI-074] Agent SDK 0.3.317 to 0.3.340: breaking changes and new controls
+- Type: fact
+- Applies to: Claude API
+- Confidence: official-docs
+- Last verified: 2026-12-09
+- Sources: [Agent SDK TypeScript CHANGELOG](https://github.com/anthropics/claude-agent-sdk-typescript/blob/main/CHANGELOG.md), [Agent SDK Python CHANGELOG](https://github.com/anthropics/claude-agent-sdk-python/blob/main/CHANGELOG.md), [Agent SDK: agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop), [npm: @anthropic-ai/claude-agent-sdk](https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk)
+- Related: CAPI-011, CAPI-012, ORCH-015, FLOW-036, FLOW-038
+
+Versions (`npm view @anthropic-ai/claude-agent-sdk dist-tags`, 2026-12-09): `latest` 0.3.337, `next` 0.3.340 (published 2026-12-08); 0.3.317 came out 2026-11-03. Each version tracks the Claude Code version of the same number (CAPI-011). PyPI's `claude-agent-sdk` is at 0.2.190 (2026-12-04), though the Python CHANGELOG file stops at 0.2.178.
+
+**Breaking, TypeScript:**
+- 0.3.327: "Changed hook options to require arrays: a hook event's value and a matcher's `hooks`."
+- 0.3.332: `Query.setPermissionMode()` resolves with `{ mode }`; "code that holds its promise as `Promise<void>` no longer compiles".
+- 0.3.333: "Changed the `mcpServersDelivery` default to `'initialize'`: apps that start their own Claude Code older than 2.1.326 with stdio, HTTP or SSE `mcpServers` must update it or set `'argv'`".
+- 0.3.325: "sandboxed Bash commands are no longer auto-approved unless `autoAllowBashIfSandboxed: true` is set".
+- 0.3.340: `acceptEdits` no longer covers `mv` (FLOW-038), and the `@modelcontextprotocol/sdk` peer dependency is deprecated: "a 0.3.x release, 7 days or more after this one, replaces it with `@modelcontextprotocol/server` `^2.3.0`".
+
+**Permissions:** 0.3.337 ends a run whose action auto mode couldn't check with `is_error: true` (FLOW-036); 0.3.339 adds `askWhenAutoModeCannotCheck`.
+
+**Hooks:** 0.3.317 adds `onFailure` to hook matchers: with `block`, "a hook that throws or returns invalid output blocks the action" (Python 0.2.177: `on_failure`); 0.3.332 adds `PreSkillShellCommand` (HOOK-037); 0.3.335 adds an `Interrupt` event, which the hooks docs don't list.
+
+**Sessions:** 0.3.325 adds `archiveSession()` and `unarchiveSession()`.
+
+**Budget** (docs): at the `maxBudgetUsd` cap, "Claude Code stops any background subagents still running" (ORCH-015).
+
+Before the MCP SDK v2 release: an app that imports from `@modelcontextprotocol/sdk` should "add it to your own dependencies now, because the release with the v2 peer removes it"; `createSdkMcpServer().instance` becomes a v2 server with a new type, while `createSdkMcpServer({ name, tools })` and `tool()` keep their arguments.
 
 ## Recommendations for our setup
 

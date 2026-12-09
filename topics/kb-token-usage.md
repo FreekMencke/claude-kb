@@ -998,8 +998,8 @@ Pitfall: non-deterministic JSON key order in `tool_use` input (Go, Swift) silent
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
-- Sources: [Prompt caching (Claude Code)](https://code.claude.com/docs/en/prompt-caching), [Costs](https://code.claude.com/docs/en/costs), [Lessons from building Claude Code: prompt caching is everything](https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/)
+- Last verified: 2026-12-09
+- Sources: [Prompt caching (Claude Code)](https://code.claude.com/docs/en/prompt-caching), [Costs](https://code.claude.com/docs/en/costs), [Lessons from building Claude Code: prompt caching is everything](https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: TOK-053, TOK-034, TOK-006, ORCH-040
 
 Claude Code caches automatically. Default TTLs:
@@ -1013,6 +1013,7 @@ Settings:
 - `promptCacheTtl` / `CLAUDE_CODE_PROMPT_CACHE_TTL` for the main conversation, and `subagentPromptCacheTtl` / `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL` for the rest. Each takes `5m` or `1h` (v2.1.242+).
 - `FORCE_PROMPT_CACHING_5M=1` and `ENABLE_PROMPT_CACHING_1H=1`.
 - `DISABLE_PROMPT_CACHING` and its per-model variants; leave caching on for normal use.
+- `/btw` follows `promptCacheTtl` since v2.1.339: "Fixed `/btw` after a break making your next message pay for the whole conversation again; it now follows `promptCacheTtl`, not `subagentPromptCacheTtl`".
 - A subagent's `experimental.cacheTtl` frontmatter (v2.1.248+) sets the TTL for its requests.
 - Idle compaction (v2.1.290+) compacts a 200K+ token terminal conversation idle for about 54 minutes before its one-hour cache expires (TOK-034).
 
@@ -1557,14 +1558,15 @@ At about 4 characters per token, the Claude Code `llms-full.txt` is roughly 2.4M
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
-- Sources: [Tools reference: WebFetch tool behavior](https://code.claude.com/docs/en/tools-reference#webfetch-tool-behavior), [Environment variables](https://code.claude.com/docs/en/env-vars), [Permissions](https://code.claude.com/docs/en/permissions), [Data usage: WebFetch domain safety check](https://code.claude.com/docs/en/data-usage)
+- Last verified: 2026-12-09
+- Sources: [Tools reference: WebFetch tool behavior](https://code.claude.com/docs/en/tools-reference#webfetch-tool-behavior), [Environment variables](https://code.claude.com/docs/en/env-vars), [Permissions](https://code.claude.com/docs/en/permissions), [Data usage: WebFetch domain safety check](https://code.claude.com/docs/en/data-usage), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: TOK-087, TOK-088, REPO-033
 
 | Setting | Default | Since |
 |---|---|---|
 | `CLAUDE_CODE_WEBFETCH_CACHE_TTL_MS` | `900000` (15 minutes) per URL | v2.1.233 |
 | `CLAUDE_CODE_WEBFETCH_DEADLINE_MS` | `300000` (five minutes) per download; `0` removes it | v2.1.268 |
+| `CLAUDE_CODE_WEBFETCH_SILENCE_MS` | `30000` with no data arriving fails the fetch ("No data for 30s"); `0` turns it off, though a fetch "can still time out after 60 seconds with no data" | v2.1.333; 30 s default since v2.1.336 |
 | `CLAUDE_CODE_DISABLE_WEB_FETCH=1` | WebFetch off; "The WebSearch tool stays available" | v2.1.285 |
 | `skipWebFetchPreflight: true` | Skips the hostname safety check | — |
 

@@ -6,7 +6,7 @@ Prefix: HOOK. Researched 2026-10-12 on Claude Code v2.1.296 and the docs live th
 
 | Question | Answer | Entries |
 |---|---|---|
-| Which hook event do I need? | `PreToolUse` to block or rewrite a tool call, `PostToolUse` to react to one, `UserPromptSubmit` per prompt, `Stop` per turn end, `SessionStart` for context at start, `Notification` for alerts. 33 events in all. | HOOK-001, HOOK-002 |
+| Which hook event do I need? | `PreToolUse` to block or rewrite a tool call, `PostToolUse` to react to one, `UserPromptSubmit` per prompt, `Stop` per turn end, `SessionStart` for context at start, `Notification` for alerts. 34 events in all since `PreSkillShellCommand` (v2.1.332). | HOOK-001, HOOK-002 |
 | How does a hook block something? | Exit 2 with the reason on stderr, or exit 0 with JSON (`permissionDecision: "deny"` on PreToolUse, `decision: "block"` elsewhere). Exit 1 does **not** block. | HOOK-004, HOOK-005, HOOK-006 |
 | What does a hook get on stdin? | JSON with `session_id`, `transcript_path`, `cwd`, `permission_mode`, `hook_event_name`, plus event fields such as `tool_name` and `tool_input`. `cwd` follows worktrees; `$CLAUDE_PROJECT_DIR` doesn't. | HOOK-003 |
 | `command`, `http`, `mcp_tool`, `prompt` or `agent`? | `command` for nearly everything. `prompt` and `agent` call a model on every match and are slower; `agent` is experimental. | HOOK-009, HOOK-010 |
@@ -17,6 +17,7 @@ Prefix: HOOK. Researched 2026-10-12 on Claude Code v2.1.296 and the docs live th
 | Do my hooks run in the desktop app, cloud sessions and `-p`? | Desktop and IDEs read the same settings files. Cloud sessions skip `~/.claude/settings.json`. `-p` runs repo hooks without a trust dialog. | HOOK-017, HOOK-025 |
 | How do I debug a hook? | `claude --debug-file /tmp/c.log`, then grep for `Hooks:` lines with durations (v2.1.296+). Test the script alone by piping sample JSON into it. | HOOK-022, HOOK-023 |
 | My hook "does nothing". Why? | Shell profile echoes before the JSON, a field outside `hookSpecificOutput`, wrong matcher case, exit 1 instead of 2, or one invalid matcher dropping the whole file's hooks. | HOOK-024 |
+| Does my `PreToolUse` guard see a skill's `` !`cmd` `` lines? | No. Since v2.1.332 those injected commands fire `PreSkillShellCommand` instead: register the same script on both events, as a non-async `command` hook with `onFailure: "block"`. | HOOK-037 |
 | Is a hook a security boundary? | No. Hooks run with your full permissions and parse text the model wrote. Hard limits belong in deny rules and the sandbox. | HOOK-025, HOOK-026 |
 | Which proven hooks should I copy? | Format after edit, block dangerous commands or protected files, context at SessionStart, notifications, a Stop gate with a loop guard. | HOOK-027–HOOK-031 |
 | What hooks do we run? | Prettier after edit and a lint-before-push gate in the four osrs-tracker repos (osrs-tracker-packages since 2026-10-18), each parsing the command in `pre-push-check.sh`; all four filter it with `"if": "Bash(git *)"`. At user level only a `SessionStart` worktree fast-forward hook. | HOOK-036 |
@@ -61,6 +62,7 @@ Prefix: HOOK. Researched 2026-10-12 on Claude Code v2.1.296 and the docs live th
 | HOOK-034 | Hooks in other coding agents | comparison | cursor, codex, gemini, copilot |
 | HOOK-035 | Plugin mods versus settings hooks | fact | mods, plugins |
 | HOOK-036 | Our hooks today (osrs-tracker repos, user settings) | fact | our-setup, osrs-tracker |
+| HOOK-037 | `PreSkillShellCommand`: gate a skill's injected shell commands | fact | preskillshellcommand, skills, safety |
 
 ---
 
@@ -70,7 +72,7 @@ Prefix: HOOK. Researched 2026-10-12 on Claude Code v2.1.296 and the docs live th
 - Confidence: official-docs
 - Last verified: 2026-11-15
 - Sources: [Hooks reference: lifecycle, matcher patterns, exit code 2 per event](https://code.claude.com/docs/en/hooks)
-- Related: HOOK-002, HOOK-004, ORCH-019
+- Related: HOOK-002, HOOK-004, ORCH-019, HOOK-037
 
 Cadence: `SessionStart`/`SessionEnd` per session, `UserPromptSubmit`/`Stop`/`StopFailure` per turn, `PreToolUse`/`PostToolUse` on every tool call (`EndConversation` skips both). `UserPromptSubmit` also fires for scheduled tasks, `/loop` iterations, background-subagent reports and cross-session messages, and since v2.1.299 it runs before a skill or custom slash command expands, so blocking the prompt also stops its embedded shell lines. "Blocks" = exit 2 or a JSON decision stops the action.
 
@@ -98,7 +100,7 @@ Key input fields: `PreToolUse` gets `tool_name`, `tool_input`, `tool_use_id`; `P
 - Confidence: official-docs
 - Last verified: 2026-11-15
 - Sources: [Hooks reference: lifecycle, matcher patterns, exit code 2 per event](https://code.claude.com/docs/en/hooks), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
-- Related: HOOK-001, ORCH-019
+- Related: HOOK-001, ORCH-019, HOOK-037
 
 | Event | Fires | Matcher on | Blocks? |
 |---|---|---|---|
@@ -115,10 +117,11 @@ Key input fields: `PreToolUse` gets `tool_name`, `tool_input`, `tool_use_id`; `P
 | `PreCompact` / `PostCompact` | Around compaction | `manual`, `auto` | Pre: yes |
 | `PreModelSwitch` / `PostModelSwitch` | Around a model switch (v2.1.251+) | canonical model name | Pre: yes; a timeout also blocks |
 | `Elicitation` / `ElicitationResult` | MCP server asks for user input | MCP server name | Yes (declines) |
+| `PreSkillShellCommand` | A skill's or command's injected shell command is about to run | `Bash`, `PowerShell` | Yes, block only (HOOK-037) |
 
 Key input fields: `TaskCreated`/`TaskCompleted` get `task_id`, `task_subject`, optional `task_description`, `teammate_name`, `team_name`; `TeammateIdle` gets `teammate_name`, `team_name`; `SubagentStop` adds `agent_transcript_path` and `last_assistant_message`.
 
-Versions from the CHANGELOG: `SubagentStart` 2.0.43, `PermissionRequest` 2.0.45, `TeammateIdle`/`TaskCompleted` 2.1.33, `ConfigChange` 2.1.49, worktree events 2.1.50, `InstructionsLoaded` 2.1.69, `PostCompact` and elicitation events 2.1.76, `StopFailure` 2.1.78, `CwdChanged`/`FileChanged` 2.1.83, `TaskCreated` 2.1.84, `PermissionDenied` 2.1.89, `MessageDisplay` 2.1.152, `DirectoryAdded` 2.1.219.
+Versions from the CHANGELOG: `SubagentStart` 2.0.43, `PermissionRequest` 2.0.45, `TeammateIdle`/`TaskCompleted` 2.1.33, `ConfigChange` 2.1.49, worktree events 2.1.50, `InstructionsLoaded` 2.1.69, `PostCompact` and elicitation events 2.1.76, `StopFailure` 2.1.78, `CwdChanged`/`FileChanged` 2.1.83, `TaskCreated` 2.1.84, `PermissionDenied` 2.1.89, `MessageDisplay` 2.1.152, `DirectoryAdded` 2.1.219, `PreSkillShellCommand` 2.1.332.
 
 ## [HOOK-003] Common input fields and hook environment variables
 - Type: fact
@@ -372,11 +375,11 @@ When to use it: a hook that is the **only** guard for something that matters (se
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-09
 - Sources: [Hooks reference: hook handler fields](https://code.claude.com/docs/en/hooks#hook-handler-fields), [Hooks guide: combine results from multiple hooks](https://code.claude.com/docs/en/hooks-guide#combine-results-from-multiple-hooks)
 - Related: HOOK-006, HOOK-016, REPO-006
 
-- **Parallel.** "its matching hooks run in parallel". One hook's deny doesn't stop a sibling's side effects: in the guide's example, "The log entry is still written because the logging hook already ran."
+- **Parallel.** "its matching hooks run in parallel", except that "If more than 12 of them are prompt or agent hooks, 12 of those run at once and the rest start as running ones finish"; a waiting hook's `timeout` starts when it starts. One hook's deny doesn't stop a sibling's side effects: in the guide's example, "The log entry is still written because the logging hook already ran."
 - **Dedup.** The same handler in several settings files runs once. "A plugin's or skill's copy of the same handler stays separate."
 - **Merging.** PreToolUse: most restrictive wins, `deny` > `defer` > `ask` > `allow`. `additionalContext` from every hook is delivered.
 - **`updatedInput` isn't merged.** With several rewriting hooks, "Claude Code doesn't merge the rewrites or guarantee which rewrite the tool runs with. Avoid having more than one hook rewrite the same tool's input."
@@ -877,6 +880,29 @@ Confidence note: from the hooks and permissions pages; the mods docs themselves 
 All three gates are backed by CI lint, so a miss costs a red CI run, not a bad merge.
 
 ---
+
+## [HOOK-037] `PreSkillShellCommand`: gate a skill's injected shell commands
+- Type: fact
+- Applies to: Claude Code
+- Confidence: official-docs
+- Last verified: 2026-12-09
+- Sources: [Hooks reference: PreSkillShellCommand](https://code.claude.com/docs/en/hooks), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
+- Related: HOOK-001, HOOK-028, HOOK-013, HOOK-019, SKILL-008
+
+The 34th event (v2.1.332) "Runs before an injected command, a shell command that runs while a skill or a command such as `/security-review` loads. PreToolUse hooks don't fire for injected commands." So a block-dangerous-commands hook on `PreToolUse` alone (HOOK-028) doesn't see a skill's `` !`cmd` `` lines: register the same script on both events.
+
+How the docs say to set it up for blocking:
+
+- **Matcher** `Bash|PowerShell`.
+- **Type** `command`, `http` or `mcp_tool`, not async. "If you configure a `prompt` or `agent` hook on this event, Claude Code can't run it and blocks each command the hook matches."
+- **Location**: a settings file or a plugin. "A skill's injected commands run without the hooks in its own frontmatter on its first load in a session and on loads inside a subagent."
+- **Failures**: `onFailure: "block"`, or a crashing hook lets the command run (HOOK-013).
+
+It runs after the permission check on injected commands, and in `bypassPermissions` mode too. "In auto mode, a command that would otherwise need approval doesn't run while the skill loads. Claude can run it afterward as a tool call, which fires `PreToolUse` and not this event, so keep your script on both events."
+
+Decisions are block-only: `ask`, `defer` or any `updatedInput` blocks the command as `deny` does; `continue: false` fails the whole skill with `Operation stopped by hook: <stopReason>`. Input adds `command_name`, `command_source` and `invoked_by`. A version before 2.1.332 that finds the event in a settings file opens each terminal session with an `Unknown hook event` warning, so update first.
+
+Not in the docs: CHANGELOG 2.1.335 "Added an `Interrupt` hook event"; the hooks reference has no such event (0 matches on 2026-12-09), so treat it as undocumented.
 
 ## Recommendations for our setup
 
