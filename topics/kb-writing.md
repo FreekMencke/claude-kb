@@ -235,7 +235,7 @@ Ranked by impact against effort.
 
 1. **Done 2026-12-09: WRITE-009's lines are in the global CLAUDE.md** ("Writing for people"), applied by the owner's go-ahead. WRITE-008, WRITE-009.
 2. Decision: **don't install humanizer**, and don't copy its examples (WRITE-004).
-3. **Opened 2026-12-09: a non-blocking Vale check for sentence length and words to avoid** (FreekMencke/claude-kb#399). WRITE-006, DOC-014.
+3. **Done 2026-12-09: advisory Vale check** (`.vale.ini`, FreekMencke/claude-kb#399): 40-word sentences and GOV.UK's word list; 25 words gave 997 warnings, 40 gives 185. Blocking waits for those. WRITE-006, DOC-014.
 
 ## Open questions
 

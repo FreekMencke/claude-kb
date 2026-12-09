@@ -1,0 +1,17 @@
+extends: existence
+message: "'%s' is on GOV.UK's words-to-avoid list (WRITE-006); use a plainer word."
+level: warning
+scope: sentence & ~table & ~heading
+ignorecase: true
+tokens:
+  - empower(?:s|ed|ing)?
+  - facilitat(?:e|es|ed|ing)
+  - foster(?:s|ed|ing)?
+  - leverag(?:e|es|ed|ing)
+  - overarching
+  - robust
+  - streamlin(?:e|es|ed|ing)
+  - tackl(?:e|es|ed|ing)
+  - utilis(?:e|es|ed|ing)
+  - utiliz(?:e|es|ed|ing)
+  - in order to

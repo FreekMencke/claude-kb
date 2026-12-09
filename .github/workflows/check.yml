@@ -20,3 +20,28 @@ jobs:
         with:
           node-version-file: .node-version
       - run: node scripts/check-kb.ts
+
+  # Advisory: sentence length and GOV.UK's words to avoid (WRITE-006). Never fails the PR.
+  vale:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install Vale
+        env:
+          VALE_VERSION: 3.30.0
+          VALE_SHA256: 7405d6da97dc2484650a96fefad003f844ff968def2d7a816e6953f001ab4819
+        run: |
+          curl -fsSL -o vale.tar.gz "https://github.com/errata-ai/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz"
+          echo "${VALE_SHA256}  vale.tar.gz" | sha256sum -c -
+          tar -xzf vale.tar.gz vale
+      - name: Run Vale
+        run: |
+          ./vale --output=line --no-exit topics/kb-*.md | tee vale.txt
+          {
+            echo "### Vale: $(grep -c 'KB\.' vale.txt || true) warnings"
+            echo
+            echo "Sentence length: $(grep -c 'KB\.SentenceLength' vale.txt || true). Words to avoid: $(grep -c 'KB\.WordsToAvoid' vale.txt || true)."
+          } >> "$GITHUB_STEP_SUMMARY"
