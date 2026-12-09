@@ -426,7 +426,7 @@ Ranked by impact against effort. Checked 2026-10-18 against `main` of our two An
 2. **Keep CSP, CORS and header rules in each repo's reviewer rules, not only in `/security-review`** (decision; in place since 2026-10-18 through 3). `/security-review` excludes "lack of hardening" and names no headers, so the 2026-10-14 decision in `kb-repo-agents.md` that it plus the conventions rules cover CSP stands only through the conventions rules (WEBSEC-012).
 3. Done 2026-10-18: the three app repos' skills bar `bypassSecurityTrust*` and `innerHTML` for stripped markup, a loosened CSP, secrets in logs and hard-coded secret fallbacks (osrs-tracker/osrs-tracker-web#383, osrs-tracker/osrs-tracker-api#202, FreekMencke/freek-mencke-web#36; WEBSEC-011).
 4. **Decision: no security-guidance plugin for now.** Its model reviews run on Opus at every turn end and commit, which costs usage on every session. Its per-edit layer misses Angular templates and `bypassSecurityTrust` without custom rules (WEBSEC-012). Revisit if CodeQL and the reviewer rules miss something.
-5. **Try Cloudflare's security-audit skill once** (WEBSEC-014): one `quick` run scoped to the NestJS API's auth paths, from a copy pinned to `c1c8a8c` after reading every file (SKILL-069), with its output outside the repo and kept private. Keep it only if it finds what CodeQL and the reviewer rules didn't, for a token cost we accept.
+5. **Opened 2026-12-09: try Cloudflare's security-audit skill once** (osrs-tracker/osrs-tracker-api#277): one `quick` run on the auth paths from a copy pinned to `c1c8a8c`, read first (SKILL-069), output kept private; keep it only if it finds what CodeQL and the reviewer rules didn't. WEBSEC-014.
 
 ## Open questions
 

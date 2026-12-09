@@ -553,7 +553,7 @@ Ranked by impact against effort.
 5. **Done 2026-10-13: `lychee --offline --include-fragments --hidden` with `fail: true` in CI for api, web and aws, and api's `prettier:ci` over Markdown** (the issues in item 4). DOC-014.
    Update 2026-10-18: osrs-tracker-packages runs the same lychee and Prettier checks.
 6. **Replace freek-mencke-web's template README** (low impact, trivial effort). It's the only stale README found. DOC-017. Dropped 2026-10-13: that app is due for an overhaul.
-7. **Give long-lived plan docs a due-date issue** (low impact, trivial effort). Start with the cluster repo's Kubernetes 1.37 plan, due when cert-manager 1.22 ships. DOC-022. Opened 2026-10-13 as FreekMencke/fremen-cluster#8 (then home-cluster; check 2026-11-30). It also adds the convention to that repo's CLAUDE.md.
+7. **Done 2026-10-13: a due-date issue for long-lived plan docs**, starting with the cluster's Kubernetes 1.37 plan (FreekMencke/fremen-cluster#8, recheck 2027-01-11), and the convention in that repo's CLAUDE.md. DOC-022.
 8. **Already running, so not a recommendation:** the weekly docs-drift routine (REPO-018, DOC-024). This file first listed it under "not now", having missed REPO-018; corrected 2026-10-13. Watch whether its findings are pairs that a cross-file rule (DOC-020) should have caught, and add those rules. **Not now:** MADR files (the one-file log works at 33 decisions (2026-10-14); DOC-021), and a changelog check in CI for PR repos (the reviewer pair is the reminder; DOC-008). 
 
 ## Open questions

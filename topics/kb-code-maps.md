@@ -203,7 +203,7 @@ Our judgement from the entries above.
 Ranked by impact against effort.
 
 1. Decision: **no codebase-map tool in our repos** (CODEMAP-009). Revisit (our rough threshold, not a sourced one) for a repo over about 200k lines, or if an independent test shows a gain on coding tasks. TOK-085's repo-map idea is the cheap alternative.
-2. **Add the "hook tells the model not to ask" case to SKILL-069's item 6** as an example (CODEMAP-006): a one-line edit in `kb-skills.md`.
+2. **Done: SKILL-069's item 6 names the "hook tells the model not to ask" case** (CODEMAP-006).
 3. **Use Repomix `--compress` only to hand a repo to a claude.ai chat or Project** (CODEMAP-007), checking the output for secrets first.
 
 ## Open questions
