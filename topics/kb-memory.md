@@ -21,6 +21,7 @@ Out of scope, linked instead: load limits and sizes (TOK-003, TOK-004, SKILL-024
 | How do I keep CLAUDE.md current? | Add a line when Claude repeats a mistake; run `/doctor` (trim) and `/doctor prompt-audit` (stale paths, conflicts); `/claude-md-management:revise-claude-md` at the end of a session; review changes in PRs. | MEM-020 to MEM-024 |
 | API memory tool or Claude Code auto memory? | Same idea (a directory of files the model reads and writes). The API tool is client-side, loads nothing by itself and needs your path checks; Claude Code's auto memory is built in and preloads the index. | MEM-030, MEM-031 |
 | Do memory servers (mem0, claude-mem, basic-memory) beat plain files? | No controlled evidence for coding work; published numbers are chat-recall benchmarks. Our own claude-mem trial was net-negative and removed. | MEM-032, MEM-033 |
+| Should I tell Claude what to save in memory? | Say what memory is for, not what to record. In Anthropic's tests (2026-11-06) a `record only failures` rule cost Opus 5 and Opus 4.7 much of memory's gain; Sonnet 5 reads its memory unprompted. | MEM-036 |
 | Can memory be a prompt-injection vector? | Yes: planted memory files steer later sessions. Since v2.1.50, per Cisco, Claude Code no longer puts MEMORY.md in the system prompt, and v2.1.284 neutralizes markup in it; guard what writes there. | MEM-019 |
 
 ## Index
@@ -62,6 +63,7 @@ Out of scope, linked instead: load limits and sizes (TOK-003, TOK-004, SKILL-024
 | MEM-033 | Do memory servers beat plain files? | recommendation | community, evidence, cost |
 | MEM-034 | Our instruction files and memory, measured | fact | our-setup, measurement |
 | MEM-035 | Our auto memory: misplaced and stale entries | comparison | our-setup, auto-memory, staleness |
+| MEM-036 | Tell the model what memory is for, not what to record | recommendation | auto-memory, research, instructions |
 
 ## [MEM-001] Every place instructions and memory live
 - Type: comparison
@@ -438,15 +440,15 @@ Auto memory is the narrowest channel. It is machine-local ("not shared across ma
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
-- Sources: [Memory](https://code.claude.com/docs/en/memory), [Managed Agents: dreams](https://platform.claude.com/docs/en/managed-agents/dreams), [anthropics/claude-code#85075](https://github.com/anthropics/claude-code/issues/85075), local v2.1.296 binary strings
-- Related: MEM-014, MEM-015, MEM-035, MEM-023
+- Last verified: 2026-12-09
+- Sources: [Memory](https://code.claude.com/docs/en/memory), [Managed Agents: dreams](https://platform.claude.com/docs/en/managed-agents/dreams), [anthropics/claude-code#85075](https://github.com/anthropics/claude-code/issues/85075), local v2.1.296 binary strings, [The components of agent memory (2026-11-06)](https://www.anthropic.com/research/components-of-agent-memory)
+- Related: MEM-014, MEM-015, MEM-035, MEM-023, MEM-036
 
 **Documented:** nothing expires memory. There is the `modified` timestamp, which "shows how current the fact is, both to you and to Claude when it reads the memory back", the index-size reminder to "merge or drop stale entries" (MEM-014), and editing files yourself via `/memory`.
 
 **Undocumented, in the v2.1.296 binary (unverified):**
 - A system-prompt line: `Memory records can become stale over time… verify that the memory is still correct… If a recalled memory conflicts with current information, trust what you observe now`. It's an instruction, not a check.
-- "Auto-dream" consolidation: an `autoDreamEnabled` setting ("overrides the server-side default") and defaults `minHours:24,minSessions:5`. It isn't in the settings docs or CHANGELOG; Managed Agents documents the same idea as "dreams" (duplicates merged, "stale or contradicted entries replaced").
+- "Auto-dream" consolidation: an `autoDreamEnabled` setting ("overrides the server-side default") and defaults `minHours:24,minSessions:5`. It isn't in the settings docs or CHANGELOG; Managed Agents documents the same idea as "dreams" (duplicates merged, "stale or contradicted entries replaced"). Anthropic's memory post (2026-11-06) now explains why: "Dreaming gives Claude a way to test its notes against the original transcripts", since "an incorrect note can be carried into every session". It's research, not Claude Code docs: the memory, settings and env-vars pages still have no dream setting (2026-12-09).
 
 An open issue reports months-old memory loading with "no freshness indication, no expiry" (#85075).
 
@@ -799,6 +801,24 @@ Only 5 of osrs-tracker-web's 25 memories clearly fit where they are; the rest ar
 
 Status 2026-10-14: actioned. The cross-repo and machine-level memories were moved or deleted (FreekMencke/claude-kb#48); the web duplicates, trade-offs, release rules and finished work left through osrs-tracker/osrs-tracker-web#234 (closed 2026-10-12). Only the "Fits auto memory" rows remain, plus `trace-long-tasks-cdp` (web) and `grafana-cloud-migration` (home-cluster). The table shows the audit as of 2026-10-12.
 
+## [MEM-036] Tell the model what memory is for, not what to record
+- Type: recommendation
+- Applies to: general
+- Confidence: official-docs
+- Last verified: 2026-12-09
+- Sources: [The components of agent memory (2026-11-06)](https://www.anthropic.com/research/components-of-agent-memory), [Memory](https://code.claude.com/docs/en/memory)
+- Related: MEM-013, MEM-018, ORCH-023, PROMPT-031
+
+Anthropic's memory research post (2026-11-06): "We've found that it helps to tell Claude what memory is for, but not how to use it." On its CL-Bench tests, saying a memory folder existed was enough for Opus 4.7 and Opus 5. With a rule to record only failures, "both Opus 5 and Opus 4.7 lost much of the performance boost that memory gave them", and "For stronger models, giving them freedom to judge salience was more effective than setting fixed rules in advance".
+
+Steering helped older models: prompting Sonnet 4.6 to read its memory and test its theories "nearly doubled its benchmark score", while "Sonnet 5 does this on its own" (9 of 10 times unprompted). Anthropic's own default: "simple guidance to create memory notes when a person asks them to or when something is clearly worth remembering".
+
+The post also backs a small always-loaded layer: "Injected memories use up valuable tokens, and an incorrect note can be carried into every session", and it cites Claude Code loading "only the first 200 lines or 25 KB" of `MEMORY.md` (as the memory page says).
+
+**Limits of the evidence.** One fixed rule ("record only failures") on one benchmark, on Opus 5 and Opus 4.7; the post doesn't name the other rules it tried. Read it as: don't add restrictive what-to-record rules for 5-generation models. Rules about where a memory belongs (a CLAUDE.md line, a skill, another repo: MEM-035) are a different thing and aren't tested here.
+
+For us: our global CLAUDE.md's memory section says where notes go and when to delete them, not what to record, so it fits. Don't add a `save only X` rule.
+
 ## Recommendations for our setup
 
 Ranked by impact against effort.
@@ -813,6 +833,7 @@ Ranked by impact against effort.
 8. **Keep plain files; don't add a memory server.** claude-mem was measured net-negative and removed; nothing published shows a server beating files for coding. Done; recorded so nobody reinstalls one. MEM-033.
 9. **Won't do now: `.claude/rules/` with `paths:`.** Our CLAUDE.md files are 57–123 lines (2026-10-14; `~/.claude/CLAUDE.md` is the longest) and detail already lives in repo skills; revisit when a file passes about 150 lines. MEM-004, TOK-003.
 10. **Probe hygiene:** for memory probes, point `autoMemoryDirectory` at the scratchpad with `--settings` (MEM-016), so `~/.claude/projects/` gets no test memories.
+11. **Don't add what-to-record rules to memory instructions** (decision, 2026-12-09): Anthropic measured a `record only failures` rule costing Opus 5 and Opus 4.7 much of memory's gain. Our global CLAUDE.md says where notes go and when to delete them, which the post didn't test against. MEM-036.
 
 ## Open questions
 

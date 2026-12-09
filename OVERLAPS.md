@@ -44,6 +44,12 @@ Rows moved from INDEX.md's Conflicts on 2026-10-23 (FreekMencke/claude-kb#274), 
 
 These clusters cover neighbouring ground from different angles. They are cross-linked through `Related:` rather than merged:
 
+- Permission modes in scripted runs: FLOW-036 (auto mode's exit 1), FLOW-038 (`acceptEdits` and `mv`), CAPI-074 (the same changes in the Agent SDK), ORCH-014 and ORCH-050 (headless fan-out and workflows), REPO-032 (a parent's mode over its agents').
+- Auto mode and hooks: FLOW-037 (the server-side check and `updatedInput`), HOOK-006 (PreToolUse decisions), FLOW-035 (Code Mode's code-level review), INFRA-009 (built-in rules).
+- Skill text a server controls: SKILL-094 (MCP skills, official), SKILL-070 (fetched-at-run-time anti-pattern).
+- Verifying with subagents: ORCH-039 (a fresh reviewer), ORCH-051 (Opus 5: no subagent self-checks), FLOW-015 (evidence before claims).
+- Memory writers: MEM-036 (what to tell the model), MEM-018 (staleness and dreaming), ORCH-023 (one writer per page or file).
+- Shell commands a skill runs: HOOK-037 (`PreSkillShellCommand`), HOOK-028 (block-dangerous-commands pattern), SKILL-008 (injection).
 - Keeping a knowledge base true and used: RETR-018 (where lookups fail), RETR-021 to RETR-024 and RETR-032 (review practices elsewhere), RETR-025 to RETR-027 and RETR-030 to RETR-031 (our measurements), MCP-041 (the forked Haiku's design).
 - Animation and motion: ANIM-007 (which technique, linking the Baseline dates in CSS-006 and CSS-010), ANIM-004 and CSS-008 (`@starting-style`: hydration against popovers), ANIM-010 and ANIM-011 (reduced motion and WCAG beyond ACCESS-014's 2.2.2 and 2.3.3), ANIM-012 (exit animations, on top of ACCESS-012 and ACCESS-013's focus rules), ANIM-008 and ANIM-009 (animation cost, feeding WEBPERF-002 and WEBPERF-003), ANIM-013 (motion numbers behind DESIGN-013's "animation everywhere" pitfall).
 - Where to put something, and what it costs: SKILL-021 (decision), SKILL-022 and TOK-065 (context cost), REPO-044 (repos with agents).
