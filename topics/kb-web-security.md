@@ -52,7 +52,7 @@ Research basis:
 | When is `[innerHTML]` safe, and when is `bypassSecurityTrust*` acceptable? | `[innerHTML]` goes through Angular's sanitizer, which drops scripts. `bypassSecurityTrust*` turns that off for the value, so use it only on a value your code built from a constant, never on input. Trusted Types (Baseline since 2026-02-24) can enforce this. | WEBSEC-010 |
 | What do coding agents get wrong in web security? | In Veracode's 2025 test of 100+ LLMs, models failed to prevent XSS in 86% and log injection in 88% of cases. Typical slips: the escape hatch to make HTML render, loosening a CSP to silence a console error, wildcard CORS, logging tokens, hard-coded secrets. | WEBSEC-011 |
 | Does `/security-review` catch a loosened CSP or wildcard CORS? | Unlikely: it excludes "A lack of hardening measures" and log spoofing, and names no headers, CSP or CORS. The security-guidance plugin's review rates missing headers as medium at most. Keep such rules in the repo's reviewer rules or a static check. | WEBSEC-012 |
-| What is Cloudflare's security-audit skill, and is it worth running? | A multi-agent repo audit: isolated hunters, a fresh agent trying to refute each candidate, a coverage ledger and validated JSON. Try one scoped `quick` run; no independent evaluation was found, and a bare missing header isn't a finding, so keep the reviewer rules. | WEBSEC-014 |
+| What is Cloudflare's security-audit skill, and is it worth running? | A multi-agent repo audit: isolated hunters, a fresh agent trying to refute each candidate, a coverage ledger and validated JSON. Our one scoped `quick` run on a login-less API found nothing for about 0.6M tokens, so it's not a routine tool there; no independent evaluation was found, and a bare missing header isn't a finding, so keep the reviewer rules. | WEBSEC-014 |
 | Which deterministic checks catch these mistakes? | CodeQL's default JS suite: SSRF, permissive CORS, insecure helmet configuration, missing CSRF middleware, clear-text logging. Semgrep and CodeQL both flag `bypassSecurityTrust*`; angular-eslint 22 has no security rule. security-guidance's custom `security-patterns` rules warn on edit. | WEBSEC-013 |
 | How do I keep secrets out of Nest logs? | `ConsoleLogger`'s `redact` option (present in `@nestjs/common` 12.1.3, not in 12.1.0) or pino's `redact` paths. Neither masks secrets inside string messages, so never interpolate a token into a message. | WEBSEC-013 |
 
@@ -399,10 +399,10 @@ How to use it:
 - Applies to: Claude Code
 - Confidence: official-example
 - Last verified: 2026-12-01
-- Sources: [README @c1c8a8c](https://github.com/cloudflare/security-audit-skill/blob/c1c8a8c/README.md), [SKILL.md](https://github.com/cloudflare/security-audit-skill/blob/c1c8a8c/skills/security-audit/SKILL.md), [VALIDATION-AND-REPORTING.md](https://github.com/cloudflare/security-audit-skill/blob/c1c8a8c/skills/security-audit/VALIDATION-AND-REPORTING.md), [WEB-PROTOCOL-AND-AUTH.md](https://github.com/cloudflare/security-audit-skill/blob/c1c8a8c/skills/security-audit/WEB-PROTOCOL-AND-AUTH.md), [CLIENT-SIDE.md](https://github.com/cloudflare/security-audit-skill/blob/c1c8a8c/skills/security-audit/CLIENT-SIDE.md), [Build your own vulnerability harness](https://blog.cloudflare.com/build-your-own-vulnerability-harness)
+- Sources: [README @c1c8a8c](https://github.com/cloudflare/security-audit-skill/blob/c1c8a8c/README.md), [SKILL.md](https://github.com/cloudflare/security-audit-skill/blob/c1c8a8c/skills/security-audit/SKILL.md), [VALIDATION-AND-REPORTING.md](https://github.com/cloudflare/security-audit-skill/blob/c1c8a8c/skills/security-audit/VALIDATION-AND-REPORTING.md), [WEB-PROTOCOL-AND-AUTH.md](https://github.com/cloudflare/security-audit-skill/blob/c1c8a8c/skills/security-audit/WEB-PROTOCOL-AND-AUTH.md), [CLIENT-SIDE.md](https://github.com/cloudflare/security-audit-skill/blob/c1c8a8c/skills/security-audit/CLIENT-SIDE.md), [Build your own vulnerability harness](https://blog.cloudflare.com/build-your-own-vulnerability-harness), [our run on osrs-tracker-api](https://github.com/osrs-tracker/osrs-tracker-api/issues/277#issuecomment-7547911282)
 - Related: WEBSEC-012, WEBSEC-013, REPO-017, SKILL-069
 
-MIT, read at `c1c8a8c` (2026-09-14), not run. Guidance mode is the default; a full audit needs an explicit request.
+MIT, read at `c1c8a8c` (2026-09-14); run once by us on 2026-12-09 (below). Guidance mode is the default; a full audit needs an explicit request.
 
 **How it differs from WEBSEC-012's tools:**
 - Six phases: reconnaissance, hunting from a coverage ledger, validation, structured output, independent record verification, report.
@@ -416,7 +416,7 @@ MIT, read at `c1c8a8c` (2026-09-14), not run. Guidance mode is the default; a fu
 
 **Evidence:** Cloudflare's funnel (20,799 raw candidates, about 12,057 surviving validation) is its fleet harness, not this skill. The README says a single run "found roughly half of the vulnerabilities that repeated runs found in total". A search on 2026-11-02 found no independent evaluation or published false-positive rate; the write-ups it returned restate Cloudflare's claims.
 
-**Cost:** no token figure. At least four reconnaissance agents and a critic, about one hunter per ledger unit, and one or two verifiers per candidate.
+**Our run (2026-12-09, one repo, low weight):** `quick` on osrs-tracker-api's authority boundaries (no end-user login), source review only. 4 reconnaissance agents, 3 hunters, 1 critic; 0 confirmed, so no verifier ran. About 6 minutes and 0.6M tokens (hunters 349,641, the rest estimated). Dropped there; revisit on a repo with real authentication.
 
 ## Recommendations for our setup
 
@@ -426,7 +426,7 @@ Ranked by impact against effort. Checked 2026-10-18 against `main` of our two An
 2. **Keep CSP, CORS and header rules in each repo's reviewer rules, not only in `/security-review`** (decision; in place since 2026-10-18 through 3). `/security-review` excludes "lack of hardening" and names no headers, so the 2026-10-14 decision in `kb-repo-agents.md` that it plus the conventions rules cover CSP stands only through the conventions rules (WEBSEC-012).
 3. Done 2026-10-18: the three app repos' skills bar `bypassSecurityTrust*` and `innerHTML` for stripped markup, a loosened CSP, secrets in logs and hard-coded secret fallbacks (osrs-tracker/osrs-tracker-web#383, osrs-tracker/osrs-tracker-api#202, FreekMencke/freek-mencke-web#36; WEBSEC-011).
 4. **Decision: no security-guidance plugin for now.** Its model reviews run on Opus at every turn end and commit, which costs usage on every session. Its per-edit layer misses Angular templates and `bypassSecurityTrust` without custom rules (WEBSEC-012). Revisit if CodeQL and the reviewer rules miss something.
-5. **Opened 2026-12-09: try Cloudflare's security-audit skill once** (osrs-tracker/osrs-tracker-api#277): one `quick` run on the auth paths from a copy pinned to `c1c8a8c`, read first (SKILL-069), output kept private; keep it only if it finds what CodeQL and the reviewer rules didn't. WEBSEC-014.
+5. **Done 2026-12-09: Cloudflare's security-audit skill tried once, dropped** (osrs-tracker/osrs-tracker-api#277, FreekMencke/claude-kb#402): one `quick` run on the auth paths found nothing (0 confirmed) for about 0.6M tokens; revisit on a repo with real authentication. WEBSEC-014.
 
 ## Open questions
 
