@@ -816,15 +816,15 @@ steps:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [GitHub Actions: run a skill](https://code.claude.com/docs/en/github-actions), [action security.md](https://github.com/anthropics/claude-code-action/blob/main/docs/security.md), [action issues](https://github.com/anthropics/claude-code-action/issues)
 - Related: REPO-012, REPO-027
 
 **Documented:**
-- **Skills.** Run `actions/checkout`, then pass `prompt: "/skill-name"`. A skill prompt uses its own `allowed-tools`.
+- **Skills.** Run `actions/checkout`, then pass `prompt: "/skill-name"`. A skill's own `allowed-tools` doesn't replace `--allowedTools` in `claude_args`: the inline-comment server starts only when `claude_args` names it (github-actions page).
 - **Plugin skills** via the `plugins` input and `/plugin:skill`.
 - "Keep your `CLAUDE.md` concise, since Claude reads it on every run."
-- **On PR events, config comes from the base branch.** The action "restores a fixed list of Claude configuration paths from the PR base branch… `.claude/`, `.mcp.json`, `.claude.json`, `.gitmodules`, `.ripgreprc`, `CLAUDE.md`, `CLAUDE.local.md`, and `.husky/`." The PR's versions go to `.claude-pr/`. So a PR can't change the agent reviewing it.
+- **On PR events, config comes from the base branch.** The action "restores a fixed list of Claude configuration paths from the PR base branch… `.claude/`, `.mcp.json`, `.claude.json`, `.gitmodules`, `.ripgreprc`, `CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md`, and `.husky/`." The PR's versions go to `.claude-pr/`. So a PR can't change the agent reviewing it.
 - **Code isn't restored.** `package.json`, lockfiles and `Makefile` "stay at the PR head". A hook that runs `npm run …` executes PR-controlled code.
 
 **Not documented:**
@@ -841,11 +841,11 @@ steps:
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-10-14
+- Last verified: 2026-12-15
 - Sources: [Code review](https://code.claude.com/docs/en/code-review), [Launch post](https://claude.com/blog/code-review), [Code review: pull requests](https://code.claude.com/docs/en/code-review-pull-requests), [Customize Code Review](https://code.claude.com/docs/en/code-review-customize)
 - Related: REPO-045, REPO-049, TOK-120
 
-**Availability.** Anthropic-hosted PR review, a research preview for **Team and Enterprise**. It is not available with ZDR or HIPAA. An Owner enables it, and it needs the Claude GitHub App.
+**Availability.** Anthropic-hosted PR review for **Team and Enterprise**. It is not available with ZDR or HIPAA. An Owner enables it, and it needs the Claude GitHub App.
 
 **Triggers.** Per repo: "Once after PR creation", "After every push" or "Manual". Comment commands:
 - `@claude review` (once);
@@ -965,7 +965,7 @@ The docs don't say this either way. They say only "To keep an MCP server out of 
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Subagents (db-reader hook example)](https://code.claude.com/docs/en/sub-agents), [Permissions](https://code.claude.com/docs/en/permissions), [security-review command](https://raw.githubusercontent.com/anthropics/claude-code-security-review/main/.claude/commands/security-review.md)
 - Related: REPO-031, REPO-007, REPO-054, template T1
 
@@ -975,10 +975,10 @@ The docs don't say this either way. They say only "To keep an MCP server out of 
    - `git` `diff`, `log`, `show`, `status`, `fetch`, `rev-parse`, `merge-base`, `ls-files`, `blame`;
    - `gh pr` `view`, `diff`, `checks`, and `gh issue view` (the issue a change is for);
    - reject `;`, `&&`, `|`, `>`, `$(`, and backticks.
-   Our live version (`.claude/hooks/read-only-bash.sh` in the four osrs-tracker repos, template T1) also allows `git grep` and plain `grep`, and blocks `<`, newlines, `--output`, `--upload-pack`, `--exec` and the `-O`, `-Q`, `--pager`, `--query`, `--filter` and `--view` options.
+   Our live version (template T1) also allows `git grep` and plain `grep`, and blocks `<`, newlines, `--output`, `--upload-pack`, `--exec` and the `-O`, `-Q`, `--pager`, `--query`, `--filter` and `--view` options.
    This mirrors the official security-review command's tool scope: `git diff/status/log/show`, Read, Glob, Grep, no web.
 3. **Know where layer 2 doesn't run.** Project frontmatter hooks are skipped until the folder is trusted and in `-p` (REPO-007). In CI, use `--allowedTools` with `dontAsk` instead.
-4. **The sandbox** (REPO-035) is the only layer that stops a script from writing, since "arbitrary subprocesses" escape Read and Edit deny rules.
+4. **The sandbox** (REPO-035) is the only layer that stops a script from writing: a subprocess "that reads or writes files indirectly" escapes Read and Edit deny rules.
 
 **In practice the hook held:** over 101 runs of our three reviewers (2026-10-12 to 10-14) it blocked 46 commands in 27 runs, and no run called Edit or Write. Reviewers still try pipes, so list the allowed commands in the block message (REPO-054).
 
@@ -1236,7 +1236,7 @@ Update 2026-10-18: the `@osrs-tracker/*` packages moved to osrs-tracker-packages
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Best practices: Tell Claude what it can't see, Keep CLAUDE.md short](https://code.claude.com/docs/en/best-practices), [Memory](https://code.claude.com/docs/en/memory), [Customize Code Review](https://code.claude.com/docs/en/code-review-customize), [Large codebases](https://code.claude.com/docs/en/large-codebases), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: TOK-065, SKILL-021, SKILL-024, REPO-045
 
@@ -1246,14 +1246,14 @@ The general rules are in TOK-065 and SKILL-021. What is specific to repos with a
 |---|---|---|
 | Verify commands, decisions that aren't in the repo, gotchas, a pointer to the skill and agents | CLAUDE.md | Every session *and every custom subagent* loads it (REPO-010) |
 | Conventions, procedures (release, deploy), design system | Repo skill | On-demand; reviewers preload or read it |
-| Review-only rules: severity definitions, nit cap, skip paths, do-not-flag list | Agent body, or `REVIEW.md` | "Keep `REVIEW.md` to instructions that change review behavior"; the local `/code-review` reads `CLAUDE.md` "and not `REVIEW.md`" |
+| Review-only rules: severity definitions, nit cap, skip paths, do-not-flag list | Agent body, or `REVIEW.md` | "Keep `REVIEW.md` to instructions that change review behavior"; the local `/code-review` also follows the root `REVIEW.md` from the default branch (v2.1.333+; it didn't before) |
 | Deliberate trade-offs | `docs/decisions.md` | Reviewers must "never flag" them; people read it too |
 | Must-happen checks (lint before push, format after edit) | Hooks | CLAUDE.md is "context, not enforced configuration" |
 
 **What best practices keeps in CLAUDE.md (2026-10-30):**
 - **Keep:** "the exact test, typecheck, and lint commands, and how to run a single test file"; "Places where the code is misleading"; "Decisions that aren't in the repo"; "Anything you've had to correct twice already".
 - **Leave out:** architecture and file layout ("Claude reads the repo itself", in "What you can stop doing"), and anything that passes the test below.
-- **The test:** "1. Could it find this by reading the code? 2. Would it actually go and look? If both are yes, leave it out." It replaced "Would removing this cause Claude to make mistakes?" (until at least 2026-10-14).
+- **The test:** "1. Could it find this by reading the code? 2. Would it actually go and look? If both are yes, leave it out."
 
 **Two checks for agents:**
 - Don't repeat CLAUDE.md content in an agent body, since the agent already has it.

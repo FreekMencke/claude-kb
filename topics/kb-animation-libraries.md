@@ -485,7 +485,7 @@ Unlike the vendors in ANIMLIB-016, three.js keeps its agent docs in the repo, so
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [three on npm](https://www.npmjs.com/package/three), [angular-three on npm](https://www.npmjs.com/package/angular-three), [angular-threejs/angular-three](https://github.com/angular-threejs/angular-three)
 - Related: ANIMLIB-004, ANIMLIB-003, ANIMLIB-018, VIZ-010, ANIM-010
 
@@ -501,7 +501,7 @@ Unlike the vendors in ANIMLIB-016, three.js keeps its agent docs in the repo, so
 
 About 133 kB gzip `-6` for the smallest WebGL scene is about 2.9 times GSAP with ScrollTrigger (45,420 B in ANIMLIB-003, an Angular build rather than esbuild). Lazy-load it with `@defer` or a dynamic `import()` (VIZ-010).
 
-**angular-three** (MIT, `angular-threejs/angular-three`): `latest` 4.2.4 (2026-07-15) peers `@angular/core` ">=20.0.0 <22.0.0" and `three` ">=0.157.0 <0.183.0" (`npm view angular-three@latest peerDependencies`); `next` 4.2.4-next.0 is the same line. So on 2026-10-30 it supports neither Angular 22.2.4 nor three 0.187.0. It also peers `ngxtension` ">=3.0.0". Use three directly in a component until it catches up. three ships no types: `@types/three` was at 0.186.0 on 2026-10-30, one minor behind, so pin types to match.
+**angular-three** (MIT, `angular-threejs/angular-three`): `latest` 4.2.4 (2026-07-15) peers `@angular/core` ">=20.0.0 <22.0.0" and `three` ">=0.157.0 <0.183.0" (`npm view angular-three@latest peerDependencies`); `next` 4.2.4-next.0 is the same line. So on 2026-10-30 it supported neither Angular 22.2.4 nor three 0.187.0. Since 2026-12-07 `latest` is 5.1.0, peering `@angular/core` ">=22.3.2 <23.0.0" and `three` ">=0.157.0 <0.188.0", so it accepts three 0.187.0 (`npm view angular-three@latest peerDependencies`, 2026-12-15). It also peers `ngxtension` ">=3.0.0". three ships no types: `@types/three` was at 0.186.0 on 2026-10-30, one minor behind, so pin types to match.
 
 ## Recommendations for our setup
 

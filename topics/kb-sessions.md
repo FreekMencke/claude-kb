@@ -280,7 +280,7 @@ The CHANGELOG records many concurrency fixes, which shows these collisions were 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [CHANGELOG](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md), [Settings: configuration error](https://code.claude.com/docs/en/settings), [Claude directory](https://code.claude.com/docs/en/claude-directory), [#78439](https://github.com/anthropics/claude-code/issues/78439), [#92908](https://github.com/anthropics/claude-code/issues/92908)
 - Related: SESS-009, SESS-014
 
@@ -295,7 +295,7 @@ Still open after v2.1.259:
 - **#78439.** A maintainer reproduced it on v2.1.233: a valid but empty skeleton file pushes all good copies out of the five-backup rotation.
 - **#92908** (Windows, desktop, CLI v2.1.260). The reporter, reading minified code, says the cross-process guard is an advisory `mkdir` lock that is abandoned after 15 s. Not maintainer-confirmed.
 
-Recovery: `~/.claude/backups/` keeps "the five newest, plus a copy of any version it couldn't parse". A corrupt file is copied to `.claude.json.corrupted.<timestamp>`, and you restore a `.claude.json.backup.<timestamp>`.
+Recovery: `~/.claude/backups/` keeps "the five newest copies, plus a copy of any version it couldn't parse". A corrupt file is copied to `~/.claude/backups/.claude.json.corrupted.<timestamp>`, and you restore a `.claude.json.backup.<timestamp>`.
 
 Symptoms that point here: a trust dialog reappearing, an MCP server disappearing, or a project's state resetting while many sessions run. Most reports are on Windows. Whether Linux and macOS still lose state after v2.1.259 is an open question. v2.1.299 fixed one Linux cause of the same symptoms: a sandboxed command that left an empty `.config.json` in the config directory.
 

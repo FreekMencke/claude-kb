@@ -132,7 +132,7 @@ Prefix: TOK. Researched 2026-10-12 on Claude Code v2.1.296 and the docs live tha
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [Features overview: context costs](https://code.claude.com/docs/en/features-overview#understand-context-costs), [Context window](https://code.claude.com/docs/en/context-window)
 - Related: TOK-002, TOK-005, TOK-020, TOK-065
 
@@ -147,7 +147,7 @@ Each request sends, in this order: system prompt and tool definitions, then proj
 | Hooks | Zero, unless they return `additionalContext` (plain stdout on exit 0 doesn't enter, except on `UserPromptSubmit`, `UserPromptExpansion`, `SessionStart` and `PostModelSwitch`) |
 | File reads, tool output, messages | Everything, every request after it arrives |
 
-The docs' context-window page is an interactive simulation with "representative numbers": system prompt 4,200, project CLAUDE.md 1,800, file reads 1,100–2,400 each, a subagent summary of 420 tokens after the subagent read 6,100 tokens. It doesn't show built-in tool definitions, which are the biggest fixed item (TOK-002). Use `/context` for real figures.
+The docs' context-window page is an interactive simulation with "representative numbers": system prompt 4,200, project CLAUDE.md 1,800, file reads 1,100–2,400 each, a subagent summary of 420 tokens, with the subagent using another 9,890 tokens in its own window. It doesn't show built-in tool definitions, which are the biggest fixed item (TOK-002). Use `/context` for real figures.
 
 ## [TOK-002] Fixed overhead per session (measured)
 - Type: fact
@@ -256,7 +256,7 @@ Confidence note: the cache behavior is documented; the sizes are our local measu
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Model config: extended context, auto-compact](https://code.claude.com/docs/en/model-config), [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - Related: TOK-032, TOK-008
 
@@ -266,7 +266,7 @@ Window sizes:
 - `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` holds sessions at 200K.
 
 Auto-compact thresholds:
-- Native-1M models compact at **about 967K** (moved from about 934K in v2.1.247).
+- Native-1M models (Fable, Sonnet 5 and later, Haiku 5.5, Opus 4.7 and later) default to an `auto` window of 400K: "On `auto` at 400K, compaction runs at about 367K tokens." After `/autocompact 1M` they compact at **about 967K** (earlier about 934K, v2.1.247).
 - 4.6 models without `[1m]` compact at 200K.
 
 On the API, 4.6+ models bill 1M context at standard per-token rates: "A 900k-token request is billed at the same per-token rate as a 9k-token request." The exception is Haiku 5.5, which costs more above 100K. The old 2x surcharge above 200K no longer applies to current models.
@@ -487,7 +487,7 @@ Claude 4.7+, Fable and Mythos use a tokenizer that produces **about 30% more tok
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
 - Related: TOK-050, TOK-054, TOK-055
 
@@ -504,10 +504,10 @@ Prices per MTok:
 | Haiku 5.5 (>100k) | $0.50 | $0.625 | $1 | $0.05 | $2.50 |
 
 Multipliers:
-- Cache writes cost 1.25x (5m) or 2x (1h) of input. Reads cost 0.1x, but 0.05x on Opus/Sonnet 5.5 and 0.025x on Fable/Mythos 5.1.
+- Cache writes cost 1.25x (5m) or 2x (1h) of input. Reads cost 0.1x, but 0.05x on Opus/Sonnet 5.5 and 0.025x on Fable/Mythos 5.1 and 5.2 ($0.20 on 5.2; its input is $8 and output $40).
 - Batch: −50%.
 - US-only inference (`inference_geo: "us"`): 1.1x.
-- Fast mode (Opus 5.5): $8/$40, so 2x.
+- Fast mode: Opus 5.5 $8/$40, so 2x; Fable 5.2 and Mythos 5.2 $16/$80.
 
 All multipliers stack. Opus 5.5 is 2x Sonnet 5.5 per token; a model switch mid-session also costs a cache rebuild (TOK-053).
 
@@ -542,7 +542,7 @@ Access and console:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [MCP: scale with tool search](https://code.claude.com/docs/en/mcp#scale-with-mcp-tool-search), [Env vars](https://code.claude.com/docs/en/env-vars), [Changelog](https://code.claude.com/docs/en/changelog), [Agent SDK: tool search](https://code.claude.com/docs/en/agent-sdk/tool-search)
 - Related: TOK-021, TOK-022, TOK-053, CAPI-026
 
@@ -553,7 +553,7 @@ Access and console:
 | Value | Behavior |
 |---|---|
 | unset | Defer all MCP tools. Falls back to upfront loading on models earlier than Opus 4 and Sonnet 4, Azure-hosted Foundry deployments and pre-4.5 Agent Platform (Vertex) models. Behind an `ANTHROPIC_BASE_URL` gateway it is on by default since v2.1.304, which retries without it after a 400 or 422 (corrected 2026-10-30); v2.1.305 fixed failures when one rejects it. |
-| `true` | Defer, and always send the beta header |
+| `true` | Defer MCP tools, with the same fallbacks as unset |
 | `auto` / `auto:N` | Load upfront while definitions are under 10% (or N%) of the window |
 | `false` | Load everything upfront |
 
@@ -668,7 +668,7 @@ Instructions given only in conversation are lost on `/clear` and compaction (bes
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Context window](https://code.claude.com/docs/en/context-window), [Costs](https://code.claude.com/docs/en/costs), [Skills](https://code.claude.com/docs/en/skills), [Prompt caching](https://code.claude.com/docs/en/prompt-caching)
 - Related: TOK-032, SKILL-006, MEM-003, TOK-114, TOK-116
 
@@ -679,9 +679,9 @@ Steering the summary:
 Tested 2026-10-12, v2.1.296, -p (Haiku 5.5), `claude -p --resume <id> "/compact"` (compaction works in `-p`), one run per cell: `When summarizing: start the summary with the exact line MARKER: …` was followed under both `# Compact instructions` and a neutral `# Notes` heading. The bare `Start with the exact line MARKER: …` was ignored under both. Write compact instructions that say they are for the summary; the heading alone doesn't scope them.
 
 What survives (the docs' "After compaction" table):
-- System prompt and output style still apply. Project-root CLAUDE.md, unscoped rules and auto memory are "re-injected from disk", as is a plan-mode plan; git status is read fresh.
+- System prompt and output style still apply. Project-root CLAUDE.md, unscoped rules and auto memory are "Reloaded from disk", as is a plan-mode plan; git status is read fresh.
 - Nested CLAUDE.md files and `paths:` rules are not re-injected: they reload on demand when a matching file is touched (MEM-003).
-- Up to 5 recently modified files are re-read. A file over 5,000 tokens comes back as a path only.
+- Claude "gets back up to five of the most recently modified files", as text or as a path.
 - Invoked skills are re-attached: the first 5,000 tokens each, 25,000 total.
 - Skill descriptions are rebuilt from your current skills and re-injected (v2.1.304+). Hook-added context is only summarized, and conversation-only instructions are lost unless the summary keeps them.
 
@@ -723,7 +723,7 @@ Confidence note: the knobs are documented (official-docs); the savings come from
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Checkpointing](https://code.claude.com/docs/en/checkpointing), [Interactive mode: /btw](https://code.claude.com/docs/en/interactive-mode#side-questions-with-btw), [Prompt caching](https://code.claude.com/docs/en/prompt-caching)
 - Related: TOK-030, TOK-031
 
@@ -733,7 +733,7 @@ Confidence note: the knobs are documented (official-docs); the savings come from
 - **"Summarize up to here"**: condenses old context and keeps recent messages.
 - Focus instructions are accepted, and originals stay in the transcript.
 
-Rewinding truncates to an already-cached prefix, so it's cheaper than `/compact`. Checkpoints don't track Bash edits or subagent edits.
+Rewinding truncates to an already-cached prefix, so it's cheaper than `/compact`. `/rewind` undoes Bash changes only to files Claude already edited with its editing tools; a file changed only by Bash isn't tracked, and subagent edits are usually not captured.
 
 `/btw <question>` asks a side question that sees the conversation but isn't added to history, and has no tools. Use it for "what was that flag again?" questions that would otherwise sit in context forever.
 
@@ -1177,7 +1177,7 @@ Merged on 2026-10-12: scripts into SKILL-018 and `!` dynamic injection into SKIL
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Skills](https://code.claude.com/docs/en/skills), [Features overview](https://code.claude.com/docs/en/features-overview)
 - Related: TOK-005, TOK-035, SKILL-006, SKILL-014
 
@@ -1186,7 +1186,7 @@ Merged on 2026-10-12: scripts into SKILL-018 and `!` dynamic injection into SKIL
 | `disable-model-invocation: true` | "Description not in context". User-only skills "have zero cost until invoked". Best for side-effect workflows (deploy, release, handoff). |
 | `paths: [globs]` | Auto-loads only when working with matching files |
 | `context: fork` + `agent:` | Runs in a subagent. The body is its prompt, and only the result returns. Use it only for task skills, not guidelines. |
-| `model:` | Overrides the model for that turn. This is a cache-breaking model switch. |
+| `model:` | Applies when you run the skill with `/name`; when Claude invokes it, the session keeps its model. It is then a cache-breaking switch. |
 | `when_to_use` | Appended to the description and counts toward the 1,536-character cap |
 | `user-invocable: false` | Hidden from `/`, but the description still costs context |
 
@@ -1243,7 +1243,7 @@ Subagent definitions: descriptions of custom subagents are always listed. Claude
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Best practices: Keep cost and context down](https://code.claude.com/docs/en/best-practices), [Best practices: What you can stop doing](https://code.claude.com/docs/en/best-practices), [Costs](https://code.claude.com/docs/en/costs), [Prompt caching](https://code.claude.com/docs/en/prompt-caching)
 - Related: TOK-030, TOK-032, TOK-035, TOK-053
 
@@ -1251,10 +1251,10 @@ Subagent definitions: descriptions of custom subagents are always listed. Claude
 |---|---|---|
 | One session for many unrelated tasks (the "kitchen sink") | `/clear` per task (`/clear <name>` names the session you leave) | TOK-030 |
 | A third correction after two failed ones | `/clear` and write a better prompt | TOK-030 |
-| Running a 1M window to 400k+ for routine work | Lower `autoCompactWindow`, hand off | TOK-032 |
+| Running a 1M window past 400k for routine work (default `auto` window: 400K) | Lower `autoCompactWindow`, hand off | TOK-032 |
 | Long output (full test runs, wide searches) in the main context | A subagent with a return-format cap | TOK-035 |
 | Switching `/model` or effort mid-task | Choose at session start | TOK-053 |
-| Resuming a big session after hours away | "Resume from summary" or start fresh; terminal idle compaction (v2.1.290+) already compacts 200K+ conversations after about 54 idle minutes | TOK-034 |
+| Resuming a big session after hours away | "Resume from summary" or start fresh; terminal idle compaction (`idleCompaction`, v2.1.290+) can compact idle conversations | TOK-034 |
 | Pasting large logs | Save to a file and Read or grep it | TOK-043 |
 | Full `git diff` or `gh pr view` dumps | `--stat`, `--json <fields>`, path filters | TOK-042 |
 | Raw test output | Filter hook or subagent | TOK-042 |
@@ -1263,9 +1263,7 @@ Subagent definitions: descriptions of custom subagents are always listed. Claude
 | Plan mode for a trivial change | Ask directly; Costs keeps plan mode "for complex tasks" | FLOW-005 |
 | Large agent teams on Opus | Small teams, Sonnet teammates | TOK-037 |
 
-By 2026-10-30 best practices dropped "skip the plan" and the context-window reason for subagents (TOK-035).
-
-Confidence note: each row's detail and confidence is in the linked entry.
+By 2026-10-30 best practices dropped "skip the plan" and the context-window reason for subagents (TOK-035). Each row's detail and confidence is in the linked entry.
 
 ## [TOK-071] Anti-patterns: configuration
 - Type: anti-pattern

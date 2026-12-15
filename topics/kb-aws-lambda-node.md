@@ -92,11 +92,11 @@ Patch versions arrive without a deploy. Each function has a runtime update mode:
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-10-18
+- Last verified: 2026-12-15
 - Sources: [Building with Node.js: Experimental Node.js features](https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html), [Node.js 26 preview feedback issue](https://github.com/aws/aws-lambda-nodejs-runtime-interface-client/issues/198), `/var/runtime/bootstrap` in `public.ecr.aws/lambda/nodejs:22`, `:24` and `:26-preview`
 - Related: NODE-010, NODE-011, NEST-003, NEST-014, LAMBDA-005
 
-Upstream Node has loaded ES modules through `require()` by default since 20.19 and 22.12 (NODE-010). Lambda turns that off. Its docs list `--no-experimental-require-module` for "Node.js 20, Node.js 22, Node.js 24" and `--no-experimental-detect-module` for 22 and 24. The bootstrap script in each image adds both flags unless `NODE_OPTIONS` contains the re-enabling flag, because the bootstrap's own comment calls the feature `not compatible with the RIC` (runtime interface client). The `nodejs26.x` preview does the same, which the docs' table doesn't say, and also adds `--no-experimental-ffi` (`on by default as of 26.9.0`).
+Upstream Node has loaded ES modules through `require()` by default since 20.19 and 22.12 (NODE-010). Lambda turns that off. Its docs list `--no-experimental-require-module` for "Node.js 20, Node.js 22, Node.js 24" and `--no-experimental-detect-module` for 22 and 24. The bootstrap script in each image adds both flags unless `NODE_OPTIONS` contains the re-enabling flag, because the bootstrap's own comment calls the feature `not compatible with the RIC` (runtime interface client). The `nodejs26.x` preview did the same on 2026-10-17 (the supported-runtimes table now lists `nodejs26.x`, but the flags table has no Node 26 row), and also adds `--no-experimental-ffi` (`on by default as of 26.9.0`).
 
 Re-enabling: `NODE_OPTIONS=--experimental-require-module`, and "Lambda detects this override and removes the corresponding disable flag". But "Functions that use experimental features aren't eligible for the Lambda Service Level Agreement (SLA) or AWS Support." A bundle (LAMBDA-005) or an ESM handler needs neither.
 

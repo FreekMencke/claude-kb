@@ -556,7 +556,7 @@ skill-creator calls heavy-handed ALWAYS/NEVER "a yellow flag". Explain *why* a r
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Extend Claude Code](https://code.claude.com/docs/en/features-overview), [Skills explained](https://claude.com/blog/skills-explained), [Steering Claude Code](https://claude.com/blog/steering-claude-code-skills-hooks-rules-subagents-and-more), [Output styles](https://code.claude.com/docs/en/output-styles), [Claude Code skills](https://code.claude.com/docs/en/skills)
 - Related: SKILL-022, SKILL-023, SKILL-024, TOK-065
 
@@ -567,7 +567,7 @@ skill-creator calls heavy-handed ALWAYS/NEVER "a yellow flag". Explain *why* a r
 | Hook | Script that runs on an event, guaranteed | Something must happen every time |
 | Subagent | Isolated context that returns a summary | A side task floods the conversation |
 | MCP server | Tools and data access to an external system | You keep copying data from somewhere Claude can't see |
-| Output style | Session-wide role, tone and format | You keep asking for the same response style |
+| Output style | Session-wide role, tone and format | You keep asking Claude to be shorter, explain more, or answer in the same format |
 | Plugin | Packaging for all of the above | A second repo needs the same setup |
 
 - "MCP connects Claude to data; Skills teach Claude what to do with that data."

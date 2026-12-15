@@ -201,12 +201,12 @@ Anthropic gives "at least 60 days' notice" by email. These dates cover the Claud
 - Type: recommendation
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools), [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), [Structured outputs: schema complexity limits](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), [Fable 5.1 migration guide](https://platform.claude.com/docs/en/models/fable-5-1/migration-guide), [Sonnet 5.5 migration guide](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide) and [Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide)
 - Related: CAPI-001, CAPI-005, CAPI-007
 
 Opus 5.5, Sonnet 5.5 and Fable 5.1 return 400 ("tool_choice: type "tool" and "any" are not supported for this model.") for forced tool choice. The docs' replacement:
-- Use `{type: "auto"}` "with an explicit instruction and `strict: true` tools, or use JSON outputs".
+- Use `{type: "auto"}` "plus an explicit instruction and `strict: true` tools, or with JSON outputs".
 - Put the instruction in the user turn, or in a mid-conversation `role: "system"` message "when your application requires the call" (Fable 5.1 guide).
 - Bedrock: the structured-outputs and strict-tool-use pages list Amazon Bedrock as stable; whether every Bedrock model accepts `strict` is unverified.
 
@@ -254,11 +254,11 @@ The format adds an injected system prompt (more input tokens), and changing it i
 - Type: tool
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner), [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use), [Handling stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons)
 - Related: CAPI-007, CAPI-008, MCP-024
 
-**Tool runner.** "The tool runner is in beta" in the Python, TypeScript, C#, Go, Java, PHP and Ruby SDKs. It runs tools when Claude calls them, manages the conversation and validates inputs.
+**Tool runner.** "Tool runner is in beta on every model." It is available in the Python, TypeScript, C#, Go, Java, PHP and Ruby SDKs. It runs tools when Claude calls them, manages the conversation and validates inputs.
 
 In TypeScript you define tools with `betaZodTool()` ("requires Zod 3.25.0 or higher") or `betaTool()` (JSON Schema), and call `client.beta.messages.toolRunner(...)`. The runner "loops until Claude returns a message without a tool use, or until it reaches `max_iterations`".
 
@@ -597,11 +597,11 @@ Changing the thinking mode, the effort value or `budget_tokens` invalidates mess
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Thinking: progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking), [What's new in Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/whats-new-fable-5-1), [What's new in Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5), [What's new in Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5)
 - Related: CAPI-002, CAPI-019
 
-Fable 5.1, Mythos 5.1, Opus 5.5, Sonnet 5.5 and Fable 5 can write a short note between tool calls on what they found and will do next. Each note is its own `thinking` block with its own `signature`, right before the `tool_use` block, at most one per call. At the default `display: "omitted"` it is empty, so an interface that streams the notes "goes quiet" with no error (CAPI-002).
+Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Opus 5.5, Sonnet 5.5 and Fable 5 can write a short note between tool calls on what they found and will do next. Each note is its own `thinking` block with its own `signature`, right before the `tool_use` block, at most one per call. At the default `display: "omitted"` it is empty, so an interface that streams the notes "goes quiet" with no error (CAPI-002).
 
 | `display` | Reasoning blocks | Progress-update blocks |
 |---|---|---|
@@ -620,11 +620,11 @@ Details:
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Mid-conversation system messages and tool changes](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages), [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking)
 - Related: CAPI-002, CAPI-017, CAPI-022, TOK-050
 
-Append `{"role": "system"}` to `messages` where an instruction starts to apply, instead of editing the top-level `system` field, which changes the start of the cached prefix. It needs no beta header on Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.5 and Haiku 5.5 on the Claude API, Amazon Bedrock and Google Cloud (Google managed); "This feature is not available on Claude Sonnet 5." In Managed Agents, send a `system.message` event.
+Append `{"role": "system"}` to `messages` where an instruction starts to apply, instead of editing the top-level `system` field, which changes the start of the cached prefix. It needs no beta header on Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.5 and Haiku 5.5 on the Claude API, Amazon Bedrock, Claude Platform on AWS, Google Cloud and Foundry (all stable); "This feature is not available on Claude Sonnet 5." In Managed Agents, send a `system.message` event.
 
 **Priority.** A system message "is treated as coming from you, the application operator", a user message as the end user. Later system messages beat earlier ones, and beat the top-level `system` for the turns after them.
 
@@ -976,11 +976,11 @@ Anthropic's pairings, "starting points, not prescriptions":
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Start a session](https://platform.claude.com/docs/en/managed-agents/sessions)
 - Related: CAPI-013, CAPI-037, CAPI-038
 
-Managed Agents is beta (header `managed-agents-2026-04-01`) on the Claude API, Claude Platform on AWS and Google Cloud (Anthropic managed). It isn't eligible for zero data retention. A session needs an `agent` ID and an `environment` ID; the sandbox starts provisioning at creation.
+Managed Agents is beta (header `managed-agents-2026-04-01`) on the Claude API, Amazon Bedrock (beta), Claude Platform on AWS and Google Cloud (Anthropic managed). It isn't eligible for zero data retention. A session needs an `agent` ID and an `environment` ID; the sandbox starts provisioning at creation.
 
 **`agent` takes three forms:** an ID string (latest version), a pinned object (`type: "agent"`) to stage rollouts, or `type: "agent_with_overrides"`.
 
@@ -1499,7 +1499,7 @@ Pass `outputFormat: { type: "json_schema", schema }` (Python `output_format`); t
 - Type: comparison
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [Streaming input](https://code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode), [TypeScript V2 preview (removed)](https://code.claude.com/docs/en/agent-sdk/typescript-v2-preview), [Configure your agent](https://code.claude.com/docs/en/agent-sdk/configuration)
 - Related: CAPI-011, CAPI-043, TOK-121
 
@@ -1507,7 +1507,7 @@ Pass `outputFormat: { type: "json_schema", schema }` (Python `output_format`); t
 
 **Failure traps:**
 - A TypeScript message generator that throws ends the stream with `Claude Code process aborted by user`, not your error, sometimes after a long minified line. Check your generator first.
-- A Python generator exception is logged at debug level and the session stalls with no raise. Turn on debug logging.
+- In Python, when your async generator raises, the `async for` loop over `query()` ends with no exception; the SDK logs `Prompt stream failed; closing stdin: <message>` at `ERROR` level (troubleshooting page). Wrap the generator body in try/except, log the traceback and re-raise.
 - An image block with a missing `source` raises nothing: Claude sees a text note such as `[Image could not be processed: image block has no source object]`.
 - A single-shot `query()` that ends in an error result such as `error_max_turns` yields it, then raises.
 
@@ -1570,7 +1570,7 @@ Where available you get the four Task tools, or `TodoWrite` alone with `CLAUDE_C
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Configure your agent](https://code.claude.com/docs/en/agent-sdk/configuration), [Agent SDK reference - Python](https://code.claude.com/docs/en/agent-sdk/python)
 - Related: TOK-121, CAPI-011, CAPI-046, MEM-028
 
@@ -1578,7 +1578,7 @@ Where available you get the four Task tools, or `TodoWrite` alone with `CLAUDE_C
 - **`env`.** TypeScript: it "replaces the subprocess environment", so spread `process.env` or lose `PATH`, `HOME` and `ANTHROPIC_API_KEY`. Python merges over the inherited environment.
 - **No sampling knobs.** `temperature`, `top_p` and `max_tokens` have no option field in either language; use `effort`, a spend cap, or the Messages API.
 - **Fallback.** `fallbackModel` takes one model or a comma-separated chain. The primary is retried at each user turn. In TypeScript a fallback equal to `model` throws at startup.
-- **Settings.** `settings` (path or inline JSON) overrides user, project and local settings; only managed policy outranks it. `settingSources: []` loads none.
+- **Settings.** `settings` (path or inline JSON) takes precedence over user, project and local files for most single values; permission rules and most lists add to them; only managed policy ranks higher. `settingSources: []` loads none.
 - **Setters need streaming input.** `setModel()` with no argument returns to Claude Code's default, not your `model` option. A session in auto mode that switches to a model auto mode doesn't support falls back to `default` mode. After a model switch the next request recomputes the whole conversation uncached, since each model has its own cache.
 - TypeScript `updateSettings("userSettings", ...)` accepts only `effortLevel`, and the running session's effort doesn't change.
 - **Python timeouts** go through `env`: `API_TIMEOUT_MS` (headers only, default `600000`), `CLAUDE_CODE_MAX_RETRIES` (default 10, cap 15), `CLAUDE_ASYNC_AGENT_STALL_TIMEOUT_MS` for subagents (default 600000; stream-idle plus 5 minutes from v2.1.257). SURF-043 has the stream watchdogs.

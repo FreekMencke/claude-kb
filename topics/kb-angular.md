@@ -378,15 +378,15 @@ So in a repo with `ng mcp`, this tool is the version-matched source for Angular'
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [LLM prompts and AI IDE setup](https://angular.dev/ai/develop-with-ai) ([source](https://raw.githubusercontent.com/angular/angular/main/adev/src/content/ai/develop-with-ai.md)), [guidelines.md](https://raw.githubusercontent.com/angular/angular/main/adev/src/context/guidelines.md) in the [context files](https://github.com/angular/angular/tree/main/adev/src/context), [angular.dev/llms.txt](https://angular.dev/llms.txt), [llms-full.txt](https://angular.dev/assets/context/llms-full.txt), [docs deploy mapping](https://raw.githubusercontent.com/angular/angular/main/.github/actions/deploy-docs-site/lib/deployments.mts)
 - Related: NG-015, NG-017, MEM-008, REPO-045, TOK-090
 
 angular.dev's "LLM prompts and AI IDE setup" page offers `best-practices.md` and per-tool rules files: `GEMINI.md`, `guidelines.md` (as `copilot-instructions.md`, `.instructions.md` and Windsurf's file), `angular-20.mdc` for Cursor and `AGENTS.md` for JetBrains. It lists no Claude Code file. "These files will be updated on a regular basis".
 
 What they hold on 2026-10-17 (live copies matched the `22.2.x` branch):
-- `AGENTS.md`, `GEMINI.md` and `guidelines.md` are one 5,525-byte file. Its persona said "You are currently immersed in Angular v20+" at the v22.2.3 tag (the 22.2.x branch and the live copy now say "v22+"), though its rules are v22's (OnPush default, signal forms, `@Service`). It contradicts itself: "Prefer inline templates for small components", and "put… the html template in the html file".
-- `angular-20.mdc` predates v22: no OnPush default, no signal forms, no `@Service`.
+- `AGENTS.md`, `GEMINI.md` and `guidelines.md` are one 5,464-byte file (checked 2026-12-15) whose persona says "You are currently immersed in Angular v22+". It contradicts itself: "Prefer inline templates for small components", and "put… the html template in the html file".
+- `angular-20.mdc` (7,777 bytes on 2026-12-15) now says "OnPush is the default in Angular v22+" and prefers Signal Forms and `@Service`, despite its name.
 - angular.dev deploys from the latest release branch (`next.angular.dev` from `main`), so the files follow the newest release, not your version, unlike `get_best_practices` (NG-015).
 - `llms.txt` (6,745 bytes) links angular.dev HTML pages; angular.dev serves no `.md` versions (a `.md` URL returned HTML). `llms-full.txt` is 856,540 bytes, too big to read whole (TOK-090).
 

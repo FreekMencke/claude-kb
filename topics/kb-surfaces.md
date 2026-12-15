@@ -157,7 +157,7 @@ Tested 2026-10-12, desktop app 2.31226.1, WSL session: the app ran its own Claud
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Desktop: CLI flag equivalents, keyboard shortcuts, coming from the CLI](https://code.claude.com/docs/en/desktop)
 - Related: SESS-030, SURF-003
 
@@ -167,7 +167,7 @@ Tested 2026-10-12, desktop app 2.31226.1, WSL session: the app ran its own Claud
 | `/effort` | Effort menu (Cmd/Ctrl+Shift+E) |
 | `--permission-mode`, Shift+Tab | Mode selector (Cmd/Ctrl+Shift+M). "In Desktop, `Shift+Tab` doesn't cycle permission modes" |
 | `--resume`, `--continue` | Sidebar, or `/resume` for CLI sessions (local only) |
-| `--add-dir` | **+** to add repos, cloud sessions only |
+| `--add-dir` | "Add folders to a session in local and SSH sessions, or select several repositories in a cloud session"; click **+** next to the prompt box, then **Add folder** |
 | `--worktree` | **worktree** option at session start |
 | `--verbose` | Verbose view (Ctrl+O cycles Normal, Thinking, Verbose) |
 | `MAX_THINKING_TOKENS` | Local environment editor |
@@ -175,9 +175,9 @@ Tested 2026-10-12, desktop app 2.31226.1, WSL session: the app ran its own Claud
 
 Other keys: Cmd/Ctrl+N new session, Ctrl+Tab next session, Cmd/Ctrl+Shift+D diff, Cmd/Ctrl+Shift+B browser, Ctrl+\` terminal, Cmd/Ctrl+/ all shortcuts.
 
-**Environment variables:** an app launched from the Dock reads only `PATH` and a fixed set of Claude Code variables from your shell profile; Windows doesn't read PowerShell profiles. Set others in the local environment editor (stored encrypted, reaches dev servers too) or in `settings.json` `env` (Claude sessions only).
+**Environment variables:** Windows doesn't read PowerShell profiles (the docs' Dock wording wasn't found on 2026-12-15). Add variables in the local environment editor (stored encrypted, reaches dev servers too) or in `settings.json` `env` (Claude sessions only).
 
-**CLI to desktop:** `/desktop` or `claude --desktop [--continue | --resume <id>]` (v2.1.285+, macOS and x64 Windows, subscription login). Desktop "continues the same session rather than a copy".
+**CLI to desktop:** `/desktop` or `claude --desktop [--continue | --resume <id>]` (v2.1.285+; macOS, Windows and Linux outside WSL, subscription login; Windows ARM64 needs v2.1.334+, Linux v2.1.335+ with a graphical desktop). Desktop "continues the same session rather than a copy".
 
 ## [SURF-006] Desktop Browser pane and app preview
 - Type: tool
@@ -767,7 +767,7 @@ Mixing is normal: "Configuration, project memory, and MCP servers are shared acr
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Claude Code Desktop in WSL](https://code.claude.com/docs/en/desktop-wsl), [Use Claude Code with Chrome](https://code.claude.com/docs/en/chrome), [Artifacts](https://code.claude.com/docs/en/artifacts), local test
 - Related: SURF-004, SKILL-056, SESS-035, MEM-026
 
@@ -776,7 +776,7 @@ We work in desktop WSL sessions and a WSL terminal, on a personal (Pro/Max-type)
 | Feature | Desktop WSL session | WSL terminal |
 |---|---|---|
 | Panes, diff comments, side chat, parallel sessions | Yes | No |
-| Integrated terminal, file pane, `@` suggestions | No | n/a (it is a terminal) |
+| Integrated terminal, connectors | May be missing ("rolling out separately"); file pane is view-only; plugins unavailable; `@` suggestions not found in the WSL page | n/a (it is a terminal) |
 | Connectors, plugin UI | No | Plugins yes; claude.ai connectors with login |
 | Open in > Cloud, `/resume` of CLI sessions | No | `--cloud` new task; `--teleport` pulls |
 | Artifacts | Yes (tested) | Yes with `/login` |
@@ -918,7 +918,7 @@ Traps:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Enterprise network configuration](https://code.claude.com/docs/en/network-config)
 - Related: SURF-042, SURF-044
 
@@ -929,7 +929,7 @@ Set these before launch; "a running session doesn't pick up later changes to you
 - **mTLS:** `CLAUDE_CODE_CLIENT_CERT`, `CLAUDE_CODE_CLIENT_KEY`, optional `CLAUDE_CODE_CLIENT_KEY_PASSPHRASE`. Replacing the files at the same paths rotates the pair: from v2.1.232 Claude Code re-reads them after a connection reset or TLS handshake error. OTLP exporters keep the old certificate until restart.
 - **Cloud sessions** ignore the client cert, key, passphrase, `NODE_EXTRA_CA_CERTS` and `NODE_TLS_REJECT_UNAUTHORIZED` when they come from a settings `env` block.
 
-Only the proxy URL is validated at startup; a bad certificate path shows up later as a connection error. Confirm with `claude --debug` (the log is `~/.claude/debug/<session-id>.txt`, look for `CA certs: Appended extra certificates` and `mTLS: Loaded client certificate`) or the `/status` rows. `/status` shows the CA path without checking that it loaded.
+A bad certificate path may show up later as a connection error (the docs' startup-validation statement wasn't found on 2026-12-15). Confirm with `claude --debug` (the log is `~/.claude/debug/<session-id>.txt`, look for `CA certs: Appended extra certificates` and `mTLS: Loaded client certificate`) or the `/status` rows. `/status` shows the CA path without checking that it loaded.
 
 ## [SURF-042] Background agents don't inherit your shell's network variables
 - Type: anti-pattern
