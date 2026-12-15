@@ -523,14 +523,14 @@ A checker subagent can run these and return numbers (REPO-021).
 - Type: pattern
 - Applies to: general
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Dow et al.: parallel prototyping (submitted version)](https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelPrototyping2010-submitted.pdf), [Design Council: the Double Diamond](https://www.designcouncil.org.uk/our-resources/the-double-diamond/), [NN/g: 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/), [NN/g: design critiques](https://www.nngroup.com/articles/design-critiques/), [Impeccable: critique.md](https://github.com/pbakaus/impeccable/blob/main/.agent/skills/impeccable/reference/critique.md), [OneRedOak: design-review agent](https://github.com/OneRedOak/claude-code-workflows/blob/main/design-review/design-review-agent.md)
 - Related: DESIGN-001, DESIGN-004, DESIGN-009, DSKILL-001, DESIGN-027, DESIGN-029, REPO-021
 
 **Diverge before refining.** Dow et al. (2010): novice designers who made several prototypes before feedback beat those who refined one at a time, "as measured by click-through data and expert ratings", and raters "found Parallel prototypes to be more diverse". The Double Diamond's second diamond "encourages people to give different answers to the clearly defined problem". So ask for 3–4 directions (DESIGN-004) and have a person pick, shown as swatches and type samples rather than hex codes and font names. In our tests, half of Claude's proposed directions repeated across runs (DESIGN-029), and its own pick added template chrome (DESIGN-027).
 
 **Score against a rubric, not taste.** NN/g: critiques need "Agreed-upon design objectives for the work"; "Without these, any feedback is subjective and baseless."
-- Impeccable's critique scores Nielsen's ten heuristics 0–4 ("Most real interfaces score 20-32 out of 40") and starts with a "Design Specificity Verdict": "Does the result feel authored for this product, or category-interchangeable?"
+- Impeccable's critique scores Nielsen's ten heuristics 0–4 ("most real interfaces land between 20 and 32 out of 40") and starts with a "Design Specificity Verdict": "State whether the work feels authored for this product or category-interchangeable"
 - OneRedOak's reviewer runs phases from interaction flow to accessibility and triages "[Blocker]" to "[Nitpick]". Its principles file is a SaaS-dashboard checklist ("Persistent Left Sidebar"), so it would bias a marketing-site review.
 
 **For Claude:** score in a subagent against the brief's objectives plus the specificity question, and cite measured values (DESIGN-007).

@@ -765,7 +765,7 @@ Sessions are stored per project directory.
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web), [Desktop](https://code.claude.com/docs/en/desktop), [CLI reference](https://code.claude.com/docs/en/cli-reference)
 - Related: ORCH-016, SESS-020, SESS-029
 
@@ -786,7 +786,7 @@ The docs: "From the CLI, session handoff is one-way: you can pull cloud sessions
 - The same claude.ai account.
 
 **`--cloud` caveats:**
-- It "clones your current directory's GitHub remote at your current branch, not your local checkout, so push first".
+- It "clones your current directory's GitHub remote at your current branch, so push first if you have local commits".
 - `--resume` never lists cloud sessions.
 
 ## [SESS-031] Choosing a hand-off channel

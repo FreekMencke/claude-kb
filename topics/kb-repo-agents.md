@@ -768,7 +768,7 @@ Official example, which blocks finishing until tests pass:
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [GitHub Actions](https://code.claude.com/docs/en/github-actions), [action usage.md](https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md), [action security.md](https://github.com/anthropics/claude-code-action/blob/main/docs/security.md), [examples](https://github.com/anthropics/claude-code-action/tree/main/examples), [action.yml](https://github.com/anthropics/claude-code-action/blob/main/action.yml)
 - Related: ORCH-016, REPO-028, REPO-038
 
@@ -776,7 +776,7 @@ Official example, which blocks finishing until tests pass:
 - **Tag mode** (the docs page calls it interactive mode): no `prompt`. Waits for `@claude`.
 - **Automation mode:** with `prompt`. Runs immediately.
 - `track_progress: true` forces tag mode with a progress comment.
-- In automation mode, "For a plain-text prompt, Claude has no shell or GitHub API access until you grant the tools": `--allowedTools` in `claude_args`, or `permissions.allow` in `settings`.
+- The action runs Claude in auto mode by default (usage.md, "Permission Mode"): "a safety review decides any other tool call that your allow rules don't cover", and broad rules like `Bash(*)` "are ignored in this mode". `--permission-mode acceptEdits` or `default` in `claude_args` restores the earlier defaults. Narrow rules go in `--allowedTools` or `permissions.allow` in `settings`.
 
 **Inputs that matter for agents:**
 - `prompt`, `claude_args` (any CLI flag), `settings` (JSON or path).
@@ -1015,7 +1015,7 @@ A ready hook script is in template T1.
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Sandboxing](https://code.claude.com/docs/en/sandboxing), [Engineering: sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing), [Permissions](https://code.claude.com/docs/en/permissions)
 - Related: REPO-033, REPO-036
 
@@ -1023,13 +1023,13 @@ A ready hook script is in template T1.
 
 **Default limits:**
 - Writes limited to the working directory, temp and added directories.
-- Reads allowed almost everywhere, including `~/.ssh` and `~/.aws`, unless `denyRead` is set.
+- Reads: "commands can read most of your files, including many credentials" (sandboxing.md); since v2.1.341 the sandbox hides some credential locations by default (sandbox-reference.md; the list isn't checked here).
 - Network through a proxy with an initially empty domain allowlist.
 
 **Applies to subagents.** They "use the same sandbox configuration".
 
 **What it doesn't cover:**
-- The sandbox covers **Bash only**. Read, Edit, Write, WebFetch and WebSearch follow permission rules instead ("A `denyRead` entry doesn't stop the Read tool").
+- The sandbox covers **Bash only**. Read, Edit, Write, WebFetch and WebSearch follow permission rules instead ("Claude Code runs these tools itself, so the sandbox doesn't limit them. Your permission rules and permission mode decide which files they can read or change.").
 - Hooks, MCP and LSP servers run unsandboxed.
 - Claude may retry outside the sandbox with `dangerouslyDisableSandbox`. Disable that with `"allowUnsandboxedCommands": false`.
 

@@ -184,18 +184,18 @@ Every row still needs a check Claude can run (FLOW-011). These are defaults, not
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Permission modes: plan mode](https://code.claude.com/docs/en/permission-modes), [Settings reference: useAutoModeDuringPlan](https://code.claude.com/docs/en/settings-reference), [Commands](https://code.claude.com/docs/en/commands), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: FLOW-007, FLOW-008, REPO-032
 
-"Claude reads files, runs shell commands to explore, and writes a plan, but does not edit your source." Edits stay blocked until you approve, except in interactive terminal sessions with bypass permissions available.
+"Claude reads files, runs shell commands to explore, and writes a plan." "Edits through Claude's file tools are usually blocked until you approve the edit or the plan, but a shell command that runs during planning can change your files."
 
 Shell commands are **not** blocked outright. The first matching case applies:
 1. Bypass permissions available (interactive terminal): no classifier, no prompt.
 2. Auto mode available and `useAutoModeDuringPlan` on (default `true`; user, local or managed scope only): "the classifier reviews shell commands… instead of prompting you."
 3. Otherwise: commands outside the built-in read-only set prompt.
 
-Entering: `Shift+Tab` (cycle `default` → `acceptEdits` → `plan`), `/plan [description]` for one prompt, `claude --permission-mode plan`, or `defaultMode: "plan"`. Auto mode is the built-in starting mode since v2.1.283, so plan mode is always an explicit choice. The only writes plan mode makes are its own plan files (FLOW-008).
+Entering: `Shift+Tab` (cycle `default` → `acceptEdits` → `plan`), `/plan [description]` for one prompt, `claude --permission-mode plan`, or `defaultMode: "plan"`. Auto mode is the built-in starting mode since v2.1.283, so plan mode is always an explicit choice. Plan mode's own writes are its plan files (FLOW-008).
 
 Before v2.1.299, a write that a `PreToolUse` hook allowed could still run in plan mode (CHANGELOG 2.1.299 fix).
 
@@ -258,11 +258,11 @@ Don't raise to `xhigh` or `max` for planning by default: `max` "may show diminis
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Desktop](https://code.claude.com/docs/en/desktop), [Permission modes](https://code.claude.com/docs/en/permission-modes), [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web), [Ultraplan](https://code.claude.com/docs/en/ultraplan), [Claude Code CHANGELOG 2.1.222](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: FLOW-006, FLOW-008, SESS-030, ORCH-016
 
-- **Desktop:** Plan mode "reads files and runs commands to explore, then proposes a plan without editing your source code", with a plan pane. The desktop remembers the chosen mode per folder, except Plan, which "applies to the current session only".
+- **Desktop:** Plan mode "reads files and runs commands to explore, then proposes a plan before starting the work", with a plan pane. The desktop remembers the chosen mode per folder, except Plan, which "applies to the current session only".
 - **Cloud sessions:** honour `acceptEdits`, `plan`, `default` and `auto`. The docs' pattern for heavy work: plan locally, commit the plan, then `claude --cloud "Execute the migration plan in docs/migration-plan.md"`.
 - **VS Code:** ignores the project's `defaultMode` for the starting mode; set `claudeCode.initialPermissionMode`.
 - **Ultraplan is gone.** "Anthropic has removed the Ultraplan research preview": the `/ultraplan` command, the `ultraplan` keyword and the "refine with Ultraplan on Claude Code on the web" approval option (v2.1.222). Guides that mention it are out of date; use plan mode or a cloud session.

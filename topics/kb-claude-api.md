@@ -1023,17 +1023,17 @@ Managed Agents is beta (header `managed-agents-2026-04-01`) on the Claude API, C
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Permission policies](https://platform.claude.com/docs/en/managed-agents/permission-policies)
 - Related: CAPI-012, CAPI-037, CAPI-039
 
-A policy decides when an enabled tool runs. Set it in `default_config.permission_policy` for a toolset or in a `configs` entry for one tool. "Each toolset kind has its own default: the agent toolset defaults to `always_allow`, and MCP toolsets default to `always_ask`." Updates apply to sessions created afterwards; running sessions keep what they started with.
+A policy decides when an enabled tool runs. Set it in `default_config.permission_policy` for a toolset or in a `configs` entry for one tool. "In the API, the agent toolset and custom tools default to `always_allow`, and MCP toolsets default to `always_ask`." Updates apply to sessions created afterwards; running sessions keep what they started with.
 
 - **`always_allow`:** runs without asking.
 - **`always_ask`:** the session goes idle with `stop_reason.type` `requires_action` and the blocking IDs in `stop_reason.event_ids`, and waits indefinitely. Answer each with a `user.tool_confirmation` (`result` `allow` or `deny`, optional `deny_message`).
 - **`auto`:** the server judges each call from the tool, its input and the session so far. It runs it, denies it (the agent gets `Permission to use {tool_name} has been denied.` with `is_error: true`, and your client can't override it), or pauses as `always_ask`. No toolset uses it by default.
 
-**`auto` is not a human checkpoint:** "If the server determines that a call is safe, the call runs before anyone sees it, and its effects might not be reversible." Text in `user.message` events counts as your intent, including end-user text you relay; tool results, fetched pages, MCP responses and messages between threads don't. Put `always_ask` on tools an end user shouldn't trigger alone.
+**`auto` is not a human checkpoint:** "No person reviews a call that the server allows, and its effects might not be reversible." Text in `user.message` events counts as your intent, including end-user text you relay; tool results, fetched pages, MCP responses and messages between threads don't. Put `always_ask` on tools an end user shouldn't trigger alone.
 
 **Audit.** Each `agent.tool_use` and `agent.mcp_tool_use` event carries `evaluated_permission` (`allow`, `ask`, `deny`) and an `evaluation` object; under `auto`, a `reason_code` of `indeterminate` or `high_risk`. Tolerate unknown values. A confirmation for an event that isn't `ask` returns 400.
 

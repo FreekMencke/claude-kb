@@ -549,17 +549,17 @@ So: trim connectors per routine, and give a routine only connectors whose write 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-10-14
+- Last verified: 2026-12-15
 - Sources: [Desktop](https://code.claude.com/docs/en/desktop), [Desktop on WSL](https://code.claude.com/docs/en/desktop-wsl), [MCP: import from Claude Desktop](https://code.claude.com/docs/en/mcp#import-mcp-servers-from-claude-desktop), [MCP: scope precedence](https://code.claude.com/docs/en/mcp#scope-hierarchy-and-precedence)
 - Related: MCP-010, SURF-034, SKILL-047, SKILL-053
 
 Local (Windows or macOS) Code tab sessions: "The Desktop app loads MCP servers from `claude_desktop_config.json` into local Code tab sessions, alongside servers from `~/.claude.json` and `.mcp.json`."
 - Same name in the chat config and `.mcp.json`: the chat config wins.
 - Same stdio name at user scope and in `.mcp.json`: the Code tab uses `~/.claude.json`, unlike the CLI order (MCP-001).
-- "The standalone CLI does not read `claude_desktop_config.json`."
+- "The standalone CLI doesn't load MCP servers from `claude_desktop_config.json`."
 - Connectors arrive in-process (MCP-010).
 
-WSL sessions run the distro's CLI build and read only the distro's config; `claude_desktop_config.json` doesn't reach them (SURF-034). The desktop passes `deniedMcpServers` in its launch settings there (SURF-034).
+WSL sessions run the distro's CLI build. Since desktop.md changed (checked 2026-12-15), "The servers from `claude_desktop_config.json` also load in a WSL session, unless the session lacks connectors", and they run on Windows (SURF-034 may still say otherwise). The desktop passes `deniedMcpServers` in its launch settings there (SURF-034).
 
 `claude mcp add-from-claude-desktop` imports the chat app's servers; "This feature only works on macOS and Windows Subsystem for Linux (WSL)". Names with characters other than letters, digits, `-` and `_` are skipped; duplicates get `_1`. Use `--scope user` to import to user scope.
 

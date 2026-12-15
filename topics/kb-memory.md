@@ -91,14 +91,14 @@ Not memory, but often confused with it: skills load on demand (SKILL-004), and h
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Memory: how CLAUDE.md files load](https://code.claude.com/docs/en/memory)
 - Related: MEM-001, MEM-003, MEM-004, MEM-007, PROMPT-016
 
 The docs list the layers "in load order, from broadest scope to most specific, so a project instruction appears in context after a user instruction": managed, user, project, local.
 
 - **Concatenated, not overridden:** "All discovered files are concatenated into context rather than overriding each other."
-- **Directory order:** "content is ordered from the filesystem root down to your working directory… instructions closer to where you launched Claude are read last." Within a directory, "`CLAUDE.local.md` is appended after `CLAUDE.md`".
+- **Directory order:** "content is ordered from the highest directory down to your working directory, so instructions closer to where you launched Claude are read last." Within a directory, "`CLAUDE.local.md` is appended after `CLAUDE.md`".
 - **Rules:** unscoped `.claude/rules/` files load "with the same priority as `.claude/CLAUDE.md`". User rules load before project rules, and "Neither set overrides the other: if a user rule and a project rule conflict, Claude may follow either one, so keep the two consistent."
 - **Conflicts in general:** "if two instructions contradict each other, Claude may pick one arbitrarily."
 

@@ -444,7 +444,7 @@ Angular Material's sort docs (22.2.4) warn that "most screen readers do not anno
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [CDK table at 22.2.4](https://raw.githubusercontent.com/angular/components/v22.2.4/src/cdk/table/table.md), [Material table at 22.2.4](https://raw.githubusercontent.com/angular/components/v22.2.4/src/material/table/table.md), [TanStack Table: Angular quick start](https://tanstack.com/table/latest/docs/framework/angular/quick-start), [AG Grid: accessibility](https://www.ag-grid.com/angular-data-grid/accessibility/), [AG Grid: pricing](https://www.ag-grid.com/license-pricing/), [ARIA 1.2: aria-rowcount](https://www.w3.org/TR/wai-aria-1.2/#aria-rowcount), [Understanding 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), [axe-core rule descriptions](https://raw.githubusercontent.com/dequelabs/axe-core/develop/doc/rule-descriptions.md)
 - Related: VIZ-016, WEBPERF-001, UIPAT-012
 
@@ -456,11 +456,11 @@ Angular Material's sort docs (22.2.4) warn that "most screen readers do not anno
 | `@tanstack/angular-table` 9.3.1 | MIT | headless state (sort, filter, pagination); markup and ARIA are yours |
 | `ag-grid-community` 36.2.0 | MIT | a `role="grid"` widget of divs with `aria-rowcount`, `aria-sort`; Enterprise "From $999 USD per developer" |
 
-Virtual scrolling (`cdk-virtual-scroll-viewport`) removes rows from the DOM: find-in-page misses them, and ARIA 1.2 then requires `aria-rowcount` on the table ("-1" if unknown) and `aria-rowindex` on each row. The CDK source at 22.2.4 sets neither, so you add them. AG Grid's own docs recommend pagination for screen readers: "disable column and row virtualization. The best way to do this is to use pagination." Prefer pagination or server-side filtering until rows number in the thousands (our rule of thumb), and measure INP before virtualising (WEBPERF-001).
+Virtual scrolling (`cdk-virtual-scroll-viewport`) removes rows from the DOM: find-in-page misses them, and ARIA 1.2 then requires `aria-rowcount` on the table ("-1" if unknown) and `aria-rowindex` on each row. The CDK source at 22.2.4 sets neither, so you add them. AG Grid's own docs say "Keep virtualisation on", because the grid "tells screen readers the full row and column count and each cell's position"; turning it off with `suppressRowVirtualisation` or `suppressColumnVirtualisation` "slows large grids down, so only consider it for small datasets". Prefer pagination or server-side filtering until rows number in the thousands (our rule of thumb); measure INP before virtualising (WEBPERF-001).
 
 Sticky headers: `position: sticky` on table elements is Baseline widely available (web-features `sticky-positioning`, high since 2022-03-19).
 
-At phone width, scroll the table in its own container rather than restacking cells: Understanding 1.4.10 lists "data tables (not individual cells)" as content that may scroll in two dimensions. Give the container `tabindex="0"`, `role="region"` and a label so keyboard users can scroll it (axe `scrollable-region-focusable`). Stacking cells into cards loses the column-header relationship unless each cell repeats its label. Datawrapper's alternative: fewer columns on mobile. On dashboards the Analysis Function paginates instead (VIZ-030).
+At phone width, scroll the table in its own container rather than restacking cells: Understanding 1.4.10 lists "data tables (not individual cells)" as content that may scroll in two dimensions. Give the container `tabindex="0"`, `role="region"` and a label so keyboard users can scroll it (axe `scrollable-region-focusable`). Stacking cells into cards loses the column-header relationship unless each cell repeats its label. On dashboards the Analysis Function paginates instead (VIZ-030).
 
 ## [VIZ-018] Chart states: empty, single point, outliers and loading
 - Type: pattern
@@ -687,14 +687,14 @@ Tested 2026-10-23, Chromium 156: screenshots of the charts compared at about 120
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Highcharts shop](https://shop.highcharts.com/), [Highcharts licence](https://www.highcharts.com/license), [AG Charts pricing](https://www.ag-grid.com/charts/license-pricing/), [AG Charts: Community vs Enterprise](https://www.ag-grid.com/charts/angular/community-vs-enterprise/), [ApexCharts LICENSE.md](https://raw.githubusercontent.com/apexcharts/apexcharts.js/main/LICENSE.md)
 - Related: VIZ-008, VIZ-012, OSS-008
 
 Three candidates cost money for us (read 2026-10-23):
 
 - **Highcharts 13.1.1**: commercial use needs a licence. Core per developer seat: internal use $185 a year or $425 perpetual, "Not valid for SaaS, public sites or deployment to third parties"; SaaS or external (any public site) $366 a year or $839 perpetual. Core with Stock, Maps and Gantt: $876 a year external. Non-commercial use is "authorized by Highsoft" under separate terms. Prices from the shop's structured data (`priceValidUntil` 2027-01-01).
-- **AG Charts**: Community (MIT) is "Free for everyone, including production use"; Enterprise "From $499 USD per developer", "Free to test locally", with a watermark without a key. Enterprise-only: "20+ additional chart types, including Range, Heatmap, Sankey", financial charts, animations, zoom, crosshairs, navigator and context menus. AG Grid Enterprise with AG Charts Enterprise: "From $1,498 USD per developer".
+- **AG Charts**: Community (MIT) is "Free for everyone, including production use"; Enterprise "From $499 USD per developer", "Free to test locally", with a watermark without a key. Enterprise-only: "30+ additional chart types, including Range, Heatmap, Sankey and more", financial charts, animations, zoom, crosshairs, navigator and context menus. AG Grid Enterprise with AG Charts Enterprise: "From $1,498 USD per developer".
 - **ApexCharts 8.4.1**: npm says "SEE LICENSE IN LICENSE.md"; the current file is "a dual-license model": free "for individuals, non-profits, educators, and small businesses" under $2 million USD a year in revenue, budget or funding; at or above that, counting "your parent company, affiliates", a paid plan. Shipping it "inside a product you distribute to customers, or a hosted product where users build, customize, or configure charts" needs OEM "whatever your size", unlike "a hosted app that only shows predefined charts". The change came in 5.0.0 (2025-07-09; 4.7.0 was MIT), but npm's `license` field still says MIT for 5.0.0 and changes at 5.1.0 (`npm view apexcharts@<v> license`). Prices aren't in the file.
 
 A licence allow-list in CI (OSS-008) rejects all three by default: record the decision where the dependency is added. For our sites, none buys anything VIZ-012's open-source options lack, except Highcharts' accessibility module: prior art worth testing, not buying (VIZ-015).

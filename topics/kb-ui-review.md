@@ -217,7 +217,7 @@ Tested 2026-10-23, `playwright@1.64.1` (Chromium 156.0.8078.4, WebKit 27.2) and 
 - Type: fact
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-23
+- Last verified: 2026-12-15
 - Sources: [Capeleti et al., arXiv 2506.16345 (INTERACT 2025)](https://arxiv.org/abs/2506.16345), [Duan et al., arXiv 2403.13139 (CHI 2024)](https://arxiv.org/html/2403.13139), [Platt et al., arXiv 2512.04262 (VL/HCC 2025)](https://arxiv.org/abs/2512.04262), [Zhong et al., arXiv 2507.02306](https://arxiv.org/html/2507.02306), [NN/g: AI for UX: getting started (2023-11-03)](https://www.nngroup.com/articles/ai-ux-getting-started/)
 - Related: UIREV-008, UIREV-012, DESIGN-025
 
@@ -227,7 +227,7 @@ Each a single study; none on a Claude 5 model.
 - **Duan et al.** (GPT-4 in a Figma plugin, 51 UIs, temperature 0): "52 percent were rated Accurate, 19 percent Partially Accurate, and 29 percent Not Accurate"; all 12 designers saw "Overapplication of Guidelines", and experts found more global and visual issues.
 - **Platt et al.** (GPT-4o on 30 sites' source code, 3 runs each, no ground truth): issue detection "average pairwise Cohen's Kappa of 0.50 and an exact agreement of 84%"; severity "exact agreement was just 56%".
 - **Zhong et al.** reported GPT-4 finding "73% and 77%" of issues against five humans' "57% and 63%" on two apps, but the reference set included GPT-4's own findings, so it isn't comparable with the 21.2%. Gemini 1.5 Pro and Claude 3.5 Sonnet "did not uncover any new issues that are not of severity 0".
-- **NN/g** (2023, before these models): "AI-derived design critiques are dangerous because many of its insights are wrong, even if they are argued in polished language".
+- **NN/g** (2023, before these models; the page was rewritten and no longer says this, checked 2026-12-15): AI-derived design critiques are dangerous because many of their insights are wrong, even if argued in polished language.
 
 No study read measured whether several runs or models together find more real issues.
 

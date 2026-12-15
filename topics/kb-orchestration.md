@@ -1099,7 +1099,7 @@ Where a workflow wins is a check we repeat in the same shape, such as a reviewer
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Dynamic workflows](https://code.claude.com/docs/en/workflows), [Settings reference – workflowSizeGuideline](https://code.claude.com/docs/en/settings-reference), [Model config – ultracode](https://code.claude.com/docs/en/model-config), [Subagents – concurrent limit](https://code.claude.com/docs/en/sub-agents)
 - Related: ORCH-011, ORCH-020, ORCH-025, ORCH-038, ORCH-040
 
@@ -1107,7 +1107,7 @@ Where a workflow wins is a check we repeat in the same shape, such as a reviewer
 
 **Ultracode** (`/effort ultracode`, `claude --effort ultracode`, the `ultracode` setting) plans a workflow for each substantive task, so "each request uses more tokens and takes longer". While it's on, the `Large workflow` warning is hidden, the session's concurrent subagent limit (20 by default) isn't enforced for Agent-tool spawns, and auto mode skips the first-launch approval. `--effort ultracode` also sets effort to `xhigh`. Turn it off with `/effort ultracode off`.
 
-**Reruns:** a relaunch replays agents in start order. Completed agents return saved results, but a failed one "runs again, and so does every agent the script starts after it, even ones that completed". Stopping one agent with `x` "counts as failing"; stopping the whole run doesn't.
+**Reruns:** a relaunch replays agents in start order. Completed agents return saved results, but the first agent whose prompt differs from the previous run "runs again, and so does every agent after it, even ones that completed", and a failed one "runs again, and completed agents that started after it failed can run again too". Stopping one agent with `x` "counts as failing"; stopping the whole run doesn't.
 
 Tested 2026-10-17, v2.1.296, terminal `claude -p` on Haiku 5.5: a three-agent workflow counting lines in three tiny files reported 81,724 subagent tokens, about 27k per agent, so fixed per-agent overhead dominates small runs.
 

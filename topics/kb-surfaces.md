@@ -201,18 +201,15 @@ Auto-verify after every edit adds screenshots and tool calls to each turn. For a
 - Type: tool
 - Applies to: claude.ai
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Desktop: sessions from Dispatch](https://code.claude.com/docs/en/desktop), [Claude Code on mobile](https://code.claude.com/docs/en/mobile), [Feature availability](https://code.claude.com/docs/en/feature-availability)
 - Related: SURF-021, SURF-018
 
-Dispatch "is a persistent conversation with Claude that lives in the Cowork tab. You message Dispatch a task, and it decides how to handle it." Development tasks (bugs, dependency updates, tests, PRs) become a Code session with a **Dispatch** badge in the desktop sidebar; research and documents stay in Cowork. "You get a push notification on your phone when it finishes or needs your approval."
+Dispatch is retired: desktop.md ("Sessions from Dispatch", checked 2026-12-15) says "Dispatch is retired. To send work from your phone, see Claude Code on mobile." Before that (checked 2026-11-15) it was a persistent conversation in the Cowork tab that turned development tasks into Code sessions with a **Dispatch** badge, and it was "being retired" and not available to new users. The mobile and feature-availability pages no longer mention it.
 
-Constraints:
-- "Dispatch is being retired and isn't available to new users." The feature-availability table says "Not available to new users" on every plan
-- The desktop app must be running on a machine that stays awake; pair the mobile app with the desktop first.
-- Computer-use app approvals in Dispatch-spawned sessions "expire after 30 minutes and re-prompt".
+What replaces it: mobile.md says that when Remote Control is active, "Claude can send push notifications to your phone when a long-running task finishes or when it needs a decision from you". The desktop app must still run on a machine that stays awake.
 
-Dispatch versus Remote Control: Dispatch starts new work and picks the route; Remote Control steers a session you already started (SURF-018). Neither works with the machine off; use a cloud session for that.
+Remote Control steers a session you already started (SURF-018). Neither works with the machine off; use a cloud session for that.
 
 ## [SURF-008] Artifacts: what they are and when to use one
 - Type: recommendation
@@ -283,11 +280,11 @@ Deleting an artifact is permanent and breaks its link for everyone.
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-02
+- Last verified: 2026-12-15
 - Sources: [Artifacts: when Claude Code asks before publishing, read an artifact shared with you](https://code.claude.com/docs/en/artifacts)
 - Related: SURF-010, REPO-037, INFRA-021
 
-"A new artifact that Claude publishes in response to a prompt you type can go through without a permission prompt or classifier review." Outside `bypassPermissions`, Claude asks first (or the auto-mode classifier reviews) when:
+"Depending on your permission mode, a new artifact that Claude publishes in response to a prompt you type can go through without a permission prompt." Outside `bypassPermissions`, Claude asks first (or the auto-mode classifier reviews) when:
 - the session is in plan mode (first publish of each artifact);
 - the publish declares runtime capabilities such as connectors or downloads;
 - the artifact is public (at least once per conversation before changing it, and before each reply to a comment);
@@ -630,11 +627,11 @@ For heavier work, use Remote Control on your own hardware or a self-hosted envir
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-23
+- Last verified: 2026-12-15
 - Sources: [Use Claude Code in the cloud: work with sessions, limitations](https://code.claude.com/docs/en/claude-code-on-the-web), [Share a cloud or Remote Control session](https://code.claude.com/docs/en/share-sessions)
 - Related: SESS-030, SURF-027, SURF-029, TOK-007
 
-**Commands:** text-output commands work; "Commands that only run in the terminal interface, such as `/resume`, aren't available". `/model`, `/effort`, `/color` and `/rename` take their value as an argument, `/fast` toggles (v2.1.271+ in the environment). `/compact`, `/context` and `/clear` work (`/clear` empties the context in the same session). `/config` opens settings; change behaviour with an environment variable on the environment, or the repo's `.claude/settings.json` in a one-repository session outside a project's threads.
+**Commands:** text-output commands work; "Commands that only run in the terminal interface, such as `/resume`, aren't available". `/model`, `/effort`, `/color` and `/rename` take their value as an argument, `/fast` toggles (v2.1.271+ in the environment). `/compact`, `/context` and `/clear` work (`/clear` empties the context in the same session). `/config` opens settings; change behaviour with an environment variable on the environment or the repo's `.claude/settings.json`.
 
 **Compaction:** cloud sessions set `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` themselves, overriding yours, so compaction fires partway through the window. Change the window with `CLAUDE_CODE_AUTO_COMPACT_WINDOW` or `/autocompact`.
 
@@ -642,9 +639,9 @@ For heavier work, use Remote Control on your own hardware or a self-hosted envir
 
 **Review:** the diff view compares against the base branch, or any branch with **Compare against**; inline comments go with your next message. Git diff drivers and `textconv` don't apply. A queued message can be taken back with ✕ until Claude reads it.
 
-**Sharing** (on its own page): Team and Enterprise offer Private or Team, and recipients need access to the session's private repositories. Max, Ultra and Pro offer Private or Public (anyone with the link who is signed in to claude.ai); **Require repository access** is off by default. "A recipient's view doesn't update in real time." Recipients see tool calls and results, including "keys or tokens that appear in a message, a file, or command output", so read the session before sharing.
+**Sharing** (on its own page): Team and Enterprise offer Private or Team, and recipients need access to the session's private repositories. Max, Ultra and Pro offer Private or Public (anyone with the link who is signed in to claude.ai); **Require repository access** is off by default. Recipients "also see messages added to the session after you shared, until you stop sharing" (share-sessions.md; whether updates arrive live isn't stated). Recipients see tool calls and results, including "keys or tokens that appear in a message, a file, or command output", so read the session before sharing.
 
-**Limits:** cloud sessions share the account's rate limits; cloning in Anthropic-hosted environments and pull request creation need GitHub (GHES on Team and Enterprise). Another host's repository can go up as a local bundle with `CCR_FORCE_BUNDLE=1`, but the session can't push back. The page no longer says an organization IP allowlist fails every Anthropic-hosted session until support exempts it (unverified, checked 2026-11-23).
+**Limits:** cloud sessions share the account's rate limits; cloning in Anthropic-hosted environments and pull request creation need GitHub (GHES on Team and Enterprise). Another host's repository can go up as a local bundle with `CCR_FORCE_BUNDLE=1`, but the session can't push back.
 
 ## [SURF-029] Cloud auto-fix for pull requests
 - Type: tool
@@ -673,15 +670,15 @@ Compared with the desktop CI bar (SURF-002): auto-fix runs in the cloud and keep
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
-- Sources: [Use Claude Code in VS Code](https://code.claude.com/docs/en/vs-code)
+- Last verified: 2026-12-15
+- Sources: [Use Claude Code in VS Code](https://code.claude.com/docs/en/vs-code), [VS Code guide](https://code.claude.com/docs/en/vs-code-guide), [VS Code settings](https://code.claude.com/docs/en/vs-code-settings)
 - Related: SURF-031, SURF-032, FLOW-010
 
 Needs VS Code 1.94.0+ and a Pro, Max, Team, Enterprise or Console account; third-party providers work too.
 
 What it adds for coding:
 - **Diffs** side by side, with **Accept this change** / **Reject this change** per change (v2.1.275+).
-- **Plan mode** opens the plan "as a full Markdown document where you can add inline comments".
+- **Plan mode** opens the plan in the editor as a Markdown document: "add inline comments to the plan" before Claude starts (vs-code-guide.md).
 - **Selection context:** the selection and active file path go with each prompt. A `Read` deny rule keeps a file such as `.env` out.
 - **`@terminal:<name>`** puts a terminal's output in the prompt.
 - **Checkpoints:** fork the conversation, rewind code, or both.
@@ -689,9 +686,9 @@ What it adds for coding:
 - **Diagnostics:** `mcp__ide__getDiagnostics` for a CLI attached to the editor, and `mcp__claude-vscode__getDiagnostics` in the chat panel (v2.1.285+). A `PreToolUse` MCP allowlist must name both.
 - Remote Control, and Chrome via `@browser`.
 
-What it lacks: commands and skills are a "Subset (type `/` to see available)"; no `!` Bash shortcut; no tab completion. It "bundles its own copy of the CLI", so `claude` isn't on `PATH` until you install the standalone CLI. The docs give no WSL guidance.
+What it lacks: "Some commands and the `!` shell shortcut are available only in the CLI" (vs-code-settings.md). Its copy of Claude Code serves the chat panel and doesn't add `claude` to your terminal: install the standalone CLI for that. In a WSL, SSH or dev container window, set `initialPermissionMode` in VS Code's remote settings.
 
-**Starting mode:** "VS Code reads `initialPermissionMode` from your user settings and ignores workspace values" (since v2.1.225). From v2.1.283, "Auto is the built-in starting permission mode".
+**Starting mode:** "On v2.1.225 or later, VS Code reads `initialPermissionMode` from your user settings and ignores workspace values." From v2.1.283, "auto mode is the built-in starting permission mode".
 
 A `claude` in VS Code's integrated terminal gets the same diff viewer and diagnostics; from an external terminal, run `/ide`. Extension and CLI share history (`claude --resume`).
 
@@ -796,7 +793,7 @@ Consequences: browser checks stay on Playwright MCP; scripted runs and agent tea
 - Applies to: Claude Code
 - Confidence: official-docs
 - Last verified: 2026-12-01
-- Sources: [Tools reference: SendUserFile](https://code.claude.com/docs/en/tools-reference), [Use Claude Code in VS Code](https://code.claude.com/docs/en/vs-code), [Claude Code CHANGELOG 2.1.234](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
+- Sources: [Tools reference: SendUserFile](https://code.claude.com/docs/en/tools-reference), [Use Claude Code in VS Code](https://code.claude.com/docs/en/vs-code), [VS Code guide](https://code.claude.com/docs/en/vs-code-guide), [VS Code settings](https://code.claude.com/docs/en/vs-code-settings), [Claude Code CHANGELOG 2.1.234](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: SURF-018, SURF-008, SURF-021
 
 `SendUserFile` "Sends files from the session to you with an optional caption, so a generated report, diagram, screenshot, or built artifact reaches your device instead of only being mentioned in the transcript."
