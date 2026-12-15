@@ -340,7 +340,7 @@ Print a one-line summary on success and the log path on failure: Claude Code kee
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Claude in Chrome](https://code.claude.com/docs/en/chrome), [Computer use](https://code.claude.com/docs/en/computer-use), [Desktop: preview your app](https://code.claude.com/docs/en/desktop), [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps), [Building agents with the Claude Agent SDK](https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk)
 - Related: FLOW-004, REPO-021, SESS-013, TOK-043
 
@@ -349,7 +349,7 @@ Print a one-line summary on success and the log path on failure: Claude Code kee
 | Claude in Chrome (`--chrome`, `/chrome`) | CLI, VS Code; Chrome or Edge | Console, DOM, forms, GIFs. Needs extension v1.0.36+ and a claude.ai login. **"Isn't supported in Windows Subsystem for Linux (WSL)."** On by default it "increases context usage". |
 | Playwright MCP (plugin) | Any surface with MCP | Not covered by the Claude Code docs; Anthropic's harness post uses it for an evaluator that drives the live app, and the SDK post: "Using an MCP server like Playwright, you can automate this visual feedback loop." |
 | Desktop Browser pane | Desktop app | Starts the dev server from `.claude/launch.json`, screenshots, clicks, fills forms. |
-| Computer use | CLI (macOS, Pro/Max, interactive only) | "the broadest and slowest"; Claude tries MCP, Bash and Chrome first. Native apps, iOS Simulator. |
+| Computer use | CLI (macOS 14+, Pro, Max, Ultra; Team and Enterprise in public beta; interactive only) | "the broadest and slowest"; Claude tries MCP, Bash and Chrome first. Native apps, iOS Simulator. |
 
 For us (WSL terminal and desktop WSL sessions): Chrome integration is out, so Playwright MCP stays the browser check, ideally in a subagent so screenshots don't pile up in the main context (REPO-021). One Playwright browser per workspace: don't run two checkers at once (SESS-013).
 
@@ -699,7 +699,7 @@ Use a queued message for a small steer ("also cover the error path"). Use `Esc` 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [Interactive mode: side questions with /btw](https://code.claude.com/docs/en/interactive-mode), [Interactive mode: queue messages](https://code.claude.com/docs/en/interactive-mode)
 - Related: TOK-033, FLOW-022, FLOW-031
 
@@ -714,7 +714,7 @@ TOK-033 covers `/btw` as a context saver; this is the steering angle.
 
 Use it to check what Claude is doing or assuming (`which file are you editing and why?`) before deciding whether to interrupt. A real course change needs a queued message or `Esc`, since `/btw` can't reach the main turn.
 
-`/model` and `/effort` aren't queued: after any cache warning, they apply "to the next request it makes in that turn", so you can raise effort mid-task. `/fast` applies from the next turn.
+`/model`, `/effort` and `/fast` run as soon as you send them rather than queueing. `/model` applies "from the next request it makes in that turn" (after any cache warning). `/effort` applies to the next message you send: queue one such as `keep going` to start it mid-turn. `/fast` applies from the next turn.
 
 ## [FLOW-033] Our setup against these findings
 - Type: comparison

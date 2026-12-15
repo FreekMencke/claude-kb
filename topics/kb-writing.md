@@ -57,11 +57,11 @@ Its explanation of why the signs exist: LLMs "regress to the mean; that is, the 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
 - Related: WRITE-001, WRITE-003, WRITE-008, DSKILL-007, DSKILL-009
 
-**Most common now:** "As of October 2026, the most common signs of newly AI-generated text on Wikipedia (besides the unambiguous indicators above) are Markdown presence, AI edit summaries, hedging disclaimers about source availability and usage, vague expression of connection or association, and undue emphasis on identification by primary sources."
+**Most common now:** "As of December 2026, the most common signs of newly AI-generated text on Wikipedia (besides the unambiguous indicators above) are Markdown, AI edit summaries, hedging disclaimers about source availability and usage, vague expression of connection or association, undue emphasis on identification in primary/tertiary sources, and chatbot communication in HTML comments."
 
 **Signs it lists that apply outside Wikipedia:** undue emphasis on significance or legacy, promotional language, vague attributions, "AI vocabulary" density, avoiding "is"/"are", negative parallelisms ("Not just X, but also Y", "Not X, but Y", "Y rather than X"), the rule of three, title case, overused bold, inline-header lists, emoji as formatting.
 

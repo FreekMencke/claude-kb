@@ -1014,14 +1014,14 @@ Disallowing `Google-Extended` doesn't take a site out of AI Overviews or AI Mode
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
-- Sources: [draft-ietf-aipref-attach-05](https://www.ietf.org/archive/id/draft-ietf-aipref-attach-05.txt) (2026-08-19), [draft-ietf-aipref-vocab-08](https://www.ietf.org/archive/id/draft-ietf-aipref-vocab-08.txt) (2026-09-14), [IETF datatracker: aipref](https://datatracker.ietf.org/wg/aipref/about/)
+- Last verified: 2026-12-15
+- Sources: [draft-ietf-aipref-attach-05](https://www.ietf.org/archive/id/draft-ietf-aipref-attach-05.txt) (2026-08-19), [draft-ietf-aipref-vocab-09](https://www.ietf.org/archive/id/draft-ietf-aipref-vocab-09.txt) (2026-12-14), [IETF datatracker: aipref](https://datatracker.ietf.org/wg/aipref/about/)
 - Related: WEB-039, WEB-040
 
 The IETF AI Preferences working group (aipref, active) is drafting one vendor-neutral way to say "don't train on this" in robots.txt and HTTP. Neither draft is an RFC yet, and no vendor page read for WEB-039 or WEB-040 says it honours them. Read from the datatracker API and the draft text, 2026-10-18.
 
 - **Attach, rev 05** (Illyes of Google, Thomson of Mozilla): "This document defines attachment methods using the Robots Exclusion Protocol and HTTP header fields" and "updates RFC 9309". It adds a `Content-Usage` header field and robots.txt rule. Allow and Disallow still control crawling; for disallowed paths, "no preferences are implied".
-- **Vocab, rev 08:** three categories, `train-ai` (AI Training), `ai-use` (AI Use) and `search` (Search).
+- **Vocab, rev 09 (same categories as rev 08):** three categories, `train-ai` (AI Training), `ai-use` (AI Use) and `search` (Search).
 
 The draft's example:
 
