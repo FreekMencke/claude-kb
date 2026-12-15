@@ -569,13 +569,13 @@ Whether Desktop Extensions (`.mcpb`) reach Code tab sessions isn't documented.
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Agent SDK: MCP](https://code.claude.com/docs/en/agent-sdk/mcp), [Agent SDK: Claude Code features](https://code.claude.com/docs/en/agent-sdk/claude-code-features), [Agent SDK: custom tools](https://code.claude.com/docs/en/agent-sdk/custom-tools), [Agent SDK TypeScript reference](https://code.claude.com/docs/en/agent-sdk/typescript)
 - Related: MEM-028, ORCH-015, MCP-012, MCP-002
 
 With `settingSources` omitted, `query()` reads user, project and local settings like the CLI, so a project `.mcp.json` loads without approval. `~/.claude.json` servers load regardless, and with a claude.ai login connectors load too: "Passing `mcpServers: {}` does not suppress the connectors."
 
-For a reproducible agent, set `strictMcpConfig: true` (Python `strict_mcp_config=True`): "Use only the servers passed in `mcpServers` and ignore project `.mcp.json`, user settings, plugin-provided MCP servers, and claude.ai connectors".
+For a reproducible agent, set `strictMcpConfig: true` (Python `strict_mcp_config=True`): "Use the servers passed in `mcpServers` and ignore project `.mcp.json`, user settings, plugin-provided MCP servers, and claude.ai connectors".
 
 **In-process tools:** wrap `tool()`/`@tool` functions with `createSdkMcpServer`/`create_sdk_mcp_server` and pass the result in `mcpServers`. They run inside your app, no process to spawn; names are `mcp__{server}__{tool}`. The Python `@tool` forwards only `content` and `is_error`; use a standalone server for `structuredContent`.
 

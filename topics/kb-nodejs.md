@@ -343,11 +343,11 @@ Keep one version file, point CI at it, and treat `engines` as a hint. A major-on
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [nodejs.org dist index](https://nodejs.org/dist/index.json), npm registry (`npm view npm engines dist-tags time --json`, 2026-10-17), [npm v12.0.0 release notes](https://github.com/npm/cli/releases/tag/v12.0.0), [nodejs/Release#1161: Plans for npm 12](https://github.com/nodejs/Release/issues/1161), [Node.js distribution doc](https://raw.githubusercontent.com/nodejs/node/main/doc/contributing/distribution.md), [Corepack README](https://raw.githubusercontent.com/nodejs/corepack/main/README.md)
 - Related: NODE-002, NODE-012, NODE-014
 
-No Node release bundles npm 12: 26.12.0 ships npm 11.20.0, 24.22.0 ships 11.19.1 and 22.23.3 ships 10.9.9. On 2026-08-13 a Node.js member wrote for the Release WG in nodejs/Release#1161: "The Release WG has decided not to land npm 12 on Node.js 26, 24 or 22." It's expected with Node 27, whose Alpha starts 2026-10-28 (a community comment in the same issue; not confirmed).
+No stable Node release bundles npm 12 (27.0.0-alpha.0.3.0, 2026-12-09, ships 12.2.3): 26.12.0 ships npm 11.20.0, 24.22.0 ships 11.19.1 and 22.23.3 ships 10.9.9. On 2026-08-13 a Node.js member wrote for the Release WG in nodejs/Release#1161: "The Release WG has decided not to land npm 12 on Node.js 26, 24 or 22." It's expected with Node 27, whose Alpha starts 2026-10-28 (a community comment in the same issue; not confirmed).
 
 npm 12.0.0 was published 2026-07-08. On 2026-10-17 `latest` is 12.2.0; 12.2.1 (published 2026-10-15) is tagged `next-12`. Its engines: `"node": "^22.22.2 || ^24.15.0 || >=26.0.0"`, so a Node 24 older than 24.15.0 can't run it. Install it with `npm install -g npm@12`; what npm 12 changes (install scripts blocked by default, `allowScripts`) is in `kb-npm.md`.
 

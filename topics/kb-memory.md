@@ -214,7 +214,7 @@ Not relevant to a single developer's machine; recorded so an agent doesn't mista
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Memory: AGENTS.md](https://code.claude.com/docs/en/memory), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: REPO-045, MEM-006, MEM-005
 
@@ -222,7 +222,7 @@ Since v2.1.277, Claude Code reads `AGENTS.md` and `.claude/AGENTS.md` as project
 
 **Project instructions** in `/config`: `claude-md-or-agents-md` (default), `claude-md-and-agents-md`, `claude-md`, `managed-only`. In a settings file it is `pluginConfigs["cc-plugin-agents-md@builtin"].options.instructionFiles` (named `agents-md@builtin` before v2.1.285), read from user, `--settings` or managed settings and ignored in project and local files.
 
-Differences from a CLAUDE.md: no `InstructionsLoaded` hook, not loaded from `--add-dir` directories, and external imports load only if already approved.
+Differences from a CLAUDE.md: `InstructionsLoaded` fires for it only on v2.1.346 or later, not loaded from `--add-dir` directories, and external imports load only if already approved.
 
 **Sharing one file across tools:** a CLAUDE.md containing `@AGENTS.md` plus Claude-only lines works on every version and surface; Claude Code never reads it twice. A `CLAUDE.md → AGENTS.md` symlink breaks on Windows clones without `core.symlinks`. Remove old `SessionStart` hooks that print AGENTS.md: they now add a second copy.
 

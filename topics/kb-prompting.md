@@ -611,14 +611,14 @@ Model-specific: Sonnet 5.5 and Haiku 5.5 at low effort still benefit from an exp
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5), [Prompting Claude Fable 5.1](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1), [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5), [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Claude Code best practices: Write a specific prompt](https://code.claude.com/docs/en/best-practices)
 - Related: PROMPT-021, PROMPT-023, PROMPT-009
 
 Every current model adds unrequested work at higher effort. The fixes name the extras and give them a place to go (the final summary).
 
 - **Short (Sonnet 5.5, Haiku 5.5):** "When the work the user asked for is done and checked, stop and report. Don't add features, tests, files, docs or refactors that weren't asked for. If you think one would help, mention it at the end instead of doing it."
-- **No self-started review (Sonnet 5.5, `xhigh`/`max`):** "Don't start extra rounds of review or hardening on your own, and don't launch reviewer sub-agents unless the user asked for a review." Cut cost about a third at `max`.
+- **No self-started review (Sonnet 5.5, `xhigh`/`max`):** "Don't start extra rounds of review or hardening on your own, and don't launch reviewer subagents unless the user asked for a review." Cut cost about a third at `max`.
 - **Long (Fable 5.1):** found bugs become "a follow-up in your summary"; ambiguity is resolved to "the reading its wording and the surrounding code most directly support"; tests "only where the task asks for them or this repository already keeps tests for this kind of change… roughly one focused test per stated behavior". Ends "implement every behavior the task asks for, completely", so the limit doesn't shrink the task.
 - **Opus 5:** "Deliver what was asked, at the scope intended… rather than quietly narrowing, widening, or transforming it."
 - **The other direction:** Claude Code's best practices (2026-10-30, no effort level named) say "Claude tends to read a request conservatively and build the smallest thing that satisfies it" and recommend `be ambitious` with the extras listed. Both cases are fixed by stating the scope (INDEX.md, Conflicts).

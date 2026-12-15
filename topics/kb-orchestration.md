@@ -423,11 +423,11 @@ All processes share one plan or API rate limit.
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web), [GitHub Actions](https://code.claude.com/docs/en/github-actions)
 - Related: ORCH-017, ORCH-020
 
-**Cloud sessions** (Pro, Max, Team, and Enterprise premium or Chat + Claude Code seats):
+**Cloud sessions** (Pro, Max, Ultra, Team, and Enterprise seats that include Claude Code):
 - Start from claude.ai/code, the desktop app, mobile, or `claude --cloud "task"` (`--remote` is a deprecated alias). Each `--cloud` call is an independent session.
 - `--cloud` clones the remote at your current branch, so push first.
 - `claude --teleport` pulls a session down to the terminal (one-way, and the working tree must be clean).
@@ -444,7 +444,7 @@ All processes share one plan or API rate limit.
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks), [Routines](https://code.claude.com/docs/en/routines), [Desktop scheduled tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks), local test (routine runs 2026-10-12)
 - Related: ORCH-016, REPO-030, SKILL-060
 
@@ -456,7 +456,7 @@ All processes share one plan or API rate limit.
 | Minimum interval | 1 hour | 1 minute | 1 minute |
 | Local files | No | Yes | Yes |
 | Permissions | Auto mode by default (classifier; ask rules and repeated blocks can still pause a run) | Per task | Inherited from the session |
-| Expiry or caps | 100 scheduled runs/hour/account | One catch-up run within 7 days | Recurring tasks expire after 7 days; 50 per session |
+| Expiry or caps | 100 scheduled runs/hour/account | One catch-up run within 7 days | Recurring tasks expire after 30 days (7 before v2.1.330); 50 per session |
 
 Notes:
 - Routines (research preview) are created with `/schedule` or at claude.ai/code/routines. Their triggers are a schedule, an API POST, or GitHub `pull_request`/`release`/`issue` events. All connectors are attached by default, so trim them. Runs use subscription usage.
@@ -676,7 +676,7 @@ The costs page now agrees: "Start with Opus for most coding and other complex, m
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Effort](https://platform.claude.com/docs/en/build-with-claude/effort), [Model config](https://code.claude.com/docs/en/model-config), [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking), [Sonnet 5.5 launch](https://www.anthropic.com/claude-sonnet-5-5)
 - Related: ORCH-004, ORCH-029, ORCH-033, TOK-055
 
@@ -689,7 +689,7 @@ What each level is for, per the docs:
 
 **Defaults differ by surface.**
 - API: Opus 5.5 and Haiku 5.5 default to `medium`; Sonnet 5.5 and Fable 5.1 to `high`.
-- Claude Code: "Opus 5.5, Sonnet 5.5, and Haiku 5.5 default to `medium`".
+- Claude Code: "Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 default to `medium`, and Opus 4.7 defaults to `xhigh`".
 - So the same Sonnet 5.5 subagent may run one level lower in Claude Code than on the API. The split is deliberate: "In Claude Code and our apps, the default effort is set to Medium, while the Claude Platform defaults to High" (Sonnet 5.5 launch page, 2026-09-28).
 
 Other details:
@@ -765,13 +765,13 @@ Set the model on every spawn, unless a repo agent pins its own (ORCH-003). Escal
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Fast mode](https://code.claude.com/docs/en/fast-mode), [Pricing – fast mode](https://platform.claude.com/docs/en/about-claude/pricing#fast-mode-pricing)
 - Related: ORCH-026
 
 `/fast` runs the same model (Opus or Fable) in a speed-priority configuration, up to 2.5× faster output. It is not a smaller model.
 
-**Availability:** Fable 5.2, Opus 5.5, Opus 5 and Opus 4.8; not Sonnet or Haiku. Opus 5 and 4.8 are a research preview, and Opus 4.8 fast mode is deprecated (removed 2026-11-30). Priced at $8/$40 per MTok on Opus 5.5 and $16/$80 on Fable 5.2.
+**Availability:** Fable 5.2, Opus 5.5 and Opus 5 (research preview, $10/$50); not Sonnet or Haiku. Opus 4.8 fast mode was removed 2026-11-30. Priced at $8/$40 per MTok on Opus 5.5 and $16/$80 on Fable 5.2.
 
 **Billing:** on subscription plans it is billed through usage credits, outside plan limits. It has its own rate-limit pool and falls back to standard speed when limited. Enable it at session start, because the first enable re-bills the whole context at the uncached fast price.
 

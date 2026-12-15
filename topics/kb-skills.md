@@ -831,7 +831,7 @@ my-plugin/
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Marketplace reference](https://code.claude.com/docs/en/plugins/marketplace-reference), [Install plugins](https://code.claude.com/docs/en/plugins/install), [Plugins for organisations](https://code.claude.com/docs/en/plugins/org), [Anthropic marketplaces](https://code.claude.com/docs/en/plugins/anthropic-marketplaces)
 - Related: SKILL-033, SKILL-035, SKILL-036
 
@@ -858,7 +858,7 @@ my-plugin/
 
 **Anthropic's marketplaces.**
 - `claude-plugins-official` is added automatically.
-- `claude-community` must be added by hand and is SHA-pinned.
+- `claude-community` (anthropics/claude-plugins-community) is SHA-pinned but "deprecated, and plugins you installed from it may stop loading" (anthropic-marketplaces page, 2026-12-15): switch to the plugin's claude.ai copy.
 - `claude-code-plugins` (the anthropics/claude-code repo) is deprecated ("The `claude-code-plugins` marketplace in `anthropics/claude-code` is deprecated."); install with `claude plugin install <plugin>@claude-plugins-official`. `ralph-wiggum` is now `ralph-loop`.
 
 ## [SKILL-035] Plugin versioning: a fixed `version` pins users
@@ -890,7 +890,7 @@ Other rules:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Plugin loading](https://code.claude.com/docs/en/plugins/loading), [Host a marketplace](https://code.claude.com/docs/en/plugins/host-marketplace)
 - Related: SKILL-035, SKILL-047
 
@@ -898,7 +898,7 @@ Other rules:
 - It runs in interactive sessions after the first message, with a random delay of up to 10 minutes. The new version loads at the next launch or on `/reload-plugins`.
 - It is **on** by default for `claude-plugins-official` and marketplaces added from claude.ai.
 - It is **off** for the community marketplace and every third-party or local marketplace. Turn it on with `autoUpdate: true` on the `extraKnownMarketplaces` entry, or in `/plugin` › Marketplaces. A marketplace owner can't force it from `marketplace.json`.
-- "If you set `DISABLE_UPDATES=1`, `DISABLE_AUTOUPDATER=1`, or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, the whole pass is off and the **Enable auto-update** toggle is hidden, unless you also set `FORCE_AUTOUPDATE_PLUGINS=1`." The desktop app sets `DISABLE_AUTOUPDATER=1` (SKILL-047), so a plugin installed there stays frozen whatever the marketplace says. Our `kb-lookup` stayed on its 2026-10-17 copy until 2026-10-30.
+- "If you set `DISABLE_UPDATES=1`, `DISABLE_AUTOUPDATER=1`, or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, the whole pass is off and the auto-update toggle is hidden, unless you also set `FORCE_AUTOUPDATE_PLUGINS=1`." The desktop app sets `DISABLE_AUTOUPDATER=1` (SKILL-047), so a plugin installed there stays frozen whatever the marketplace says. Our `kb-lookup` stayed on its 2026-10-17 copy until 2026-10-30.
 
 **Manual updates**
 - `claude plugin update <plugin>` updates one plugin. There is no "update all" command.
@@ -950,7 +950,7 @@ The agentskills.io reference validator is `skills-ref validate ./my-skill`. In-s
 - Type: fact
 - Applies to: claude.ai
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude), [Provision skills for your organization](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization), [Claude Code skills: synced skills](https://code.claude.com/docs/en/skills), [Plugin loading](https://code.claude.com/docs/en/plugins/loading)
 - Related: SKILL-002, SKILL-007, SKILL-059
 
@@ -969,7 +969,7 @@ The agentskills.io reference validator is `skills-ref validate ./my-skill`. In-s
 - Invoke as `/name` or `/anthropic-skills:name`.
 - The sync is **one-way**: local edits there are overwritten.
 - It happens only for sessions signed in through claude.ai OAuth; API-key and Bedrock sessions get nothing.
-- Synced skills never run `!` commands.
+- `!` commands in a synced skill: in a terminal, VS Code or cloud session they "can run under the usual permission checks" (`disableSkillShellExecution` stops them); in a Cowork session on the desktop they are replaced by a placeholder (skills.md, 2026-12-15).
 - Turn it off with `syncClaudeAiSkills: false`. Plugins sync separately (`syncClaudeAiPlugins`, `~/.claude/plugins/synced/`).
 
 Until at least 2026-11-01 the skills overview page said claude.ai skills "cannot be centrally managed by admins", against the support articles. The current page (checked 2026-12-08) no longer says it and links to "Skills for enterprise" for governance.
@@ -1004,7 +1004,7 @@ The `skills-2025-10-02` beta header is no longer required: the Skills API left b
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [agentskills.io](https://agentskills.io/specification), [Codex skills](https://learn.chatgpt.com/docs/build-skills), [GitHub Copilot agent skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [Cursor skills](https://cursor.com/docs/context/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)
 - Related: SKILL-002, SKILL-046
 
@@ -1014,7 +1014,7 @@ Anthropic released SKILL.md as an open standard ([agentskills.io](https://agents
 |---|---|
 | Codex | `.agents/skills` (walking up to the repo root), `~/.agents/skills` |
 | Copilot | `.github/skills`, `.claude/skills`, `.agents/skills` |
-| Cursor | `.cursor/skills`, `.agents/skills`, and `.claude/skills` for compatibility |
+| Cursor | `.cursor/skills` and `.agents/skills`; its docs moved to docs.grok.com, where only the Grok Build terminal UI also loads `.claude/skills` |
 | Gemini CLI | `.gemini/skills`, `.agents/skills` |
 
 Portability rules:
@@ -1058,7 +1058,7 @@ A blog claimed Snyk found that 36% of 3,984 public skills had security issues. T
 - Type: fact
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [anthropics/skills](https://github.com/anthropics/skills), [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official), GitHub API star counts 2026-10-12
 - Related: SKILL-012, SKILL-027
 
@@ -1070,7 +1070,7 @@ A blog claimed Snyk found that 36% of 3,984 public skills had security issues. T
 - The README calls the contents demonstrations and says to test them before relying on them.
 
 What to copy:
-- **Thin SKILL.md with heavy `scripts/`**: docx is 93 lines; pdf is 314 lines and relies on its scripts.
+- **Thin SKILL.md with heavy `scripts/`**: docx is 92 lines (2026-12-15); pdf is 314 lines and relies on its scripts.
 - **Long, specific descriptions with an explicit "Do NOT use for…"**.
 - **A `license:` field and a bundled LICENSE**.
 - **skill-creator** is the most complete public testing harness.
@@ -2146,7 +2146,7 @@ Limits on redraws and element counts are in SKILL-087; these are the rules that 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [MCP: use skills from MCP servers](https://code.claude.com/docs/en/mcp), [Claude Code skills: skills from MCP servers](https://code.claude.com/docs/en/skills), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: SKILL-070, SKILL-007, SKILL-014, SKILL-048, MCP-004
 
@@ -2154,9 +2154,9 @@ An MCP server can now hand Claude Code skills. "MCP skills are in public beta an
 
 **What doesn't apply.** "Claude Code ignores `allowed-tools`, `disallowed-tools`, `hooks`, `model`, `effort`, `context`, `agent`, `background`, `shell`, `paths`, and `metadata`"; `!` commands don't run, `@` references aren't attached and `${CLAUDE_PROJECT_DIR}` isn't substituted.
 
-**Where.** Terminal, JetBrains and local Desktop sessions, with "a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later" on a direct connection with feature-flag fetching. Not in "cloud sessions, `claude -p`, `claude remote-control` server mode, GitHub Actions, and the Agent SDK", nor via cloud providers, a custom `ANTHROPIC_BASE_URL` or `apiKeyHelper`. On by default with `/login` on Pro, Max or Ultra; off on Team and Enterprise until the organization turns them on.
+**Where.** Terminal, JetBrains and local Desktop sessions, with "a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later" on a direct connection with feature-flag fetching. Not in "cloud sessions, `claude -p`, `claude remote-control` server mode, GitHub Actions, and the Agent SDK", nor via cloud providers unless an admin sets `disableDirectMcpSkills` to `false` (not in `claude -p`), a custom `ANTHROPIC_BASE_URL` or `apiKeyHelper`. On by default with `/login` on Pro, Max or Ultra; off on Team and Enterprise until the organization turns them on.
 
-**Trust.** In auto mode "The classifier decides whether the skill loads, without reading it." In Manual or `acceptEdits` you get a prompt; **Allow this version** holds "until the server changes the skill's files". Deny with `Skill(mcp__docs__*)` or `Skill(docs:pdf)`; an allow rule works for user, local and managed servers, "but not for connectors, `.mcp.json` servers, or plugin servers". "Anthropic doesn't scan skills from other connectors or servers, including Directory servers added with `claude mcp add`", and "Servers can change skills at any time."
+**Trust.** In auto mode "the classifier replaces most prompts and decides without reading the skill". In Manual or `acceptEdits` you get a prompt; **Allow this version** skips the prompt and the classifier "until the skill's files change". Deny with `Skill(mcp__docs__*)` or `Skill(docs:pdf)`; an allow rule works for user, local and managed servers, "but not for connectors, `.mcp.json` servers, or plugin servers". "Anthropic doesn't scan skills from other connectors or servers, including Directory servers added with `claude mcp add`", and "Servers can change skills at any time."
 
 Limits: 100 skills per server; scanned skills at most "100 KB per text file, 400 KB per skill".
 

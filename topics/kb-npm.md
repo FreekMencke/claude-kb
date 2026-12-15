@@ -455,16 +455,16 @@ What to do: read the conflict (`npm explain <pkg>` shows who requires which rang
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [pnpm v11.0.0 release notes](https://github.com/pnpm/pnpm/releases/tag/v11.0.0), [pnpm v12.0.0 release notes](https://github.com/pnpm/pnpm/releases/tag/v12.0.0), [pnpm docs: settings](https://pnpm.io/settings), [pnpm docs: git worktrees](https://pnpm.io/git-worktrees), [pnpm feature comparison](https://pnpm.io/feature-comparison), [Dependabot options reference](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference), [Corepack README](https://github.com/nodejs/corepack/blob/main/README.md), npm registry (`npm view pnpm dist-tags`, then `'time[<version>]'`)
 - Related: NPM-004, NPM-007, SESS-008
 
-pnpm `latest` is 12.14.0 (12.0.0 on 2026-08-26; 11.0.0 on 2026-04-28).
+pnpm `latest` is 12.29.0 on 2026-12-15 (12.14.0 on 2026-10-17; 12.0.0 on 2026-08-26; 11.0.0 on 2026-04-28).
 
 | | npm 12 | pnpm 11 and 12 |
 |---|---|---|
 | Dependency build scripts | blocked unless in `allowScripts`; warning | blocked unless in `allowBuilds`; an error by default (`strictDepBuilds`) |
-| Release-age delay | `min-release-age`, off by default, in days | `minimumReleaseAge` "defaults to 1 day" since 11.0.0 |
+| Release-age delay | `min-release-age`, off by default, in days | `minimumReleaseAge` defaults to 1440 minutes (1 day) since 11.0.0 |
 | Exotic transitive deps | git and URL deps off | `blockExoticSubdeps` on |
 | Strict `node_modules` | opt-in `install-strategy=linked` | default |
 | Disk per git worktree | full copy | hard links from one store; `virtualStoreType: global` makes each worktree "only symlinks" |
