@@ -45,7 +45,7 @@ Research basis:
 - Type: fact
 - Applies to: Claude Code, Claude API, claude.ai
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Vision](https://platform.claude.com/docs/en/build-with-claude/vision)
 - Related: DESIGN-008, IMG-008, OG-005
 

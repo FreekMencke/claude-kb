@@ -397,7 +397,7 @@ Neither Anthropic's docs nor the AWS MCP docs mention session names or source id
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Kubernetes auditing](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/), [k3s hardening guide](https://docs.k3s.io/security/hardening-guide), [Hooks guide](https://code.claude.com/docs/en/hooks-guide), [Monitoring](https://code.claude.com/docs/en/monitoring-usage), [.claude directory](https://code.claude.com/docs/en/claude-directory)
 - Related: INFRA-016, INFRA-021, HOOK-028
 
@@ -480,7 +480,7 @@ Community SRE agents are broader. In `wshobson/agents` (40,471 stars), `devops-t
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [.claude directory](https://code.claude.com/docs/en/claude-directory), [Env vars](https://code.claude.com/docs/en/env-vars), [Monitoring](https://code.claude.com/docs/en/monitoring-usage), [Settings reference](https://code.claude.com/docs/en/settings-reference), [Permission modes](https://code.claude.com/docs/en/permission-modes)
 - Related: REPO-036, INFRA-011, INFRA-009, INFRA-017
 

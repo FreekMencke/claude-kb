@@ -232,7 +232,7 @@ For us, the whole corpus in context scored 98–100% top-5 on 300 questions (RET
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), local measurement
 - Related: RETR-008, RETR-004, TOK-007, TOK-090
 

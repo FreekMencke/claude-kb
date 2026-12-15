@@ -92,7 +92,7 @@ Guides differ on pies, dual axes (VIZ-004) and gauges (VIZ-030).
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Cleveland and McGill 1984, Graphical Perception, JASA 79(387)](https://www.jstor.org/stable/2288400), [full-text copy](https://math.pku.edu.cn/teachers/xirb/Courses/biostatistics/Biostatistics2016/GraphicalPerception_Jasa1984.pdf), [Heer and Bostock 2010, Crowdsourcing Graphical Perception](https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf), [Kosara and Skau 2016, Judgment Error in Pie Chart Variations](https://kosara.net/papers/2016/Kosara-EuroVis-2016.pdf)
 - Related: VIZ-001, VIZ-003, VIZ-004
 
@@ -308,7 +308,7 @@ Tested 2026-10-23, Angular 22.2.3 with `RenderMode.Prerender`, Node 24.21.0, the
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: local test (below), [ECharts: aria option](https://echarts.apache.org/en/option.html#aria), [AG Charts: accessibility](https://www.ag-grid.com/charts/angular/accessibility/), [Chart.js: accessibility](https://www.chartjs.org/docs/latest/general/accessibility.html)
 - Related: VIZ-010, VIZ-014, VIZ-015, ACCESS-008
 
@@ -651,7 +651,7 @@ So (our reading): animate re-sorts, filters and rescales of the same marks. The 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: local test (below), [ECharts `globalDefault.js` at 6.1.0](https://raw.githubusercontent.com/apache/echarts/6.1.0/src/model/globalDefault.ts), [Chart.js: animations](https://www.chartjs.org/docs/latest/configuration/animations.html), [AG Charts: animation](https://www.ag-grid.com/charts/angular/animation/), [d3-transition at v3.0.1](https://raw.githubusercontent.com/d3/d3-transition/v3.0.1/src/selection/transition.js)
 - Related: VIZ-026, ANIMLIB-007, ANIM-010, ACCESS-014
 
@@ -674,7 +674,7 @@ Tested 2026-10-23, Chromium 156: screenshots of the charts compared at about 120
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Understanding 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html), [Scrollama README](https://raw.githubusercontent.com/russellsamora/scrollama/main/README.md), [MDN: View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API), [Robertson et al. 2008](https://faculty.cc.gatech.edu/~stasko/papers/infovis08-anim.pdf)
 - Related: VIZ-026, VIZ-027, ANIM-006, ANIM-007, ANIM-011, ANIMLIB-008, ANIMLIB-011, ANIMLIB-014, UIPAT-015
 

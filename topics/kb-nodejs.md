@@ -53,7 +53,7 @@ Research basis:
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [nodejs/Release schedule.json](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json), [nodejs/Release README](https://raw.githubusercontent.com/nodejs/Release/main/README.md), [nodejs.org dist index](https://nodejs.org/dist/index.json), [Previous releases](https://nodejs.org/en/about/previous-releases)
 - Related: NODE-002, NODE-014, SURF-027
 

@@ -181,7 +181,7 @@ Tested 2026-10-17, npm 12.2.0: with `esbuild@0.28.2` installed and its script ne
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [npm install-scripts docs v12](https://docs.npmjs.com/cli/v12/commands/npm-install-scripts), [npm config docs v12: strict-allow-scripts](https://docs.npmjs.com/cli/v12/using-npm/config), [osrs-tracker-web 7fad45e](https://github.com/osrs-tracker/osrs-tracker-web/commit/7fad45e), [dependabot-core npm_lockfile_updater.rb](https://github.com/dependabot/dependabot-core/blob/main/npm_and_yarn/lib/dependabot/npm_and_yarn/file_updater/npm_lockfile_updater.rb)
 - Related: NPM-004, NPM-005, NPM-006, JSUP-014
 

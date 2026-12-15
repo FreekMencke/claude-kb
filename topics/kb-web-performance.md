@@ -200,7 +200,7 @@ Traps when adding rules:
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Optimize LCP (web.dev, updated 2025-03-31)](https://web.dev/articles/optimize-lcp), [Fetch Priority API (web.dev, updated 2023-11-14)](https://web.dev/articles/fetch-priority), [Preload critical assets](https://web.dev/articles/preload-critical-assets), [Image optimization (angular/angular v22.2.3)](https://github.com/angular/angular/blob/v22.2.3/adev/src/content/guide/image-optimization.md), [`ng_optimized_image.ts` v22.2.3](https://github.com/angular/angular/blob/v22.2.3/packages/common/src/directives/ng_optimized_image/ng_optimized_image.ts)
 - Related: WEBPERF-009, WEBPERF-011, FONT-020, FONT-021
 
@@ -264,7 +264,7 @@ Angular SSR sends no Early Hints: `@angular/ssr` 22.2.3 adds up to 10 `<link rel
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Cache-Control (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control), [HTTP caching (MDN)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching), [serve-static v2.2.1 README](https://github.com/expressjs/serve-static/blob/v2.2.1/README.md), [Angular CLI SSR server template v22.2.3](https://github.com/angular/angular-cli/blob/v22.2.3/packages/schematics/angular/ssr/files/application-builder/server.ts.template), [RFC 8246](https://www.rfc-editor.org/rfc/rfc8246)
 - Related: WEBPERF-004, WEBPERF-013, NG-008
 

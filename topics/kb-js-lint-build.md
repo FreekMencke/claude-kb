@@ -219,7 +219,7 @@ Tested 2026-10-17, @biomejs/biome@2.5.15: on one file, the default reporter prin
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Oxlint linter guide](https://oxc.rs/docs/guide/usage/linter.html), [Biome comparison](https://biomejs.dev/introduction/comparison-with-other-tools/) ([raw at `570c827`](https://raw.githubusercontent.com/biomejs/website/570c82786cb7488b87a0d054234c7f2673dbbc39/src/content/docs/en/introduction/comparison-with-other-tools.mdx)), [angular-eslint README](https://github.com/angular-eslint/angular-eslint), [nestjs/nest-cli 12.0.0 release](https://github.com/nestjs/nest-cli/releases/tag/12.0.0)
 - Related: JSTOOL-003, JSTOOL-005, JSTOOL-006, JSTOOL-007, JSTOOL-009
 
@@ -393,7 +393,7 @@ Where it fits: moving a webpack app off webpack (the reason Nest adopted it, JST
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [ESLint CLI](https://eslint.org/docs/latest/use/command-line-interface), [Oxlint output formats](https://oxc.rs/docs/guide/usage/linter/output-formats), [Biome CLI](https://biomejs.dev/reference/cli/), [Prettier CLI](https://prettier.io/docs/cli), [knip reporters](https://knip.dev/features/reporters), [Vite CLI](https://vite.dev/guide/cli), [`@angular/build` environment-options.ts](https://github.com/angular/angular-cli/blob/main/packages/angular/build/src/utils/environment-options.ts), [esbuild API](https://esbuild.github.io/api/), [TSConfig: pretty](https://www.typescriptlang.org/tsconfig/#pretty)
 - Related: TOK-108, TOK-109, JSTOOL-002, JSTOOL-008, HOOK-027
 
@@ -420,7 +420,7 @@ Tested 2026-10-17, Claude Code 2.1.299 Bash tool, `@angular/build` 22.2.2 on osr
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Rolldown: getting started](https://rolldown.rs/guide/getting-started), [angular.dev: build system migration](https://angular.dev/tools/cli/build-system-migration), [Nest docs: SWC recipe](https://docs.nestjs.com/recipes/swc), [Announcing Rsbuild 2.0](https://rsbuild.rs/blog/v2-0), [esbuild: TypeScript caveats](https://esbuild.github.io/content-types/#typescript-caveats)
 - Related: JSTOOL-014, JSTOOL-015, JSTOOL-016, JSTOOL-017, JSTOOL-018, JSTOOL-019, NODE-003, DOCKER-005
 
@@ -441,7 +441,7 @@ Every one of them except `tsc` and the Angular compiler strips types without che
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [ESLint: selectors at v10.13.0](https://raw.githubusercontent.com/eslint/eslint/v10.13.0/docs/src/extend/selectors.md), [ESLint: no-restricted-syntax](https://eslint.org/docs/latest/rules/no-restricted-syntax), [angular-eslint template-parser `src/index.ts` at v22.6.0](https://raw.githubusercontent.com/angular-eslint/angular-eslint/v22.6.0/packages/template-parser/src/index.ts), osrs-tracker/osrs-tracker-web#481
 - Related: SPACE-019, JSTOOL-005, JSTOOL-023
 

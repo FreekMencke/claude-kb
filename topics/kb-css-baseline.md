@@ -74,7 +74,7 @@ web-features 3.43.0 (published 2026-10-15, `npm view web-features 'time[3.43.0]'
 - Type: tool
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [web.dev: Baseline](https://web.dev/baseline), [web.dev: Web Platform Dashboard Baseline queries](https://web.dev/articles/web-platform-dashboard-baseline), [webstatus.dev OpenAPI](https://raw.githubusercontent.com/GoogleChrome/webstatus.dev/main/openapi/backend/openapi.yaml), [compute-baseline README](https://raw.githubusercontent.com/web-platform-dx/web-features/main/packages/compute-baseline/README.md), [@mdn/browser-compat-data README](https://github.com/mdn/browser-compat-data), [Fyrd/caniuse `data-2.0.json`](https://github.com/Fyrd/caniuse)
 - Related: CSS-001, CSS-003, CSS-004
 
@@ -272,7 +272,7 @@ Without `@property` support a custom property animates discretely, as a jump (MD
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [web-features 3.43.0 `data.json`](https://cdn.jsdelivr.net/npm/web-features@3.43.0/data.json), [BCD `animation-timeline.json` (main)](https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/properties/animation-timeline.json), [mdn/browser-compat-data#30856](https://github.com/mdn/browser-compat-data/pull/30856), [MDN: Firefox 159](https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/159), [MDN: `if()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/if), [MDN: Customizable select](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select), [MDN: Using interest invokers](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using_interest_invokers), [MDN: `text-wrap`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-wrap), [WebKit: `text-wrap: pretty`](https://webkit.org/blog/16547/better-typography-with-text-wrap-pretty/), [MDN: scroll-driven animation timelines](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines)
 - Related: CSS-003, CSS-011, CSS-014, CSS-017, DESIGN-020
 
@@ -295,16 +295,16 @@ Anchor positioning's core works in all three (CSS-017). Scroll-driven animations
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [MDN: `@supports`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@supports), [MDN: Selector list](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Selector_list), [MDN: Scroll-driven animation timelines](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines), [MDN: `if()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/if), [MDN: `:has()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:has), [BCD `css/at-rules/supports.json`](https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/at-rules/supports.json), [Chrome: anchor positioning](https://developer.chrome.com/docs/css-ui/anchor-positioning-api)
 - Related: CSS-010, CSS-012, CSS-017
 
 Write the baseline style first, then the enhancement where only supporting browsers see it.
 
 - **Declarations fall back by order.** An unknown property or value is dropped, so an earlier plain value stays: `padding: 1em; padding: if(…)`. `if()` needs this: it "does not gracefully degrade".
-- **Rules need a guard,** on the property you actually use: `@supports (anchor-name: --a)` (Chrome's docs; `position-area` needs its own test, CSS-017), `@supports (animation-timeline: scroll())` and `@supports not (appearance: base-select)` (MDN). `@supports selector(:has(a))` checks a selector (Chrome 83, Firefox 69, Safari 14.1).
+- **Rules need a guard,** on the property you actually use: `@supports (anchor-name: --a)` (Chrome's docs; `position-area` needs its own test, CSS-017), `@supports not (appearance: base-select)` (MDN) and `@supports (animation-timeline: scroll())` (our own gate; not on the cited MDN page). `@supports selector(:has(a))` checks a selector (Chrome 83, Firefox 69, Safari 14.1).
 - **Selector lists fail whole.** "When a selector list contains an invalid selector, the entire style block is ignored", so don't group `::picker(select)` or an unsupported `:has()` with other selectors; `:is()` and `:where()` lists are forgiving.
-- **Don't guard with `@supports at-rule(…)`.** BCD: Chrome 148, Firefox 157, Safari "preview". A browser without `at-rule()` treats the test as unknown, so false, even where the at-rule works (our reading of `@supports`; not tested). Unknown at-rules such as `@view-transition` are ignored anyway.
+- **Don't guard with `@supports at-rule(…)`.** BCD (2026-12-15): Chrome 148, Firefox 157, Safari 27.3. A browser without `at-rule()` treats the test as unknown, so false, even where the at-rule works (our reading of `@supports`; not tested). Unknown at-rules such as `@view-transition` are ignored anyway.
 - **Shorthands reset longhands.** "the `animation` shorthand sets the `animation-timeline` to `auto`", so put `animation-timeline` after it.
 - **Motion.** For scroll-driven animations MDN says "always take any user's `prefers-reduced-motion` preference into account" and shows `animation-timeline: none` under `@media (prefers-reduced-motion: reduce)`.
 
@@ -314,7 +314,7 @@ Write the baseline style first, then the enhancement where only supporting brows
 - Type: tool
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [@eslint/css README](https://github.com/eslint/css/blob/main/README.md), [use-baseline rule docs](https://raw.githubusercontent.com/eslint/css/main/docs/rules/use-baseline.md), [Angular: component styling](https://raw.githubusercontent.com/angular/angular/main/adev/src/content/guide/components/styling.md), npm registry (`npm view @eslint/css@2.0.1 engines devDependencies`)
 - Related: CSS-003, CSS-011, CSS-013, CSS-015, DESIGN-024
 
@@ -398,7 +398,7 @@ The 4.1 claim is Tailwind's own, shown on Safari 15.5; no Firefox 119–127 test
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [angular.dev: Versions, browser support](https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/versions.md), [angular.dev: Building](https://raw.githubusercontent.com/angular/angular/main/adev/src/content/tools/cli/build.md), [angular-cli CHANGELOG 20.0.0](https://raw.githubusercontent.com/angular/angular-cli/main/CHANGELOG.md), [`@angular/build@22.2.3` `supported-browsers.js`](https://cdn.jsdelivr.net/npm/@angular/build@22.2.3/src/utils/supported-browsers.js)
 - Related: CSS-004, CSS-015, NG-002
 

@@ -109,7 +109,7 @@ They also warn: "Running several sessions or subagents at once multiplies token 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Subagents](https://code.claude.com/docs/en/sub-agents), [SDK subagents](https://code.claude.com/docs/en/agent-sdk/subagents)
 - Related: ORCH-003, ORCH-004, ORCH-009
 
@@ -269,7 +269,7 @@ A fork "inherits the entire conversation so far instead of starting fresh", alon
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Worktrees](https://code.claude.com/docs/en/worktrees), [Subagents](https://code.claude.com/docs/en/sub-agents), [Agent view](https://code.claude.com/docs/en/agent-view)
 - Related: ORCH-010, ORCH-023, ORCH-024
 
@@ -469,7 +469,7 @@ Docs: "Use cloud tasks for work that should run reliably without your machine. U
 - Type: tool
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview), [Multi-agent orchestration](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration), [Pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 - Related: ORCH-011, ORCH-015, CAPI-036, CAPI-038, CAPI-064, CAPI-067
 
@@ -486,7 +486,7 @@ Use it when you are building a product that needs long-running asynchronous agen
 - Type: tool
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks](https://code.claude.com/docs/en/hooks), [Agent teams](https://code.claude.com/docs/en/agent-teams)
 - Related: ORCH-037, ORCH-039
 
@@ -506,7 +506,7 @@ Matchers on `SubagentStart` and `SubagentStop` take the agent type, so you can t
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Multi-agent research system (2025-06-13)](https://www.anthropic.com/engineering/multi-agent-research-system), [When and how to use multi-agent (2026-01-23)](https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them), [Costs](https://code.claude.com/docs/en/costs), [Agent view](https://code.claude.com/docs/en/agent-view), [C compiler (2026-02-05)](https://www.anthropic.com/engineering/building-c-compiler)
 - Related: ORCH-021, ORCH-038
 
@@ -882,7 +882,7 @@ Compaction and resets:
 - Type: recommendation
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [CLI reference](https://code.claude.com/docs/en/cli-reference), [SDK cost tracking](https://code.claude.com/docs/en/agent-sdk/cost-tracking), [Workflows](https://code.claude.com/docs/en/workflows), [Costs](https://code.claude.com/docs/en/costs), [GitHub Actions](https://code.claude.com/docs/en/github-actions)
 - Related: ORCH-014, ORCH-015, ORCH-020
 
@@ -921,7 +921,7 @@ Rules:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Prompt caching](https://code.claude.com/docs/en/prompt-caching), [Workflows – caching](https://code.claude.com/docs/en/workflows), [Settings reference](https://code.claude.com/docs/en/settings-reference)
 - Related: ORCH-011, ORCH-020, TOK-052
 

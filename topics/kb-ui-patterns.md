@@ -231,7 +231,7 @@ Announce a failed section through the status region; `role="alert"` is for an er
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [GOV.UK: Button](https://raw.githubusercontent.com/alphagov/govuk-design-system/main/src/components/button/index.md), [Atlassian: Button](https://atlassian.design/components/button/usage), [Atlassian: Form](https://atlassian.design/components/form/usage), [NN/g: Button states](https://www.nngroup.com/articles/button-states-communicate-interaction/), [Government of Alberta: Disabled button with a required field](https://v2.design.alberta.ca/examples/disabled-button-with-a-required-field), [Angular signal forms: field state management (v22.2.3)](https://raw.githubusercontent.com/angular/angular/v22.2.3/adev/src/content/guide/forms/signals/field-state-management.md), [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines)
 - Related: UIPAT-002, UIPAT-008, UIPAT-015, ACCESS-008
 
@@ -380,7 +380,7 @@ Undated native entries are widely available. **Tabs:** "activate automatically w
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [MDN: ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions), [WCAG 2.2: 4.1.3 Status Messages, 2.4.3 Focus Order, 2.2.1 Timing Adjustable](https://www.w3.org/TR/WCAG22/), [GOV.UK Frontend error summary template (`76a8e69`)](https://raw.githubusercontent.com/alphagov/govuk-frontend/76a8e69/packages/govuk-frontend/src/govuk/components/error-summary/template.njk)
 - Related: UIPAT-001, UIPAT-005, UIPAT-008, UIPAT-009, UIPAT-012, ACCESS-012, ACCESS-013
 

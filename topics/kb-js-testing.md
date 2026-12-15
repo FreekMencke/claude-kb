@@ -234,7 +234,7 @@ Controls, cheapest first:
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Web server](https://playwright.dev/docs/test-webserver), [TestConfig](https://playwright.dev/docs/api/class-testconfig), [Emulation: JavaScript enabled](https://playwright.dev/docs/emulation), [API testing](https://playwright.dev/docs/api-testing) (all raw at v1.64.1)
 - Related: JSTEST-010, WEB-014, WEB-015
 
@@ -313,7 +313,7 @@ Angular's `unit-test` builder isn't supported (#5655, open; a maintainer workaro
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Stryker configuration: reporters, jsonReporter](https://stryker-mutator.io/docs/stryker-js/configuration/), [mutation-testing-report-schema](https://github.com/stryker-mutator/mutation-testing-elements/blob/master/packages/report-schema/src/mutation-testing-report-schema.json), [stryker-js clear-text reporter at v10.0.0](https://github.com/stryker-mutator/stryker-js/blob/v10.0.0/packages/core/src/reporters/clear-text-reporter.ts)
 - Related: JSTEST-013, JSTEST-014, JSTEST-016, TOK-108
 
@@ -337,7 +337,7 @@ Tested 2026-10-17, @stryker-mutator/core 10.0.0, jq on WSL2: the command listed 
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Vitest: Writing tests with AI](https://vitest.dev/guide/learn/writing-tests-with-ai) ([raw at v5.0.5](https://raw.githubusercontent.com/vitest-dev/vitest/v5.0.5/docs/guide/learn/writing-tests-with-ai.md)), [Claude Code best practices: Give Claude a check to run](https://code.claude.com/docs/en/best-practices), [Vitest config: allowOnly](https://vitest.dev/config/allowonly), [nizos/tdd-guard: strengthening enforcement](https://github.com/nizos/tdd-guard/blob/main/docs/enforcement.md)
 - Related: PROMPT-028, FLOW-002, HOOK-028, HOOK-032, JSTEST-012, JSTEST-013, JSTEST-015
 

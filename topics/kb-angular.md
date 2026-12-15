@@ -249,7 +249,7 @@ Our two Angular apps run Vitest through `@angular/build:unit-test`. Vitest itsel
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [core migrations.json at v22.2.3](https://raw.githubusercontent.com/angular/angular/v22.2.3/packages/core/schematics/migrations.json), [CLI migration-collection.json at v22.2.3](https://raw.githubusercontent.com/angular/angular-cli/v22.2.3/packages/schematics/angular/migrations/migration-collection.json), [core collection.json at v22.2.3](https://raw.githubusercontent.com/angular/angular/v22.2.3/packages/core/schematics/collection.json), `ng update`'s `utilities/migration.js` in `@angular/cli@22.2.3`, [update guide data](https://raw.githubusercontent.com/angular/angular/main/adev/src/app/features/update/recommendations.ts)
 - Related: NG-003, NG-005, NG-007, NG-009, NG-001
 

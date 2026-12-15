@@ -184,7 +184,7 @@ Pages cached in the server's own memory work the same way: store them with the p
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [MDN: Content Security Policy guide](https://raw.githubusercontent.com/mdn/content/main/files/en-us/web/http/guides/csp/index.md), [MDN: frame-ancestors](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors), [MDN: report-uri](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/report-uri), web-features 3.43.0 (`reporting-csp-violations`)
 - Related: WEBSEC-004, WEBPERF-007
 
@@ -201,7 +201,7 @@ From MDN's CSP guide:
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [express v5.3.0 `lib/application.js`](https://github.com/expressjs/express/blob/v5.3.0/lib/application.js), [Express: behind proxies](https://expressjs.com/en/guide/behind-proxies.html), [body-parser README](https://raw.githubusercontent.com/expressjs/body-parser/master/README.md), [Nest docs: CORS](https://raw.githubusercontent.com/nestjs/docs.nestjs.com/master/content/security/cors.md), [cors README](https://raw.githubusercontent.com/expressjs/cors/master/README.md), [Nest docs: exception filters](https://raw.githubusercontent.com/nestjs/docs.nestjs.com/master/content/exception-filters.md)
 - Related: WEBSEC-002, WEBSEC-003, NEST-010, NEST-011
 
@@ -309,7 +309,7 @@ Tested 2026-10-18, Nest 12.1.3, Node 24.21.0, POSTs:
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Angular security guide](https://raw.githubusercontent.com/angular/angular/main/adev/src/content/guide/security.md), web-features 3.43.0 (`trusted-types`), @mdn/browser-compat-data 8.1.6 (`api/TrustedTypePolicy.json`)
 - Related: WEBSEC-011, WEBSEC-013, WEBSEC-005
 

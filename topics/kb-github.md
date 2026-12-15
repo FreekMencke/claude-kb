@@ -181,7 +181,7 @@ Tested 2026-10-17, gh 2.102.0: `gh ruleset check main -R FreekMencke/claude-kb` 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Automatically generated release notes](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes), [REST: generate release notes](https://docs.github.com/en/rest/releases/releases#generate-release-notes-content-for-a-release), [gh release create](https://cli.github.com/manual/gh_release_create)
 - Related: GH-006, DOC-006
 

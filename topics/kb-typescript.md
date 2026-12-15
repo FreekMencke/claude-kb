@@ -270,7 +270,7 @@ Tested 2026-10-17, npm 11.19.0, Node 24.21.0: with the two aliases, `tsc --versi
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [npm registry: typescript](https://www.npmjs.com/package/typescript), [Announcing TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/), [typescript-eslint#12518](https://github.com/typescript-eslint/typescript-eslint/issues/12518), [nest-cli#3477](https://github.com/nestjs/nest-cli/issues/3477)
 - Related: TS-009, TS-015, TS-010, JSUP-002
 
@@ -356,7 +356,7 @@ TypeScript 6.0 was the last JavaScript-based release: "we do not intend to relea
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [npm registry: typescript](https://www.npmjs.com/package/typescript), [TypeScript blog](https://devblogs.microsoft.com/typescript/), [TypeScript 7.1 Iteration Plan (microsoft/TypeScript#63703)](https://github.com/microsoft/TypeScript/issues/63703), [microsoft/TypeScript releases](https://github.com/microsoft/TypeScript/releases), [Angular: version compatibility](https://angular.dev/reference/versions)
 - Related: TS-001, TS-011, TS-014, JSUP-001
 

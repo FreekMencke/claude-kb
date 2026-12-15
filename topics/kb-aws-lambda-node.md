@@ -207,7 +207,7 @@ Not found: whether `require(esm)` is off here as well, and body size limits.
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Creating a rule that runs on a schedule](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-rule-schedule.html), [Scheduler: schedule types](https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html), [Scheduler quotas](https://docs.aws.amazon.com/scheduler/latest/UserGuide/scheduler-quotas.html), [Scheduler: setting up](https://docs.aws.amazon.com/scheduler/latest/UserGuide/setting-up.html), [Invoke a Lambda function on a schedule](https://docs.aws.amazon.com/lambda/latest/dg/with-eventbridge-scheduler.html), [EventBridge pricing](https://aws.amazon.com/eventbridge/pricing/), [EventBridge: retries](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-retry-policy.html), [EventBridge: resource-based policies](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-use-resource-based.html), [CloudFormation: `AWS::Scheduler::Schedule` RetryPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-scheduler-schedule-retrypolicy.html)
 - Related: LAMBDA-010, LAMBDA-011, INFRA-026
 

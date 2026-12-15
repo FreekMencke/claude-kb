@@ -381,7 +381,7 @@ Observed 2026-10-21 (single-source), kubeadm 1.36.5 on Ubuntu 26.04, `mongo:8.0.
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [MongoDB: connection string options](https://www.mongodb.com/docs/manual/reference/connection-string-options/), FreekMencke/fremen-cluster `cluster/osrs-tracker/secrets.example.yaml` and README "Access" (private)
 - Related: KUBE-017, KUBE-020, KUBE-022, NEST-012
 

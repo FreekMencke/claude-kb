@@ -159,7 +159,7 @@ All of this applies whether the worktree came from `--worktree` or `git worktree
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Worktrees](https://code.claude.com/docs/en/worktrees), [Desktop](https://code.claude.com/docs/en/desktop), [Settings reference](https://code.claude.com/docs/en/settings-reference), [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web)
 - Related: ORCH-009, ORCH-013, ORCH-016, SESS-006
 
@@ -496,7 +496,7 @@ The same holds for subagent hand-backs inside one session: they are model output
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging), [Settings reference](https://code.claude.com/docs/en/settings-reference)
 - Related: SESS-017, SESS-018
 
@@ -557,7 +557,7 @@ Remote Control also carries cross-machine messages and `--teleport`.
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Events that trigger workflows: pull_request](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request)
 - Related: SESS-022, SESS-028
 
@@ -908,7 +908,7 @@ The global `~/.claude/CLAUDE.md` and our repos, as read on 2026-10-12 and re-rea
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: WorktreeCreate, SessionStart](https://code.claude.com/docs/en/hooks), [Worktrees: choose the base branch](https://code.claude.com/docs/en/worktrees)
 - Related: SESS-006, SESS-004, SESS-025, HOOK-003, HOOK-008, HOOK-029
 

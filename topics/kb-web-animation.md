@@ -237,7 +237,7 @@ Diagnose with web-vitals attribution and LoAF (WEBPERF-003): `totalStyleAndLayou
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Media Queries 5: `prefers-reduced-motion`](https://drafts.csswg.org/mediaqueries-5/#prefers-reduced-motion), [MDN: `prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion), [Chrome: same-document view transitions](https://developer.chrome.com/docs/web-platform/view-transitions/same-document), [WCAG technique C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39.html), [web.dev: prefers-reduced-motion (2019-03-11)](https://web.dev/articles/prefers-reduced-motion), [NN/g: animation duration (2020-02-09)](https://www.nngroup.com/articles/animation-duration/), [Tailwind: hover, focus and other states](https://raw.githubusercontent.com/tailwindlabs/tailwindcss.com/main/src/docs/hover-focus-and-other-states.mdx), [Complex animations with CSS (v22.2.3)](https://raw.githubusercontent.com/angular/angular/v22.2.3/adev/src/content/guide/animations/css.md), [emilkowalski/skills `review-animations/STANDARDS.md` at 2d22863](https://raw.githubusercontent.com/emilkowalski/skills/2d228630ba1446365f614a108cb8252f1feda202/skills/review-animations/STANDARDS.md)
 - Related: ACCESS-014, CSS-011, ANIM-006, ANIM-011, ANIMLIB-007, ANIMLIB-013, ANIMLIB-017
 

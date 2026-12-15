@@ -45,7 +45,7 @@ Research basis:
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify/tree/32e5efe), [Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything/tree/4e6d329), [yamadashy/repomix](https://github.com/yamadashy/repomix/tree/7d7b28b), [oraios/serena](https://github.com/oraios/serena/tree/ede329a)
 - Related: CODEMAP-009, RETR-013, TOK-084, RETR-015, TOK-085
 

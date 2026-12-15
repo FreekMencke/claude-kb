@@ -226,7 +226,7 @@ Gaps at `3c76cc2`. By 2026-10-13 gaps 1–6 were closed in osrs-tracker-web: `/c
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Subagents](https://code.claude.com/docs/en/sub-agents), [Skills](https://code.claude.com/docs/en/skills), [Slash commands](https://code.claude.com/docs/en/slash-commands), [Hooks](https://code.claude.com/docs/en/hooks), [Settings](https://code.claude.com/docs/en/settings), [Memory](https://code.claude.com/docs/en/memory)
 - Related: ORCH-002, SKILL-007, REPO-006, REPO-009
 
@@ -341,7 +341,7 @@ All of these are plain files, so they work in every surface that clones the repo
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Subagents: what loads at startup](https://code.claude.com/docs/en/sub-agents)
 - Related: ORCH-007, TOK-006, template T1
 
@@ -357,7 +357,7 @@ What a subagent starts with, including `omitClaudeMd`: see ORCH-007 (merged ther
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Subagents: persistent memory](https://code.claude.com/docs/en/sub-agents), [Plugin components](https://code.claude.com/docs/en/plugins/components)
 - Related: TOK-004, REPO-052
 
@@ -593,7 +593,7 @@ The skill costs nothing in the agent listing between upgrades. Turn it into an a
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [claude-code-action examples](https://github.com/anthropics/claude-code-action/tree/main/examples), [Claude Code on the web: auto-fix](https://code.claude.com/docs/en/claude-code-on-the-web)
 - Related: REPO-027, REPO-037
 
@@ -872,7 +872,7 @@ Fork PRs are reviewed only by comment.
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Routines](https://code.claude.com/docs/en/routines), [GitHub Actions](https://code.claude.com/docs/en/github-actions), [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web)
 - Related: ORCH-017, REPO-018
 
@@ -1188,7 +1188,7 @@ Official guidance points to plugins for "several skills, subagents, hooks, or MC
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [code-review command](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-review/commands/code-review.md), [Code review: REVIEW.md](https://code.claude.com/docs/en/code-review), [Codex GitHub review](https://learn.chatgpt.com/docs/third-party/github), [Cursor Bugbot](https://cursor.com/docs/bugbot)
 - Related: REPO-014, REPO-043, REPO-045
 
@@ -1318,7 +1318,7 @@ The general rules are in TOK-065 and SKILL-021. What is specific to repos with a
 - Type: pattern
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [code-review command](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-review/commands/code-review.md), [security-review command](https://raw.githubusercontent.com/anthropics/claude-code-security-review/main/.claude/commands/security-review.md), [Best practices: Review against your spec](https://code.claude.com/docs/en/best-practices)
 - Related: ORCH-039, REPO-048, REPO-049, REPO-054
 

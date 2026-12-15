@@ -57,7 +57,7 @@ Research basis:
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [Carbon spacing at 5e9cd1d](https://github.com/carbon-design-system/carbon-website/blob/5e9cd1da43c32d3d3b991dc947b427f674da61a8/src/pages/elements/spacing/overview.mdx), [Atlassian spacing](https://atlassian.design/foundations/spacing), [`@shopify/polaris-tokens` 9.4.2](https://www.npmjs.com/package/@shopify/polaris-tokens/v/9.4.2), [govuk-frontend `_spacing.scss` at 78d66a8](https://github.com/alphagov/govuk-frontend/blob/78d66a80594224f358c09c8ba9309dd78e116a0c/packages/govuk-frontend/src/govuk/settings/_spacing.scss), [Fluent 2 layout](https://fluent2.microsoft.design/layout), [`@fluentui/tokens` 1.0.0-alpha.24](https://www.npmjs.com/package/@fluentui/tokens), [M3 density](https://m3.material.io/foundations/layout/grids-spacing/density), [Apple HIG layout](https://developer.apple.com/design/human-interface-guidelines/layout), [Tailwind `theme.css` v4.3.3](https://github.com/tailwindlabs/tailwindcss/blob/v4.3.3/packages/tailwindcss/theme.css), [material-web `_md-comp-filled-button.scss` at 86cb0d4](https://github.com/material-components/material-web/blob/86cb0d484d0cda1193f09bb3ee70b8e2ed8e6a79/tokens/_md-comp-filled-button.scss)
 - Related: SPACE-002, SPACE-003, SPACE-021, DESIGN-006, DESIGN-021, DESIGN-023
 
@@ -203,7 +203,7 @@ Values in px, from component source (material-web tokens and `_dialog.scss`; Car
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [M3 density](https://m3.material.io/foundations/layout/grids-spacing/density), [Carbon `_layout.scss` at 131963f](https://github.com/carbon-design-system/carbon/blob/131963f845690100432f8c62a3372caf151f31fa/packages/styles/scss/utilities/_layout.scss), [`@shopify/polaris-tokens` 9.4.2](https://www.npmjs.com/package/@shopify/polaris-tokens/v/9.4.2)
 - Related: SPACE-007, SPACE-001, SPACE-020, LAYOUT-005, LAYOUT-006
 
@@ -459,7 +459,7 @@ Tested 2026-10-28, `tailwindcss` and `@tailwindcss/cli` 4.3.3, Node 24.21.0: wit
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [WCAG 2.2 Understanding 1.4.12](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html), [WCAG 2.2 Understanding 1.4.8](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html), [WCAG 2.2 Understanding 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), [WCAG 2.2 Understanding 1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html), [WCAG 2.2 Understanding 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 - Related: ACCESS-001, ACCESS-002, SPACE-005, SPACE-007, SPACE-010, SPACE-015, DSKILL-014, LAYOUT-017
 

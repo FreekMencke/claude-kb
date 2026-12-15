@@ -95,7 +95,7 @@ On 2026-10-23 `gsap.com/standard-license`, the URL in the npm field and every fi
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: local test (below), [Motion: animate](https://motion.dev/docs/animate.md)
 - Related: ANIMLIB-005, ANIMLIB-014, WEBPERF-002, NG-004, ANIMLIB-019
 
@@ -184,7 +184,7 @@ Tested 2026-10-23, zoneless Angular 22.2.3, `motion@14.6.0`, Chromium 156, with 
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [GSAP: gsap.matchMedia()](https://gsap.com/docs/v3/GSAP/gsap.matchMedia().md), [GSAP: gsap.context()](https://gsap.com/docs/v3/GSAP/gsap.context().md), [GSAP: JS frameworks](https://gsap.com/resources/frameworks.md), [GSAP: ScrollTrigger mistakes](https://gsap.com/resources/st-mistakes.md), [GSAP: ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger.md), local test
 - Related: ANIMLIB-004, ANIMLIB-007, ANIMLIB-008, ANIMLIB-011, ANIM-008, ANIM-009, WEBPERF-003
 
@@ -246,7 +246,7 @@ Tested 2026-10-23, Chromium 156 with Playwright `reducedMotion: 'reduce'`, a 2-s
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [GSAP: Accessible Animation](https://gsap.com/resources/a11y.md), [GSAP: gsap.matchMedia()](https://gsap.com/docs/v3/GSAP/gsap.matchMedia().md), [Understanding 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)
 - Related: ACCESS-014, ANIM-011, ANIMLIB-006, ANIMLIB-007
 
@@ -320,7 +320,7 @@ Tested 2026-10-23, `lenis@1.3.27`, Angular 22.2.3, Chromium 156 and WebKit 27.2.
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [GSAP: FOUC](https://gsap.com/resources/fouc.md), [GSAP: immediateRender](https://gsap.com/resources/immediaterender.md), [GSAP: ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger.md), [Motion: React scroll animations](https://motion.dev/docs/react-scroll-animations.md), [Motion: motion component](https://motion.dev/docs/react-motion-component.md), [MDN: `visibility`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/visibility), local test
 - Related: ANIMLIB-005, ANIMLIB-006, ANIMLIB-007, ANIM-005, ACCESS-014
 

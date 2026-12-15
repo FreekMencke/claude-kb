@@ -511,7 +511,7 @@ Version every format from the same source fields (FONT-017).
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [OpenType spec: head](https://learn.microsoft.com/en-us/typography/opentype/spec/head), [OpenType spec: name](https://learn.microsoft.com/en-us/typography/opentype/spec/name), [UFO 3 fontinfo.plist](https://unifiedfontobject.org/versions/ufo3/fontinfo.plist/), [ufo2ft fontInfoData.py](https://github.com/googlefonts/ufo2ft/blob/main/Lib/ufo2ft/fontInfoData.py), [ufo2ft outlineCompiler.py](https://github.com/googlefonts/ufo2ft/blob/main/Lib/ufo2ft/outlineCompiler.py), [Fontspector opentype/font_version](https://github.com/fonttools/fontspector/blob/main/profile-opentype/src/checks/opentype/font_version.rs), [GF guide: requirements](https://googlefonts.github.io/gf-guide/requirements.html)
 - Related: FONT-016, FONT-011, FONT-004
 

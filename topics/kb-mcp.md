@@ -165,7 +165,7 @@ Deny rules decide what the model may call; what the server can do with its crede
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [MCP: environment variable expansion](https://code.claude.com/docs/en/mcp#environment-variable-expansion-in-mcp-json), [MCP: configuration warnings](https://code.claude.com/docs/en/mcp#configuration-warnings)
 - Related: MCP-001, MCP-006, MCP-007
 
@@ -258,7 +258,7 @@ Fits a server one agent needs and the main thread never does, such as a browser 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [MCP: plugin-provided MCP servers](https://code.claude.com/docs/en/mcp#plugin-provided-mcp-servers), [Plugins reference](https://code.claude.com/docs/en/plugins-reference)
 - Related: MCP-004, MCP-001, SKILL-033, SKILL-041, REPO-012
 
@@ -304,7 +304,7 @@ Tested 2026-10-15 with our claude-kb server on each surface (names, duplicates, 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [MCP: timeouts](https://code.claude.com/docs/en/mcp), [MCP: automatic reconnection](https://code.claude.com/docs/en/mcp#automatic-reconnection), [MCP: automatic backgrounding](https://code.claude.com/docs/en/mcp#automatic-backgrounding-of-long-tool-calls), [Env vars](https://code.claude.com/docs/en/env-vars)
 - Related: MCP-012, TOK-023, SESS-013
 
@@ -326,7 +326,7 @@ With tool search on, Claude is told which server failed and why, so it can say s
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Agent SDK MCP: connection timing](https://code.claude.com/docs/en/agent-sdk/mcp#connection-timing), [Env vars](https://code.claude.com/docs/en/env-vars), [MCP: project scope](https://code.claude.com/docs/en/mcp#project-scope), local test
 - Related: MCP-002, MCP-011, TOK-020, ORCH-014, MEM-028
 
@@ -346,7 +346,7 @@ So our servers add about 6,600 tokens per request, even with every tool deferred
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [MCP: use MCP resources](https://code.claude.com/docs/en/mcp#use-mcp-resources), [MCP: use MCP prompts as commands](https://code.claude.com/docs/en/mcp#use-mcp-prompts-as-commands), [MCP: respond to elicitation requests](https://code.claude.com/docs/en/mcp#respond-to-mcp-elicitation-requests)
 - Related: MCP-014, HOOK-002
 
@@ -364,7 +364,7 @@ When to use them: resources suit stable reference data you want to attach by nam
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [MCP: client runtimes](https://code.claude.com/docs/en/mcp#mcp-client-runtimes), [MCP: dynamic tool updates](https://code.claude.com/docs/en/mcp#dynamic-tool-updates), [MCP spec versioning](https://modelcontextprotocol.io/specification/versioning), [CHANGELOG](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md), [claude-code#1785](https://github.com/anthropics/claude-code/issues/1785)
 - Related: MCP-013, MCP-019, MCP-027
 
@@ -470,7 +470,7 @@ In Anthropic's tool-writing post, a concise response took 72 tokens against 206 
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [MCP: local server security](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security), [MCP security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices), [Claude Code security: MCP](https://code.claude.com/docs/en/security), [API MCP connector: pin the tool list](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector), [Lethal trifecta (Willison)](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
 - Related: MCP-014, MCP-020, SKILL-041, INFRA-006, REPO-037
 

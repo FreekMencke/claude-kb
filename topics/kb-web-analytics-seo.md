@@ -630,7 +630,7 @@ The list keeps changing: a skill should link the updates page, not copy it.
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [IP masking in GA](https://support.google.com/analytics/answer/2763052), [UA versus GA4 events](https://support.google.com/analytics/answer/9964640), [Custom dimensions](https://support.google.com/analytics/answer/14240153), [UA sunset](https://support.google.com/analytics/answer/11583528)
 - Related: WEB-001, WEB-025, WEB-022
 

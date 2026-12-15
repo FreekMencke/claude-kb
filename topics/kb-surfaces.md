@@ -215,7 +215,7 @@ Remote Control steers a session you already started (SURF-018). Neither works wi
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-10-14
+- Last verified: 2026-12-15
 - Sources: [Share session output as artifacts](https://code.claude.com/docs/en/artifacts)
 - Related: SURF-009, SURF-015, SURF-016
 
@@ -241,7 +241,7 @@ The docs' rule: use one "when terminal text is the wrong medium": annotated PR w
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Artifacts: availability](https://code.claude.com/docs/en/artifacts), [Feature availability](https://code.claude.com/docs/en/feature-availability), [Claude Code CHANGELOG](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md), [What's new, week 25](https://code.claude.com/docs/en/whats-new/2026-w25), [What's new, week 27](https://code.claude.com/docs/en/whats-new/2026-w27), local test
 - Related: SURF-008, SURF-017, SURF-046, SKILL-048
 

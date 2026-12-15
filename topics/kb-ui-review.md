@@ -148,7 +148,7 @@ Our synthesis, best first:
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Playwright Page.emulateMedia at v1.64.1](https://raw.githubusercontent.com/microsoft/playwright/v1.64.1/docs/src/api/class-page.md), [Playwright MCP README: browser_emulate_media](https://github.com/microsoft/playwright-mcp/blob/main/README.md), [axe-core 4.14.0 rules](https://github.com/dequelabs/axe-core/tree/v4.14.0/lib/rules), [Understanding 2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html), [Understanding 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), [command.md at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/command.md)
 - Related: UIREV-007, DESIGN-007, ACCESS-005, ACCESS-011, ACCESS-012, ACCESS-014, ACCESS-015, UIPAT-013
 

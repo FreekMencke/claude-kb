@@ -86,7 +86,7 @@ So a CI image or Dockerfile on an old 22.x or 24.x patch release can run the bui
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Nest migration guide: ESM packages, Switching your project to ESM](https://docs.nestjs.com/migration-guide) ([raw](https://raw.githubusercontent.com/nestjs/docs.nestjs.com/master/content/migration.md)), npm registry (`npm view @nestjs/core@12.1.3 type`)
 - Related: NODE-010, NEST-002, NEST-004, JSTEST-007, JSTEST-009
 

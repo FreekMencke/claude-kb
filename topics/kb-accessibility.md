@@ -190,7 +190,7 @@ Tested 2026-10-17, `lighthouse@13.5.0` (`--only-categories=accessibility`, Chrom
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [W3C WAI: Selecting evaluation tools](https://www.w3.org/WAI/test-evaluate/tools/selecting/), [Playwright: Accessibility testing](https://playwright.dev/docs/accessibility-testing), [axe-core README](https://raw.githubusercontent.com/dequelabs/axe-core/develop/README.md), [Deque: 57 percent study (2021-03-10)](https://www.deque.com/blog/automated-testing-study-identifies-57-percent-of-digital-accessibility-issues/), [GOV.UK accessibility tool audit](https://alphagov.github.io/accessibility-tool-audit/)
 - Related: ACCESS-005, ACCESS-007, ACCESS-011, ACCESS-015
 
@@ -309,7 +309,7 @@ Tested 2026-10-17, Chrome 155 through `@playwright/test@1.64.1`, Node 24.21.0: a
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [WCAG 2.2: 2.2.2 and 2.3.3](https://www.w3.org/TR/WCAG22/), [Understanding 2.3.3](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html), [Technique C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39.html), [Understanding 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html), [MDN: `prefers-contrast`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-contrast), [MDN: `forced-colors`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors), web-features 3.43.0
 - Related: CSS-009, CSS-011, DESIGN-007, DESIGN-017, ANIM-010, ANIMLIB-007
 

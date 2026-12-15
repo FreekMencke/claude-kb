@@ -131,7 +131,7 @@ docker-node's "Smaller images without npm/yarn" copies `/usr/local/bin/node` ont
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Docker: building best practices](https://docs.docker.com/build/building/best-practices/), [Docker: optimize cache usage](https://docs.docker.com/build/cache/optimize/), [nodejs/docker-node BestPractices](https://raw.githubusercontent.com/nodejs/docker-node/main/docs/BestPractices.md), [this repo's mcp-server/Dockerfile](https://github.com/FreekMencke/claude-kb/blob/main/mcp-server/Dockerfile)
 - Related: DOCKER-006, DOCKER-007, DOCKER-008, NPM-016
 
@@ -198,7 +198,7 @@ with `docker build --secret id=npmrc,src=$HOME/.npmrc .` (or build-push-action's
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [nodejs/docker-node BestPractices](https://raw.githubusercontent.com/nodejs/docker-node/main/docs/BestPractices.md), [docker-node docker-entrypoint.sh](https://raw.githubusercontent.com/nodejs/docker-node/main/24/alpine3.24/docker-entrypoint.sh), [Docker: building best practices, USER](https://docs.docker.com/build/building/best-practices/#user), [kubelet security_context_others.go](https://raw.githubusercontent.com/kubernetes/kubernetes/master/pkg/kubelet/kuberuntime/security_context_others.go)
 - Related: DOCKER-005, DOCKER-003
 
@@ -212,7 +212,7 @@ Tested 2026-10-17, Node 24.21.0 as PID 1 of a new PID namespace (`unshare -rpf -
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [Docker: building best practices, pin base image versions](https://docs.docker.com/build/building/best-practices/#pin-base-image-versions), [Docker: rebuild your images often](https://docs.docker.com/build/building/best-practices/#rebuild-your-images-often)
 - Related: DOCKER-001, JSUP-012, GHA-012
 
