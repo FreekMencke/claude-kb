@@ -376,8 +376,8 @@ Tested 2026-10-13, desktop WSL sessions (CLI 2.1.295), `ps -eo pid,ppid,rss,args
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
-- Sources: [Environment variables](https://code.claude.com/docs/en/env-vars), [Authentication](https://code.claude.com/docs/en/authentication), [Agent view](https://code.claude.com/docs/en/agent-view), [Sessions](https://code.claude.com/docs/en/sessions), [MCP quickstart](https://code.claude.com/docs/en/mcp-quickstart), [Devcontainer](https://code.claude.com/docs/en/devcontainer)
+- Last verified: 2026-12-15
+- Sources: [Environment variables](https://code.claude.com/docs/en/env-vars), [Authentication](https://code.claude.com/docs/en/authentication), [Agent view](https://code.claude.com/docs/en/agent-view), [Sessions](https://code.claude.com/docs/en/sessions), [MCP quickstart](https://code.claude.com/docs/en/mcp-quickstart), [Devcontainer](https://code.claude.com/docs/en/devcontainer), [Claude Code CHANGELOG](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md)
 - Related: SESS-009, SESS-012
 
 `CLAUDE_CONFIG_DIR` overrides `~/.claude`: "All settings, session history, and plugins are stored under this path". The docs present it for "running multiple accounts side by side".
@@ -387,6 +387,8 @@ What it isolates:
 - `.credentials.json`. On macOS the Keychain entry is keyed to the directory.
 - The agent-view supervisor: "the supervisor uses that directory instead of `~/.claude` and runs as a separate instance with its own sessions".
 - Auto memory, unless `CLAUDE_CODE_PROJECT_DIR_NAME` (v2.1.234+) names a shared `projects/` folder.
+
+Since v2.1.347 (CHANGELOG): "Changed (breaking) `CLAUDE_CONFIG_DIR`: when it's set, `~/.claude` instructions stop loading. To keep them, add `@~/.claude/CLAUDE.md` to its `CLAUDE.md` and link its `rules` to `~/.claude/rules`".
 
 What it doesn't isolate:
 - The working tree, git, ports and project `.claude/` files.
