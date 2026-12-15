@@ -278,7 +278,7 @@ Plugin servers run outside the permission sandbox like any MCP server; read a pl
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [MCP: use MCP servers from claude.ai](https://code.claude.com/docs/en/mcp#use-mcp-servers-from-claude-ai), [MCP: how connectors reach Claude Code](https://code.claude.com/docs/en/mcp#how-connectors-reach-claude-code), [Desktop on WSL](https://code.claude.com/docs/en/desktop-wsl), local test
 - Related: MCP-003, MCP-004, MCP-022, MCP-023, MCP-028, MCP-029, MCP-037, SURF-034
 
@@ -290,7 +290,7 @@ They arrive only with a claude.ai subscription login, not with `ANTHROPIC_API_KE
 |---|---|---|
 | Terminal, IDEs, Agent SDK | Claude Code fetches them | `/mcp` toggle, `deniedMcpServers`, `disableClaudeAiConnectors` |
 | Cloud sessions | Cloud host passes them in | claude.ai org settings, allow/deny lists (connector URLs are rewritten, so `serverUrl` patterns miss) |
-| Desktop local and SSH | In-process `type: "sdk"` servers | Only disconnecting at claude.ai or org `blocked` tool controls; "no MCP setting or `managed-mcp.json` reaches them" |
+| Desktop local and SSH | In-process `type: "sdk"` servers | Org `blocked` tool controls, `disableClaudeAiConnectors` in managed settings (Desktop 6.6395.0+) or a managed denylist entry (Desktop 19.9903.0+); "the allowlist and `managed-mcp.json` don't filter connectors" |
 
 A server you add with the same URL hides the connector.
 

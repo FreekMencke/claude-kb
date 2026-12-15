@@ -170,7 +170,7 @@ Environment:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: JSON output, decision control](https://code.claude.com/docs/en/hooks#json-output), [Claude Code CHANGELOG 2.1.89](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: HOOK-004, HOOK-006, HOOK-007, TOK-042
 
@@ -184,7 +184,7 @@ Decision patterns:
 - Context only: SessionStart, SubagentStart, PostModelSwitch.
 - Rewrites: PreToolUse `updatedInput` (replaces the whole input), PostToolUse `updatedToolOutput` (only what Claude sees; the tool already ran). UserPromptSubmit can't rewrite the prompt.
 
-**Cap:** "A hook's `additionalContext`, `systemMessage`, and `initialUserMessage` strings, and its plain stdout, are capped at 10,000 characters". Each string is measured separately. Over the cap, the text is saved to a file and replaced with its path and a preview of up to 2,000 characters; "Claude Code doesn't ask Claude to read the file", and "this cap has no setting or environment variable to raise it". Keep anything Claude must see under 10,000 characters.
+**Cap:** "A hook's `additionalContext`, `systemMessage`, and `initialUserMessage` strings, and its plain stdout, are capped at 10,000 characters". Each string is measured separately. Over the cap, the text is saved to a file and replaced with its path and a preview of up to 2,000 characters; "Claude Code doesn't ask Claude to read the file" (PreCompact stdout is cut at the cap with a marker instead). Keep anything Claude must see under 10,000 characters.
 
 Deprecated: top-level `decision: "approve"/"block"` on PreToolUse (maps to allow/deny).
 

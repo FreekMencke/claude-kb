@@ -1587,7 +1587,7 @@ Where available you get the four Task tools, or `TodoWrite` alone with `CLAUDE_C
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Agent SDK reference - Python](https://code.claude.com/docs/en/agent-sdk/python)
 - Related: TOK-121, CAPI-045, CAPI-008
 
@@ -1599,7 +1599,7 @@ TOK-121 lists the subtypes. The Python reference adds that `subtype="success"` d
 
 **Check order** (`ResultError` too): `stop_reason`, then `terminal_reason`, then `subtype`. A refusal's `terminal_reason` doesn't single it out.
 
-**Accounting.** `usage` covers the main loop only. `model_usage` covers subagents and internal calls such as compaction, and is "an estimate, not a billing statement". In streaming input mode `model_usage` and `total_cost_usd` are cumulative, so read the latest result and don't sum. `origin` (Python SDK 0.2.137+) separates your prompt's result from an injected turn: several background-task notifications that finish together give one `ResultMessage` each, all but the last with `num_turns` 0 and empty `result`.
+**Accounting.** `usage` covers the main loop only. `model_usage` covers subagents and internal calls such as compaction, and is "an estimate" ("For authoritative billing, see Manage costs for your organization"). In streaming input mode `model_usage` and `total_cost_usd` are cumulative, so read the latest result and don't sum. `origin` (Python SDK 0.2.137+) separates your prompt's result from an injected turn: several background-task notifications that finish together give one `ResultMessage` each, all but the last with `num_turns` 0 and empty `result`.
 
 ## [CAPI-068] Agent SDK partial-message streaming: what doesn't arrive and in what order
 - Type: anti-pattern

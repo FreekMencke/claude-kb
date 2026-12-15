@@ -484,18 +484,18 @@ Other notification paths: desktop OS notifications for finished sessions (SURF-0
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Claude Code on mobile](https://code.claude.com/docs/en/mobile), [Platforms and integrations](https://code.claude.com/docs/en/platforms)
 - Related: SURF-007, SURF-018, SURF-028
 
-"Claude Code doesn't have a separate mobile app: cloud sessions and Remote Control both live in the **Code** tab in the Claude app". The app "is a client for Claude Code sessions rather than a place where code runs". From it you reach:
+The Claude app for iOS and Android "is a client for Claude Code sessions": "Tap **Code** in the app's navigation to reach your sessions". From it you reach:
 
 | Feature | Runs on | Use when |
 |---|---|---|
 | Cloud session | Anthropic cloud | The repo is on GitHub and work should continue with the phone away |
 | Project | Cloud threads | A stream of related tasks (ORCH-001) |
 | Remote Control | Your machine | The work needs local files, tools or MCP servers |
-| Dispatch | Your desktop app | Message a task and let it choose (Pro and Max) |
+| Dispatch | Your desktop app | Retired (desktop.md, 2026-12-15); use Claude Code on mobile |
 
 "If your computer will be off, use cloud sessions or a project". A cloud session started on the laptop is reviewable from the phone and vice versa; you can also tell it to watch a PR (SURF-029).
 
@@ -754,7 +754,7 @@ For WSL setups the browser check stays Playwright MCP, ideally in a subagent so 
 | A long task that should finish with the laptop shut | Cloud session | "continues after you disconnect" |
 | Many related tasks over days | Project (Pro/Max beta) | ORCH-001 |
 | Keep steering local work from the phone | Remote Control | Local tools and MCP servers stay available |
-| Start new work from the phone on your machine | Dispatch (Pro/Max) | SURF-007 |
+| Start new work from the phone on your machine | Claude Code on mobile (Dispatch is retired) | SURF-007 |
 | React to CI failures or chat while a session runs | Channels (CLI) | Push events into the session |
 | Recurring work | Routines, desktop tasks, `/loop` | ORCH-017 |
 | A result people look at, click or comment on | Artifact | SURF-008 |

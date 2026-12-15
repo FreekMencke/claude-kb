@@ -479,11 +479,11 @@ Template: template T1.
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [Best practices: Give Claude a check to run](https://code.claude.com/docs/en/best-practices), [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local), [Skills: Run skills in a subagent](https://code.claude.com/docs/en/skills), [code-review command](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-review/commands/code-review.md), [pr-review-toolkit code-reviewer](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/pr-review-toolkit/agents/code-reviewer.md), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: ORCH-039, ORCH-042, REPO-047, template T2
 
-**Purpose:** find defects the author's context is blind to. Best practices: `/code-review` uses "a fresh subagent that never saw your conversation. It isn't swayed by the reasoning that produced the code." (Its "A fresh context improves code review…" was gone by 2026-10-30.)
+**Purpose:** find defects the author's context is blind to. Best practices: `/code-review` "reviews the diff in a fresh subagent that hasn't seen your conversation." (Its "A fresh context improves code review…" was gone by 2026-10-30.)
 
 **Configuration:**
 

@@ -354,7 +354,7 @@ Checks, cheapest first:
 1. **In the prompt:** name the scenarios and edge cases, and say what not to do. Best practices' example asks Claude to "write a failing test that reproduces it, then fix it" (its earlier test example ending "avoid mocks" was gone by 2026-10-30). Add PROMPT-028's line: report a wrong test instead of working around it.
 2. **In the diff:** review spec changes in any change that wasn't about tests: deleted files, new `.skip`, `.todo`, `fixme`, `.only`, weaker matchers. Vitest fails `.only` in CI (`allowOnly` default `!process.env.CI`), and Playwright with `forbidOnly`; `.skip` passes both.
 3. **Commit tests first**, then forbid edits to them while implementing (FLOW-002), checked with `git diff`. A `PreToolUse` hook on spec paths (HOOK-028) misses edits made through Bash: tdd-guard's docs deny `sed`, `awk`, `echo` and `perl` for that reason.
-4. **A reviewer that didn't write them**, and mutation testing for the ones that matter (JSTEST-013). Best practices' review prompt checks that "the listed edge cases have tests"; `/code-review` runs "in a fresh subagent that never saw your conversation".
+4. **A reviewer that didn't write them**, and mutation testing for the ones that matter (JSTEST-013). Best practices' review prompt checks that "the listed edge cases have tests"; `/code-review` runs "in a fresh subagent that hasn't seen your conversation".
 
 ## [JSTEST-017] Test-first with an agent: when it pays off
 - Type: recommendation

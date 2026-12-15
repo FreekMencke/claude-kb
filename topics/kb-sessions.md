@@ -526,7 +526,7 @@ It is also in `/config` as "Messages from your other sessions" (v2.1.232+).
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Remote Control](https://code.claude.com/docs/en/remote-control), [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web)
 - Related: SESS-017, SESS-030, ORCH-016
 
@@ -539,7 +539,7 @@ It is also in `/config` as "Messages from your other sessions" (v2.1.232+).
 - Every session: `remoteControlAtStartup`, or `/config` "Enable Remote Control for all sessions". A `true` in project settings is ignored.
 
 **Several sessions:**
-- "One remote session per interactive process". With the setting on, "each one gets its own remote session".
+- "One remote session per interactive process". With auto-connect on, each interactive session connects as its own session (inferred; not stated).
 - Server mode (`--capacity`, default 32) spawns sessions on demand. `--spawn same-dir` (the default) makes sessions "share one copy of your files, so their edits can conflict". Prefer `--spawn worktree`.
 - Resuming a session in a second terminal prints `Remote Control not started here`.
 

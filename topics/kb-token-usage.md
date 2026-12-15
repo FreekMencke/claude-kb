@@ -1890,12 +1890,12 @@ Tested 2026-10-16, v2.1.296, `claude -p`, n=2: with `CLAUDE_CODE_MAX_OUTPUT_TOKE
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Tools reference: output limits](https://code.claude.com/docs/en/tools-reference), [Skills: injected command output](https://code.claude.com/docs/en/skills), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: TOK-042, TOK-109, TOK-110, HOOK-004
 
 How Claude Code hands a command's output to Claude, which decides how a script should print (TOK-109):
-- **Success**: "Inline up to roughly 30,000 characters by default; past that, the path of a file saved to the session directory and truncated past 64 MiB, plus a preview of up to the first 2,000 characters".
+- **Success**: "Inline up to roughly 30,000 characters by default; past that, the path of a file saved to the session directory and truncated past 64 MiB, plus a preview of up to 2,000 characters". `BASH_MAX_OUTPUT_LENGTH` (30,000 default, ceiling 150,000) "doesn't raise the inline ceilings".
 - **Failure**: "Inline up to roughly 10,000 characters; past that, a head-and-tail excerpt of that size cut from the read-back window, with no file path". A failing script's middle is lost, and Claude can't read the rest.
 - **Exit 1 is a failure** except for "`grep`, `rg`, `egrep`, `fgrep`, `find`, `diff`, `test`, and `[`, plus `git diff` and `git grep`". A script that exits 1 for "no results" reads as failing.
 - **Caps**: "a command whose output passes 5 GB is killed"; 2.1.265 "Added a 1 GB cap on tool results saved to disk".

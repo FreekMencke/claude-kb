@@ -69,14 +69,14 @@ Prefix: FLOW. Researched 2026-10-12 on Claude Code v2.1.296 and the docs live th
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [Permission modes: Analyze before you edit with plan mode](https://code.claude.com/docs/en/permission-modes), [Best practices](https://code.claude.com/docs/en/best-practices), [Claude Code best practices, 2025 post (archived 2025-08-01)](https://web.archive.org/web/20250801000000/https://www.anthropic.com/engineering/claude-code-best-practices), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: FLOW-005, FLOW-006, FLOW-011, ORCH-047
 
 Explore, plan, implement, commit is still a sound workflow for unfamiliar or risky changes, but it is no longer Anthropic's stated default. Best practices taught it as four phases ("Separate research and planning from implementation to avoid solving the wrong problem") until at least 2026-10-14; the rewrite live on 2026-10-30 doesn't mention plan mode and opens with "your first plain prompt in a fresh session already does the right thing". Its levers are now context, a check to run and hooks (FLOW-011).
 
 The plan-mode mechanics moved to Permission modes:
-1. **Explore and plan**: "Plan mode tells Claude to research and propose changes without making them. Claude reads files, runs shell commands to explore, and writes a plan, but does not edit your source." Enter with `Shift+Tab`, a `/plan` prefix, or `claude --permission-mode plan`.
+1. **Explore and plan**: "Plan mode tells Claude to research and propose changes before starting the work. Claude reads files, runs shell commands to explore, and writes a plan. Edits through Claude's file tools are usually blocked until you approve", but a shell command run during planning can change your files. Enter with `Shift+Tab`, a `/plan` prefix, or `claude --permission-mode plan`.
 2. **Edit the plan**: "Press `Ctrl+G` to open the proposed plan in your default text editor and edit it directly before Claude proceeds."
 3. **Implement**: approving "exits plan mode and switches the session to the permission mode each approve option describes, so Claude starts editing" (FLOW-007). Give it a check to run.
 4. **Commit** and open a PR.

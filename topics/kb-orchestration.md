@@ -649,7 +649,7 @@ Other pricing details:
 - Type: recommendation
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Choosing a model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model), [Optimizing for cost and intelligence](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence), [Haiku 5.5 launch](https://www.anthropic.com/claude-haiku-5-5), [Sonnet 5.5 launch](https://www.anthropic.com/claude-sonnet-5-5), [Opus 5.5 launch](https://www.anthropic.com/claude-opus-5-5), [Costs](https://code.claude.com/docs/en/costs)
 - Related: ORCH-026, ORCH-029, ORCH-030
 
@@ -670,7 +670,7 @@ Anthropic adds that "benchmark margins have become a less reliable guide to real
 
 The 5.5 launch pages publish no SWE-bench figures. Anthropic's cost guide reports an internal SWE-bench Pro subset (478 problems): Opus 5.5 at default `medium` solved 92.8% of tasks ($0.22 per solved task), Sonnet 5.5 at default `high` 87.6% ($0.11), Fable 5.1 at default `high` 92.3% ($1.19, a single run).
 
-The Claude Code costs page still says "Sonnet handles most coding tasks well… Reserve Opus for complex architectural decisions", plus `model: haiku` for simple subagents and Sonnet for teammates.
+The costs page now agrees: "Start with Opus for most coding and other complex, multi-step work", Sonnet for lighter tasks, `model: haiku` for simple subagents.
 
 ## [ORCH-028] Reasoning effort: levels, defaults, effects
 - Type: fact
@@ -902,11 +902,11 @@ Interactive Claude Code has no per-spawn dollar cap. Bound cost there through mo
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [Best practices: Give Claude a check to run, What you can stop doing](https://code.claude.com/docs/en/best-practices), [Coordination patterns](https://claude.com/blog/multi-agent-coordination-patterns), [Cognition 2026](https://cognition.ai/blog/multi-agents-working), [Code-review plugin](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-review/commands/code-review.md), [Best practices, archived 2026-10-14](https://web.archive.org/web/20261014213940/https://code.claude.com/docs/en/best-practices), [Superpowers SDD skill](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md), [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5)
 - Related: ORCH-022, ORCH-042, ORCH-046, ORCH-051
 
-The most broadly endorsed multi-agent pattern for coding is a separate reviewer. Best practices: "A fresh reviewer does help, because it hasn't seen your reasoning, which is a different thing from delegating", and `/code-review` "isn't swayed by the reasoning that produced the code". (The page said "A fresh context improves code review since Claude won't be biased toward code it just wrote" until at least 2026-10-14 and dropped it by 2026-10-30.) Cognition (2026) found the clean-context reviewer one of the few multi-agent flows that works.
+The most broadly endorsed multi-agent pattern for coding is a separate reviewer. Best practices: "A fresh reviewer does help, because it hasn't seen your reasoning, which is a different thing from delegating", and `/code-review` "reviews the diff in a fresh subagent that hasn't seen your conversation". (The page said "A fresh context improves code review since Claude won't be biased toward code it just wrote" until at least 2026-10-14 and dropped it by 2026-10-30.) Cognition (2026) found the clean-context reviewer one of the few multi-agent flows that works.
 
 Self-checking through a subagent differs: ORCH-051.
 

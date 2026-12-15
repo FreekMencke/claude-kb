@@ -176,7 +176,7 @@ Tested (DESIGN-027 to DESIGN-030): whole designs converged; one small choice at 
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Artifacts: improve the visual design, page constraints](https://code.claude.com/docs/en/artifacts), [Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)
 - Related: DESIGN-002, DSKILL-001, DESIGN-034, DESIGN-035, DESIGN-036, DESIGN-037, DESIGN-041, DESIGN-042, DESIGN-043, DESIGN-044, DESIGN-045, SURF-016, MEM, REPO-044
 
@@ -186,7 +186,7 @@ Tested (DESIGN-027 to DESIGN-030): whole designs converged; one small choice at 
 
 **What a token block needs:** colours by role (surface, text, accent, borders, states), typefaces and their roles (with the figure style per role, such as tabular for data, DESIGN-034), a type scale, a spacing scale, radii by surface type, shadow rules per kind of surface (DESIGN-041) and motion rules, and real examples. Roles beat raw hexes: Claude can apply `accent for links and primary actions`, not "#10b981 somewhere".
 
-**Fonts in artifacts:** Google Fonts is "the one external font source an artifact page can load from"; Claude inlines any other typeface as a `@font-face` data URI with a fallback stack. External images are blocked by the CSP. A private brand font in an artifact therefore costs data-URI tokens on every publish. Google's served files also lack most OpenType features (`case`, `zero`, stylistic sets), so an artifact that needs them inlines the font too (DESIGN-035).
+**Fonts in artifacts:** the page "can load typefaces from Google Fonts"; Claude "inlines any other typeface as a `@font-face` data URI" with a fallback stack. External images are blocked by the CSP. A private brand font in an artifact therefore costs data-URI tokens on every publish. Google's served files also lack most OpenType features (`case`, `zero`, stylistic sets), so an artifact that needs them inlines the font too (DESIGN-035).
 
 **Note:** the docs' sample block uses "Inter for body", which Anthropic's own design guidance lists as a generic default (OVERLAPS.md, Resolved conflicts). It is a format example; choose your own type.
 

@@ -1874,11 +1874,11 @@ Tested 2026-10-30, v2.1.296, WSL terminal: `claude --plugin-dir ./fp plugin list
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Recommend plugins for your org](https://code.claude.com/docs/en/plugins/relevance)
 - Related: SKILL-034, TOK-067
 
-A `relevance` object on a plugin's entry in `marketplace.json` makes Claude Code suggest the plugin when the session matches its signals: a spinner tip with the `/plugin install` command, a session-start notification (only a `cwd` match can fire at start), and the plugin pinned to the top of the `/plugin` Discover tab. "Claude Code never installs the plugin automatically." Matching is local: "adds no network traffic".
+A `relevance` object on a plugin's entry in `marketplace.json` makes Claude Code suggest the plugin when the session matches its signals: a spinner tip with the `/plugin install` command, a session-start notification (only a `cwd` match can fire at start), and the plugin pinned to the top of the `/plugin` Discover tab. "Claude Code doesn't install the plugin automatically." Matching is local: "adds no network traffic".
 
 ```json
 "relevance": { "topic": "Terraform", "signals": { "cli": ["terraform"], "filesRead": ["**/*.tf"] } }

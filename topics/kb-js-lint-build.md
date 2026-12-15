@@ -256,11 +256,11 @@ Tested 2026-10-17, prettier@3.9.10: `--file-info` gave `"inferredParser":"html"`
 - Type: tool
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Oxc blog: Oxfmt beta](https://oxc.rs/blog/2026-02-24-oxfmt-beta), [Oxfmt formatter guide](https://oxc.rs/docs/guide/usage/formatter), [Migrate from Prettier](https://oxc.rs/docs/guide/usage/formatter/migrate-from-prettier)
 - Related: JSTOOL-011, JSTOOL-006, JSTOOL-009
 
-Oxfmt, the Oxc project's formatter, "has reached beta" on 2026-02-24; `oxfmt` 0.73.0 is `latest` (2026-10-13), still below 1.0. It "is compatible with Prettier v3.9.9 for many configurations", "aims to match Prettier's output", treats "Unexpected differences" as bugs, and is tested against Prettier's own suite. Speed claims disagree between pages: "more than 30× faster than Prettier and 3× faster than Biome" (beta post) against "approximately 30x faster than Prettier and 2x faster than Biome" (current guide).
+Oxfmt, the Oxc project's formatter, "has reached beta" on 2026-02-24; `oxfmt` 0.83.0 is `latest` (2026-12-14, `npm view oxfmt 'time[0.83.0]'`), still below 1.0. It "is compatible with Prettier v3.10.1 for many configurations", "aims to match Prettier's output", treats "Unexpected differences" as bugs, and is tested against Prettier's own suite. Speed claims disagree between pages: "more than 30× faster than Prettier and 3× faster than Biome" (beta post) against "approximately 30x faster than Prettier and 2x faster than Biome" (current guide).
 
 Differences that bite on a switch:
 - "Default `printWidth` is 100 (Prettier uses 80)". Set it explicitly, or `oxfmt --migrate prettier` to convert the config.
