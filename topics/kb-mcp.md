@@ -318,7 +318,7 @@ Tested 2026-10-15 with our claude-kb server on each surface (names, duplicates, 
 
 Backgrounded calls appear in `/tasks` and return as a task notification. A call the server runs as an MCP task moves to the background at once; `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND` makes Claude Code wait inside the call. Under the timer rule, subagent calls, IDE servers and `-p` runs (unless `CLAUDE_AUTO_BACKGROUND_TASKS=1`) never background.
 
-**Reconnection.** A remote server that drops is retried up to five times with backoff from 1 s; a first connection gets three retries on transient errors (not on auth or 404). **Stdio servers are not reconnected automatically in an interactive session**: a crashed local server stays failed until you reconnect it in `/mcp` or run `/mcp reconnect all` (v2.1.284+). In `claude -p` and Agent SDK sessions, Claude Code starts a stdio server again the next time Claude calls one of its tools. In `claude -p` and the SDK, a remote server that keeps failing with a transient error is retried in the background for up to about half an hour.
+**Reconnection.** A dropped remote server is retried up to five times with backoff from 1 s; a first connection gets three retries on transient errors (not on auth or 404). **Stdio servers are not reconnected automatically in an interactive session**: a crashed local server stays failed until you reconnect it in `/mcp` or run `/mcp reconnect all` (v2.1.284+). In `claude -p` and Agent SDK sessions, Claude Code starts a stdio server again the next time Claude calls one of its tools. In `claude -p` and the SDK, a remote server that keeps failing with a transient error is retried in the background for up to about half an hour (a day for some).
 
 With tool search on, Claude is told which server failed and why, so it can say so instead of guessing. Without tool search, it isn't told.
 
@@ -378,7 +378,7 @@ The current MCP spec is **2026-07-28** (stateless; roots, sampling and logging d
 | Roots | Launch dir plus `--add-dir` dirs (CHANGELOG v2.1.203) |
 | `list_changed` | Yes: interactive refetches tools, prompts and resources; `-p` and the SDK only tools |
 | Sampling | Not documented; open issue #1785 (single-source), and the spec now deprecates it |
-| Tasks extension | Public beta from v2.1.304 (terminal, Agent SDK; HTTP, stdio and connector servers on revision 2026-07-28; needs fetched feature flags; not one-shot `claude -p`); other long calls background after 2 minutes (MCP-011) |
+| Tasks extension | "MCP tasks require Claude Code v2.1.304 or later" (terminal, Agent SDK, GitHub Actions; with feature-flag fetching off, an interactive session on v2.1.317+; subagent calls v2.1.331+; HTTP, stdio and connector servers on revision 2026-07-28; not one-shot `claude -p`); other long calls background after 2 minutes (MCP-011) |
 
 A changed tool list is accepted without a new approval; Claude Code has no tool-definition pinning (MCP-019).
 
@@ -474,7 +474,7 @@ In Anthropic's tool-writing post, a concise response took 72 tokens against 206 
 - Sources: [MCP: local server security](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security), [MCP security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices), [Claude Code security: MCP](https://code.claude.com/docs/en/security), [API MCP connector: pin the tool list](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector), [Lethal trifecta (Willison)](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
 - Related: MCP-014, MCP-020, SKILL-041, INFRA-006, REPO-037
 
-Claude Code's position: "We encourage either writing your own MCP servers or using MCP servers from providers that you trust"; Anthropic "does not security-audit or manage any MCP server", directory listings included.
+Claude Code's position: "We encourage either writing your own MCP servers or using MCP servers from providers that you trust"; Anthropic "reviews connectors against its listing criteria before adding them to the Anthropic Directory, but does not security-audit or manage any MCP server".
 
 The spec's local-server guide treats a stdio server as "untrusted code with exactly the privileges you hand it". Checklist:
 1. Prefer the vendor's remote server where one exists.

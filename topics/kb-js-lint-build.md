@@ -226,9 +226,9 @@ Tested 2026-10-17, @biomejs/biome@2.5.15: on one file, the default reporter prin
 | Need | ESLint 10 + typescript-eslint | Oxlint 1.88 | Biome 2.5 |
 |---|---|---|---|
 | Angular templates (`templateRecommended`, `templateAccessibility`) | Yes (angular-eslint) | No | No |
-| Typed rules | Yes, on TS ≤ 6.0, at about type-check speed | 59 of 61, through typescript-go | Own inference, fewer rules |
+| Typed rules | Yes, on TS ≤ 6.0, at about type-check speed | 60 of 62, through `tsgolint` (typescript-go) or `tsrs` | Own inference, fewer rules |
 | Custom rules | Any ESLint plugin; `no-restricted-syntax` selectors | ESLint-style JS plugins, alpha | GritQL plugins |
-| Formatter | Prettier beside it | oxfmt (beta) beside it | Built in |
+| Formatter | Prettier beside it | oxfmt beside it (the docs no longer say beta) | Built in |
 | Speed (osrs-tracker-web, 221 files) | 2.1–2.9 s untyped, 4.6–5.5 s typed | 0.05–0.07 s, 0.43–0.49 s type-aware | not measured |
 
 Judgment: an Angular app keeps ESLint, because only angular-eslint lints templates (and their accessibility, ACCESS-011). A Node or NestJS backend can use Oxlint: Nest 12's template does, and its type-aware mode works where typescript-eslint can't use TypeScript 7. Biome fits a repo that wants one tool and has no Angular templates or ESLint plugins. Running Oxlint in front of ESLint (`eslint-plugin-oxlint`) speeds up a large repo without giving up template linting; at a few seconds a run, our repos don't need it.

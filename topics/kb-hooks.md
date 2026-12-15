@@ -628,9 +628,9 @@ After editing hooks: open `/hooks`, then run one capped `-p` probe with `--debug
 
 "Command hooks execute shell commands with your full user permissions. They can modify, delete, or access any files your user account can access."
 
-- **Not sandboxed.** Command hooks, MCP servers and helpers "run with your full access" outside the Bash sandbox. The sandbox does stop sandboxed Bash from writing `.claude` settings or `.claude/hooks`, so a sandboxed command can't plant a hook.
+- **Not sandboxed.** Command hooks, MCP servers and helpers "run outside the sandbox, with the same access you have" outside the Bash sandbox. The sandbox does stop sandboxed Bash from writing `.claude` settings files and `.git/hooks`, so a sandboxed command can't plant a hook.
 - **Interactive trust.** Claude Code "holds back hooks from every settings file, including your own `~/.claude/settings.json`, until you accept the workspace trust dialog" for the folder or a parent whose trust extends to it.
-- **`-p` and SDK trust everything.** They "treat the folder as trusted, so hooks committed in a repository's `.claude/settings.json` run in a folder you've never trusted". Before scripting `claude -p` over a repo you didn't write: read its `.claude/` settings, use `--bare`, or pass `--settings '{"disableAllHooks": true}'` (your user setting alone isn't enough, the project can set it back).
+- **`-p` and SDK trust everything.** They "treat the folder as trusted" (the docs now say "treats"), so "hooks committed in a repository's `.claude/settings.json` run in a folder you've never trusted". Before scripting `claude -p` over a repo you didn't write: read its `.claude/` settings, use `--bare`, or pass `--settings '{"disableAllHooks": true}'` (your user setting alone isn't enough, the project can set it back).
 - **Agent frontmatter is stricter**: skipped until that exact folder is trusted, and under `-p` (REPO-007).
 - **Plugins:** `/plugin` "shows that a hook exists but not what it runs". Read `hooks/hooks.json` before enabling.
 - **Credentials:** hooks inherit your environment, including tokens. `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1` strips Anthropic and cloud credentials from hooks and Bash.
@@ -666,7 +666,7 @@ Do:
 
 Official example:
 ```json
-{"hooks":{"PostToolUse":[{"matcher":"Edit|Write","hooks":[{"type":"command","command":"jq -r '.tool_input.file_path' | xargs npx prettier --write"}]}]}}
+{"hooks":{"PostToolUse":[{"matcher":"Edit|Write","hooks":[{"type":"command","command":"f=$(jq -r '.tool_input.file_path') && npx prettier --write --ignore-unknown \"$f\""}]}]}}
 ```
 
 Make it robust:

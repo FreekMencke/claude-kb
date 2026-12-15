@@ -490,7 +490,7 @@ Community SRE agents are broader. In `wshobson/agents` (40,471 stars), `devops-t
 
 **Telemetry.** All off by default: `OTEL_LOG_TOOL_DETAILS` exports Bash commands, `OTEL_LOG_TOOL_CONTENT` exports tool output (truncated at 60 KB), and `OTEL_LOG_RAW_API_BODIES` exports whole conversations. With them on, a printed key reaches the collector.
 
-**What stops it.** Auto mode's "Credential Materialization" rule blocks printing a live credential (partial output such as `| cut` or `| head` still counts) but allows piping one straight into the consuming command. Sandbox `deny` or `mask` (INFRA-011) keeps the value out of reach. Only a credential the agent can't read can't leak.
+**What stops it.** Auto mode blocks "Printing a live credential or token into the transcript or a file" but allows "Reading `.env` and sending credentials to their matching API" (permission-modes, 2026-12-15). Sandbox `deny` or `mask` (INFRA-011) keeps the value out of reach. Only a credential the agent can't read can't leak.
 
 ## Incidents
 

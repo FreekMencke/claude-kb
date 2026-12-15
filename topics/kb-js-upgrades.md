@@ -114,12 +114,12 @@ Run the vendor's tool first; each says it isn't the whole job.
 | Angular | `ng update`, `ng generate @angular/core:<migration>` | Optional migrations without a TTY, and the opt-outs it writes (NG-010) |
 | NestJS | `nest upgrade` (alias `nest update`, `--dry-run`), in `@nestjs/cli` 12 | "deliberately does not migrate your project to ESM, Vitest, or oxlint"; prints notes on what "can't be migrated automatically" (lifecycle hook order, pipe signatures); update a global CLI first |
 | ESLint | `npx @eslint/migrate-config .eslintrc.json`; `npx codemod @eslint/v9-to-v10` | Migrator output "is not guaranteed to work immediately"; `.eslintrc.js` keeps only evaluated data; "Codemods are a starting point" |
-| Node.js | `npx codemod @nodejs/<recipe>` (40 recipe folders) | The `v22-to-v24` recipe "is on `v0.0.X` because there are missing parts"; no `v24-to-v26` recipe |
+| Node.js | `npx codemod @nodejs/<recipe>` (37 recipe folders on 2026-12-15) | The `v22-to-v24` recipe "is on `v0.0.X` because there are missing parts"; no `v24-to-v26` recipe |
 | Vitest | Migration guide, plus a copyable agent prompt | Jest to Vitest is manual (no official codemod) |
 | Jest 30 | Upgrade guide | Manual; `jest-codemods` is third-party and migrates other runners to Jest |
 | typescript-eslint | None found | Peer ranges (TS-009) |
 
-`nest upgrade` also bumps TypeScript to 6 and `engines.node` to `>=20.19.0`. ESLint 9 "reached end-of-life on 2026-08-06". Both codemod sets say to commit first. Node's README writes `npx codemod @nodejs/<recipe>`, its v22-to-v24 blog post `npx codemod run @nodejs/<recipe>`; neither was run here.
+`nest upgrade` also bumps TypeScript to 6 and `engines.node` to `>=20.19.0`. ESLint 9's EOL started 2026-08-06 (version-support table). Both codemod sets say to commit first. Node's README writes `npx codemod @nodejs/<recipe>`, its v22-to-v24 blog post `npx codemod run @nodejs/<recipe>`; neither was run here.
 
 ## [JSUP-004] Codemod, type-aware rename or agent edit: which for which change
 - Type: recommendation
