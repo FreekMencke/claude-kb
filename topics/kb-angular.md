@@ -121,7 +121,7 @@ Tested 2026-10-17, `@angular/compiler-cli@22.2.3`, TypeScript 6.0.3, Node 24.21.
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Zoneless guide](https://angular.dev/guide/zoneless) ([source](https://raw.githubusercontent.com/angular/angular/main/adev/src/content/guide/zoneless.md)), [angular CHANGELOG 21.0.0](https://raw.githubusercontent.com/angular/angular/main/CHANGELOG.md)
 - Related: NG-003, NG-010, NG-012
 
@@ -138,7 +138,7 @@ Tested 2026-10-17, `@angular/compiler-cli@22.2.3`, TypeScript 6.0.3, Node 24.21.
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [angular CHANGELOG 22.0.0 and 22.1.0](https://raw.githubusercontent.com/angular/angular/main/CHANGELOG.md), [angular-cli CHANGELOG 22.0.0](https://raw.githubusercontent.com/angular/angular-cli/main/CHANGELOG.md), [update guide data](https://raw.githubusercontent.com/angular/angular/main/adev/src/app/features/update/recommendations.ts)
 - Related: NG-003, NG-006, NG-010
 
@@ -163,7 +163,7 @@ Also in 22.0.0: binding two inputs, outputs or models to the same name, and `in`
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [angular CHANGELOG 21.0.0 to 22.2.0](https://raw.githubusercontent.com/angular/angular/main/CHANGELOG.md), [angular-cli CHANGELOG 22.0.0](https://raw.githubusercontent.com/angular/angular-cli/main/CHANGELOG.md)
 - Related: NG-005, NG-010
 
@@ -214,7 +214,7 @@ Tested 2026-10-17, `@angular/compiler-cli@22.2.3`, Node 24.21.0: `ngc` compiled 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [angular CHANGELOG 18.2.14, 19.2.15, 20.3.0, 21.0.0](https://raw.githubusercontent.com/angular/angular/main/CHANGELOG.md), [angular-cli CHANGELOG 22.0.0](https://raw.githubusercontent.com/angular/angular-cli/main/CHANGELOG.md), [update guide data](https://raw.githubusercontent.com/angular/angular/main/adev/src/app/features/update/recommendations.ts), [GHSA-x288-3778-4hhx](https://github.com/angular/angular-cli/security/advisories/GHSA-x288-3778-4hhx)
 - Related: NG-006, NG-010
 
@@ -316,7 +316,7 @@ Tested 2026-10-17, `@angular/cli@22.2.3`, Node 24.21.0, over stdio: `tools/list`
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: local `claude -p` probes (this entry), [MCP: scale with tool search](https://code.claude.com/docs/en/mcp#scale-with-mcp-tool-search)
 - Related: NG-012, TOK-020, MCP-012, MCP-039, SKILL-022
 
@@ -362,7 +362,7 @@ Ours (2026-10-17): osrs-tracker-web and freek-mencke-web use exactly the snippet
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [`best-practices.ts` at v22.2.3](https://raw.githubusercontent.com/angular/angular-cli/v22.2.3/packages/angular/cli/src/commands/mcp/tools/best-practices.ts), npm registry (`npm view @angular/core@<version> angular.bestPractices.path`), [best-practices.md at 22.2.3](https://unpkg.com/@angular/core@22.2.3/resources/best-practices.md) and [at 21.0.0](https://unpkg.com/@angular/core@21.0.0/resources/best-practices.md), [angular-cli CHANGELOG 21.0.0](https://raw.githubusercontent.com/angular/angular-cli/main/CHANGELOG.md)
 - Related: NG-012, NG-016, NG-003
 
@@ -412,7 +412,7 @@ Ours: claude-skills mirrors `angular-developer` weekly into the `freek-skills` p
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [WebMCP guide](https://angular.dev/ai/webmcp) ([source](https://raw.githubusercontent.com/angular/angular/main/adev/src/content/ai/webmcp.md)), [`debug/ai/registration.ts` and `platform.ts` at v22.2.3](https://github.com/angular/angular/tree/v22.2.3/packages/core/src/debug/ai), [chrome-devtools-mcp third-party tools](https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/main/docs/third-party-developer-tools.md), [chrome-devtools-mcp configuration](https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/main/docs/configuration.md)
 - Related: NG-011, NG-012, MCP-028
 
@@ -427,7 +427,7 @@ chrome-devtools-mcp dispatches that event and lists the tools with `list_3p_deve
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Resources guide at v22.2.3](https://raw.githubusercontent.com/angular/angular/v22.2.3/adev/src/content/guide/signals/resource.md), [httpResource guide at v22.2.3](https://raw.githubusercontent.com/angular/angular/v22.2.3/adev/src/content/guide/http/http-resource.md), [`resource/api.ts`](https://raw.githubusercontent.com/angular/angular/v22.2.3/packages/core/src/resource/api.ts) and [`resource/resource.ts` at v22.2.3](https://raw.githubusercontent.com/angular/angular/v22.2.3/packages/core/src/resource/resource.ts), osrs-tracker/osrs-tracker-web#479
 - Related: NG-011, UIPAT-005, UIPAT-015
 

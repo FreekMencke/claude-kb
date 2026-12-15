@@ -100,7 +100,7 @@ Nano Banana 3 is "The latest high-efficiency image generation and editing model"
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [OpenAI image generation guide](https://developers.openai.com/api/docs/guides/image-generation), [Gemini image generation](https://ai.google.dev/gemini-api/docs/image-generation)
 - Related: OG-007, WEBPERF-010, WEBPERF-011, IMG-006, OG-005
 
@@ -121,7 +121,7 @@ Nano Banana 3 is "The latest high-efficiency image generation and editing model"
 - Type: fact
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [Gemini image generation](https://ai.google.dev/gemini-api/docs/image-generation), [OpenAI help: provenance signals](https://help.openai.com/en/articles/8912793)
 - Related: IMG-006, IMG-007, IMG-003
 
@@ -139,7 +139,7 @@ For a site this means: expect an invisible watermark in every Gemini image and p
 - Type: fact
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [sharp output options](https://sharp.pixelplumbing.com/api-output), [contentauth/c2pa-rs test fixtures](https://github.com/contentauth/c2pa-rs/tree/main/sdk/tests/fixtures), [c2pa-node](https://github.com/contentauth/c2pa-node), [sharp api-output at v0.35.5](https://github.com/lovell/sharp/blob/v0.35.5/docs/src/content/docs/api-output.md)
 - Related: IMG-005, WEBPERF-010, OG-005
 
@@ -181,7 +181,7 @@ In practice, a generated hero image is yours to use but probably nobody's to own
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills), [AgriciDaniel/banana-claude](https://github.com/AgriciDaniel/banana-claude)
 - Related: SKILL-069, IMG-001, IMG-003, SKILL-041, SKILL-074
 
@@ -218,7 +218,7 @@ Size and align icons against the text beside them per SPACE-011 and SPACE-012. W
 - Type: recommendation
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [OpenAI image generation guide](https://developers.openai.com/api/docs/guides/image-generation), [Gemini image generation](https://ai.google.dev/gemini-api/docs/image-generation), [US Copyright Office Part 2](https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf)
 - Related: IMG-002, IMG-003, IMG-006, IMG-007, IMG-009, OG-009, OG-005, OG-007
 

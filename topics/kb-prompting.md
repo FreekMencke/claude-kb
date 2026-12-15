@@ -86,7 +86,7 @@ Two layers: one general page, and one page per model listing only what differs f
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5), [Prompting Claude Fable 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5), [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5)
 - Related: PROMPT-003, PROMPT-004, PROMPT-010, PROMPT-011, PROMPT-030, ORCH-028, CAPI-001
 
@@ -156,7 +156,7 @@ Cost: one clause per rule. Our CLAUDE.md files already do this (GitHub runs no `
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5), [Prompting Claude Fable 5.1](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1)
 - Related: PROMPT-007, PROMPT-009
 
@@ -173,7 +173,7 @@ Risk: an example's incidental details get copied. Vary names, lengths and shapes
 - Type: pattern
 - Applies to: Claude API, general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5)
 - Related: PROMPT-006, PROMPT-033, REPO-039
 
@@ -190,7 +190,7 @@ For a subagent brief: put pasted logs, diffs or issue text in tags after the tas
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Subagents](https://code.claude.com/docs/en/sub-agents), [Output styles](https://code.claude.com/docs/en/output-styles)
 - Related: PROMPT-026, REPO-046
 
@@ -222,7 +222,7 @@ Anthropic's own scope snippets are mostly prohibitions ("Don't add features, tes
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5), [Prompting Claude Haiku 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5), [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5)
 - Related: ORCH-028, TOK-055, PROMPT-011
 
@@ -258,7 +258,7 @@ For our agents: ask reviewers for "evidence" or "why it's a problem" per finding
 - Type: pattern
 - Applies to: Claude Code, general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Subagents](https://code.claude.com/docs/en/sub-agents), [Agent SDK subagents](https://code.claude.com/docs/en/agent-sdk/subagents), [Multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), [research_lead_agent.md](https://github.com/anthropics/claude-cookbooks/blob/main/patterns/agents/prompts/research_lead_agent.md), [Claude Code system prompt fragment: Writing subagent prompts (Piebald, v2.1.328)](https://github.com/Piebald-AI/claude-code-system-prompts/blob/main/system-prompts/system-prompt-writing-subagent-prompts.md), [fragment: Agent tool usage notes (Piebald, v2.1.330)](https://github.com/Piebald-AI/claude-code-system-prompts/blob/main/system-prompts/tool-description-agent-usage-notes.md)
 - Related: ORCH-007, ORCH-024, PROMPT-013, PROMPT-005
 
@@ -299,7 +299,7 @@ Tension: the `/doctor prompt-audit` rubric flags "hard word caps" because "outpu
 - Type: pattern
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Prompting Claude Fable 5.1](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1), [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), [Headless mode](https://code.claude.com/docs/en/headless), [Best practices: Let Claude run without you, What you can stop doing](https://code.claude.com/docs/en/best-practices)
 - Related: ORCH-014, ORCH-038, PROMPT-022, PROMPT-025, PROMPT-027, HOOK-031
 
@@ -355,7 +355,7 @@ Wording only; where files live and how they load is out of scope here.
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Memory: audit your instruction files](https://code.claude.com/docs/en/memory), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [prompt-audit.md (claude-api skill)](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md)
 - Related: SKILL-020, SKILL-030, PROMPT-004, PROMPT-030, PROMPT-015
 
@@ -372,7 +372,7 @@ The rubric's premise: "current models are highly responsive to the system prompt
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Environment variables](https://code.claude.com/docs/en/env-vars), [Output styles](https://code.claude.com/docs/en/output-styles), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5)
 - Related: PROMPT-026, TOK-002, PROMPT-015
 
@@ -407,7 +407,7 @@ Pattern: the smaller the model and the lower the effort, the more it needs expli
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Prompting Claude Haiku 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5)
 - Related: PROMPT-019, PROMPT-027, ORCH-033, ORCH-005
 
@@ -443,7 +443,7 @@ Claude Code runs Sonnet 5.5 at `medium` by default (ORCH-028), the level where c
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5)
 - Related: PROMPT-019, PROMPT-014, PROMPT-030, ORCH-036
 
@@ -459,7 +459,7 @@ Opus 5.5 needs little method guidance; its prompting page is mostly about harnes
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Prompting Claude Fable 5.1](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1), [Prompting Claude Fable 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5), [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 - Related: PROMPT-019, PROMPT-014, PROMPT-024, PROMPT-031, WRITE-005
 
@@ -517,7 +517,7 @@ Front-load the task: underspecified prompts spread "over multiple user turns ten
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Output styles](https://code.claude.com/docs/en/output-styles), [Environment variables](https://code.claude.com/docs/en/env-vars), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: PROMPT-018, PROMPT-024, PROMPT-025, SKILL-021, PROMPT-039
 
@@ -682,7 +682,7 @@ Style to note: rules come with their reason, in plain sentences. The read-only E
 - Type: comparison
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [openai/codex prompt.md](https://github.com/openai/codex/blob/main/codex-rs/models-manager/prompt.md), [GPT-5 prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide.md), [GPT-5.5 guide](https://developers.openai.com/api/docs/guides/latest-model/gpt-5.5.md), [openai/codex gpt_5_codex_prompt.md](https://github.com/openai/codex/blob/main/codex-rs/core/gpt_5_codex_prompt.md)
 - Related: PROMPT-036, PROMPT-009, PROMPT-031, ORCH-044
 
@@ -701,7 +701,7 @@ Don't port: the "Never stop… when you encounter uncertainty" persistence block
 - Type: comparison
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [gemini-cli snippets.ts](https://github.com/google-gemini/gemini-cli/blob/main/packages/core/src/prompts/snippets.ts), [Aider base_prompts.py](https://github.com/Aider-AI/aider/blob/main/aider/coders/base_prompts.py), [Aider architect_prompts.py](https://github.com/Aider-AI/aider/blob/main/aider/coders/architect_prompts.py), [Cline](https://github.com/cline/cline), [x1xhlol/system-prompts-and-models-of-ai-tools](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools), [Cursor Agent Prompt 2.0](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools/blob/main/Cursor%20Prompts/Agent%20Prompt%202.0.txt), [Amp claude-4-sonnet.yaml](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools/blob/main/Amp/claude-4-sonnet.yaml), [VS Code Agent gpt-5.txt (Copilot)](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools/blob/main/VSCode%20Agent/gpt-5.txt)
 - Related: PROMPT-035, PROMPT-025, TOK-085, REPO-052
 
@@ -717,7 +717,7 @@ The leak collection (143,959 stars) holds about 30 tools' prompts, mostly 2025-d
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [obra/superpowers](https://github.com/obra/superpowers), [wshobson/agents](https://github.com/wshobson/agents), [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents), [anthropics/prompt-eng-interactive-tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial), [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview.md), [superpowers implementer-prompt.md](https://github.com/obra/superpowers/blob/bb92a77741419a4ab5f06e711a283343f1ada0c3/skills/subagent-driven-development/implementer-prompt.md), [Claude prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [multica-ai/andrej-karpathy-skills CLAUDE.md](https://github.com/multica-ai/andrej-karpathy-skills/blob/2c60614/CLAUDE.md)
 - Related: SKILL-043, SKILL-045, REPO-051, ORCH-041, PROMPT-038, SKPACK-001, SKPACK-012
 
@@ -735,7 +735,7 @@ Pattern across collections: the high-star agent packs are persona-plus-checklist
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [claude-security scan-verifier](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/agents/scan-verifier.md), [Subagents](https://code.claude.com/docs/en/sub-agents), [plugin-dev system-prompt-design.md](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/plugin-dev/skills/agent-development/references/system-prompt-design.md), [pr-review-toolkit silent-failure-hunter](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/pr-review-toolkit/agents/silent-failure-hunter.md)
 - Related: REPO-046, REPO-039, PROMPT-008, PROMPT-015
 
@@ -756,7 +756,7 @@ Note the scan-verifier asks for a reason tied to `file:line`, not for its thinki
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Trial results, FreekMencke/claude-kb#49](https://github.com/FreekMencke/claude-kb/issues/49#issuecomment-6252205664), [Output styles](https://code.claude.com/docs/en/output-styles)
 - Related: PROMPT-026, PROMPT-024, TOK-113, TOK-008, WRITE-008
 

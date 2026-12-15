@@ -69,7 +69,7 @@ All five are MIT.
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Spec Kit: Claude Code integration](https://github.com/github/spec-kit/blob/2a23a84/docs/integrations/claude.md), [Spec Kit quickstart](https://github.com/github/spec-kit/blob/2a23a84/docs/quickstart.md), [Spec Kit installation](https://github.com/github/spec-kit/blob/2a23a84/docs/installation.md)
 - Related: SDD-003, TOK-005, HOOK-001, SKILL-069
 
@@ -88,7 +88,7 @@ To try it without the listing and hook cost: `specify init --integration claude 
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [converge command template](https://github.com/github/spec-kit/blob/2a23a84/templates/commands/converge.md), [Spec Kit README](https://github.com/github/spec-kit/blob/2a23a84/README.md), [Spec Kit installation](https://github.com/github/spec-kit/blob/2a23a84/docs/installation.md), [Claude Code best practices](https://code.claude.com/docs/en/best-practices)
 - Related: SDD-009, FLOW-003, REPO-048, PROMPT-027, ORCH-039
 
@@ -105,7 +105,7 @@ A plain-prompt version for a session with a `SPEC.md`: `Compare the diff against
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [OpenSpec README](https://github.com/Fission-AI/OpenSpec/blob/6d04a1b/README.md), [OpenSpec concepts](https://github.com/Fission-AI/OpenSpec/blob/6d04a1b/docs/concepts.md)
 - Related: SDD-001, DOC-022, SDD-002
 
@@ -123,7 +123,7 @@ The archive-and-merge step is the idea with no plan-mode equivalent: specs that 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [gsd-build/get-shit-done README](https://github.com/gsd-build/get-shit-done/blob/bdcaab2/README.md), [GSD Core CHANGELOG 1.17.0](https://github.com/open-gsd/gsd-core/blob/7d68e2b/CHANGELOG.md), [GSD Core README](https://github.com/open-gsd/gsd-core/blob/7d68e2b/README.md)
 - Related: SKILL-069, SDD-001, SKILL-041
 
@@ -158,7 +158,7 @@ For a repo that must stay reproducible, v7's moving install path is a reason to 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Agent OS CHANGELOG 3.0](https://github.com/buildermethods/agent-os/blob/e892e61/CHANGELOG.md)
 - Related: SDD-009, FLOW-001, FLOW-006, REPO-044
 
@@ -200,7 +200,7 @@ So the overhead on small changes is agreed. On larger features, one vendor measu
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [Claude Code best practices](https://code.claude.com/docs/en/best-practices), [Spec Kit converge](https://github.com/github/spec-kit/blob/2a23a84/templates/commands/converge.md), [Agent OS CHANGELOG](https://github.com/buildermethods/agent-os/blob/e892e61/CHANGELOG.md)
 - Related: FLOW-003, FLOW-001, SDD-003, SDD-004, SDD-007, SDD-008, FLOW-006
 
@@ -222,7 +222,7 @@ The frameworks add files, hooks, skill listings and, for two of them, telemetry 
 - Type: fact
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [Böckeler: Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl (martinfowler.com, 2025-10-15)](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html), [Thoughtworks Technology Radar: Spec-driven development (2025-11-05)](https://www.thoughtworks.com/radar/techniques/spec-driven-development)
 - Related: SDD-008, SDD-009, SDD-011, ORCH-044
 

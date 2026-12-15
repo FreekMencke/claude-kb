@@ -205,7 +205,7 @@ Tested 2026-10-12, v2.1.296, `claude -p --permission-mode plan`, Haiku: asked to
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Permission modes: review and approve a plan](https://code.claude.com/docs/en/permission-modes), [Settings reference: showClearContextOnPlanAccept](https://code.claude.com/docs/en/settings-reference), [Tools reference](https://code.claude.com/docs/en/tools-reference), [Claude Code CHANGELOG 2.1.81](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: FLOW-003, FLOW-006, FLOW-008
 
@@ -224,7 +224,7 @@ Use it when planning read a lot of files that the implementation won't need: it'
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Settings reference: plansDirectory](https://code.claude.com/docs/en/settings-reference), [Permission modes: protected paths](https://code.claude.com/docs/en/permission-modes), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web)
 - Related: FLOW-006, FLOW-007, SESS-009
 
@@ -241,7 +241,7 @@ Implications:
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Model configuration](https://code.claude.com/docs/en/model-config), [Sub-agents: Plan](https://code.claude.com/docs/en/sub-agents), [Choosing a model and effort level (2026-07-07)](https://claude.com/blog/claude-model-and-effort-level-in-claude-code)
 - Related: ORCH-028, ORCH-029, ORCH-030, ORCH-005
 
@@ -319,7 +319,7 @@ Behaviour:
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Skills: run and verify your app](https://code.claude.com/docs/en/skills), [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks), [Claude Code CHANGELOG 2.1.215, 2.1.286](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: FLOW-011, FLOW-014, SKILL-021, TOK-108, TOK-109
 
@@ -357,7 +357,7 @@ For us (WSL terminal and desktop WSL sessions): Chrome integration is out, so Pl
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Best practices: Give Claude a check to run](https://code.claude.com/docs/en/best-practices), [superpowers verification-before-completion](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md), [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps)
 - Related: FLOW-011, FLOW-013, PROMPT-027, PROMPT-030, PROMPT-004, ORCH-039, SKILL-043
 
@@ -375,7 +375,7 @@ Model caveat (PROMPT-027, PROMPT-030): ask for evidence in the report, not for e
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Checkpointing](https://code.claude.com/docs/en/checkpointing), [Settings reference: cleanupPeriodDays](https://code.claude.com/docs/en/settings-reference), [Claude directory](https://code.claude.com/docs/en/claude-directory)
 - Related: FLOW-017, FLOW-021, TOK-033
 
@@ -398,7 +398,7 @@ After `/clear`, the menu's top entry `/resume <session-id> (previous session)` r
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-02
+- Last verified: 2026-12-15
 - Sources: [Checkpointing: limitations](https://code.claude.com/docs/en/checkpointing), [Best practices: Steer the session](https://code.claude.com/docs/en/best-practices), [Agent SDK file checkpointing](https://code.claude.com/docs/en/agent-sdk/file-checkpointing)
 - Related: FLOW-016, FLOW-018, SESS-010
 
@@ -417,7 +417,7 @@ Rule of thumb: before Claude runs anything destructive through Bash, the safety 
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Checkpointing](https://code.claude.com/docs/en/checkpointing), [Effective harnesses for long-running agents (2025-11-26)](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), [Permission modes: what the classifier blocks](https://code.claude.com/docs/en/permission-modes), [Worktrees](https://code.claude.com/docs/en/worktrees)
 - Related: FLOW-017, ORCH-036, ORCH-009, SESS-002, SESS-005
 
@@ -434,7 +434,7 @@ The docs give no "commit every N minutes" rule; the harness post is the stronges
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Sessions: branch a session](https://code.claude.com/docs/en/sessions), [Checkpointing](https://code.claude.com/docs/en/checkpointing), [Claude Code CHANGELOG 2.1.77, 2.1.212, 2.1.221](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [Agent view: copy the session with /fork](https://code.claude.com/docs/en/agent-view), [Commands](https://code.claude.com/docs/en/commands)
 - Related: FLOW-016, FLOW-021, SESS-029, ORCH-008
 
@@ -469,7 +469,7 @@ The common cause is a conversation full of failed attempts, so more instructions
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Best practices: Steer the session](https://code.claude.com/docs/en/best-practices), [Checkpointing](https://code.claude.com/docs/en/checkpointing), [Sessions](https://code.claude.com/docs/en/sessions), [Troubleshooting](https://code.claude.com/docs/en/troubleshooting)
 - Related: FLOW-016, FLOW-019, FLOW-022, TOK-030, TOK-031, SESS-031
 
@@ -489,7 +489,7 @@ For autocompact thrashing (troubleshooting page): read the big file in chunks, `
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Choosing a model and effort level (2026-07-07)](https://claude.com/blog/claude-model-and-effort-level-in-claude-code), [Interactive mode: queue messages](https://code.claude.com/docs/en/interactive-mode), [Model configuration](https://code.claude.com/docs/en/model-config)
 - Related: ORCH-028, ORCH-029, TOK-053, SESS-011, FLOW-021
 
@@ -510,7 +510,7 @@ Escalate effort before tier (ORCH-029). A model switch doesn't fix a polluted co
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Hooks guide: Stop hook hits the block cap](https://code.claude.com/docs/en/hooks-guide), [Goal](https://code.claude.com/docs/en/goal), [Permission modes: when auto mode falls back](https://code.claude.com/docs/en/permission-modes), [Troubleshooting](https://code.claude.com/docs/en/troubleshooting), [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: HOOK-031, FLOW-012, FLOW-020, ORCH-038
 
@@ -532,7 +532,7 @@ Interactive sessions on a subscription have no turn or spend cap. A human notici
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Tools reference: Bash, Monitor](https://code.claude.com/docs/en/tools-reference), [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks), [Channels](https://code.claude.com/docs/en/channels), [Desktop: monitor pull request status](https://code.claude.com/docs/en/desktop)
 - Related: FLOW-025, FLOW-026, FLOW-027, FLOW-028, FLOW-029, SESS-022, ORCH-017
 
@@ -553,7 +553,7 @@ Before waiting on a PR's checks, confirm it isn't conflicting: GitHub runs no `p
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Tools reference: Bash tool behavior](https://code.claude.com/docs/en/tools-reference), [Interactive mode: background Bash commands](https://code.claude.com/docs/en/interactive-mode), [Claude Code CHANGELOG 2.1.83, 2.1.277, 2.1.285, 2.1.288](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: FLOW-024, FLOW-026, TOK-042
 
@@ -571,7 +571,7 @@ The current Bash tool description (v2.1.296) also says "Foreground `sleep` is bl
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Tools reference: Monitor tool](https://code.claude.com/docs/en/tools-reference), [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks), [Claude Code CHANGELOG 2.1.98, 2.1.271, 2.1.274](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: FLOW-024, FLOW-027, FLOW-028
 
@@ -593,7 +593,7 @@ A script's final line and its exit arrive as one notification since v2.1.274, sa
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks), [Tools reference](https://code.claude.com/docs/en/tools-reference), [Sub-agents: available tools](https://code.claude.com/docs/en/sub-agents)
 - Related: ORCH-017, FLOW-024, FLOW-028
 
@@ -680,7 +680,7 @@ Prefer an early `Esc` and one precise correction over letting a wrong approach f
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Interactive mode: queue messages while Claude works](https://code.claude.com/docs/en/interactive-mode), [Checkpointing: messages sent mid-turn](https://code.claude.com/docs/en/checkpointing), [Claude Code CHANGELOG 2.1.275, 2.1.281](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: FLOW-030, FLOW-032, FLOW-017
 
@@ -720,7 +720,7 @@ Use it to check what Claude is doing or assuming (`which file are you editing an
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [FreekMencke/claude-skills](https://github.com/FreekMencke/claude-skills), [Best practices](https://code.claude.com/docs/en/best-practices), local read of `~/.claude/CLAUDE.md`, `~/.claude/settings.json` and the osrs-tracker repos' CLAUDE.md and skills (2026-10-12)
 - Related: FLOW-013, FLOW-015, FLOW-021, FLOW-024, SESS-035, HOOK-036
 
@@ -743,7 +743,7 @@ Read 2026-10-12: global CLAUDE.md, user settings, claude-skills at `ed6c8ba`, an
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [Code Mode](https://code.claude.com/docs/en/code-mode), [Environment variables](https://code.claude.com/docs/en/env-vars), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
 - Related: FLOW-035, CAPI-007, TOK-002, SURF-019
 
@@ -763,7 +763,7 @@ Tested 2026-12-09, v2.1.340 (reader B: v2.1.334), `claude -p` on Haiku 5.5 from 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [Code Mode](https://code.claude.com/docs/en/code-mode), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: FLOW-034, HOOK-006, HOOK-013, FLOW-037
 
@@ -801,7 +801,7 @@ Tested 2026-12-09, v2.1.340, `claude -p` on Haiku 5.5 with no `--permission-mode
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [Permission modes: server-side classifier review](https://code.claude.com/docs/en/permission-modes), [Hooks reference: PreToolUse updatedInput in auto mode](https://code.claude.com/docs/en/hooks), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: FLOW-036, FLOW-023, HOOK-006, INFRA-009, REPO-032
 
@@ -819,7 +819,7 @@ Tested 2026-12-09, v2.1.340, `claude -p` on Haiku 5.5 with no `--permission-mode
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [Agent SDK TypeScript CHANGELOG](https://github.com/anthropics/claude-agent-sdk-typescript/blob/main/CHANGELOG.md), [Permission modes](https://code.claude.com/docs/en/permission-modes)
 - Related: FLOW-036, ORCH-014, REPO-032, FLOW-017
 

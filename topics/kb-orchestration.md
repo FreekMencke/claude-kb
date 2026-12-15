@@ -84,7 +84,7 @@ How to split work across several Claude agents, which mechanism to use for it, a
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Run agents in parallel](https://code.claude.com/docs/en/agents), [Dynamic workflows](https://code.claude.com/docs/en/workflows)
 - Related: ORCH-010, ORCH-011, ORCH-013, ORCH-047
 
@@ -139,7 +139,7 @@ Gotchas:
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [Subagents – choose a model](https://code.claude.com/docs/en/sub-agents), [Model config](https://code.claude.com/docs/en/model-config), [Agent teams](https://code.claude.com/docs/en/agent-teams), [Workflows](https://code.claude.com/docs/en/workflows), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: ORCH-004, ORCH-005, ORCH-030
 
@@ -162,7 +162,7 @@ A model given at spawn overrides the model a repo agent pins in its file. To kee
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Subagents – effort level](https://code.claude.com/docs/en/sub-agents), [Model config – effort](https://code.claude.com/docs/en/model-config)
 - Related: ORCH-003, ORCH-028
 
@@ -180,7 +180,7 @@ The model default matters. In Claude Code, Opus 5.5, Sonnet 5.5 and Haiku 5.5 de
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Subagents – built-in subagents](https://code.claude.com/docs/en/sub-agents)
 - Related: ORCH-003, ORCH-030, ORCH-033, TOK-107
 
@@ -203,7 +203,7 @@ Explore and Plan list their tools as "includes Bash and MCP tools; excludes Edit
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [Subagents](https://code.claude.com/docs/en/sub-agents), [Env vars](https://code.claude.com/docs/en/env-vars), [SDK subagents](https://code.claude.com/docs/en/agent-sdk/subagents), [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5)
 - Related: ORCH-007, ORCH-008, ORCH-037
 
@@ -220,7 +220,7 @@ The SDK docs warn that Opus 5 "delegates to subagents more readily than earlier 
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Subagents](https://code.claude.com/docs/en/sub-agents), [Tools reference – Agent tool](https://code.claude.com/docs/en/tools-reference), [SDK subagents](https://code.claude.com/docs/en/agent-sdk/subagents)
 - Related: ORCH-008, ORCH-034, ORCH-035, REPO-010, TOK-006, TOK-103, TOK-105
 
@@ -251,7 +251,7 @@ The brief is the only channel down (TOK-103); how results arrive and when they s
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Subagents – fork](https://code.claude.com/docs/en/sub-agents), [Run agents in parallel](https://code.claude.com/docs/en/agents)
 - Related: ORCH-007, ORCH-022
 
@@ -298,7 +298,7 @@ Tested 2026-10-12, v2.1.296, -p (Haiku 5.5): an Agent call with `subagent_type: 
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Agent teams](https://code.claude.com/docs/en/agent-teams), [Costs](https://code.claude.com/docs/en/costs), [Run agents in parallel](https://code.claude.com/docs/en/agents)
 - Related: ORCH-001, ORCH-009, ORCH-020
 
@@ -321,7 +321,7 @@ Tested 2026-10-12, v2.1.296, -p (Haiku 5.5): an Agent call with `subagent_type: 
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Dynamic workflows](https://code.claude.com/docs/en/workflows)
 - Related: ORCH-001, ORCH-034, ORCH-038, ORCH-040, ORCH-048, ORCH-049, ORCH-050
 
@@ -343,7 +343,7 @@ A workflow is a JavaScript script, written by Claude and run by a runtime in the
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Run agents in parallel](https://code.claude.com/docs/en/agents), [Best practices: Run sessions in parallel](https://code.claude.com/docs/en/best-practices)
 - Related: ORCH-009, ORCH-014
 
@@ -355,7 +355,7 @@ It fits a repetitive change across many independent files: a lint-rule migration
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Agent view](https://code.claude.com/docs/en/agent-view), [Run agents in parallel](https://code.claude.com/docs/en/agents)
 - Related: ORCH-001, ORCH-009, ORCH-020
 
@@ -379,7 +379,7 @@ It fits a repetitive change across many independent files: a lint-rule migration
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Headless](https://code.claude.com/docs/en/headless), [CLI reference](https://code.claude.com/docs/en/cli-reference), [Best practices: Run Claude from a script](https://code.claude.com/docs/en/best-practices)
 - Related: ORCH-012, ORCH-038
 
@@ -401,7 +401,7 @@ All processes share one plan or API rate limit.
 - Type: tool
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [SDK subagents](https://code.claude.com/docs/en/agent-sdk/subagents), [SDK cost tracking](https://code.claude.com/docs/en/agent-sdk/cost-tracking), [SDK sessions](https://code.claude.com/docs/en/agent-sdk/sessions), [SDK agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop)
 - Related: ORCH-003, ORCH-006, ORCH-038
 
@@ -587,7 +587,7 @@ Anthropic's memory post (2026-11-06) adds a measurement: agents writing one shar
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Research system](https://www.anthropic.com/engineering/multi-agent-research-system), [Cognition – Don't build multi-agents](https://cognition.ai/blog/dont-build-multi-agents), [Agent teams](https://code.claude.com/docs/en/agent-teams), [Superpowers parallel agents](https://github.com/obra/superpowers/blob/main/skills/dispatching-parallel-agents/SKILL.md)
 - Related: ORCH-022, ORCH-023, ORCH-035
 
@@ -604,7 +604,7 @@ A unit can run in parallel when it can finish without knowing how the others tur
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Research system](https://www.anthropic.com/engineering/multi-agent-research-system), [Agent teams](https://code.claude.com/docs/en/agent-teams), [Workflows](https://code.claude.com/docs/en/workflows)
 - Related: ORCH-020, ORCH-037
 
@@ -701,7 +701,7 @@ Other details:
 - Type: fact
 - Applies to: Claude API, general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Optimizing for cost and intelligence](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence), [Research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 - Related: ORCH-021, ORCH-027, ORCH-030, CAPI-028
 
@@ -720,7 +720,7 @@ The process Anthropic recommends:
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Costs](https://code.claude.com/docs/en/costs), [Choosing a model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model), [Haiku 5.5 launch](https://www.anthropic.com/claude-haiku-5-5), [Code-review plugin](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-review/commands/code-review.md), [Superpowers SDD](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md)
 - Related: ORCH-027, ORCH-028, ORCH-033, ORCH-042
 
@@ -742,7 +742,7 @@ Set the model on every spawn, unless a repo agent pins its own (ORCH-003). Escal
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Model config](https://code.claude.com/docs/en/model-config), [Fable on your plan](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan), [Pro/Max usage](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-or-max-plan)
 - Related: ORCH-003, ORCH-026
 
@@ -781,7 +781,7 @@ Set the model on every spawn, unless a repo agent pins its own (ORCH-003). Escal
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Superpowers SDD – model selection](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md), [Effort](https://platform.claude.com/docs/en/build-with-claude/effort), [Optimizing for cost and intelligence](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence)
 - Related: ORCH-028, ORCH-030
 
@@ -813,7 +813,7 @@ The post's criterion: "The pattern works particularly well for structured output
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Superpowers SDD](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md), [Workflows – schema](https://code.claude.com/docs/en/workflows), [CLI reference – json-schema](https://code.claude.com/docs/en/cli-reference), [superpowers SDD: handling reports](https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/references/handling-reports.md)
 - Related: ORCH-034, ORCH-037
 
@@ -843,7 +843,7 @@ Superpowers uses the four statuses above. Our skill adds `HANDOFF` for budget ex
 - Type: pattern
 - Applies to: Claude Code, general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Effective harnesses for long-running agents (2025-11-26)](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps), [Research system](https://www.anthropic.com/engineering/multi-agent-research-system), [Magentic-One](https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/magentic-one.html)
 - Related: ORCH-034, ORCH-041
 
@@ -941,7 +941,7 @@ Rules:
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [obra/superpowers (297,942 stars on 2026-10-12)](https://github.com/obra/superpowers), [SDD skill](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md), [Parallel agents skill](https://github.com/obra/superpowers/blob/main/skills/dispatching-parallel-agents/SKILL.md), [SDD implementer prompt](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/implementer-prompt.md)
 - Related: ORCH-035, ORCH-039, ORCH-033, TOK-103, TOK-104, SKPACK-001
 
@@ -981,7 +981,7 @@ The pattern: cheap models for gates and lookups, mid-tier for rule checking, top
 - Type: tool
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [claude-squad](https://github.com/smtg-ai/claude-squad), [vibe-kanban](https://github.com/BloopAI/vibe-kanban), [ccmanager](https://github.com/kbwo/ccmanager), [Conductor docs](https://www.conductor.build/docs/), [Crystal](https://github.com/stravu/crystal)
 - Related: ORCH-009, ORCH-013
 
@@ -1021,7 +1021,7 @@ Cursor documents a worktree per agent task and `/best-of-n`, which "runs the sam
 - Type: comparison
 - Applies to: general
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Cognition – Don't Build Multi-Agents (2025-06-12)](https://cognition.ai/blog/dont-build-multi-agents), [Cognition – Multi-Agents: What's Actually Working (2026-04-22)](https://cognition.ai/blog/multi-agents-working), [Anthropic research system](https://www.anthropic.com/engineering/multi-agent-research-system), [Coordination patterns](https://claude.com/blog/multi-agent-coordination-patterns)
 - Related: ORCH-023, ORCH-039
 
@@ -1045,7 +1045,7 @@ Cursor documents a worktree per agent task and `/best-of-n`, which "runs the sam
 - Type: fact
 - Applies to: general
 - Confidence: unverified
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Agentic Rubrics, arXiv 2601.04171](https://arxiv.org/abs/2601.04171), [SWE-Gym, arXiv 2412.21139](https://arxiv.org/abs/2412.21139)
 - Related: ORCH-039
 
@@ -1059,7 +1059,7 @@ So spending N× tokens on parallel attempts pays only when you have an executabl
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: synthesis of ORCH-001 to ORCH-046
 - Related: ORCH-001, ORCH-021, ORCH-030
 
@@ -1085,7 +1085,7 @@ So spending N× tokens on parallel attempts pays only when you have an executabl
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Dynamic workflows](https://code.claude.com/docs/en/workflows), [Plugins reference – workflows](https://code.claude.com/docs/en/plugins-reference), [parallel-code-orchestrator SKILL.md at be126d4](https://github.com/FreekMencke/claude-skills/blob/be126d4dd488/plugins/freek-skills/skills/parallel-code-orchestrator/SKILL.md)
 - Related: ORCH-011, ORCH-012, ORCH-021, ORCH-024, ORCH-039, ORCH-047
 
@@ -1115,7 +1115,7 @@ Tested 2026-10-17, v2.1.296, terminal `claude -p` on Haiku 5.5: a three-agent wo
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Dynamic workflows – approve the plan](https://code.claude.com/docs/en/workflows), [claude-code CHANGELOG 2.1.210](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [claude-code-action package.json](https://github.com/anthropics/claude-code-action/blob/main/package.json)
 - Related: ORCH-011, ORCH-014, ORCH-016, ORCH-038
 
@@ -1133,7 +1133,7 @@ Tested 2026-10-17, v2.1.296, terminal `claude -p` on Haiku 5.5, no `Workflow` ru
 - Type: recommendation
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5), [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), [Best practices](https://code.claude.com/docs/en/best-practices)
 - Related: ORCH-039, ORCH-006, ORCH-021, PROMPT-031
 

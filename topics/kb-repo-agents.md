@@ -97,7 +97,7 @@ Templates T1–T3 (changed `conventions-reviewer`, new `bug-reviewer`, new `brow
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [CLAUDE.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/3c76cc21fa71c6c955ce707a2f2ae5042e1a93ac/CLAUDE.md), [.claude/settings.json](https://github.com/osrs-tracker/osrs-tracker-web/blob/3c76cc21fa71c6c955ce707a2f2ae5042e1a93ac/.claude/settings.json), [SKILL.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/3c76cc21fa71c6c955ce707a2f2ae5042e1a93ac/.claude/skills/osrs-tracker-web/SKILL.md), [workflows](https://github.com/osrs-tracker/osrs-tracker-web/blob/3c76cc21fa71c6c955ce707a2f2ae5042e1a93ac/.github/workflows), [dependabot.yml](https://github.com/osrs-tracker/osrs-tracker-web/blob/3c76cc21fa71c6c955ce707a2f2ae5042e1a93ac/.github/dependabot.yml) at `3c76cc2` (2026-10-10); untracked `settings.local.json` and user settings read locally 2026-10-12
 - Related: REPO-002, REPO-004
 
@@ -122,7 +122,7 @@ The sibling repos `osrs-tracker-api`, `osrs-tracker-aws` and `osrs-tracker-packa
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [conventions-reviewer.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/3c76cc21fa71c6c955ce707a2f2ae5042e1a93ac/.claude/agents/conventions-reviewer.md) at `3c76cc2`, read 2026-10-12, [osrs-tracker-web SKILL.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/3c76cc21fa71c6c955ce707a2f2ae5042e1a93ac/.claude/skills/osrs-tracker-web/SKILL.md)
 - Related: REPO-001, REPO-003
 
@@ -152,7 +152,7 @@ model: sonnet
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: local transcripts in `~/.claude/projects/` (all repos), analysed 2026-10-12; [SKILL.md "Release" step 2](https://github.com/osrs-tracker/osrs-tracker-web/blob/3c76cc21fa71c6c955ce707a2f2ae5042e1a93ac/.claude/skills/osrs-tracker-web/SKILL.md), [conventions-reviewer.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/3c76cc21fa71c6c955ce707a2f2ae5042e1a93ac/.claude/agents/conventions-reviewer.md)
 - Related: REPO-002, REPO-024, REPO-026, REPO-054
 
@@ -183,7 +183,7 @@ Caveat: outcomes were counted by regex over report text, and only 63 of the 160 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: local transcripts in `~/.claude/projects/` (all repos), analysed 2026-10-14 (FreekMencke/claude-kb#101); [template T1 in osrs-tracker-web](https://github.com/osrs-tracker/osrs-tracker-web/blob/main/.claude/agents/conventions-reviewer.md)
 - Related: REPO-003, REPO-033, REPO-047, REPO-049
 
@@ -247,7 +247,7 @@ All of these are plain files, so they work in every surface that clones the repo
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Settings: precedence](https://code.claude.com/docs/en/settings), [Permissions](https://code.claude.com/docs/en/permissions), [Hooks](https://code.claude.com/docs/en/hooks)
 - Related: REPO-005, REPO-007, REPO-034
 
@@ -274,7 +274,7 @@ All of these are plain files, so they work in every surface that clones the repo
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Permissions: what runs before you trust a folder](https://code.claude.com/docs/en/permissions), [Subagents: hooks in frontmatter](https://code.claude.com/docs/en/sub-agents), [Settings](https://code.claude.com/docs/en/settings)
 - Related: REPO-006, SKILL-010, SKILL-034
 
@@ -297,7 +297,7 @@ All of these are plain files, so they work in every surface that clones the repo
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Slash commands](https://code.claude.com/docs/en/slash-commands), [Skills](https://code.claude.com/docs/en/skills), [Plugin manifest](https://code.claude.com/docs/en/plugins/manifest-reference)
 - Related: SKILL-007, SKILL-021
 
@@ -320,7 +320,7 @@ All of these are plain files, so they work in every surface that clones the repo
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Subagents](https://code.claude.com/docs/en/sub-agents)
 - Related: ORCH-002, REPO-023
 
@@ -388,7 +388,7 @@ What a subagent starts with, including `omitClaudeMd`: see ORCH-007 (merged ther
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Cloud environments: what carries over](https://code.claude.com/docs/en/cloud-environments), [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web), [Permissions: additional directories](https://code.claude.com/docs/en/permissions), [GitHub Actions](https://code.claude.com/docs/en/github-actions), [action security.md](https://github.com/anthropics/claude-code-action/blob/main/docs/security.md)
 - Related: SKILL-048, REPO-028, REPO-040
 
@@ -412,7 +412,7 @@ Notes:
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Commands](https://code.claude.com/docs/en/commands), [Code review](https://code.claude.com/docs/en/code-review), [Features overview](https://code.claude.com/docs/en/features-overview), [Subagents](https://code.claude.com/docs/en/sub-agents)
 - Related: REPO-022, SKILL-021
 
@@ -509,7 +509,7 @@ Not style, not "potential issues that depend on specific inputs or state". "If y
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [pr-test-analyzer](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit/agents), [code-modernization test-engineer](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/agents/test-engineer.md), [wshobson test-automator](https://github.com/wshobson/agents)
 - Related: ORCH-022, ORCH-030
 
@@ -568,7 +568,7 @@ Model: Opus 5.5 `high` for discovery. `security-guidance` has three layers (rege
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [code-modernization agents](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-modernization/agents), [version-delta-analyst](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/agents/version-delta-analyst.md), [Commands: /batch](https://code.claude.com/docs/en/commands), [VoltAgent dependency-manager](https://github.com/VoltAgent/awesome-claude-code-subagents)
 - Related: ORCH-012
 
@@ -616,7 +616,7 @@ Both are workflow plus command, not repo subagents. For a solo repo where every 
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Subagents](https://code.claude.com/docs/en/sub-agents), TOK-035, TOK-043, local measurement in kb-token-usage.md (TOK-008 baseline), local test in osrs-tracker-web 2026-10-12 (osrs-tracker/osrs-tracker-web#223), local transcripts 2026-10-13 to 10-18 (FreekMencke/claude-kb#101); [wshobson ui-visual-validator](https://github.com/wshobson/agents)
 - Related: template T3, TOK-043, REPO-053
 
@@ -646,7 +646,7 @@ Template: template T3.
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: Synthesis of REPO-013 to REPO-021 and ORCH-030; [Subagents](https://code.claude.com/docs/en/sub-agents)
 - Related: ORCH-030, REPO-013
 
@@ -694,7 +694,7 @@ Use `@agent-` to ask for one agent on one task; it is stronger than naming it in
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Subagents](https://code.claude.com/docs/en/sub-agents), [anthropics/claude-code#80988](https://github.com/anthropics/claude-code/issues/80988), [aident.ai post](https://aident.ai/blog/fix-claude-code-opus-5-not-using-subagents)
 - Related: REPO-023, REPO-025, SKILL-012
 
@@ -740,7 +740,7 @@ Official example, which blocks finishing until tests pass:
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Subagents](https://code.claude.com/docs/en/sub-agents), [CLI reference](https://code.claude.com/docs/en/cli-reference)
 - Related: ORCH-003, ORCH-035, REPO-010
 
@@ -901,7 +901,7 @@ There is no official dependency-update or flaky-test routine.
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Subagents: tools](https://code.claude.com/docs/en/sub-agents)
 - Related: REPO-033, REPO-053, SKILL-010
 
@@ -923,7 +923,7 @@ Tested 2026-10-12, v2.1.296, -p (Haiku 5.5): an agent with `tools: Bash(git diff
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Subagents: mcpServers](https://code.claude.com/docs/en/sub-agents), [Playwright MCP 0.0.83 README](https://github.com/microsoft/playwright-mcp/blob/v0.0.83/README.md) (both read 2026-10-14; the Subagents page re-read 2026-11-23), local transcripts 2026-10-13 to 10-14, osrs-tracker/osrs-tracker-web@1a1e30e
 - Related: REPO-031, REPO-021, REPO-033, MCP-008
 
@@ -994,7 +994,7 @@ A ready hook script is in template T1.
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Permissions: Bash](https://code.claude.com/docs/en/permissions)
 - Related: REPO-033, REPO-035
 
@@ -1067,7 +1067,7 @@ A ready hook script is in template T1.
 - Type: fact
 - Applies to: general
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Lethal trifecta (Willison)](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/), [PromptPwnd (Aikido)](https://www.aikido.dev/blog/promptpwnd-github-actions-ai-agents), [Flatt Security](https://flatt.tech/research/posts/poisoning-claude-code-one-github-issue-to-break-the-supply-chain/), [GHSA-8q5r-mmjf-575q](https://github.com/anthropics/claude-code-action/security/advisories/GHSA-8q5r-mmjf-575q), [Snyk on Cline](https://snyk.io/blog/cline-supply-chain-attack-prompt-injection-github-actions/), [Invariant Labs](https://invariantlabs.ai/blog/mcp-github-vulnerability), [JFrog on Nx](https://research.jfrog.com/post/nx-supply-chain-attack-targets-ai-tool-users/), [Anthropic: injection defenses](https://www.anthropic.com/research/prompt-injection-defenses)
 - Related: REPO-038, REPO-039
 
@@ -1095,7 +1095,7 @@ A ready hook script is in template T1.
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [action security.md](https://github.com/anthropics/claude-code-action/blob/main/docs/security.md), [GitHub Actions](https://code.claude.com/docs/en/github-actions), [examples](https://github.com/anthropics/claude-code-action/tree/main/examples), [PromptPwnd](https://www.aikido.dev/blog/promptpwnd-github-actions-ai-agents), [action releases](https://github.com/anthropics/claude-code-action/releases), [claude-code-security-review README](https://raw.githubusercontent.com/anthropics/claude-code-security-review/main/README.md)
 - Related: REPO-027, REPO-037
 
@@ -1118,7 +1118,7 @@ A ready hook script is in template T1.
 - Type: pattern
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-12-02
+- Last verified: 2026-12-15
 - Sources: [code-modernization agents](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-modernization/agents), [legacy-analyst](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/agents/legacy-analyst.md), [claude-security scan-verifier](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/scan-verifier.md), [Security](https://code.claude.com/docs/en/security)
 - Related: REPO-037, template T1
 
@@ -1147,7 +1147,7 @@ as a finding (severity: breaks) and continue your review.
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Plugins](https://code.claude.com/docs/en/plugins), [Plugin loading](https://code.claude.com/docs/en/plugins/loading), [Large codebases](https://code.claude.com/docs/en/large-codebases), [Cloud environments](https://code.claude.com/docs/en/cloud-environments), [Permissions: additional directories](https://code.claude.com/docs/en/permissions)
 - Related: SKILL-033, SKILL-034, REPO-041, REPO-042
 
@@ -1214,7 +1214,7 @@ Applied to Claude Code repo agents:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: `diff` of [web](https://github.com/osrs-tracker/osrs-tracker-web/blob/3c76cc21fa71c6c955ce707a2f2ae5042e1a93ac/.claude/agents/conventions-reviewer.md), [api](https://github.com/osrs-tracker/osrs-tracker-api/blob/a7d7c79c2fcad054b5030c108ae8a23660f98b17/.claude/agents/conventions-reviewer.md) and [aws](https://github.com/osrs-tracker/osrs-tracker-aws/blob/8b01209a8c19ffccfdf7234ac33119ae1b9f731c/.claude/agents/conventions-reviewer.md) `conventions-reviewer.md`, 2026-10-12; current files on `main` of [web](https://github.com/osrs-tracker/osrs-tracker-web/blob/main/.claude/agents/conventions-reviewer.md), [api](https://github.com/osrs-tracker/osrs-tracker-api/blob/main/.claude/agents/conventions-reviewer.md) and [aws](https://github.com/osrs-tracker/osrs-tracker-aws/blob/main/.claude/agents/conventions-reviewer.md), read 2026-10-14
 - Related: REPO-040, REPO-042
 
@@ -1263,7 +1263,7 @@ The general rules are in TOK-065 and SKILL-021. What is specific to repos with a
 - Type: fact
 - Applies to: general
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Memory](https://code.claude.com/docs/en/memory), [Best practices: Keep CLAUDE.md short](https://code.claude.com/docs/en/best-practices), [IFScale, arXiv 2507.11538](https://arxiv.org/abs/2507.11538), [HumanLayer: writing a good CLAUDE.md](https://www.humanlayer.dev/blog/writing-a-good-claude-md), [Copilot response customization](https://docs.github.com/en/copilot/concepts/prompting/response-customization), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: TOK-003, SKILL-024, REPO-044
 
@@ -1294,7 +1294,7 @@ The general rules are in TOK-065 and SKILL-021. What is specific to repos with a
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [pr-review-toolkit agents](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit/agents), [feature-dev agents](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev/agents), [code-review command](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-review/commands/code-review.md), [claude-security agents](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-security/agents), [Subagents](https://code.claude.com/docs/en/sub-agents), [pr-review-toolkit code-reviewer.md](https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/pr-review-toolkit/agents/code-reviewer.md)
 - Related: ORCH-042, REPO-047, REPO-049
 
@@ -1397,7 +1397,7 @@ What works, across sources:
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [wshobson team-reviewer](https://raw.githubusercontent.com/wshobson/agents/main/plugins/agent-teams/agents/team-reviewer.md), [Code review: bughunter-severity](https://code.claude.com/docs/en/code-review), [CLI reference: --json-schema](https://code.claude.com/docs/en/cli-reference), [Code review: pull requests](https://code.claude.com/docs/en/code-review-pull-requests)
 - Related: ORCH-035, REPO-049
 
@@ -1428,7 +1428,7 @@ Managed Code Review does the same for machines with its `bughunter-severity: {"n
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [wshobson/agents](https://github.com/wshobson/agents) (40.4k★), [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (25.7k★), [contains-studio/agents](https://github.com/contains-studio/agents) (12.4k★), [lst97/claude-code-sub-agents](https://github.com/lst97/claude-code-sub-agents) (1.7k★), [iannuttall/claude-agents](https://github.com/iannuttall/claude-agents) (2.0k★), [0xfurai/claude-code-subagents](https://github.com/0xfurai/claude-code-subagents) (1.0k★); stars via GitHub API 2026-10-12, [lst97 code-reviewer.md](https://github.com/lst97/claude-code-sub-agents/blob/main/agents/quality-testing/code-reviewer.md)
 - Related: SKILL-045, REPO-013, REPO-046
 
@@ -1454,7 +1454,7 @@ Treat collections as idea sources (SKILL-045), not installs.
 - Type: comparison
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Codex GitHub](https://learn.chatgpt.com/docs/third-party/github), [Cursor Bugbot docs](https://cursor.com/docs/bugbot), [Bugbot learning](https://cursor.com/blog/bugbot-learning), [Greptile nitpickiness](https://www.greptile.com/docs/code-review/controlling-nitpickiness), [CodeRabbit config](https://docs.coderabbit.ai/reference/configuration), [Graphite on false positives](https://graphite.dev/guides/ai-code-review-false-positives)
 - Related: REPO-042, REPO-049, REPO-011
 

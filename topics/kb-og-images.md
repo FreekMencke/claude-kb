@@ -44,7 +44,7 @@ Research basis:
 - Type: fact
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [vercel/satori#841](https://github.com/vercel/satori/pull/841), [vercel/satori#847](https://github.com/vercel/satori/pull/847), [vercel/satori#855](https://github.com/vercel/satori/pull/855), [satori releases](https://github.com/vercel/satori/releases), npm registry (`npm view satori time --json`)
 - Related: OG-002, JSUP-001
 
@@ -107,7 +107,7 @@ Tested 2026-10-17, satori@0.62.0, Node 24.21.0: static Lato TTF and Inter WOFF a
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Vercel: OG image generation](https://vercel.com/docs/og-image-generation.md), [Vercel: `@vercel/og` reference](https://vercel.com/docs/og-image-generation/og-image-api.md), [Next.js: ImageResponse](https://raw.githubusercontent.com/vercel/next.js/canary/docs/01-app/03-api-reference/04-functions/image-response.mdx), [Next.js: compiled @vercel/og](https://raw.githubusercontent.com/vercel/next.js/canary/packages/next/src/compiled/@vercel/og/package.json), npm registry
 - Related: OG-001, OG-003, OG-005
 
@@ -124,7 +124,7 @@ So an agent reading these pages for a plain satori server gets limits that no lo
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [resvg-js Cargo.toml v2.6.2](https://raw.githubusercontent.com/thx/resvg-js/v2.6.2/Cargo.toml), [resvg-js CHANGELOG](https://raw.githubusercontent.com/thx/resvg-js/main/CHANGELOG.md), [thx/resvg-js#422](https://github.com/thx/resvg-js/issues/422), [linebender/resvg CHANGELOG](https://raw.githubusercontent.com/linebender/resvg/main/CHANGELOG.md), [sharp install docs v0.35.5](https://raw.githubusercontent.com/lovell/sharp/v0.35.5/docs/src/content/docs/install.md), [sharp-libvips versions v1.3.4](https://raw.githubusercontent.com/lovell/sharp-libvips/v1.3.4/versions.properties), [sharp-libvips build/posix.sh v1.3.4](https://github.com/lovell/sharp-libvips/blob/v1.3.4/build/posix.sh), [resvg-napi README](https://github.com/p8nut/resvg-napi)
 - Related: OG-002, DOCKER-002, DOCKER-005, NPM-006, NPM-017
 
@@ -186,7 +186,7 @@ A 1200×630 PNG or JPEG fits all of them.
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Google Discover (updated 2026-03-09)](https://developers.google.com/search/docs/appearance/google-discover), [Google Images: specify a preferred image (updated 2026-03-02)](https://developers.google.com/search/docs/appearance/google-images#specify-preferred-image), [Robots meta tag (updated 2026-03-24)](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag), [Article structured data (updated 2026-09-08)](https://developers.google.com/search/docs/appearance/structured-data/article)
 - Related: OG-007, WEB-014
 
@@ -206,7 +206,7 @@ Google picks a page's preview image itself ("completely automated"), for "a text
 - Type: recommendation
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Next.js: opengraph-image](https://raw.githubusercontent.com/vercel/next.js/canary/docs/01-app/03-api-reference/03-file-conventions/01-metadata/opengraph-image.mdx), [Vercel: `@vercel/og` reference](https://vercel.com/docs/og-image-generation/og-image-api.md), [helmet README](https://raw.githubusercontent.com/helmetjs/helmet/main/README.md), [osrs-tracker-web decisions](https://github.com/osrs-tracker/osrs-tracker-web/blob/main/docs/decisions.md)
 - Related: OG-005, OG-007, WEBPERF-012, DOCKER-005, NG-008
 
