@@ -177,13 +177,13 @@ Its kept part is what CLAUDE.md, rules files and skills already do (REPO-044). I
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [Spec Kit quickstart](https://github.com/github/spec-kit/blob/2a23a84/docs/quickstart.md), [BMAD docs index](https://github.com/bmad-code-org/BMAD-METHOD/blob/61e01f8/docs/index.md), [Agent OS CHANGELOG](https://github.com/buildermethods/agent-os/blob/e892e61/CHANGELOG.md), [Uvik: SDD benchmark 2026](https://uvik.net/blog/spec-driven-development-benchmark/), [ESEM 2026: Specification artifacts in open-source PR workflows](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.84)
 - Related: SDD-009, SDD-003, SDD-010
 
 No controlled comparison of an SDD framework against plan mode was found. Two measurements exist against no spec:
 
-- **Uvik** (a vendor, "Last updated: October 8, 2026", 50 Python tickets, human review): merge rate Spec Kit 80% (40/50), Kiro 82%, BMAD 82%, OpenSpec 84% (42/50), "No spec (control) 72% (36/50)", with "The noise band on merge rate is plus or minus 10 percentage points". Review defects per merged ticket: 0.39 to 0.57 with a spec against 0.86 without; median minutes to merge 36 to 55 against 29. A spec "did not pay for itself on bug-fix, refactor, or test-writing tickets".
+- **Uvik** (a vendor, "Last updated: December 13, 2026" (figures unchanged from October 8), 50 Python tickets, human review): merge rate Spec Kit 80% (40/50), Kiro 82%, BMAD 82%, OpenSpec 84% (42/50), "No spec (control) 72% (36/50)", with "The noise band on merge rate is plus or minus 10 percentage points". Review defects per merged ticket: 0.39 to 0.57 with a spec against 0.86 without; median minutes to merge 36 to 55 against 29. A spec "did not pay for itself on bug-fix, refactor, or test-writing tickets".
 - **ESEM 2026** (88,052 PRs, 119 repos): "None of the five hypotheses are supported". It measures specification artifacts in PRs (mostly ticket references), not SDD tools.
 - A single-run Medium test (search text only): OpenSpec about 57.7k tokens against Spec Kit's 121k.
 - Independent qualitative write-ups exist (SDD-010); neither measures outcomes.

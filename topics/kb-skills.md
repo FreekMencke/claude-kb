@@ -1391,7 +1391,7 @@ ln -s ~/repos/my-skills/skills/roadmap-issues ~/.claude/skills/roadmap-issues
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Claude Code on desktop: What's not available](https://code.claude.com/docs/en/desktop), [#80696](https://github.com/anthropics/claude-code/issues/80696), [#93987](https://github.com/anthropics/claude-code/issues/93987), [#90460](https://github.com/anthropics/claude-code/issues/90460), [#91053](https://github.com/anthropics/claude-code/issues/91053)
 - Related: SKILL-010, SKILL-054
 
@@ -1400,7 +1400,7 @@ Documented differences:
 - Terminal-dialog commands are unavailable or redirected.
 - No agent teams.
 - No `--print` or scripting.
-- Desktop WSL sessions also lack connectors, the plugin UI, session forking and `@` file suggestions.
+- Desktop WSL sessions can lack connectors and the integrated terminal and have no plugins (desktop-wsl.md); session forking and `@` suggestions are unverified there (2026-12-15).
 
 Reported in issues, without a maintainer fix:
 - **`allowed-tools` grants never take effect** in the desktop app, so a skill's pre-approved commands still prompt (#80696, closed as not planned on 2026-10-09). Don't design desktop-used skills around `allowed-tools` silencing prompts.

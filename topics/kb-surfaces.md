@@ -1008,11 +1008,11 @@ Endpoint-managed settings don't reach cloud sessions, so organizations whose dev
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-03
+- Last verified: 2026-12-15
 - Sources: [Artifacts: availability](https://code.claude.com/docs/en/artifacts), [Claude Code CHANGELOG](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md), [FreekMencke/claude-kb#367](https://github.com/FreekMencke/claude-kb/issues/367), local tests
 - Related: SURF-009, SURF-008
 
-The docs and the behaviour disagree. The docs: Remote Control sessions "can publish artifacts when you started the session yourself. Requires Claude Code v2.1.281 or later." On v2.1.316, sessions started by hand from the iPhone app had no Artifact tool. The CHANGELOG up to 2.1.317 has no later fix.
+The docs and the behaviour disagree. The docs: Remote Control sessions "can publish artifacts when you started the session yourself. Requires Claude Code v2.1.281 or later." On v2.1.316, sessions started by hand from the iPhone app had no Artifact tool. The CHANGELOG through 2.1.347 (2026-12-15) has no later fix.
 
 Tested 2026-11-02 and 2026-11-03, v2.1.316, Linux, claude.ai Max login, `ToolSearch` with `select:Artifact,ArtifactComments,ArtifactData` (absent means `No matching deferred tools found` and no `Artifact` in the tool list):
 

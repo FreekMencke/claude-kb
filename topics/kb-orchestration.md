@@ -1001,7 +1001,7 @@ Native agent view (`claude agents`) plus automatic worktrees per background sess
 - Type: comparison
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Aider architect/editor (2024)](https://aider.chat/2024/09/26/architect.html), [Amp models and subagents](https://ampcode.com/docs/models-and-subagents), [Cursor worktrees](https://cursor.com/docs/configuration/worktrees), [OpenAI Agents SDK multi-agent](https://openai.github.io/openai-agents-python/multi_agent/), [Magentic-One](https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/magentic-one.html), [langgraph-supervisor](https://github.com/langchain-ai/langgraph-supervisor-py), [Gemini CLI subagents](https://geminicli.com/docs/core/subagents/), [spec-kit](https://github.com/github/spec-kit)
 - Related: ORCH-029, ORCH-036, SDD-001, SDD-003
 
@@ -1011,7 +1011,7 @@ Native agent view (`claude agents`) plus automatic worktrees per background sess
 | Amp | An "oracle" subagent: a stronger model consulted only for hard planning and debugging | Possible as a pinned Opus/Fable agent, but cheap workers won't call it unprompted (ORCH-029), so make consultation a rule |
 | OpenAI Agents SDK | Agents-as-tools (the manager keeps control) vs handoffs (the specialist takes over) | Claude Code subagents are agents-as-tools |
 | Magentic-One | Task ledger plus progress ledger; replan on stall | Progress file plus a per-wave status (ORCH-036) |
-| LangGraph supervisor | `full_history` vs `last_message` output modes; the library is archived in favor of hand-built tool-based supervisors | Last-message-only is Claude Code's default |
+| LangGraph supervisor | `full_history` vs `last_message` output modes; its README now says "We now recommend using the supervisor pattern directly via tools rather than this library for most use cases" | Last-message-only is Claude Code's default |
 | Gemini CLI | Markdown subagents with a `model` field; no nesting | Same shape as Claude Code |
 | spec-kit (~141k stars) | constitution, specify, plan, tasks, implement; "converge" until clean | Separate durable principles from per-feature specs |
 

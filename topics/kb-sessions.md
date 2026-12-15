@@ -419,7 +419,7 @@ The cost is per session start, not per turn, so it rarely justifies giving up wo
 - Type: pattern
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [osrs-tracker-web CLAUDE.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/main/CLAUDE.md), [Agent view: CLAUDE_JOB_DIR](https://code.claude.com/docs/en/agent-view)
 - Related: SESS-008, TOK-104
 
@@ -431,7 +431,7 @@ Our osrs-tracker-web rule:
 - osrs-tracker-api does the same for port 3000.
 
 Other options:
-- Allocate a port per worktree in a `WorktreeCreate` hook (the hooks docs list port allocation as a use).
+- Allocate a port per worktree in a `WorktreeCreate` hook (our own pattern; the hooks docs don't mention ports, checked 2026-12-15).
 - Derive the port from the worktree name.
 - Use one session as the only one that runs servers.
 

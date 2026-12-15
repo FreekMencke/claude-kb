@@ -663,15 +663,15 @@ Hook-injected text lands next to tool results too: write it as facts, not orders
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Piebald-AI/claude-code-system-prompts](https://github.com/Piebald-AI/claude-code-system-prompts), [Reporting outcomes fragment](https://github.com/Piebald-AI/claude-code-system-prompts/blob/main/system-prompts/system-prompt-reporting-outcomes.md), [Writing subagent prompts fragment](https://github.com/Piebald-AI/claude-code-system-prompts/blob/main/system-prompts/system-prompt-writing-subagent-prompts.md), [Comment why-only fragment](https://github.com/Piebald-AI/claude-code-system-prompts/blob/main/system-prompts/system-prompt-comment-why-only-guidance.md), [Comment what/task-context fragment](https://github.com/Piebald-AI/claude-code-system-prompts/blob/main/system-prompts/system-prompt-comment-what-and-task-context-avoidance.md), [Doing tasks, no unnecessary additions fragment](https://github.com/Piebald-AI/claude-code-system-prompts/blob/main/system-prompts/system-prompt-doing-tasks-no-unnecessary-additions.md), [Frontend browser verification fragment](https://github.com/Piebald-AI/claude-code-system-prompts/blob/main/system-prompts/system-prompt-frontend-browser-verification.md)
 - Related: PROMPT-012, PROMPT-027, PROMPT-018, TOK-085
 
-Piebald-AI/claude-code-system-prompts (12,890 stars on 2026-10-12) extracts Claude Code's prompt from each release, as hundreds of fragments, each tagged with the `ccVersion` that last changed it; it tracks v2.1.299 (README, 2026-10-13). Unofficial, but it is the shipped text, so it shows how Anthropic writes for its own models.
+Piebald-AI/claude-code-system-prompts (12,890 stars on 2026-10-12) extracts Claude Code's prompt from each release, as hundreds of fragments, each tagged with the `ccVersion` that last changed it; it tracked v2.1.337 on 2026-12-15. Unofficial, but it is the shipped text, so it shows how Anthropic writes for its own models.
 
 Worth copying into our CLAUDE.md files and agent bodies:
 - **Reporting outcomes (2.1.251):** "that claim must rest on a result you observed in this session… If you did not check, say you did not check. If any step failed, was skipped, or came back different from what you expected, say so in the first sentence of your report". "When you stop before the task is complete, your first line says so plainly and names what is left."
-- **Delegation (2.1.235):** "Brief the agent like a smart colleague who just walked into the room", "Describe what you've already learned or ruled out", "Never delegate understanding" (PROMPT-012).
+- **Delegation (2.1.328):** "Brief the agent like a smart colleague who just walked into the room", "Describe what you've already learned or ruled out" (PROMPT-012). "Never delegate understanding" isn't in that fragment any more.
 - **Comments (2.1.161):** "Default to writing no comments. Only add one when the WHY is non-obvious"; task references "belong in the PR description and rot".
 - **Scope:** "Three similar lines is better than a premature abstraction. No half-finished implementations either."
 - **UI work:** "if you can't test the UI, say so explicitly rather than claiming success."
