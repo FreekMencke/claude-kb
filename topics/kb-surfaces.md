@@ -377,11 +377,11 @@ Pages run under a strict CSP:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Artifacts: improve the visual design, start from a template](https://code.claude.com/docs/en/artifacts), [Artifacts admin guide](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans), [Release notes, 2026-09-16](https://support.claude.com/en/articles/12138966-release-notes), local test
 - Related: SURF-008, SKILL-048, DESIGN-001, DESIGN-002, DESIGN-005
 
-**Templates (beta):** Claude can start an artifact from Claude Slides (presentations), Claude Design (artboards on a canvas) or Claude Docs (documents others read and edit). Each opens in its own claude.ai editor and exports to formats such as PowerPoint, PDF or Word. On by default on Pro, Max and Team. On Enterprise the Claude Code page says an Owner turns each on, but the admin guide says Docs, Slides and Design "turn on by default on October 15, 2026" (INDEX.md Conflicts). `/slides <brief>` and `/design <brief>` need v2.1.265+. Claude Design itself became this template on 2026-09-16 (release notes); for design work in Claude Code see `kb-design.md` (DESIGN-001, DESIGN-002).
+**Templates (beta):** Claude can start an artifact from Claude Slides (presentations), Claude Design (artboards on a canvas) or Claude Docs (documents others read and edit). Each opens in its own claude.ai editor and exports to formats such as PowerPoint, PDF or Word. On by default on Pro, Max and Team. On Team and Enterprise the admin guide says Docs, Slides and Design are "On by default"; the Claude Code page says to ask an Owner if the template is off (checked 2026-12-15). `/slides <brief>` and `/design <brief>` need v2.1.265+. Claude Design itself became this template on 2026-09-16 (release notes); for design work in Claude Code see `kb-design.md` (DESIGN-001, DESIGN-002).
 
 **Claude Docs** arrives as a claude.ai connector (`claude.ai Claude Docs` in `/mcp`). With it connected, "A request for a document meant for other people then goes to Claude Docs instead of an artifact page". A README or anything in the codebase stays a file; name the format (`.docx`, Markdown in the repo) to get a file. Turn it off with `deniedMcpServers` or the `/mcp` toggle.
 
@@ -718,7 +718,7 @@ Caveats:
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Use Claude Code with Chrome](https://code.claude.com/docs/en/chrome), [Desktop: choose between the Browser and the Chrome extension](https://code.claude.com/docs/en/desktop)
 - Related: SURF-006, SESS-013, REPO-021, FLOW-014
 
@@ -731,7 +731,7 @@ Requirements:
 - Surfaces: the CLI (`claude --chrome`, `/chrome`) and the VS Code extension (`@browser`). In the desktop app, the Browser pane covers clean-profile testing and the extension covers acting as you (SURF-006).
 - "Chrome integration isn't supported in Windows Subsystem for Linux (WSL)."
 
-**Context cost:** "Enabling Chrome by default increases context usage since the browser tools and their instructions are always loaded." Connect per session with `--chrome` instead of **Enabled by default**. A project can't turn it on: `CLAUDE_CODE_ENABLE_CFC` in project settings is ignored.
+**Context cost:** "Enabling Chrome by default increases context usage since the browser tools and their instructions stay loaded." Connect per session with `--chrome` instead of **Enabled by default**. A project can't turn it on: `CLAUDE_CODE_ENABLE_CFC` in project settings is ignored.
 
 **Prompting:** ask for specific console patterns rather than all output, since logs are verbose.
 

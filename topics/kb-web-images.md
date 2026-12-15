@@ -78,7 +78,7 @@ Measure the response's `usage` on a few test images before choosing a quality le
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Gemini image generation](https://ai.google.dev/gemini-api/docs/image-generation), [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), [Gemini deprecations](https://ai.google.dev/gemini-api/docs/deprecations)
 - Related: IMG-002, IMG-005, IMG-007
 
@@ -86,12 +86,13 @@ Measure the response's `usage` on a few test images before choosing a quality le
 
 | ID | Name | Price per image (paid tier) |
 |---|---|---|
+| `gemini-nano-banana-3` | Nano Banana 3, 2026-12-08 (deprecations page) | same per-image prices as 2.1, plus $0.3402 at 8K |
 | `gemini-nano-banana-2.1` | Nano Banana 2.1, 2026-10-06 | $0.0336 at 1K, $0.0504 at 2K, $0.113 at 4K |
 | `gemini-3.1-flash-lite-image` | Nano Banana 2 Lite | $0.0336 at 1K (1K only) |
 | `gemini-3.1-flash-image` | Nano Banana 2 | $0.067 at 1K, $0.151 at 4K |
 | `gemini-3-pro-image` | Nano Banana Pro | $0.134 at 1K/2K, $0.24 at 4K |
 
-Nano Banana 2.1 is "the primary high-efficiency workhorse model for image generation and conversational editing", and the page says new projects should use it. Its output is billed at "$30 per 1,000,000 tokens"; a 1K image (1024×1024) "consume[s] 1120 tokens". Image output has no free tier ("Not available"). `gemini-2.5-flash-image` shuts down 2027-03-15; the `-preview` IDs are already gone.
+Nano Banana 3 is "The latest high-efficiency image generation and editing model", and Nano Banana 2 is "The previous-generation high-efficiency workhorse model": "Use Nano Banana 3 for new projects." Nano Banana 2.1 remains available (no shutdown date announced). The docs moved to aistudio.google.com/docs/*.md. Its output is billed at "$30 per 1,000,000 tokens"; a 1K image (1024×1024) "consume[s] 1120 tokens". Image output has no free tier ("Not available"). `gemini-2.5-flash-image` shuts down 2027-03-15; the `-preview` IDs are already gone.
 
 **Imagen:** "Imagen models are shut down. Use Nano Banana models for all image generation tasks." The deprecations page dates the Imagen 4 shutdown 2026-08-17. A skill or tutorial calling `imagen-4.0-*` no longer works.
 

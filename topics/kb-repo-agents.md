@@ -205,13 +205,13 @@ The v2 `conventions-reviewer` (template T1, live 2026-10-12: do-not-flag list, a
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: REPO-001 to REPO-003; [Best practices: Give Claude a check to run](https://code.claude.com/docs/en/best-practices)
 - Related: REPO-015, REPO-031
 
 Gaps at `3c76cc2`. By 2026-10-13 gaps 1–6 were closed in osrs-tracker-web: `/code-review high` in a subagent (1, REPO-015), the read-only hook (2), a do-not-flag list and at most 3 checks (3), a `VERDICT:` line (4), the skill preloaded and CLAUDE.md treated as already loaded (5), and `browser-checker` (6, REPO-021). Gap 7 now has a weekly docs-drift routine.
 
-1. **No fresh-context bug review.** Release step 2 has the session that wrote the code review its own diff for bugs. Anthropic recommends review "By someone who didn't write the code", since `/code-review` in "a fresh subagent that never saw your conversation… isn't swayed by the reasoning that produced the code" (best practices, 2026-10-30). The conventions reviewer explicitly skips "general bugs" (REPO-015).
+1. **No fresh-context bug review.** Release step 2 has the session that wrote the code review its own diff for bugs. Anthropic recommends review "By someone who didn't write the code", since `/code-review` "reviews the diff in a fresh subagent that hasn't seen your conversation" (best practices, 2026-12-15). The conventions reviewer explicitly skips "general bugs" (REPO-015).
 2. **Read-only by instruction, not by configuration.** The agent has unscoped `Bash`. It inherits the project's local allow rules (`gh pr *`, `gh pr merge:*`, `git push:*`) and the parent's auto mode, which overrides any `permissionMode` it might set (REPO-031, REPO-032).
 3. **No do-not-flag list or finding cap.** **check** items outnumber **violates** findings about 3 to 1 (REPO-047); with both in v2, 20 to 11 (REPO-054).
 4. **No machine-readable verdict line** for an orchestrator to route on (REPO-050).

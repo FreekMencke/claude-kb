@@ -277,16 +277,16 @@ Tested 2026-10-12, v2.1.296, terminal (WSL): `claude auto-mode config` listed th
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Sandboxing](https://code.claude.com/docs/en/sandboxing), [Settings reference: sandbox.credentials](https://code.claude.com/docs/en/settings-reference), [Changelog](https://code.claude.com/docs/en/changelog)
 - Related: REPO-035, INFRA-020, INFRA-021
 
 Sandbox basics are in REPO-035. For cloud CLIs:
-- **Reads.** Sandboxed commands read "most of the machine, including credential files such as `~/.ssh` and `~/.aws/credentials`", and inherit Claude Code's environment "including any secrets in its environment".
+- **Reads.** Sandboxed commands read "Most files you can read on the computer running Claude Code, including credential files such as `~/.npmrc` and `~/.kube/config`", and inherit Claude Code's environment, "including secrets such as `GITHUB_TOKEN` if you exported them". Since v2.1.341 the sandbox hides `~/.ssh`, `~/.aws` and other credential locations by default (sandbox-reference.md); `sandbox.credentials.preset` set to `"none"` restores the old reads.
 - **Network.** API endpoints (`*.amazonaws.com`, the cluster API server) must be in `network.allowedDomains`. On Linux and WSL2, `localhost` doesn't reach host servers.
-- **Writes.** For `kubectl` or `terraform` files outside the working directory, use `sandbox.filesystem.allowWrite` rather than `excludedCommands`, which runs the tool "with your full access". `gh`, `gcloud` and `terraform` "may fail TLS verification" under macOS Seatbelt.
+- **Writes.** For `kubectl` or `terraform` files outside the working directory, use `sandbox.filesystem.allowWrite` rather than `excludedCommands`, which runs the tool "with your full access". On macOS, "programs such as `gh`, `gcloud`, and `terraform` can fail TLS verification".
 - **Credential masking.** `sandbox.credentials` entries `deny` or `mask` a file or variable. A masked value is a per-session sentinel that the sandbox proxy swaps for the real value on requests to allowed hosts. Masking needs `network.tlsTerminate` and counts only from user or managed settings.
-- **AWS re-signing.** "mask `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` together. The proxy detects a SigV4 request by the access key's sentinel and re-signs the request with the real values". The sandboxing page says v2.1.221+; the `awsPairs` and `sigv4` options are v2.1.224+ (changelog). Streaming uploads, presigned URLs and SigV4A can't be re-signed.
+- **AWS re-signing.** "Group masked environment variables that form one AWS credential, so the sandbox proxy can re-sign SigV4 requests. If you mask only the secret key, requests fail at AWS" (`sandbox.credentials.awsPairs`, settings reference). The `awsPairs` and `sigv4` options are v2.1.224+ (changelog). Streaming uploads, presigned URLs and SigV4A can't be re-signed.
 - **File masking** works on Linux and WSL since v2.1.221; on macOS it falls back to `deny`.
 - **Limits.** Masking covers sandboxed Bash only. MCP servers run unsandboxed and keep their own credentials. `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` strips credential variables from all subprocesses (INFRA-021).
 

@@ -447,11 +447,11 @@ A sidecar still fits what must share the pod's lifecycle or files, such as a log
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [alloy run](https://grafana.com/docs/alloy/latest/reference/cli/run/), [prometheus.exporter.mongodb](https://grafana.com/docs/alloy/latest/reference/components/prometheus/prometheus.exporter.mongodb/), [Alloy source at v1.21.1: `mongodb_exporter.go`](https://github.com/grafana/alloy/blob/v1.21.1/internal/static/integrations/mongodb_exporter/mongodb_exporter.go), FreekMencke/fremen-cluster CHANGELOG 2026-10-21 (private)
 - Related: KUBE-013, KUBE-014, KUBE-020, KUBE-024
 
-`alloy run` builds every component first, and if the configuration "contains errors during the initial load, the `run` command immediately exits". `prometheus.exporter.mongodb` parses `mongodb_uri` with Go's `url.Parse` while it's built, for the `instance` label. A URI Go rejects, such as a password with an unencoded `%`, fails the whole load. In a pod, Alloy then restarts in a loop, and all of that instance's metrics and logs stop. On a later reload Alloy "continues functioning in the last valid state", but a pod restart is an initial load.
+`alloy run` builds every component first, and if the configuration "The `run` command also exits if the configuration can't be loaded or contains errors during the initial load.". `prometheus.exporter.mongodb` parses `mongodb_uri` with Go's `url.Parse` while it's built, for the `instance` label. A URI Go rejects, such as a password with an unencoded `%`, fails the whole load. In a pod, Alloy then restarts in a loop, and all of that instance's metrics and logs stop. On a later reload Alloy "continues functioning in the last valid state", but a pod restart is an initial load.
 
 Tested 2026-10-22, alloy v1.21.1 (official release, checksum verified), Linux amd64, no MongoDB reachable:
 

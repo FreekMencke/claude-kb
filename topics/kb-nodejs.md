@@ -144,7 +144,7 @@ Tested 2026-10-17, node@22.23.3, 24.22.0 and 26.12.0, one file per row except th
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Node.js docs: Modules: TypeScript](https://raw.githubusercontent.com/nodejs/node/main/doc/api/typescript.md), [tsx docs: TypeScript](https://raw.githubusercontent.com/privatenumber/tsx/master/docs/typescript.md), [tsx docs: FAQ](https://raw.githubusercontent.com/privatenumber/tsx/master/docs/faq.md), [ts-node README](https://raw.githubusercontent.com/TypeStrong/ts-node/main/README.md), [TypeStrong/ts-node#2140](https://github.com/TypeStrong/ts-node/issues/2140), npm registry (`npm view ts-node time --json`, `npm view tsx time --json`, 2026-10-17)
 - Related: NODE-003, NODE-004, NODE-007, NODE-010
 
@@ -153,9 +153,9 @@ Don't add ts-node to a project. Run erasable TypeScript with plain `node`; reach
 | | `node file.ts` | tsx | ts-node |
 |---|---|---|---|
 | Install | none (Node 22.18+, NODE-003) | `tsx@4.23.15` (2026-09-20), engines `node >=18` | last release `10.9.2`, 2023-12-08 |
-| Type-checks | no | no: "does not type check your code on its own" | yes, unless `transpileOnly` |
+| Type-checks | no | no: "tsx transforms TypeScript without checking types, so a type error alone does not stop execution." | yes, unless `transpileOnly` |
 | Enums, parameter properties | error (NODE-004) | compiled by esbuild (not stated in its docs) | yes |
-| `tsconfig` `paths` | no | "support for `tsconfig.json` paths" | with the `tsconfig-paths` package |
+| `tsconfig` `paths` | no | paths supported (the wording isn't found in the tsx docs on 2026-12-15; unverified) | with the `tsconfig-paths` package |
 | `.tsx`, JSX | no | yes | yes |
 | `emitDecoratorMetadata` | no | "is not supported" | yes |
 

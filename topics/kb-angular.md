@@ -56,21 +56,20 @@ Research basis:
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Angular versioning and releases](https://angular.dev/reference/releases) ([source](https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md)), npm registry (`npm view @angular/core time --json`, `npm view @angular/core dist-tags`)
 - Related: NG-002, NG-010
 
 From v22, Angular ships a major every 12 months instead of every 6. The releases page: "A major release every 12 months", "4-6 minor releases for each major release", and "Until Angular v22, Angular had a 6-month major release cycle, with 1-3 minor releases for each major release". Majors "are typically supported for 24 months": 12 months active, then 12 months LTS, when "Only critical fixes and security patches are released".
 
-The page's table on 2026-10-17:
+The page's table on 2026-12-15 (the ^20.0.0 row, LTS ending 2026-11-28, is gone):
 
 | Version | Status | Released | Active ends | LTS ends |
 |---|---|---|---|---|
 | ^22.0.0 | Active | 2026-06-03 | 2027-06 | 2028-06 |
 | ^21.0.0 | LTS | 2025-11-19 | 2026-06-03 | 2027-06 |
-| ^20.0.0 | LTS | 2025-05-28 | 2025-11-19 | 2026-11-28 |
 
-"Angular versions v2 to v19 are no longer supported." The schedule lists v22.3 "~ November 2026", v22.4 "~ January 2027", v22.5 "~ March 2027" and v23.0 "~ June 2027".
+"Angular versions v2 to v20 are no longer supported." The schedule lists v22.3 "~ November 2026", v22.4 "~ January 2027", v22.5 "~ March 2027" and v23.0 "~ June 2027".
 
 The registry agrees: `latest` is 22.2.3 (2026-10-14), 22.1.0 came 2026-07-29 and 22.2.0 2026-09-23; `v21-lts` is 21.2.25 and `v20-lts` 20.3.34. `ng update` moves one major at a time: "If you want to update across multiple major versions, perform each update one major version at a time."
 

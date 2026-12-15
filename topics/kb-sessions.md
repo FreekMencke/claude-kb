@@ -209,19 +209,18 @@ Otherwise it reopens at the old tip.
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [Worktrees: how Claude Code enforces isolation](https://code.claude.com/docs/en/worktrees), [Claude Code CHANGELOG 2.1.299](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md)
 - Related: ORCH-009, SESS-004
 
-A session or subagent isolated in a worktree runs under four checks that block:
+A session or subagent isolated in a worktree runs under three checks that block (the docs list three since 2026-12-15):
 1. An `Edit`, `Write` or `NotebookEdit` aimed at the main checkout.
-2. A Bash, PowerShell or Monitor command whose working directory resolves into the main checkout or into a different worktree.
+2. A Bash, PowerShell or Monitor command whose working directory resolves into the main checkout, or whose working directory it can't verify stays outside it.
 3. Git redirected into the main checkout with `-C`, `--git-dir`, `GIT_DIR`, `GIT_WORK_TREE` or a `cd`.
-4. A command whose git use can't be verified from its text ("You can't turn this check off").
 
-The checks read paths and command text, not what a command writes, so `cp` or `>` into the main checkout isn't refused. v2.1.299 fixed the guard accepting "some awk programs the isolation guard should refuse".
+The docs say a command can still reach the main checkout without git (`cp`, a shell redirect) or with git when the text doesn't show where it runs (inside a script). v2.1.299 fixed the guard accepting "some awk programs the isolation guard should refuse".
 
-Tested 2026-10-12, v2.1.296, terminal (WSL), as a worktree-isolated subagent. Check 4 refused:
+Tested 2026-10-12, v2.1.296, terminal (WSL), as a worktree-isolated subagent. A check on unverifiable git use refused:
 - A compound command that ran `git init` and `git worktree add` in a scratch directory outside any repo.
 - A `curl` loop whose URL contained `githubusercontent`.
 - `rg … $D/file` with an unquoted variable in an argument position.

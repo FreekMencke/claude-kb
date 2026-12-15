@@ -1718,7 +1718,7 @@ Fonts, images and settings writes weren't checked. What Lenis does to scrolling 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Plugin dependencies](https://code.claude.com/docs/en/plugins/dependencies), [Plugin loading: when a command source re-runs](https://code.claude.com/docs/en/plugins/loading), [Marketplace reference: command source](https://code.claude.com/docs/en/plugins/marketplace-reference)
 - Related: SKILL-068, SKILL-069, SKILL-036
 
@@ -1731,7 +1731,7 @@ A `sha` pins one plugin's own files. Two things around it still move.
 
 So read each dependency as a plugin of its own, and install it pinned yourself.
 
-**`command` sources.** A marketplace entry can name "a shell command that prints the plugin directory's absolute path". Claude Code "shows users the whole string for review before it runs"; it is at most 500 printable ASCII characters. It runs again:
+**`command` sources.** A marketplace entry can name "a shell command that prints the plugin directory's absolute path". It is at most 500 printable ASCII characters (the claim that users review the whole string wasn't found on 2026-12-15). It runs again:
 - on every install and update;
 - "Once per session for each enabled command-sourced plugin, in the background … This run doesn't depend on the marketplace's auto-update setting or on `DISABLE_AUTOUPDATER`";
 - when the cached version is missing.

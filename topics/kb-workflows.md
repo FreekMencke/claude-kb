@@ -271,7 +271,7 @@ Don't raise to `xhigh` or `max` for planning by default: `max` "may show diminis
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Best practices: Give Claude a check to run](https://code.claude.com/docs/en/best-practices), [Effective harnesses for long-running agents (2025-11-26)](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 - Related: FLOW-012, FLOW-015, HOOK-031, ORCH-039, ORCH-037, PROMPT-027, TOK-108, TOK-109
 
@@ -283,7 +283,7 @@ How strict, from Claude deciding to Claude Code enforcing:
 1. **In the prompt:** "`run the auth tests after, and keep going until they pass`".
 2. **As a goal:** `/goal` (FLOW-012), which "matters for long background runs".
 3. **As a Stop hook:** sends Claude back on exit code 2 (HOOK-031).
-4. **By someone who didn't write the code:** `/code-review` "reviews the diff in a fresh subagent that never saw your conversation" (ORCH-039).
+4. **By someone who didn't write the code:** `/code-review` "reviews the diff in a fresh subagent that hasn't seen your conversation" (ORCH-039).
 
 Then ask for "the command it ran and its output, or the screenshot" (FLOW-015). For unattended runs, "`/goal` or a `Stop` hook enforces it."
 

@@ -1327,7 +1327,7 @@ Statuses: `idle`, `running`, `rescheduling`, `terminated`. "A session that compl
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Session threads](https://platform.claude.com/docs/en/managed-agents/session-threads)
 - Related: ORCH-018, CAPI-038, CAPI-060, CAPI-067
 
@@ -1335,7 +1335,7 @@ The session stream is the primary thread, a condensed view with thread starts, e
 
 **Answering.** A subagent's `always_ask` and custom tool calls are cross-posted to the primary stream with `session_thread_id`; answer there and it's routed. The two copies have different `id`s, so match on `type` plus `tool_use_id`.
 
-**Races.** A child's `session.thread_status_idle` can arrive before the tool events it lists, and "A `user.tool_confirmation` for a call whose event hasn't arrived yet can return 400." Answer each `ask` as its event arrives.
+**Races.** A child's `session.thread_status_idle` can arrive before the tool events it lists, and "A `user.tool_confirmation` for a call whose event hasn’t arrived yet can return a 400 error." Answer each `ask` as its event arrives.
 
 **Under `auto`:** "Nothing in a subagent's thread counts as your intent." A server denial isn't cross-posted; it shows only on the child's stream, and the child keeps running.
 
