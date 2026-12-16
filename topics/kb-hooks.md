@@ -70,7 +70,7 @@ Prefix: HOOK. Researched 2026-10-12 on Claude Code v2.1.296 and the docs live th
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: lifecycle, matcher patterns, exit code 2 per event](https://code.claude.com/docs/en/hooks)
 - Related: HOOK-002, HOOK-004, ORCH-019, HOOK-037
 
@@ -98,7 +98,7 @@ Key input fields: `PreToolUse` gets `tool_name`, `tool_input`, `tool_use_id`; `P
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: lifecycle, matcher patterns, exit code 2 per event](https://code.claude.com/docs/en/hooks), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: HOOK-001, ORCH-019, HOOK-037
 
@@ -127,7 +127,7 @@ Versions from the CHANGELOG: `SubagentStart` 2.0.43, `PermissionRequest` 2.0.45,
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: common input fields, reference scripts by path](https://code.claude.com/docs/en/hooks)
 - Related: HOOK-008, HOOK-036
 
@@ -149,7 +149,7 @@ Environment:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: exit code output](https://code.claude.com/docs/en/hooks#exit-code-output), [examples/hooks/bash_command_validator_example.py](https://github.com/anthropics/claude-code/blob/main/examples/hooks/bash_command_validator_example.py)
 - Related: HOOK-005, HOOK-013, HOOK-024
 
@@ -170,7 +170,7 @@ Environment:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: JSON output, decision control](https://code.claude.com/docs/en/hooks#json-output), [Claude Code CHANGELOG 2.1.89](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: HOOK-004, HOOK-006, HOOK-007, TOK-042
 
@@ -184,7 +184,7 @@ Decision patterns:
 - Context only: SessionStart, SubagentStart, PostModelSwitch.
 - Rewrites: PreToolUse `updatedInput` (replaces the whole input), PostToolUse `updatedToolOutput` (only what Claude sees; the tool already ran). UserPromptSubmit can't rewrite the prompt.
 
-**Cap:** "A hook's `additionalContext`, `systemMessage`, and `initialUserMessage` strings, and its plain stdout, are capped at 10,000 characters". Each string is measured separately. Over the cap, the text is saved to a file and replaced with its path and a preview of up to 2,000 characters; "Claude Code doesn't ask Claude to read the file", and "this cap has no setting or environment variable to raise it". Keep anything Claude must see under 10,000 characters.
+**Cap:** "A hook's `additionalContext`, `systemMessage`, and `initialUserMessage` strings, and its plain stdout, are capped at 10,000 characters". Each string is measured separately. Over the cap, the text is saved to a file and replaced with its path and a preview of up to 2,000 characters; "Claude Code doesn't ask Claude to read the file" (PreCompact stdout is cut at the cap with a marker instead). Keep anything Claude must see under 10,000 characters.
 
 Deprecated: top-level `decision: "approve"/"block"` on PreToolUse (maps to allow/deny).
 
@@ -192,7 +192,7 @@ Deprecated: top-level `decision: "approve"/"block"` on PreToolUse (maps to allow
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: PreToolUse decision control](https://code.claude.com/docs/en/hooks#pretooluse-decision-control), [Hooks guide: hooks and permission modes](https://code.claude.com/docs/en/hooks-guide#hooks-and-permission-modes), [Permissions: extend permissions with hooks](https://code.claude.com/docs/en/permissions#extend-permissions-with-hooks)
 - Related: HOOK-014, HOOK-026, REPO-034, TOK-042
 
@@ -212,7 +212,7 @@ Rules:
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: add context for Claude](https://code.claude.com/docs/en/hooks#add-context-for-claude)
 - Related: HOOK-005, HOOK-008, HOOK-029, TOK-065
 
@@ -235,7 +235,7 @@ How to write it:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: SessionStart](https://code.claude.com/docs/en/hooks#sessionstart)
 - Related: HOOK-007, HOOK-029, HOOK-003
 
@@ -256,7 +256,7 @@ Timing: interactive sessions run SessionStart hooks in the background so you can
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: hook handler fields, prompt-based hooks](https://code.claude.com/docs/en/hooks#hook-handler-fields), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: HOOK-010, HOOK-011, REPO-025, SKILL-023
 
@@ -307,7 +307,7 @@ Choosing:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: run hooks in the background](https://code.claude.com/docs/en/hooks#run-hooks-in-the-background), [Claude Code CHANGELOG 2.1.295](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: HOOK-012, HOOK-033
 
@@ -327,7 +327,7 @@ Use async for slow feedback that shouldn't stall the turn: a test suite after an
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: common fields, timeouts](https://code.claude.com/docs/en/hooks#common-fields), [Hooks guide: limitations](https://code.claude.com/docs/en/hooks-guide#limitations), [anthropics/claude-code#85250](https://github.com/anthropics/claude-code/issues/85250), [Hooks reference: hooks that start a background process](https://code.claude.com/docs/en/hooks), [Claude Code CHANGELOG 2.1.285](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: HOOK-011, HOOK-013, HOOK-033
 
@@ -350,7 +350,7 @@ Set an explicit, tight `timeout` on anything on a hot path; the 10-minute defaul
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: block the action when a hook fails](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails), [Claude Code CHANGELOG 2.1.295](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: HOOK-004, HOOK-012, HOOK-024
 
@@ -375,7 +375,7 @@ When to use it: a hook that is the **only** guard for something that matters (se
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: hook handler fields](https://code.claude.com/docs/en/hooks#hook-handler-fields), [Hooks guide: combine results from multiple hooks](https://code.claude.com/docs/en/hooks-guide#combine-results-from-multiple-hooks)
 - Related: HOOK-006, HOOK-016, REPO-006
 
@@ -392,7 +392,7 @@ Tested 2026-10-12, v2.1.296, terminal `-p` (Haiku): four handlers in one matcher
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: how a hook resolves, debug hooks](https://code.claude.com/docs/en/hooks#how-a-hook-resolves), [Claude Code CHANGELOG 2.1.85](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: HOOK-010, HOOK-019, TOK-042, TOK-008
 
@@ -419,7 +419,7 @@ Confidence note: behaviour is official-docs; the timings are our measurement.
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: hook locations, configuration](https://code.claude.com/docs/en/hooks#hook-locations), [Plugins reference: hooks](https://code.claude.com/docs/en/plugins-reference), [Permissions: working directories](https://code.claude.com/docs/en/permissions), [Settings](https://code.claude.com/docs/en/settings)
 - Related: REPO-005, REPO-006, REPO-040, HOOK-020
 
@@ -449,11 +449,11 @@ Gotchas:
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: hook locations, workspace trust](https://code.claude.com/docs/en/hooks), [Settings: settings in cloud sessions](https://code.claude.com/docs/en/settings), [Desktop: shared configuration](https://code.claude.com/docs/en/desktop), [claude-code-action configuration](https://github.com/anthropics/claude-code-action/blob/main/docs/configuration.md), [claude-code-action security](https://github.com/anthropics/claude-code-action/blob/main/docs/security.md)
 - Related: HOOK-025, REPO-007, REPO-028
 
-"Claude Code fires the same hook events wherever it runs." What differs is which settings load:
+Hook events are the same on every surface (the hooks reference no longer says so in one sentence). What differs is which settings load:
 
 | Surface | User `~/.claude` hooks | Repo `.claude/settings.json` hooks | Notes |
 |---|---|---|---|
@@ -472,7 +472,7 @@ Consequences:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: matcher patterns, match MCP tools](https://code.claude.com/docs/en/hooks#matcher-patterns), [Hooks guide: hook not firing](https://code.claude.com/docs/en/hooks-guide#hook-not-firing), [Debug your config](https://code.claude.com/docs/en/debug-your-config)
 - Related: HOOK-019, HOOK-001, HOOK-024
 
@@ -495,7 +495,7 @@ Consequences:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-02
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: common fields, how `if` patterns match Bash commands](https://code.claude.com/docs/en/hooks#bash-if-matching), [Permissions: Bash rule limits](https://code.claude.com/docs/en/permissions), [Claude Code CHANGELOG 2.1.85](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [security-guidance `hooks.json`](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/hooks/hooks.json)
 - Related: HOOK-018, HOOK-015, HOOK-036, REPO-034
 
@@ -503,11 +503,11 @@ Consequences:
 
 - **Tool events only:** PreToolUse, PostToolUse, PostToolUseFailure, PermissionRequest, PermissionDenied, and PreSkillShellCommand (added in v2.1.332). "On other events, a hook with `if` set doesn't run".
 - **No combining:** no `&&`, `||` or lists; use one handler per rule.
-- **Bash matching:** leading `VAR=value` is stripped; each subcommand of `a && b` is checked; commands inside `$()` and backticks are checked. Patterns longer than the command name run the hook anyway on `$()`, backticks or `$VAR`. "When Claude Code can't split the Bash input into subcommands, it runs your hook regardless of the pattern."
+- **Bash matching:** leading `VAR=value` is stripped; each subcommand of `a && b` is checked; commands inside `$()` and backticks are checked. Patterns longer than the command name run the hook anyway on `$()`, backticks or `$VAR`. "When Claude Code can't split the Bash input into subcommands, it runs your hook without applying the pattern."
 - **It misses option prefixes.** Per the permissions page, `Bash(git push *)` doesn't match `git -C . push origin main` or `git -c push.default=current push origin main`. Tested 2026-10-12, v2.1.296, `-p`: `if: Bash(git status *)` skipped `git -C . status --short`, while `Bash(git *)` ran.
 - **Paths:** `Edit(src/**)` matches only `./src` since v2.1.214; use `Edit(**/src/**)` for any depth.
 
-"Because the `if` filter is best-effort, use the permission system rather than a hook to enforce a hard allow or deny."
+"Because the `if` filter is best-effort, use the permission system rather than a hook to enforce an allow or deny."
 
 Pattern: filter broadly with `if` (`Bash(git *)`) and do the exact parsing in the script. The official `security-guidance` plugin (checked 2026-12-02) filters with `Bash(git*commit*)`, `Bash(git*push*)` and `Bash(gt *)`, plus PowerShell forms: with no space after `git`, the patterns also cover option-prefixed forms such as `git -C . commit` (our reading).
 
@@ -515,7 +515,7 @@ Pattern: filter broadly with `if` (`Bash(git *)`) and do the exact parsing in th
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: hooks in skills and agents](https://code.claude.com/docs/en/hooks#hooks-in-skills-and-agents), [Subagents: hooks in frontmatter](https://code.claude.com/docs/en/sub-agents), [Claude Code CHANGELOG 2.1.0](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: REPO-005, REPO-007, REPO-033, SKILL-023
 
@@ -545,7 +545,7 @@ Uses:
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: the /hooks menu, disable or remove hooks](https://code.claude.com/docs/en/hooks#the-%2Fhooks-menu), [Settings: when edits take effect](https://code.claude.com/docs/en/settings), [Settings reference: disableAllHooks, allowManagedHooksOnly](https://code.claude.com/docs/en/settings-reference)
 - Related: HOOK-016, HOOK-022, REPO-006
 
@@ -560,7 +560,7 @@ Uses:
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: debug hooks](https://code.claude.com/docs/en/hooks#debug-hooks), [Hooks guide: check what a hook did](https://code.claude.com/docs/en/hooks-guide#check-what-a-hook-did), [CLI reference](https://code.claude.com/docs/en/cli-reference), [Claude Code CHANGELOG 2.1.296](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: HOOK-023, HOOK-024
 
@@ -576,7 +576,7 @@ Uses:
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks guide: hook error in output](https://code.claude.com/docs/en/hooks-guide#hook-error-in-output), [Hooks reference: hook events](https://code.claude.com/docs/en/hooks#hook-events)
 - Related: HOOK-022, HOOK-024
 
@@ -600,7 +600,7 @@ For a shared hook, keep the sample inputs next to the script and run them in CI.
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks guide: limitations and troubleshooting](https://code.claude.com/docs/en/hooks-guide#limitations-and-troubleshooting), [anthropics/claude-code#75081](https://github.com/anthropics/claude-code/issues/75081), [anthropics/claude-code#21460](https://github.com/anthropics/claude-code/issues/21460)
 - Related: HOOK-004, HOOK-013, HOOK-018, HOOK-022
 
@@ -622,15 +622,15 @@ After editing hooks: open `/hooks`, then run one capped `-p` probe with `--debug
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-10-14
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: security considerations](https://code.claude.com/docs/en/hooks#security-considerations), [Permissions: what runs before you trust a folder](https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder), [Sandboxing: what runs outside the sandbox](https://code.claude.com/docs/en/sandboxing), [Plugin security](https://code.claude.com/docs/en/plugins/security)
 - Related: REPO-007, HOOK-026, HOOK-017
 
 "Command hooks execute shell commands with your full user permissions. They can modify, delete, or access any files your user account can access."
 
-- **Not sandboxed.** Command hooks, MCP servers and helpers "run with your full access" outside the Bash sandbox. The sandbox does stop sandboxed Bash from writing `.claude` settings or `.claude/hooks`, so a sandboxed command can't plant a hook.
+- **Not sandboxed.** Command hooks, MCP servers and helpers "run outside the sandbox, with the same access you have" outside the Bash sandbox. The sandbox does stop sandboxed Bash from writing `.claude` settings files and `.git/hooks`, so a sandboxed command can't plant a hook.
 - **Interactive trust.** Claude Code "holds back hooks from every settings file, including your own `~/.claude/settings.json`, until you accept the workspace trust dialog" for the folder or a parent whose trust extends to it.
-- **`-p` and SDK trust everything.** They "treat the folder as trusted, so hooks committed in a repository's `.claude/settings.json` run in a folder you've never trusted". Before scripting `claude -p` over a repo you didn't write: read its `.claude/` settings, use `--bare`, or pass `--settings '{"disableAllHooks": true}'` (your user setting alone isn't enough, the project can set it back).
+- **`-p` and SDK trust everything.** They "treat the folder as trusted" (the docs now say "treats"), so "hooks committed in a repository's `.claude/settings.json` run in a folder you've never trusted". Before scripting `claude -p` over a repo you didn't write: read its `.claude/` settings, use `--bare`, or pass `--settings '{"disableAllHooks": true}'` (your user setting alone isn't enough, the project can set it back).
 - **Agent frontmatter is stricter**: skipped until that exact folder is trusted, and under `-p` (REPO-007).
 - **Plugins:** `/plugin` "shows that a hook exists but not what it runs". Read `hooks/hooks.json` before enabling.
 - **Credentials:** hooks inherit your environment, including tokens. `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1` strips Anthropic and cloud credentials from hooks and Bash.
@@ -639,7 +639,7 @@ After editing hooks: open `/hooks`, then run one capped `-p` probe with `--debug
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: security best practices, bash if matching](https://code.claude.com/docs/en/hooks#security-best-practices), [Permissions: what a Bash rule doesn't match](https://code.claude.com/docs/en/permissions), [kenryu42/cc-safety-net security model](https://ccsafetynet.com/docs/guides/security-model.md)
 - Related: HOOK-025, HOOK-019, HOOK-028, REPO-035
 
@@ -660,13 +660,13 @@ Do:
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks guide: auto-format code after edits](https://code.claude.com/docs/en/hooks-guide#auto-format-code-after-edits), [Hooks reference: run tests after file changes](https://code.claude.com/docs/en/hooks#run-tests-after-file-changes)
 - Related: HOOK-011, HOOK-036, REPO-044
 
 Official example:
 ```json
-{"hooks":{"PostToolUse":[{"matcher":"Edit|Write","hooks":[{"type":"command","command":"jq -r '.tool_input.file_path' | xargs npx prettier --write"}]}]}}
+{"hooks":{"PostToolUse":[{"matcher":"Edit|Write","hooks":[{"type":"command","command":"f=$(jq -r '.tool_input.file_path') && npx prettier --write --ignore-unknown \"$f\""}]}]}}
 ```
 
 Make it robust:
@@ -684,7 +684,7 @@ Make it robust:
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks guide: block edits to protected files](https://code.claude.com/docs/en/hooks-guide#block-edits-to-protected-files), [Hooks reference: how a hook resolves](https://code.claude.com/docs/en/hooks#how-a-hook-resolves), [examples/hooks/bash_command_validator_example.py](https://github.com/anthropics/claude-code/blob/main/examples/hooks/bash_command_validator_example.py)
 - Related: HOOK-026, HOOK-019, HOOK-032, REPO-033
 
@@ -708,7 +708,7 @@ Not a boundary (HOOK-026): pair with the sandbox for unattended runs.
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks guide: re-inject context after compaction](https://code.claude.com/docs/en/hooks-guide#re-inject-context-after-compaction), [Hooks reference: SessionStart, PreCompact, PostCompact](https://code.claude.com/docs/en/hooks#precompact), [How to configure hooks (Anthropic, 2025-12-11)](https://claude.com/resources/articles/how-to-configure-hooks)
 - Related: HOOK-007, HOOK-008, TOK-031, ORCH-019
 
@@ -732,7 +732,7 @@ Rules:
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks guide: get notified when Claude needs input](https://code.claude.com/docs/en/hooks-guide#get-notified-when-claude-needs-input), [Hooks reference: emit terminal notifications, Notification](https://code.claude.com/docs/en/hooks#emit-terminal-notifications)
 - Related: HOOK-031, HOOK-017
 
@@ -779,7 +779,7 @@ Stop fires on **every** turn end, not only at task completion, and not on interr
 - Type: tool
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [kenryu42/cc-safety-net](https://github.com/kenryu42/cc-safety-net), [nizos/tdd-guard](https://github.com/nizos/tdd-guard), [karanb192/claude-code-hooks](https://github.com/karanb192/claude-code-hooks), [ldayton/Dippy](https://github.com/ldayton/Dippy), [disler/claude-code-hooks-mastery](https://github.com/disler/claude-code-hooks-mastery), [hookify](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/hookify), [security-guidance](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance)
 - Related: HOOK-028, HOOK-033, HOOK-026
 
@@ -801,7 +801,7 @@ Stale, skip: johnlindquist/claude-hooks (last push 2025-08-08), decider/claude-h
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Hooks guide: limitations](https://code.claude.com/docs/en/hooks-guide#limitations), [Hooks reference](https://code.claude.com/docs/en/hooks), [anthropics/claude-code#85250](https://github.com/anthropics/claude-code/issues/85250)
 - Related: HOOK-024, HOOK-015, HOOK-026, SKILL-029
 
@@ -823,7 +823,7 @@ Stale, skip: johnlindquist/claude-hooks (last push 2025-08-08), decider/claude-h
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Cursor hooks](https://cursor.com/docs/hooks), [Codex hooks](https://developers.openai.com/codex/hooks), [Codex advanced config](https://developers.openai.com/codex/config-advanced), [Gemini CLI hooks](https://geminicli.com/docs/hooks/), [GitHub Copilot hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference)
 - Related: HOOK-013, HOOK-031, TOK-085
 
@@ -842,7 +842,7 @@ Confidence note: read from each vendor's docs on 2026-10-12; defaults there may 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Hooks reference (intro)](https://code.claude.com/docs/en/hooks), [Permissions: extend permissions with hooks](https://code.claude.com/docs/en/permissions#extend-permissions-with-hooks), [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview)
 - Related: HOOK-006, HOOK-016
 
@@ -861,7 +861,7 @@ Confidence note: from the hooks and permissions pages; the mods docs themselves 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: local files read 2026-10-12: `~/.claude/settings.json`, `osrs-tracker-{web,api,aws}/.claude/settings.json`, `.claude/hooks/pre-push-check.sh`; [osrs-tracker/osrs-tracker-aws#79](https://github.com/osrs-tracker/osrs-tracker-aws/pull/79), [osrs-tracker/osrs-tracker-web#235](https://github.com/osrs-tracker/osrs-tracker-web/pull/235), [osrs-tracker/osrs-tracker-api#139](https://github.com/osrs-tracker/osrs-tracker-api/pull/139); [Permissions: Bash rule limits](https://code.claude.com/docs/en/permissions)
 - Related: REPO-001, REPO-033, REPO-043, HOOK-019, HOOK-015
 
@@ -885,7 +885,7 @@ All three gates are backed by CI lint, so a miss costs a red CI run, not a bad m
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [Hooks reference: PreSkillShellCommand](https://code.claude.com/docs/en/hooks), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: HOOK-001, HOOK-028, HOOK-013, HOOK-019, SKILL-008
 

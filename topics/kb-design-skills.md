@@ -56,7 +56,7 @@ Research basis:
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Impeccable SKILL.md @e89e3ad](https://github.com/pbakaus/impeccable/blob/e89e3ad/plugin/skills/impeccable/SKILL.md), [Taste Skill SKILL.md @12af471](https://github.com/Leonxlnx/taste-skill/blob/12af471/skills/taste-skill/SKILL.md), [Hallmark SKILL.md @4f6a46c](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/SKILL.md), [ui-ux-pro-max SKILL.md @28327f2](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/28327f2/.claude/skills/ui-ux-pro-max/SKILL.md), [huashu-design SKILL.md @798c423](https://github.com/alchaincyf/huashu-design/blob/798c423/SKILL.md), [frontend-design SKILL.md](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md), [Kowalski prototype SKILL.md @2d22863](https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/prototype/SKILL.md), [Kowalski emil-design-eng SKILL.md @2d22863](https://github.com/emilkowalski/skills/blob/2d228630ba1446365f614a108cb8252f1feda202/skills/emil-design-eng/SKILL.md)
 - Related: DESIGN-003, DESIGN-005, DESIGN-006, DESIGN-012, DSKILL-008, DSKILL-013, ANIMLIB-013
 
@@ -79,7 +79,7 @@ DESIGN-012 also listed designlang (a computed-style extractor whose `--smart` mo
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [SKILL.md @12af471](https://github.com/Leonxlnx/taste-skill/blob/12af471/skills/taste-skill/SKILL.md), [scripts/draw.mjs](https://github.com/Leonxlnx/taste-skill/blob/12af471/skills/taste-skill/scripts/draw.mjs), [references/research.md](https://github.com/Leonxlnx/taste-skill/blob/12af471/skills/taste-skill/references/research.md), [CHANGELOG.md](https://github.com/Leonxlnx/taste-skill/blob/12af471/CHANGELOG.md)
 - Related: DSKILL-001, DSKILL-007, DSKILL-012, DESIGN-027
 
@@ -93,7 +93,7 @@ DESIGN-012 also listed designlang (a computed-style extractor whose `--smart` mo
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [SKILL.md @4f6a46c](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/SKILL.md), [scripts/theme.mjs](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/scripts/theme.mjs), [references/gates.md](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/references/gates.md), [references/themes/index.json](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/references/themes/index.json), [ROADMAP.md](https://github.com/Nutlope/hallmark/blob/4f6a46c/ROADMAP.md)
 - Related: DSKILL-008, DSKILL-009, DSKILL-007, DSKILL-013
 
@@ -107,7 +107,7 @@ DESIGN-012 also listed designlang (a computed-style extractor whose `--smart` mo
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [SKILL.md @e89e3ad](https://github.com/pbakaus/impeccable/blob/e89e3ad/plugin/skills/impeccable/SKILL.md), [reference/new-work.md](https://github.com/pbakaus/impeccable/blob/e89e3ad/plugin/skills/impeccable/reference/new-work.md), [reference/craft-floor.md](https://github.com/pbakaus/impeccable/blob/e89e3ad/plugin/skills/impeccable/reference/craft-floor.md), [README.md](https://github.com/pbakaus/impeccable/blob/e89e3ad/README.md)
 - Related: DSKILL-009, DSKILL-010, DSKILL-007, DESIGN-025
 
@@ -125,7 +125,7 @@ DESIGN-012 also listed designlang (a computed-style extractor whose `--smart` mo
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [SKILL.md @28327f2](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/28327f2/.claude/skills/ui-ux-pro-max/SKILL.md), [data/products.csv](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/28327f2/.claude/skills/ui-ux-pro-max/data/products.csv), [data/ux-guidelines.csv](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/28327f2/.claude/skills/ui-ux-pro-max/data/ux-guidelines.csv), [scripts/design_system.py](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/28327f2/.claude/skills/ui-ux-pro-max/scripts/design_system.py)
 - Related: DESIGN-003, DSKILL-008, DSKILL-013, DSKILL-014
 
@@ -157,7 +157,7 @@ HTML prototypes, slides, animation and review; SKILL.md is in Chinese (translati
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [frontend-design SKILL.md](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md), [Hallmark gates.md](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/references/gates.md), [Hallmark craft.md](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/references/craft.md), [Taste SKILL.md](https://github.com/Leonxlnx/taste-skill/blob/12af471/skills/taste-skill/SKILL.md), [Impeccable craft-floor.md](https://github.com/pbakaus/impeccable/blob/e89e3ad/plugin/skills/impeccable/reference/craft-floor.md), [Impeccable detector registry](https://github.com/pbakaus/impeccable/blob/e89e3ad/crates/foundation/src/registry.rs)
 - Related: DESIGN-003, DSKILL-002, DSKILL-003, DSKILL-004, DSKILL-009, DSKILL-013, WRITE-002
 
@@ -210,7 +210,7 @@ Read, not run. Both report findings; neither generates a fix.
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Impeccable plugin/hooks/hooks.json @e89e3ad](https://github.com/pbakaus/impeccable/blob/e89e3ad/plugin/hooks/hooks.json), [Impeccable launcher](https://github.com/pbakaus/impeccable/blob/e89e3ad/plugin/skills/impeccable/scripts/impeccable), [Impeccable crates/skills commands.rs and hook_manifest.rs](https://github.com/pbakaus/impeccable/tree/e89e3ad/crates/skills/src), [Impeccable BUNDLE-SIGNING.md](https://github.com/pbakaus/impeccable/blob/e89e3ad/docs/BUNDLE-SIGNING.md), [Taste install.sh @12af471](https://github.com/Leonxlnx/taste-skill/blob/12af471/install.sh), [Hallmark install-hook.mjs @4f6a46c](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/scripts/install-hook.mjs), [ui-ux-pro-max cli/src @28327f2](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/28327f2/cli/src), [huashu-design SKILL.md @798c423](https://github.com/alchaincyf/huashu-design/blob/798c423/SKILL.md), [Impeccable README at e89e3ad](https://github.com/pbakaus/impeccable/blob/e89e3ad/README.md)
 - Related: SKILL-041, SKILL-036, HOOK, DSKILL-015, DSKILL-011, SKILL-069
 
@@ -249,7 +249,7 @@ Read from source at the pinned commits, 2026-10-23. Four of the five also instal
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-02
+- Last verified: 2026-12-15
 - Sources: [Taste README and CHANGELOG](https://github.com/Leonxlnx/taste-skill/blob/12af471/CHANGELOG.md), [Taste research.md §11](https://github.com/Leonxlnx/taste-skill/blob/12af471/skills/taste-skill/references/research.md), [Hallmark ROADMAP.md](https://github.com/Nutlope/hallmark/blob/4f6a46c/ROADMAP.md), GitHub releases API, local test
 - Related: TOK, DSKILL-013, DSKILL-002
 
@@ -263,7 +263,7 @@ Read from source at the pinned commits, 2026-10-23. Four of the five also instal
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-10-23
+- Last verified: 2026-12-15
 - Sources: local test, [contact sheet: bakery](../assets/dskill-test/sheet-bakery.png), [contact sheet: webhook](../assets/dskill-test/sheet-webhook.png), [Hallmark theme picture: Cobalt](https://github.com/Nutlope/hallmark/blob/7ec8682/skills/hallmark/references/themes/cobalt.jpg)
 - Related: DESIGN-027, DESIGN-028, DSKILL-008, DSKILL-005, DSKILL-003
 
@@ -282,7 +282,7 @@ Tested 2026-10-23, v2.1.296, `-p` from desktop WSL, 06:34–06:45 UTC: 24 runs, 
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-02
+- Last verified: 2026-12-15
 - Sources: [Hallmark SKILL.md](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/SKILL.md), [Hallmark craft.md](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/references/craft.md), [Hallmark interaction-and-states.md](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/references/interaction-and-states.md), [huashu-design SKILL.md](https://github.com/alchaincyf/huashu-design/blob/798c423/SKILL.md), [Impeccable animate.md and harden.md](https://github.com/pbakaus/impeccable/blob/e89e3ad/plugin/skills/impeccable/reference/animate.md), [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [NN/g: response time limits](https://www.nngroup.com/articles/response-times-3-important-limits/)
 - Related: DESIGN-004, DESIGN-007, DESIGN-017, DESIGN-030, ACCESS-014, DSKILL-008, DSKILL-011, UIPAT-001, UIPAT-004, ANIM-013
 
@@ -300,13 +300,13 @@ Copying wording needs the licence: MIT keeps its notice; Apache-2.0 (Impeccable,
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Impeccable concept_seed.rs @e89e3ad](https://github.com/pbakaus/impeccable/blob/e89e3ad/crates/context/src/concept_seed.rs), [Impeccable context_cli.rs](https://github.com/pbakaus/impeccable/blob/e89e3ad/crates/context/src/context_cli.rs), [Impeccable CLAUDE.md](https://github.com/pbakaus/impeccable/blob/e89e3ad/CLAUDE.md), [Impeccable README: telemetry](https://github.com/pbakaus/impeccable/blob/e89e3ad/README.md), [Impeccable privacy page](https://impeccable.style/privacy), [Hallmark brand-truth.md and imagegen.mjs @4f6a46c](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/references/brand-truth.md), [ui-ux-pro-max design/scripts/cip/generate.py @28327f2](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/28327f2/.claude/skills/design/scripts/cip/generate.py), [huashu-design SKILL.md @798c423](https://github.com/alchaincyf/huashu-design/blob/798c423/SKILL.md), [Impeccable new-work.md at e89e3ad](https://github.com/pbakaus/impeccable/blob/e89e3ad/plugin/skills/impeccable/reference/new-work.md)
 - Related: SKILL-041, MCP, DSKILL-010
 
 - **Impeccable's roll.** `concept-seed` "has no local catalog": it tries `IMPECCABLE_CATALOG_DIR`, then "the roll API at impeccable.style, then a degraded promotion-only seed". The response's `form`, `spark`, `system` and `webLeverage` fields (length-checked, unsigned, unpinned) are printed into directives, and the skill says "follow what it prints. No substitute, no skip". Degraded, it nudges the agent toward a "network-enabled or escalated command tool".
 - **Impeccable's update check.** `/api/version` at most every 24 h; the returned version string is compared by its leading digits, then put whole and unchecked into an `UPDATE_AVAILABLE` directive, which offers `npx impeccable update` but forbids running it that turn. Off with `IMPECCABLE_NO_UPDATE_CHECK` or `"updateCheck": false`.
-- **Impeccable's telemetry:** on until opted out. The privacy page lists the roll key, round, catalogue version, scope, page mode, and the chosen card and its position; "The roll key is never stored", only a keyed hash. Off with `npx impeccable telemetry off`, `DO_NOT_TRACK=1`, `IMPECCABLE_NO_TELEMETRY=1` or `"telemetry": false`. "Turning telemetry off doesn't stop that request", the roll itself (README).
+- **Impeccable's telemetry:** on until opted out. The privacy page lists the roll key, round, catalogue version, scope, page mode, and the chosen card and its position; as of 2026-12-15 the privacy page says it records "individual design rolls and choices under a hashed session key, which we keep with no fixed deletion date" (it no longer says the roll key is never stored), and that choice reporting can be turned off in the tool's settings. Off with `npx impeccable telemetry off`, `DO_NOT_TRACK=1`, `IMPECCABLE_NO_TELEMETRY=1` or `"telemetry": false`. "Turning telemetry off doesn't stop that request", the roll itself (README).
 - **Taste:** six open image archives; results enter context. No telemetry.
 - **Hallmark:** `api.together.xyz` whenever `TOGETHER_API_KEY` is set; brand homepages fetched as "untrusted data" with an address denylist, the best remote-text handling of the five.
 - **ui-ux-pro-max:** sibling skills load every key in `~/.claude/.env` into the environment and call Gemini, Atlas Cloud and muapi.
@@ -316,7 +316,7 @@ Copying wording needs the licence: MIT keeps its notice; Apache-2.0 (Impeccable,
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [README @0cf73c3](https://github.com/cathrynlavery/diagram-design/blob/0cf73c3/README.md), [SKILL.md](https://github.com/cathrynlavery/diagram-design/blob/0cf73c3/skills/diagram-design/SKILL.md), [PRIVACY.md](https://github.com/cathrynlavery/diagram-design/blob/0cf73c3/PRIVACY.md), [ADR 0005](https://github.com/cathrynlavery/diagram-design/blob/0cf73c3/docs/adr/0005-label-geometry-is-verified.md), [SECURITY.md](https://github.com/cathrynlavery/diagram-design/blob/0cf73c3/SECURITY.md)
 - Related: DSKILL-001, DSKILL-017, VIZ-019, SKILL-003, SKILL-069
 
@@ -339,7 +339,7 @@ An MIT skill and plugin, read at `0cf73c3` (2026-10-27, plugin 2.6.136), not run
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [README @1482e84](https://github.com/wheresryan22/anatomy/blob/1482e84/README.md), [SKILL.md](https://github.com/wheresryan22/anatomy/blob/1482e84/SKILL.md), [SECURITY.md](https://github.com/wheresryan22/anatomy/blob/1482e84/SECURITY.md), [CHANGELOG.md](https://github.com/wheresryan22/anatomy/blob/1482e84/CHANGELOG.md)
 - Related: DSKILL-001, DSKILL-016, ANIMLIB-013
 

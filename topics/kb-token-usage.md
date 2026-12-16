@@ -132,7 +132,7 @@ Prefix: TOK. Researched 2026-10-12 on Claude Code v2.1.296 and the docs live tha
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [Features overview: context costs](https://code.claude.com/docs/en/features-overview#understand-context-costs), [Context window](https://code.claude.com/docs/en/context-window)
 - Related: TOK-002, TOK-005, TOK-020, TOK-065
 
@@ -147,13 +147,13 @@ Each request sends, in this order: system prompt and tool definitions, then proj
 | Hooks | Zero, unless they return `additionalContext` (plain stdout on exit 0 doesn't enter, except on `UserPromptSubmit`, `UserPromptExpansion`, `SessionStart` and `PostModelSwitch`) |
 | File reads, tool output, messages | Everything, every request after it arrives |
 
-The docs' context-window page is an interactive simulation with "representative numbers": system prompt 4,200, project CLAUDE.md 1,800, file reads 1,100–2,400 each, a subagent summary of 420 tokens after the subagent read 6,100 tokens. It doesn't show built-in tool definitions, which are the biggest fixed item (TOK-002). Use `/context` for real figures.
+The docs' context-window page is an interactive simulation with "representative numbers": system prompt 4,200, project CLAUDE.md 1,800, file reads 1,100–2,400 each, a subagent summary of 420 tokens, with the subagent using another 9,890 tokens in its own window. It doesn't show built-in tool definitions, which are the biggest fixed item (TOK-002). Use `/context` for real figures.
 
 ## [TOK-002] Fixed overhead per session (measured)
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: local transcripts (`~/.claude/projects/*/*.jsonl`, first assistant turn's `usage`); [Systima/OpenCode vs Claude Code overhead](https://www.kunalganglani.com/blog/opencode-vs-claude-code-token-overhead); [wmedia /context sample](https://wmedia.es/en/tips/claude-code-context-command-token-usage)
 - Related: TOK-001, TOK-006, TOK-009
 
@@ -195,7 +195,7 @@ Loading rules:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Memory](https://code.claude.com/docs/en/memory), [Costs](https://code.claude.com/docs/en/costs)
 - Related: TOK-003, TOK-006
 
@@ -210,7 +210,7 @@ What loads at the start of each conversation:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Skills: descriptions are cut short](https://code.claude.com/docs/en/skills), [Env vars](https://code.claude.com/docs/en/env-vars), [Settings reference](https://code.claude.com/docs/en/settings-reference), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: TOK-061, TOK-064, TOK-067, SKILL-003, SKILL-014, SKILL-030, SKILL-045
 
@@ -237,7 +237,7 @@ The 2% figure in changelog v2.1.32 is outdated. Community estimates are about 2,
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Sub-agents: what loads at startup](https://code.claude.com/docs/en/sub-agents), [Prompt caching: subagents](https://code.claude.com/docs/en/prompt-caching), local transcripts (`<session>/subagents/*.jsonl`)
 - Related: TOK-035, TOK-036, TOK-052, ORCH-007
 
@@ -256,7 +256,7 @@ Confidence note: the cache behavior is documented; the sizes are our local measu
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Model config: extended context, auto-compact](https://code.claude.com/docs/en/model-config), [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - Related: TOK-032, TOK-008
 
@@ -266,7 +266,7 @@ Window sizes:
 - `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` holds sessions at 200K.
 
 Auto-compact thresholds:
-- Native-1M models compact at **about 967K** (moved from about 934K in v2.1.247).
+- Native-1M models (Fable, Sonnet 5 and later, Haiku 5.5, Opus 4.7 and later) default to an `auto` window of 400K: "On `auto` at 400K, compaction runs at about 367K tokens." After `/autocompact 1M` they compact at **about 967K** (earlier about 934K, v2.1.247).
 - 4.6 models without `[1m]` compact at 200K.
 
 On the API, 4.6+ models bill 1M context at standard per-token rates: "A 900k-token request is billed at the same per-token rate as a 9k-token request." The exception is Haiku 5.5, which costs more above 100K. The old 2x surcharge above 200K no longer applies to current models.
@@ -277,7 +277,7 @@ A large window removes the automatic brake on session length, so cost per turn k
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Costs: why usage climbs in a long session](https://code.claude.com/docs/en/costs), [Best practices: What you can stop doing](https://code.claude.com/docs/en/best-practices), [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows), local transcripts
 - Related: TOK-009, TOK-030, TOK-032
 
@@ -306,7 +306,7 @@ Confidence note: the mechanism is documented; the table is our local 6-day measu
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: local transcripts; [Pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 - Related: TOK-008, TOK-042, TOK-043
 
@@ -326,7 +326,7 @@ Confidence note: derived from our local 6-day measurement and list prices.
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Commands](https://code.claude.com/docs/en/commands), [Costs](https://code.claude.com/docs/en/costs), [Changelog](https://code.claude.com/docs/en/changelog)
 - Related: TOK-011, TOK-013, TOK-112
 
@@ -352,7 +352,7 @@ Help-center articles still mention `/status` for remaining allocation. In curren
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Status line](https://code.claude.com/docs/en/statusline), [Model config](https://code.claude.com/docs/en/model-config)
 - Related: TOK-082, TOK-032
 
@@ -397,7 +397,7 @@ The docs call OTel "the only option that streams per-user token and cost metrics
 - Type: tool
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [.claude directory](https://code.claude.com/docs/en/claude-directory), local inspection
 - Related: TOK-080, TOK-008, TOK-105
 
@@ -427,7 +427,7 @@ Confidence note: the transcript location is documented (official-docs); the `usa
 - Type: fact
 - Applies to: Claude Code, claude.ai
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Usage and length limits](https://support.claude.com/en/articles/11647753), [Using Claude Code with Pro/Max](https://support.claude.com/en/articles/11145838), [Max plan](https://support.claude.com/en/articles/11049741), [Pro plan](https://support.claude.com/en/articles/8325606), [Team plan](https://support.claude.com/en/articles/9266767), [Fable usage](https://support.claude.com/en/articles/15424964), [Usage credits](https://support.claude.com/en/articles/12429409)
 - Related: TOK-015, TOK-011
 
@@ -447,7 +447,7 @@ Unverified: reported May 2026 limit doubling and peak-hour changes, and per-mode
 - Type: recommendation
 - Applies to: claude.ai
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Usage and length limits](https://support.claude.com/en/articles/11647753), [Usage limit best practices](https://support.claude.com/en/articles/9797557)
 - Related: TOK-014, TOK-030
 
@@ -466,7 +466,7 @@ Check Settings → Usage for the 5-hour and weekly bars.
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting), [Thinking cost](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost), [Rate limits](https://platform.claude.com/docs/en/api/rate-limits)
 - Related: TOK-017, TOK-050
 
@@ -487,7 +487,7 @@ Claude 4.7+, Fable and Mythos use a tokenizer that produces **about 30% more tok
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
 - Related: TOK-050, TOK-054, TOK-055
 
@@ -504,10 +504,10 @@ Prices per MTok:
 | Haiku 5.5 (>100k) | $0.50 | $0.625 | $1 | $0.05 | $2.50 |
 
 Multipliers:
-- Cache writes cost 1.25x (5m) or 2x (1h) of input. Reads cost 0.1x, but 0.05x on Opus/Sonnet 5.5 and 0.025x on Fable/Mythos 5.1.
+- Cache writes cost 1.25x (5m) or 2x (1h) of input. Reads cost 0.1x, but 0.05x on Opus/Sonnet 5.5 and 0.025x on Fable/Mythos 5.1 and 5.2 ($0.20 on 5.2; its input is $8 and output $40).
 - Batch: −50%.
 - US-only inference (`inference_geo: "us"`): 1.1x.
-- Fast mode (Opus 5.5): $8/$40, so 2x.
+- Fast mode: Opus 5.5 $8/$40, so 2x; Fable 5.2 and Mythos 5.2 $16/$80.
 
 All multipliers stack. Opus 5.5 is 2x Sonnet 5.5 per token; a model switch mid-session also costs a cache rebuild (TOK-053).
 
@@ -515,7 +515,7 @@ All multipliers stack. Opus 5.5 is 2x Sonnet 5.5 per token; a model switch mid-s
 - Type: tool
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Usage & Cost API](https://platform.claude.com/docs/en/manage-claude/usage-cost-api), [Claude Code Analytics API](https://platform.claude.com/docs/en/manage-claude/claude-code-analytics-api), [Costs](https://code.claude.com/docs/en/costs)
 - Related: TOK-012, TOK-123, CAPI-072
 
@@ -542,7 +542,7 @@ Access and console:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [MCP: scale with tool search](https://code.claude.com/docs/en/mcp#scale-with-mcp-tool-search), [Env vars](https://code.claude.com/docs/en/env-vars), [Changelog](https://code.claude.com/docs/en/changelog), [Agent SDK: tool search](https://code.claude.com/docs/en/agent-sdk/tool-search)
 - Related: TOK-021, TOK-022, TOK-053, CAPI-026
 
@@ -553,7 +553,7 @@ Access and console:
 | Value | Behavior |
 |---|---|
 | unset | Defer all MCP tools. Falls back to upfront loading on models earlier than Opus 4 and Sonnet 4, Azure-hosted Foundry deployments and pre-4.5 Agent Platform (Vertex) models. Behind an `ANTHROPIC_BASE_URL` gateway it is on by default since v2.1.304, which retries without it after a 400 or 422 (corrected 2026-10-30); v2.1.305 fixed failures when one rejects it. |
-| `true` | Defer, and always send the beta header |
+| `true` | Defer MCP tools, with the same fallbacks as unset |
 | `auto` / `auto:N` | Load upfront while definitions are under 10% (or N%) of the window |
 | `false` | Load everything upfront |
 
@@ -568,7 +568,7 @@ History: v2.1.7 (Jan 2026) made `auto` at 10% the default, and later releases sw
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use), [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool), [PolicyLayer GitHub MCP cost](https://policylayer.com/token-cost/github), [Unblocked MCP budget](https://getunblocked.com/blog/mcp-token-budget-autopsy/)
 - Related: TOK-020, TOK-024
 
@@ -597,7 +597,7 @@ Confidence note: the Anthropic figures are official; the per-server community nu
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Costs](https://code.claude.com/docs/en/costs), [MCP: scopes](https://code.claude.com/docs/en/mcp), [Sub-agents](https://code.claude.com/docs/en/sub-agents)
 - Related: TOK-020, TOK-071
 
@@ -621,7 +621,7 @@ With tool search active, toggling a server mid-session doesn't break the cache. 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [MCP](https://code.claude.com/docs/en/mcp), [Env vars](https://code.claude.com/docs/en/env-vars)
 - Related: TOK-042
 
@@ -636,7 +636,7 @@ Raising `MAX_MCP_OUTPUT_TOKENS` is rarely the right fix. Prefer tools with filte
 - Type: pattern
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp), [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use), [Manage tool context](https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context)
 - Related: TOK-021, SKILL-018
 
@@ -650,7 +650,7 @@ In Claude Code the equivalents are a skill script that processes data and prints
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Best practices: Keep cost and context down](https://code.claude.com/docs/en/best-practices), [Best practices: Steer the session](https://code.claude.com/docs/en/best-practices), [Costs: manage context proactively](https://code.claude.com/docs/en/costs), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: TOK-008, TOK-031, TOK-070
 
@@ -668,7 +668,7 @@ Instructions given only in conversation are lost on `/clear` and compaction (bes
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Context window](https://code.claude.com/docs/en/context-window), [Costs](https://code.claude.com/docs/en/costs), [Skills](https://code.claude.com/docs/en/skills), [Prompt caching](https://code.claude.com/docs/en/prompt-caching)
 - Related: TOK-032, SKILL-006, MEM-003, TOK-114, TOK-116
 
@@ -679,9 +679,9 @@ Steering the summary:
 Tested 2026-10-12, v2.1.296, -p (Haiku 5.5), `claude -p --resume <id> "/compact"` (compaction works in `-p`), one run per cell: `When summarizing: start the summary with the exact line MARKER: …` was followed under both `# Compact instructions` and a neutral `# Notes` heading. The bare `Start with the exact line MARKER: …` was ignored under both. Write compact instructions that say they are for the summary; the heading alone doesn't scope them.
 
 What survives (the docs' "After compaction" table):
-- System prompt and output style still apply. Project-root CLAUDE.md, unscoped rules and auto memory are "re-injected from disk", as is a plan-mode plan; git status is read fresh.
+- System prompt and output style still apply. Project-root CLAUDE.md, unscoped rules and auto memory are "Reloaded from disk", as is a plan-mode plan; git status is read fresh.
 - Nested CLAUDE.md files and `paths:` rules are not re-injected: they reload on demand when a matching file is touched (MEM-003).
-- Up to 5 recently modified files are re-read. A file over 5,000 tokens comes back as a path only.
+- Claude "gets back up to five of the most recently modified files", as text or as a path.
 - Invoked skills are re-attached: the first 5,000 tokens each, 25,000 total.
 - Skill descriptions are rebuilt from your current skills and re-injected (v2.1.304+). Hook-added context is only summarized, and conversation-only instructions are lost unless the summary keeps them.
 
@@ -691,7 +691,7 @@ Cost: compaction is itself a request over the whole history. While the cache is 
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [Model config: set the auto-compact window](https://code.claude.com/docs/en/model-config), [Env vars](https://code.claude.com/docs/en/env-vars)
 - Related: TOK-007, TOK-008, TOK-031, TOK-116
 
@@ -723,7 +723,7 @@ Confidence note: the knobs are documented (official-docs); the savings come from
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Checkpointing](https://code.claude.com/docs/en/checkpointing), [Interactive mode: /btw](https://code.claude.com/docs/en/interactive-mode#side-questions-with-btw), [Prompt caching](https://code.claude.com/docs/en/prompt-caching)
 - Related: TOK-030, TOK-031
 
@@ -733,7 +733,7 @@ Confidence note: the knobs are documented (official-docs); the savings come from
 - **"Summarize up to here"**: condenses old context and keeps recent messages.
 - Focus instructions are accepted, and originals stay in the transcript.
 
-Rewinding truncates to an already-cached prefix, so it's cheaper than `/compact`. Checkpoints don't track Bash edits or subagent edits.
+Rewinding truncates to an already-cached prefix, so it's cheaper than `/compact`. `/rewind` undoes Bash changes only to files Claude already edited with its editing tools; a file changed only by Bash isn't tracked, and subagent edits are usually not captured.
 
 `/btw <question>` asks a side question that sees the conversation but isn't added to history, and has no tools. Use it for "what was that flag again?" questions that would otherwise sit in context forever.
 
@@ -788,7 +788,7 @@ For a long result the lead will only slice or forward, have the subagent write i
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Sub-agents: choose a model](https://code.claude.com/docs/en/sub-agents), [Costs](https://code.claude.com/docs/en/costs)
 - Related: TOK-006, TOK-035, ORCH-003, ORCH-005, ORCH-030
 
@@ -808,7 +808,7 @@ Confidence note: the official advice is documented; our numbers are local measur
 - Type: fact
 - Applies to: Claude Code, general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), [Costs: agent teams](https://code.claude.com/docs/en/costs)
 - Related: ORCH-020, ORCH-025, ORCH-010
 
@@ -818,7 +818,7 @@ Merged into ORCH-020 (kb-orchestration.md) on 2026-10-12. Token multipliers are 
 - Type: tool
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Compaction](https://platform.claude.com/docs/en/build-with-claude/compaction), [Compaction threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold), [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing), [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool), [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows), [On-demand compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand)
 - Related: TOK-050, TOK-055, TOK-114, TOK-115, CAPI-023, CAPI-024, CAPI-025
 
@@ -843,7 +843,7 @@ On-demand compaction (beta `compact-2026-09-04`): "You can’t send `compaction`
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Tools reference: Read](https://code.claude.com/docs/en/tools-reference#read-tool-behavior), [Skill best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 - Related: TOK-041, TOK-062, TOK-106
 
@@ -866,7 +866,7 @@ CHANGELOG: 2.1.86 "deduplicates unchanged re-reads"; Read "cannot split one long
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Tools reference](https://code.claude.com/docs/en/tools-reference), [Costs](https://code.claude.com/docs/en/costs), [Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - Related: TOK-040, TOK-084
 
@@ -885,7 +885,7 @@ A "codebase-overview" skill (official suggestion) or a small repo map (TOK-085) 
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Tools reference: output limits](https://code.claude.com/docs/en/tools-reference#output-limits), [Costs: offload processing to hooks](https://code.claude.com/docs/en/costs), [Hooks](https://code.claude.com/docs/en/hooks)
 - Related: TOK-009, TOK-083, TOK-023, TOK-108, TOK-109
 
@@ -913,7 +913,7 @@ Confidence note: the limits and hook pattern are documented; the 6-day numbers a
 - Type: fact
 - Applies to: Claude Code, Claude API, claude.ai
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Terminal config: paste large content](https://code.claude.com/docs/en/terminal-config#paste-large-content), [Vision](https://platform.claude.com/docs/en/build-with-claude/vision), [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support)
 - Related: TOK-009, TOK-040
 
@@ -935,7 +935,7 @@ Confidence note: the paste, image and PDF rules are documented; our counts are l
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Permissions: read and edit](https://code.claude.com/docs/en/permissions#read-and-edit)
 - Related: TOK-040, TOK-071
 
@@ -950,7 +950,7 @@ Limits of deny rules:
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), [Pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 - Related: TOK-017, TOK-051, TOK-054, CAPI-027
 
@@ -978,7 +978,7 @@ Pitfall: non-deterministic JSON key order in `tool_use` input (Go, Swift) silent
 - Type: tool
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), [Cache diagnostics](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics), [Cookbook: prompt caching](https://github.com/anthropics/claude-cookbooks/blob/main/misc/prompt_caching.ipynb), [Cookbook: speculative prompt caching](https://github.com/anthropics/claude-cookbooks/blob/main/misc/speculative_prompt_caching.ipynb)
 - Related: TOK-050
 
@@ -998,7 +998,7 @@ Pitfall: non-deterministic JSON key order in `tool_use` input (Go, Swift) silent
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [Prompt caching (Claude Code)](https://code.claude.com/docs/en/prompt-caching), [Costs](https://code.claude.com/docs/en/costs), [Lessons from building Claude Code: prompt caching is everything](https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: TOK-053, TOK-034, TOK-006, ORCH-040
 
@@ -1025,7 +1025,7 @@ Verify with `claude -p "hi" --output-format json` and look at `usage.cache_creat
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Prompt caching (Claude Code)](https://code.claude.com/docs/en/prompt-caching)
 - Related: TOK-052, TOK-020, TOK-070
 
@@ -1051,7 +1051,7 @@ Rule of thumb: pick model and effort at the start of a session, not in the middl
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing), [Rate limits](https://platform.claude.com/docs/en/api/rate-limits), [Cookbook: batch processing](https://github.com/anthropics/claude-cookbooks/blob/main/misc/batch_processing.ipynb)
 - Related: TOK-017, TOK-050
 
@@ -1093,7 +1093,7 @@ In Claude Code, "You can't turn off thinking on Opus 5.5, Sonnet 5.5, Haiku 5.5,
 - Type: recommendation
 - Applies to: Claude API
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Cookbook: cost optimization](https://github.com/anthropics/claude-cookbooks/blob/main/cost_optimization/cost_optimization.ipynb)
 - Related: TOK-050, TOK-054, TOK-055, TOK-021
 
@@ -1121,7 +1121,7 @@ Tool-search rule of thumb: "once your schemas run past ~10K tokens… tool searc
 - Type: fact
 - Applies to: Claude Code, Claude API, claude.ai
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), [Equipping agents with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
 - Related: SKILL-004
 
@@ -1131,7 +1131,7 @@ Merged into SKILL-004 (kb-skills.md) on 2026-10-12. Read that entry for the thre
 - Type: recommendation
 - Applies to: Claude Code, general
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Skill best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), [anthropics/skills skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator), [obra/superpowers writing-skills](https://github.com/obra/superpowers), [Vercel: AGENTS.md vs skills](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals)
 - Related: TOK-005, TOK-064, SKILL-011, SKILL-012, SKILL-013
 
@@ -1151,7 +1151,7 @@ Confidence note: the per-turn cost is documented (official-docs); the length gui
 - Type: recommendation
 - Applies to: Claude Code, general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Skill best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), [Skills (Claude Code)](https://code.claude.com/docs/en/skills), [anthropics/skills](https://github.com/anthropics/skills), [claude-code CHANGELOG](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md)
 - Related: SKILL-004, SKILL-006, SKILL-016, SKILL-017
 
@@ -1167,7 +1167,7 @@ Built-in prompts shrank too: the `claude-api` skill "from ~200k+ tokens to ~25k"
 - Type: pattern
 - Applies to: Claude Code, general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Skill best practices: utility scripts](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), [Skills: dynamic context injection](https://code.claude.com/docs/en/skills), [Equipping agents](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
 - Related: SKILL-018, SKILL-008
 
@@ -1177,7 +1177,7 @@ Merged on 2026-10-12: scripts into SKILL-018 and `!` dynamic injection into SKIL
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Skills](https://code.claude.com/docs/en/skills), [Features overview](https://code.claude.com/docs/en/features-overview)
 - Related: TOK-005, TOK-035, SKILL-006, SKILL-014
 
@@ -1186,7 +1186,7 @@ Merged on 2026-10-12: scripts into SKILL-018 and `!` dynamic injection into SKIL
 | `disable-model-invocation: true` | "Description not in context". User-only skills "have zero cost until invoked". Best for side-effect workflows (deploy, release, handoff). |
 | `paths: [globs]` | Auto-loads only when working with matching files |
 | `context: fork` + `agent:` | Runs in a subagent. The body is its prompt, and only the result returns. Use it only for task skills, not guidelines. |
-| `model:` | Overrides the model for that turn. This is a cache-breaking model switch. |
+| `model:` | Applies when you run the skill with `/name`; when Claude invokes it, the session keeps its model. It is then a cache-breaking switch. |
 | `when_to_use` | Appended to the description and counts toward the 1,536-character cap |
 | `user-invocable: false` | Hidden from `/`, but the description still costs context |
 
@@ -1196,7 +1196,7 @@ A subagent's `skills:` field preloads full bodies at spawn (max 32), so list onl
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Features overview](https://code.claude.com/docs/en/features-overview), [Memory: rules](https://code.claude.com/docs/en/memory), [Costs](https://code.claude.com/docs/en/costs)
 - Related: TOK-003, TOK-064, SKILL-021, SKILL-022
 
@@ -1216,7 +1216,7 @@ Costs page: "If it contains detailed instructions for specific workflows (like P
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Skills: skill content lifecycle](https://code.claude.com/docs/en/skills)
 - Related: SKILL-006
 
@@ -1226,7 +1226,7 @@ Merged into SKILL-006 (kb-skills.md) on 2026-10-12. Read that entry for how an i
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Plugins](https://code.claude.com/docs/en/plugins), [Plugins: measure](https://code.claude.com/docs/en/plugins/measure), [Sub-agents](https://code.claude.com/docs/en/sub-agents)
 - Related: TOK-005, TOK-061
 
@@ -1243,7 +1243,7 @@ Subagent definitions: descriptions of custom subagents are always listed. Claude
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Best practices: Keep cost and context down](https://code.claude.com/docs/en/best-practices), [Best practices: What you can stop doing](https://code.claude.com/docs/en/best-practices), [Costs](https://code.claude.com/docs/en/costs), [Prompt caching](https://code.claude.com/docs/en/prompt-caching)
 - Related: TOK-030, TOK-032, TOK-035, TOK-053
 
@@ -1251,10 +1251,10 @@ Subagent definitions: descriptions of custom subagents are always listed. Claude
 |---|---|---|
 | One session for many unrelated tasks (the "kitchen sink") | `/clear` per task (`/clear <name>` names the session you leave) | TOK-030 |
 | A third correction after two failed ones | `/clear` and write a better prompt | TOK-030 |
-| Running a 1M window to 400k+ for routine work | Lower `autoCompactWindow`, hand off | TOK-032 |
+| Running a 1M window past 400k for routine work (default `auto` window: 400K) | Lower `autoCompactWindow`, hand off | TOK-032 |
 | Long output (full test runs, wide searches) in the main context | A subagent with a return-format cap | TOK-035 |
 | Switching `/model` or effort mid-task | Choose at session start | TOK-053 |
-| Resuming a big session after hours away | "Resume from summary" or start fresh; terminal idle compaction (v2.1.290+) already compacts 200K+ conversations after about 54 idle minutes | TOK-034 |
+| Resuming a big session after hours away | "Resume from summary" or start fresh; terminal idle compaction (`idleCompaction`, v2.1.290+) can compact idle conversations | TOK-034 |
 | Pasting large logs | Save to a file and Read or grep it | TOK-043 |
 | Full `git diff` or `gh pr view` dumps | `--stat`, `--json <fields>`, path filters | TOK-042 |
 | Raw test output | Filter hook or subagent | TOK-042 |
@@ -1263,15 +1263,13 @@ Subagent definitions: descriptions of custom subagents are always listed. Claude
 | Plan mode for a trivial change | Ask directly; Costs keeps plan mode "for complex tasks" | FLOW-005 |
 | Large agent teams on Opus | Small teams, Sonnet teammates | TOK-037 |
 
-By 2026-10-30 best practices dropped "skip the plan" and the context-window reason for subagents (TOK-035).
-
-Confidence note: each row's detail and confidence is in the linked entry.
+By 2026-10-30 best practices dropped "skip the plan" and the context-window reason for subagents (TOK-035). Each row's detail and confidence is in the linked entry.
 
 ## [TOK-071] Anti-patterns: configuration
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Memory](https://code.claude.com/docs/en/memory), [Skills](https://code.claude.com/docs/en/skills), [Costs](https://code.claude.com/docs/en/costs), [Permissions](https://code.claude.com/docs/en/permissions)
 - Related: TOK-003, TOK-005, TOK-022, TOK-036
 
@@ -1296,7 +1294,7 @@ Confidence note: each row's detail and confidence is in the linked entry.
 - Type: anti-pattern
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), [Batch](https://platform.claude.com/docs/en/build-with-claude/batch-processing), [Cookbook: cost optimization](https://github.com/anthropics/claude-cookbooks/blob/main/cost_optimization/cost_optimization.ipynb)
 - Related: TOK-050, TOK-054, TOK-056
 
@@ -1317,7 +1315,7 @@ Confidence note: each row's detail and confidence is in the linked entry.
 - Type: tool
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [ccusage/ccusage](https://github.com/ccusage/ccusage), [ccusage guide](https://ccusage.com/guide/claude), [Blocks reports](https://ccusage.com/guide/blocks-reports), [Statusline](https://ccusage.com/guide/statusline)
 - Related: TOK-013, TOK-082
 
@@ -1341,7 +1339,7 @@ Limits:
 - Type: tool
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Maciek-roboblog/Claude-Code-Usage-Monitor](https://github.com/Maciek-roboblog/Claude-Code-Usage-Monitor)
 - Related: TOK-080, TOK-014
 
@@ -1360,7 +1358,7 @@ Now that the status line exposes official `rate_limits` (TOK-011), most of this 
 - Type: tool
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [jarrodwatts/claude-hud](https://github.com/jarrodwatts/claude-hud), [sirmalloc/ccstatusline](https://github.com/sirmalloc/ccstatusline), [Status line docs](https://code.claude.com/docs/en/statusline), [ykdojo check-context.sh](https://github.com/ykdojo/claude-code-tips/blob/577ac89252195d61283b334c4b9d292b52c82203/scripts/check-context.sh), [ECC suggest-compact.js](https://github.com/affaan-m/everything-claude-code/blob/76aaa77df6adc5b889e689007bf99b9a4f74af34/scripts/hooks/suggest-compact.js)
 - Related: TOK-011, TOK-080
 
@@ -1382,7 +1380,7 @@ Context-threshold hooks exist. ykdojo's `check-context.sh` is a Stop hook that "
 - Type: tool
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [rtk-ai/rtk](https://github.com/rtk-ai/rtk), [mksglu/context-mode](https://github.com/mksglu/context-mode), [JetBrains: RTK tested](https://blog.jetbrains.com/ai/2026/07/rtk-claude-code-token-savings/), [Quesma: RTK cost benchmark](https://quesma.com/blog/does-rtk-make-ai-coding-cheaper/), [arXiv 2610.22732](https://arxiv.org/abs/2610.22732)
 - Related: TOK-042, TOK-009, TOK-113, TOK-117, SKPACK-004
 
@@ -1407,7 +1405,7 @@ Context-threshold hooks exist. ykdojo's `check-context.sh` is a Stop hook that "
 - Type: tool
 - Applies to: Claude Code
 - Confidence: unverified
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [oraios/serena](https://github.com/oraios/serena), [zilliztech/claude-context](https://github.com/zilliztech/claude-context), [tirth8205/code-review-graph](https://github.com/tirth8205/code-review-graph), [TokenEconomizer paper (arXiv 2610.22732)](https://arxiv.org/html/2610.22732)
 - Related: TOK-041, TOK-085, TOK-117, CODEMAP-001, CODEMAP-004, CODEMAP-008
 
@@ -1456,7 +1454,7 @@ Confidence note: each tool's behavior is from its own docs; Cline's quality figu
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [April 23 postmortem](https://www.anthropic.com/engineering/april-23-postmortem), [claude-code#41930](https://github.com/anthropics/claude-code/issues/41930), [claude-code#38335](https://github.com/anthropics/claude-code/issues/38335)
 - Related: TOK-052, TOK-053, TOK-034
 
@@ -1485,7 +1483,7 @@ TOK-087 onwards (FreekMencke/claude-kb#26): what the tools this knowledge base i
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-23
+- Last verified: 2026-12-15
 - Sources: [Tools reference: WebFetch tool behavior](https://code.claude.com/docs/en/tools-reference#webfetch-tool-behavior), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (2.1.290), [Inside Claude Code's web tools (mikhail.io)](https://mikhail.io/2025/10/claude-code-web-tools/), [claude-code#95127](https://github.com/anthropics/claude-code/issues/95127)
 - Related: TOK-088, TOK-089, TOK-102
 
@@ -1519,7 +1517,7 @@ So on Claude docs, WebFetch under 100,000 characters already gives full text, an
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Tools reference: WebFetch tool behavior](https://code.claude.com/docs/en/tools-reference#webfetch-tool-behavior), [Claude Code docs llms.txt](https://code.claude.com/docs/llms.txt), [Claude Platform docs llms.txt](https://platform.claude.com/llms.txt), [llms.txt proposal](https://llmstxt.org/)
 - Related: TOK-087, TOK-088, TOK-090, TOK-040, TOK-042
 
@@ -1539,7 +1537,7 @@ grep -n 'WEB_SEARCH\|WEBFETCH' env-vars.md
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Claude Code docs llms.txt](https://code.claude.com/docs/llms.txt), [Claude Platform docs llms.txt](https://platform.claude.com/llms.txt), [llms.txt proposal](https://llmstxt.org/)
 - Related: TOK-089, TOK-096
 
@@ -1558,7 +1556,7 @@ At about 4 characters per token, the Claude Code `llms-full.txt` is roughly 2.4M
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [Tools reference: WebFetch tool behavior](https://code.claude.com/docs/en/tools-reference#webfetch-tool-behavior), [Environment variables](https://code.claude.com/docs/en/env-vars), [Permissions](https://code.claude.com/docs/en/permissions), [Data usage: WebFetch domain safety check](https://code.claude.com/docs/en/data-usage), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: TOK-087, TOK-088, REPO-033
 
@@ -1580,7 +1578,7 @@ At about 4 characters per token, the Claude Code `llms-full.txt` is roughly 2.4M
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Tools reference: WebSearch tool behavior](https://code.claude.com/docs/en/tools-reference#websearch-tool-behavior), [Environment variables](https://code.claude.com/docs/en/env-vars), [Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment), [LLM gateway](https://code.claude.com/docs/en/llm-gateway), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (2.1.212, 2.1.290)
 - Related: TOK-093, TOK-094, TOK-099
 
@@ -1600,7 +1598,7 @@ Tested 2026-10-12, v2.1.296, Claude Code on WSL (subagent session): each result 
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: unverified
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: WebSearch tool schema in Claude Code v2.1.296 (no docs page); [Tools reference: WebSearch tool behavior](https://code.claude.com/docs/en/tools-reference#websearch-tool-behavior)
 - Related: TOK-092, TOK-094, TOK-099
 
@@ -1618,7 +1616,7 @@ Neither reached the official page. Extended bought breadth, not authority.
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool), [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool), [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), [Tools reference: WebSearch](https://code.claude.com/docs/en/tools-reference#websearch-tool-behavior)
 - Related: TOK-092, TOK-017, TOK-024, TOK-050
 
@@ -1640,7 +1638,7 @@ How Claude Code's WebSearch is metered on a subscription isn't documented (Open 
 - Type: tool
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [upstash/context7](https://github.com/upstash/context7), [Context7 plans](https://context7.com/plans), [Library updates](https://context7.com/docs/library-updates), [Data privacy](https://context7.com/docs/security/data-privacy), [Upstash benchmark](https://upstash.com/blog/context7-vs-web-search-benchmark)
 - Related: TOK-096, TOK-097, TOK-098, TOK-020
 
@@ -1674,8 +1672,8 @@ Tested 2026-10-12 with `curl` JSON-RPC from Claude Code v2.1.296 on WSL (no MCP 
 - Type: tool
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
-- Sources: [MicrosoftDocs/mcp](https://github.com/MicrosoftDocs/mcp), [AWS Knowledge MCP](https://github.com/awslabs/mcp/tree/main/src/aws-knowledge-mcp-server), [idosal/git-mcp](https://github.com/idosal/git-mcp), [DeepWiki MCP](https://cognition.com/blog/deepwiki-mcp-server), [ref-tools-mcp](https://github.com/ref-tools/ref-tools-mcp), [fetch server](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch), [Exa pricing](https://exa.ai/pricing), [Brave Search API](https://brave.com/search/api/), [Perplexity pricing](https://docs.perplexity.ai/guides/pricing)
+- Last verified: 2026-12-15
+- Sources: [MicrosoftDocs/mcp](https://github.com/MicrosoftDocs/mcp), [AWS Knowledge MCP](https://github.com/awslabs/mcp/tree/main/src/aws-knowledge-mcp-server), [idosal/git-mcp](https://github.com/idosal/git-mcp), [DeepWiki MCP](https://cognition.com/blog/deepwiki-mcp-server), [ref-tools-mcp](https://github.com/ref-tools/ref-tools-mcp), [fetch server](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch), [Exa pricing](https://exa.ai/pricing), [Brave Search API](https://brave.com/search/api/), [Perplexity pricing](https://docs.perplexity.ai/docs/getting-started/pricing)
 - Related: TOK-095, TOK-096, TOK-022, TOK-084, INFRA-003
 
 Sources are the vendors' READMEs and pricing pages.
@@ -1696,7 +1694,7 @@ For docs with a first-party server (Microsoft, AWS, Anthropic, TOK-096), prefer 
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: synthesis of TOK-087 to TOK-097; [Tools reference](https://code.claude.com/docs/en/tools-reference); tests listed in those entries
 - Related: TOK-087, TOK-089, TOK-092, TOK-093, TOK-095, TOK-096
 
@@ -1720,7 +1718,7 @@ Rules that follow:
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), [claude-agent-sdk-demos research-agent](https://github.com/anthropics/claude-agent-sdk-demos/tree/main/research-agent), [Tools reference: session search limit](https://code.claude.com/docs/en/tools-reference#session-search-limit), [README: Design decisions](https://github.com/FreekMencke/claude-kb/blob/main/README.md#design-decisions)
 - Related: ORCH-020, ORCH-025, ORCH-030, TOK-092, TOK-100
 
@@ -1735,7 +1733,7 @@ For one knowledge-base topic (4–6 questions), that means 1–2 subagents split
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), [research_lead_agent.md](https://github.com/anthropics/claude-cookbooks/blob/main/patterns/agents/prompts/research_lead_agent.md), [One-liner research agent](https://github.com/anthropics/claude-cookbooks/blob/main/claude_agent_sdk/00_The_one_liner_research_agent.ipynb)
 - Related: PROMPT-012, PROMPT-013, PROMPT-014, TOK-099, TOK-101
 
@@ -1753,7 +1751,7 @@ PROMPT-012 covers any cold-start brief: objective, what's known, inputs, boundar
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), [One-liner research agent](https://github.com/anthropics/claude-cookbooks/blob/main/claude_agent_sdk/00_The_one_liner_research_agent.ipynb), [claude-agent-sdk-demos research-agent](https://github.com/anthropics/claude-agent-sdk-demos/tree/main/research-agent)
 - Related: PROMPT-013, ORCH-034, ORCH-035, TOK-100, TOK-103
 
@@ -1770,7 +1768,7 @@ What to ask for, per claim: the URL, the exact quoted wording for any number, de
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Tools reference](https://code.claude.com/docs/en/tools-reference), [Multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), [README: Re-verification routine](https://github.com/FreekMencke/claude-kb/blob/main/README.md#re-verification-routine)
 - Related: TOK-087, TOK-089, TOK-092, TOK-093, TOK-098, TOK-101
 
@@ -1795,7 +1793,7 @@ Confidence note: each row's detail and confidence is in the linked entry.
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Multi-agent research system (appendix)](https://www.anthropic.com/engineering/multi-agent-research-system), [Agent SDK: subagents](https://code.claude.com/docs/en/agent-sdk/subagents), [claude-agent-sdk-demos researcher prompt](https://github.com/anthropics/claude-agent-sdk-demos/blob/826b268506a5f3707623c9e6140b200befcbebae/research-agent/research_agent/prompts/researcher.txt), [superpowers implementer prompt](https://github.com/obra/superpowers/blob/bb92a77741419a4ab5f06e711a283343f1ada0c3/skills/subagent-driven-development/implementer-prompt.md)
 - Related: ORCH-034, ORCH-035, ORCH-007, TOK-035, TOK-101, TOK-104, TOK-105, TOK-106, TOK-107
 
@@ -1812,7 +1810,7 @@ Tested 2026-10-16, v2.1.296, `claude -p` on Haiku 5.5, 3 runs per arm: a 40,225-
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [The .claude directory: session scratchpad](https://code.claude.com/docs/en/claude-directory#session-scratchpad-directory), [Hooks: common input fields](https://code.claude.com/docs/en/hooks), [superpowers sdd-workspace](https://github.com/obra/superpowers/blob/bb92a77741419a4ab5f06e711a283343f1ada0c3/skills/subagent-driven-development/scripts/sdd-workspace), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: TOK-103, SESS-016, ORCH-009, HOOK-003
 
@@ -1866,7 +1864,7 @@ Confidence note: the quoted rules are official for skill files and Read; applyin
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Subagents](https://code.claude.com/docs/en/sub-agents), [Hooks: SubagentStop](https://code.claude.com/docs/en/hooks), [Permission modes: protected paths](https://code.claude.com/docs/en/permission-modes), [VoltAgent multi-agent-coordinator](https://github.com/VoltAgent/awesome-claude-code-subagents/blob/408d3c9eee2d0c75c12a3abb5de29e53c2ca6b9e/categories/09-meta-orchestration/multi-agent-coordinator.md), [superpowers SKILL.md](https://github.com/obra/superpowers/blob/bb92a77741419a4ab5f06e711a283343f1ada0c3/skills/subagent-driven-development/SKILL.md)
 - Related: TOK-103, TOK-104, TOK-105, TOK-106, ORCH-005, ORCH-019, ORCH-023
 
@@ -1890,12 +1888,12 @@ Tested 2026-10-16, v2.1.296, `claude -p`, n=2: with `CLAUDE_CODE_MAX_OUTPUT_TOKE
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Tools reference: output limits](https://code.claude.com/docs/en/tools-reference), [Skills: injected command output](https://code.claude.com/docs/en/skills), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: TOK-042, TOK-109, TOK-110, HOOK-004
 
 How Claude Code hands a command's output to Claude, which decides how a script should print (TOK-109):
-- **Success**: "Inline up to roughly 30,000 characters by default; past that, the path of a file saved to the session directory and truncated past 64 MiB, plus a preview of up to the first 2,000 characters".
+- **Success**: "Inline up to roughly 30,000 characters by default; past that, the path of a file saved to the session directory and truncated past 64 MiB, plus a preview of up to 2,000 characters". `BASH_MAX_OUTPUT_LENGTH` (30,000 default, ceiling 150,000) "doesn't raise the inline ceilings".
 - **Failure**: "Inline up to roughly 10,000 characters; past that, a head-and-tail excerpt of that size cut from the read-back window, with no file path". A failing script's middle is lost, and Claude can't read the rest.
 - **Exit 1 is a failure** except for "`grep`, `rg`, `egrep`, `fgrep`, `find`, `diff`, `test`, and `[`, plus `git diff` and `git grep`". A script that exits 1 for "no results" reads as failing.
 - **Caps**: "a command whose output passes 5 GB is killed"; 2.1.265 "Added a 1 GB cap on tool results saved to disk".
@@ -1908,7 +1906,7 @@ Tested 2026-10-16, desktop Code tab on WSL, v2.1.299, Bash tool: `set -o` showed
 - Type: recommendation
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents), [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), [OpenAI cli-creator: agent CLI patterns](https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/cli-creator/references/agent-cli-patterns.md), [clig.dev](https://clig.dev/), [HumanLayer: context-efficient backpressure](https://www.humanlayer.dev/blog/context-efficient-backpressure), [npm logging](https://docs.npmjs.com/cli/v11/using-npm/logging)
 - Related: TOK-108, TOK-042, SKILL-018, MCP-018, FLOW-011, FLOW-013, HOOK-004
 
@@ -1928,7 +1926,7 @@ Confidence note: a synthesis; Anthropic's rules are written for tools and valida
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Environment variables](https://code.claude.com/docs/en/env-vars), [CLI hints for plugins](https://code.claude.com/docs/en/plugins/cli-hints), [Permissions](https://code.claude.com/docs/en/permissions), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [gh agents/detect.go](https://github.com/cli/cli/blob/b758ce35643e64cfe4d61bc58b6009c4088e5e0c/internal/agents/detect.go)
 - Related: TOK-108, TOK-111, HOOK-003
 
@@ -1945,7 +1943,7 @@ Tested 2026-10-16, desktop Code tab on WSL, v2.1.299: `CLAUDECODE=1`, `CLAUDE_CO
 - Type: tool
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Vitest reporters](https://vitest.dev/guide/reporters), [Bun test: AI agent integration](https://bun.com/docs/test), [testthat LlmReporter](https://testthat.r-lib.org/reference/LlmReporter.html), [pytest reference](https://docs.pytest.org/en/stable/reference/reference.html), [go help test](https://pkg.go.dev/cmd/go#hdr-Test_packages), [git docs](https://git-scm.com/docs/git)
 - Related: TOK-108, TOK-110, TOK-042, FLOW-011
 
@@ -1988,7 +1986,7 @@ Requests Claude Code sends without a typed prompt:
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [JetBrains: Caveman tested](https://blog.jetbrains.com/ai/2026/07/speak-to-ai-agents-like-cavemen-tosave-tokens/), [Caveman README](https://github.com/JuliusBrussee/caveman/blob/d262ab3882952a59312ff3537cd86d894523c5ab/README.md), [claude-token-efficient benchmark](https://github.com/drona23/claude-token-efficient/blob/0d30a6db75af983b8ababf585f28faefdfc87895/benchmark/SUMMARY.md), [CAVEWOMAN (arXiv 2606.24083)](https://arxiv.org/abs/2606.24083), [Dasein code-compression-bench](https://github.com/daseinlabs/code-compression-bench/blob/466077f002e6ef71fe5e8f24fc1c930edd4e3691/FACT-VS-FICTION.md)
 - Related: PROMPT-024, TOK-008, TOK-083, SKPACK-004
 
@@ -2005,7 +2003,7 @@ Take: a plain "be concise" instruction (PROMPT-024) gets most of the saving; hol
 - Type: comparison
 - Applies to: general
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [JetBrains Research: efficient context management](https://blog.jetbrains.com/research/2025/12/efficient-context-management/), [Gemini CLI configuration](https://github.com/google-gemini/gemini-cli/blob/b25669d84e1a404e30c176d779e732e25dafcec0/docs/reference/configuration.md), [Codex config schema](https://github.com/openai/codex/blob/b5115cdd669d37a8635a9742851e97ba4fb1d42c/codex-rs/core/config.schema.json), [Factory: evaluating compression](https://factory.com/news/evaluating-compression), [Costs: expected cache rebuilds](https://code.claude.com/docs/en/costs)
 - Related: TOK-038, TOK-031, TOK-085, TOK-042
 
@@ -2019,7 +2017,7 @@ Dropping old tool outputs while keeping recent turns is the best-measured way to
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-02
+- Last verified: 2026-12-15
 - Sources: [Task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets), [Context windows: context awareness](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - Related: TOK-038, TOK-055, TOK-072
 
@@ -2037,7 +2035,7 @@ Context awareness (injected budget tags) is now limited to Sonnet 4.5 and Haiku 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: our transcripts (`compact_boundary` records in `~/.claude/projects`, 2026-10-12 to 2026-10-16), [FreekMencke/claude-kb#13](https://github.com/FreekMencke/claude-kb/issues/13), [Settings: when edits take effect](https://code.claude.com/docs/en/settings#when-edits-take-effect)
 - Related: TOK-031, TOK-032, TOK-030, TOK-085
 
@@ -2053,7 +2051,7 @@ Scope: 31 auto compactions in 23 sessions, from R1 (2026-10-12 12:13 UTC) to 202
 - Type: tool
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [TokenEconomizer paper (arXiv 2610.22732)](https://arxiv.org/html/2610.22732), [README at 1deb887](https://github.com/microsoft/TokenEconomizer/blob/1deb887bb6816188e24580f8812e65288af5757c/README.md), [PLUGIN.md at 1deb887](https://github.com/microsoft/TokenEconomizer/blob/1deb887bb6816188e24580f8812e65288af5757c/docs/PLUGIN.md), [yoDEV test (in Spanish)](https://dev.to/yodev_grego/tokeneconomizer-el-plugin-de-microsoft-para-claude-code-codex-y-copilot-cli-que-recorto-un-31-por-163p)
 - Related: TOK-083, TOK-084, TOK-113, TOK-118, TOK-119, TOK-020
 
@@ -2075,7 +2073,7 @@ Deny rules are its pruning channel. Tested 2026-10-30, v2.1.296, `claude -p`: ba
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [TokenEconomizer paper (arXiv 2610.22732), sections 2.2 and Appendix B](https://arxiv.org/html/2610.22732), [PLUGIN.md at 1deb887](https://github.com/microsoft/TokenEconomizer/blob/1deb887bb6816188e24580f8812e65288af5757c/docs/PLUGIN.md)
 - Related: TOK-117, TOK-119, TOK-020, TOK-042
 
@@ -2088,7 +2086,7 @@ The paper's profile of unmodified runs shows three recurring costs. Sample: Clau
 - Type: comparison
 - Applies to: Claude Code, general
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [TokenEconomizer paper (arXiv 2610.22732), Table 1](https://arxiv.org/abs/2610.22732)
 - Related: TOK-055, TOK-117, TOK-118, ORCH-028, ORCH-029
 
@@ -2108,7 +2106,7 @@ Costs are cache-aware, and the arms were a baseline for the authors' tool. No Cl
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Code Review costs and usage](https://code.claude.com/docs/en/code-review-costs), [Set up Code Review](https://code.claude.com/docs/en/code-review-setup), [Find bugs with ultrareview](https://code.claude.com/docs/en/ultrareview)
 - Related: REPO-029, SURF-036, SURF-037
 
@@ -2126,7 +2124,7 @@ The Code Review pages fetched 2026-10-30 give no average; REPO-029 has the launc
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [How the agent loop works](https://code.claude.com/docs/en/agent-sdk/agent-loop)
 - Related: ORCH-015, CAPI-011, FLOW-023
 
@@ -2148,7 +2146,7 @@ Read-only tools run in parallel, `Edit`, `Write` and `Bash` run sequentially, an
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Observability with OpenTelemetry](https://code.claude.com/docs/en/agent-sdk/observability)
 - Related: TOK-012, INFRA-017
 
@@ -2170,7 +2168,7 @@ Set the variables in the process environment for production (every `query()` pic
 - Type: tool
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api), [Usage & Cost API](https://platform.claude.com/docs/en/manage-claude/usage-cost-api)
 - Related: TOK-018, CAPI-066, CAPI-071, CAPI-072
 

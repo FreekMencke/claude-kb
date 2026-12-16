@@ -45,7 +45,7 @@ Research basis:
 - Type: fact
 - Applies to: Claude Code, Claude API, claude.ai
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Vision](https://platform.claude.com/docs/en/build-with-claude/vision)
 - Related: DESIGN-008, IMG-008, OG-005
 
@@ -62,15 +62,15 @@ So "make a hero image" in a Claude Code session means a call to OpenAI or Google
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Image generation guide](https://developers.openai.com/api/docs/guides/image-generation), [Pricing](https://developers.openai.com/api/docs/pricing), [Deprecations](https://developers.openai.com/api/docs/deprecations)
 - Related: IMG-003, IMG-004, IMG-010
 
-**Models:** "generate and edit images from text prompts using `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`. Choose Sunburst for workflows where editing precision matters most, and Flare for fast, high-quality everyday image generation." Both "add `xhigh` and `max` quality settings" and "default to `auto`".
+**Models:** "generate and edit images from text prompts using `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`. Choose Sunburst for workflows where editing precision matters most, and Flare for fast, high-quality everyday image generation." The guide: "Sunburst and Flare in GPT-Image-2.6 and GPT-Image-2.5 support `xhigh` and `max` quality settings and default to `auto`."
 
 **Shutdowns** (deprecations page): `gpt-image-1` on 2026-10-23; `gpt-image-1.5`, `gpt-image-1-mini` and `chatgpt-image-latest` on "Dec 1, 2026", replaced by "`gpt-image-2.6-sunburst` or `gpt-image-2.6-flare`"; `gpt-image-2` and `gpt-image-2-2026-04-21` follow on 2027-02-10 (deprecated 2026-11-10); `dall-e-2` and `dall-e-3` on 2026-05-12.
 
-**Price:** per token, not per image. Standard tier, per 1M tokens: image input $8.00, image output $30.00, the same for 2.5 and `gpt-image-2`; Batch halves it. The guide warns: "Equal token rates don't mean equal cost per image: token consumption can differ by model and quality setting." No per-image table exists for 2.5. GPT-Image-2.6 Sunburst and Flare now exist at the same Standard rates; the guide's examples still use 2.5. The older-model examples for `gpt-image-2` at 1024×1024 are $0.006 (low), $0.053 (medium) and $0.211 (high).
+**Price:** per token, not per image. Standard tier, per 1M tokens: image input $8.00, image output $30.00, the same for 2.5 and `gpt-image-2`; Batch halves it. The guide warns: "Equal token rates don't mean equal cost per image: token consumption can differ by model and quality setting." No per-image table exists for 2.5. GPT-Image-2.6 Sunburst and Flare now exist at the same Standard rates; the guide now has a GPT-Image-2.6 section and its examples use `gpt-image-2.6-flare`. The older-model examples for `gpt-image-2` at 1024×1024 are $0.006 (low), $0.053 (medium) and $0.211 (high).
 
 Measure the response's `usage` on a few test images before choosing a quality level; `xhigh` and `max` will cost more than these examples.
 
@@ -78,7 +78,7 @@ Measure the response's `usage` on a few test images before choosing a quality le
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Gemini image generation](https://ai.google.dev/gemini-api/docs/image-generation), [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), [Gemini deprecations](https://ai.google.dev/gemini-api/docs/deprecations)
 - Related: IMG-002, IMG-005, IMG-007
 
@@ -86,12 +86,13 @@ Measure the response's `usage` on a few test images before choosing a quality le
 
 | ID | Name | Price per image (paid tier) |
 |---|---|---|
+| `gemini-nano-banana-3` | Nano Banana 3, 2026-12-08 (deprecations page) | same per-image prices as 2.1, plus $0.3402 at 8K |
 | `gemini-nano-banana-2.1` | Nano Banana 2.1, 2026-10-06 | $0.0336 at 1K, $0.0504 at 2K, $0.113 at 4K |
 | `gemini-3.1-flash-lite-image` | Nano Banana 2 Lite | $0.0336 at 1K (1K only) |
 | `gemini-3.1-flash-image` | Nano Banana 2 | $0.067 at 1K, $0.151 at 4K |
 | `gemini-3-pro-image` | Nano Banana Pro | $0.134 at 1K/2K, $0.24 at 4K |
 
-Nano Banana 2.1 is "the primary high-efficiency workhorse model for image generation and conversational editing", and the page says new projects should use it. Its output is billed at "$30 per 1,000,000 tokens"; a 1K image (1024×1024) "consume[s] 1120 tokens". Image output has no free tier ("Not available"). `gemini-2.5-flash-image` shuts down 2027-03-15; the `-preview` IDs are already gone.
+Nano Banana 3 is "The latest high-efficiency image generation and editing model", and Nano Banana 2 is "The previous-generation high-efficiency workhorse model": "Use Nano Banana 3 for new projects." Nano Banana 2.1 remains available (no shutdown date announced). The docs moved to aistudio.google.com/docs/*.md. Its output is billed at "$30 per 1,000,000 tokens"; a 1K image (1024×1024) "consume[s] 1120 tokens". Image output has no free tier ("Not available"). `gemini-2.5-flash-image` shuts down 2027-03-15; the `-preview` IDs are already gone.
 
 **Imagen:** "Imagen models are shut down. Use Nano Banana models for all image generation tasks." The deprecations page dates the Imagen 4 shutdown 2026-08-17. A skill or tutorial calling `imagen-4.0-*` no longer works.
 
@@ -99,7 +100,7 @@ Nano Banana 2.1 is "the primary high-efficiency workhorse model for image genera
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [OpenAI image generation guide](https://developers.openai.com/api/docs/guides/image-generation), [Gemini image generation](https://ai.google.dev/gemini-api/docs/image-generation)
 - Related: OG-007, WEBPERF-010, WEBPERF-011, IMG-006, OG-005
 
@@ -120,7 +121,7 @@ Nano Banana 2.1 is "the primary high-efficiency workhorse model for image genera
 - Type: fact
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [Gemini image generation](https://ai.google.dev/gemini-api/docs/image-generation), [OpenAI help: provenance signals](https://help.openai.com/en/articles/8912793)
 - Related: IMG-006, IMG-007, IMG-003
 
@@ -138,7 +139,7 @@ For a site this means: expect an invisible watermark in every Gemini image and p
 - Type: fact
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [sharp output options](https://sharp.pixelplumbing.com/api-output), [contentauth/c2pa-rs test fixtures](https://github.com/contentauth/c2pa-rs/tree/main/sdk/tests/fixtures), [c2pa-node](https://github.com/contentauth/c2pa-node), [sharp api-output at v0.35.5](https://github.com/lovell/sharp/blob/v0.35.5/docs/src/content/docs/api-output.md)
 - Related: IMG-005, WEBPERF-010, OG-005
 
@@ -180,7 +181,7 @@ In practice, a generated hero image is yours to use but probably nobody's to own
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills), [AgriciDaniel/banana-claude](https://github.com/AgriciDaniel/banana-claude)
 - Related: SKILL-069, IMG-001, IMG-003, SKILL-041, SKILL-074
 
@@ -217,7 +218,7 @@ Size and align icons against the text beside them per SPACE-011 and SPACE-012. W
 - Type: recommendation
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [OpenAI image generation guide](https://developers.openai.com/api/docs/guides/image-generation), [Gemini image generation](https://ai.google.dev/gemini-api/docs/image-generation), [US Copyright Office Part 2](https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf)
 - Related: IMG-002, IMG-003, IMG-006, IMG-007, IMG-009, OG-009, OG-005, OG-007
 

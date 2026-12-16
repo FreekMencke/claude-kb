@@ -69,7 +69,7 @@ Out of scope, linked instead: load limits and sizes (TOK-003, TOK-004, SKILL-024
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Memory](https://code.claude.com/docs/en/memory), [Subagents](https://code.claude.com/docs/en/sub-agents), [CLI reference](https://code.claude.com/docs/en/cli-reference)
 - Related: MEM-002, MEM-003, REPO-005, REPO-011, TOK-065
 
@@ -91,14 +91,14 @@ Not memory, but often confused with it: skills load on demand (SKILL-004), and h
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Memory: how CLAUDE.md files load](https://code.claude.com/docs/en/memory)
 - Related: MEM-001, MEM-003, MEM-004, MEM-007, PROMPT-016
 
 The docs list the layers "in load order, from broadest scope to most specific, so a project instruction appears in context after a user instruction": managed, user, project, local.
 
 - **Concatenated, not overridden:** "All discovered files are concatenated into context rather than overriding each other."
-- **Directory order:** "content is ordered from the filesystem root down to your working directory… instructions closer to where you launched Claude are read last." Within a directory, "`CLAUDE.local.md` is appended after `CLAUDE.md`".
+- **Directory order:** "content is ordered from the highest directory down to your working directory, so instructions closer to where you launched Claude are read last." Within a directory, "`CLAUDE.local.md` is appended after `CLAUDE.md`".
 - **Rules:** unscoped `.claude/rules/` files load "with the same priority as `.claude/CLAUDE.md`". User rules load before project rules, and "Neither set overrides the other: if a user rule and a project rule conflict, Claude may follow either one, so keep the two consistent."
 - **Conflicts in general:** "if two instructions contradict each other, Claude may pick one arbitrarily."
 
@@ -110,7 +110,7 @@ Tested 2026-10-12, v2.1.296, `claude -p`: the transcript's `instructions` attach
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Memory](https://code.claude.com/docs/en/memory), [Context window: what survives compaction](https://code.claude.com/docs/en/context-window), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: MEM-004, TOK-003, TOK-031, MEM-010
 
@@ -136,7 +136,7 @@ Tested 2026-10-12, v2.1.296, `claude -p` on Haiku: a `sub/CLAUDE.md` and a `path
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Memory: organize rules](https://code.claude.com/docs/en/memory), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: MEM-003, TOK-065, SKILL-014, REPO-044
 
@@ -156,7 +156,7 @@ Tested 2026-10-12, v2.1.296, `claude -p` on Haiku: a `sub/CLAUDE.md` and a `path
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Memory: import additional files](https://code.claude.com/docs/en/memory), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: MEM-006, TOK-003, MEM-019
 
@@ -175,7 +175,7 @@ Use imports to share one file between tools (`@AGENTS.md`, MEM-008) or to pull a
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Memory](https://code.claude.com/docs/en/memory), [Worktrees](https://code.claude.com/docs/en/worktrees), [Desktop](https://code.claude.com/docs/en/desktop)
 - Related: MEM-005, MEM-008, MEM-027, SESS-008
 
@@ -198,7 +198,7 @@ For personal rules across all repos, use `~/.claude/CLAUDE.md` or `~/.claude/rul
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Memory: deploy organization-wide CLAUDE.md](https://code.claude.com/docs/en/memory), [Settings reference](https://code.claude.com/docs/en/settings-reference), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: MEM-001, MEM-002, MEM-009
 
@@ -214,7 +214,7 @@ Not relevant to a single developer's machine; recorded so an agent doesn't mista
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Memory: AGENTS.md](https://code.claude.com/docs/en/memory), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: REPO-045, MEM-006, MEM-005
 
@@ -222,7 +222,7 @@ Since v2.1.277, Claude Code reads `AGENTS.md` and `.claude/AGENTS.md` as project
 
 **Project instructions** in `/config`: `claude-md-or-agents-md` (default), `claude-md-and-agents-md`, `claude-md`, `managed-only`. In a settings file it is `pluginConfigs["cc-plugin-agents-md@builtin"].options.instructionFiles` (named `agents-md@builtin` before v2.1.285), read from user, `--settings` or managed settings and ignored in project and local files.
 
-Differences from a CLAUDE.md: no `InstructionsLoaded` hook, not loaded from `--add-dir` directories, and external imports load only if already approved.
+Differences from a CLAUDE.md: `InstructionsLoaded` fires for it only on v2.1.346 or later, not loaded from `--add-dir` directories, and external imports load only if already approved.
 
 **Sharing one file across tools:** a CLAUDE.md containing `@AGENTS.md` plus Claude-only lines works on every version and surface; Claude Code never reads it twice. A `CLAUDE.md → AGENTS.md` symlink breaks on Windows clones without `core.symlinks`. Remove old `SessionStart` hooks that print AGENTS.md: they now add a second copy.
 
@@ -232,7 +232,7 @@ Which other tools read CLAUDE.md is in REPO-045.
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Settings reference](https://code.claude.com/docs/en/settings-reference), [Environment variables](https://code.claude.com/docs/en/env-vars), [Memory](https://code.claude.com/docs/en/memory), [Headless](https://code.claude.com/docs/en/headless)
 - Related: MEM-016, MEM-028, SESS-014
 
@@ -255,7 +255,7 @@ Which other tools read CLAUDE.md is in REPO-045.
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Memory: troubleshoot](https://code.claude.com/docs/en/memory), [Agent SDK: Claude Code features](https://code.claude.com/docs/en/agent-sdk/claude-code-features), [Agent SDK: modifying system prompts](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts), [Cisco: persistent memory compromise in Claude Code](https://blogs.cisco.com/ai/identifying-and-remediating-a-persistent-memory-compromise-in-claude-code)
 - Related: MEM-019, TOK-052, SESS-015, PROMPT-016
 
@@ -276,7 +276,7 @@ So in current Claude Code, the MEMORY.md index arrives like CLAUDE.md: as contex
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Subagents: what loads at startup](https://code.claude.com/docs/en/sub-agents), [Memory](https://code.claude.com/docs/en/memory)
 - Related: ORCH-007, REPO-010, REPO-011, MEM-010
 
@@ -300,7 +300,7 @@ The docs advise restating in the delegation prompt any rule a subagent must keep
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: MEM-003, MEM-013, MEM-008
 
@@ -376,7 +376,7 @@ Our transcripts show how often recall happens in practice: in osrs-tracker-web, 
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Memory: view and edit with /memory](https://code.claude.com/docs/en/memory), [Hooks: InstructionsLoaded](https://code.claude.com/docs/en/hooks)
 - Related: MEM-016, MEM-018, MEM-003
 
@@ -396,7 +396,7 @@ Nothing in Claude Code reviews memory for you. The only automatic hygiene is the
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Memory: enable or disable](https://code.claude.com/docs/en/memory), [Settings reference](https://code.claude.com/docs/en/settings-reference), [Environment variables](https://code.claude.com/docs/en/env-vars)
 - Related: MEM-009, SESS-014, MEM-019
 
@@ -417,7 +417,7 @@ Tested 2026-10-12, v2.1.296, `claude -p`: `--settings` with `autoMemoryDirectory
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Memory](https://code.claude.com/docs/en/memory), [Cloud environments: what carries over](https://code.claude.com/docs/en/cloud-environments), [Subagents](https://code.claude.com/docs/en/sub-agents)
 - Related: REPO-044, TOK-065, MEM-013, MEM-026, MEM-035
 
@@ -440,7 +440,7 @@ Auto memory is the narrowest channel. It is machine-local ("not shared across ma
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [Memory](https://code.claude.com/docs/en/memory), [Managed Agents: dreams](https://platform.claude.com/docs/en/managed-agents/dreams), [anthropics/claude-code#85075](https://github.com/anthropics/claude-code/issues/85075), local v2.1.296 binary strings, [The components of agent memory (2026-11-06)](https://www.anthropic.com/research/components-of-agent-memory)
 - Related: MEM-014, MEM-015, MEM-035, MEM-023, MEM-036
 
@@ -464,7 +464,7 @@ Mitigation (our practice, not documented guidance): when a piece of work ends, d
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Cisco: persistent memory compromise in Claude Code](https://blogs.cisco.com/ai/identifying-and-remediating-a-persistent-memory-compromise-in-claude-code), [Bad Memory, arXiv 2607.14611](https://arxiv.org/abs/2607.14611), [Memory cookbook](https://github.com/anthropics/claude-cookbooks/blob/main/tool_use/memory_cookbook.ipynb), [Managed Agents memory](https://platform.claude.com/docs/en/managed-agents/memory), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: MEM-010, MEM-016, REPO-037, HOOK-025
 
@@ -498,7 +498,7 @@ Practical reading: the write path is the risk (install scripts, other tools, a s
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Memory: audit your instruction files](https://code.claude.com/docs/en/memory), [Commands](https://code.claude.com/docs/en/commands), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: TOK-003, MEM-022, MEM-023, SKILL-030, PROMPT-017
 
@@ -514,7 +514,7 @@ Neither looks at auto memory. Nothing built in audits MEMORY.md for duplicates o
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [claude-md-management plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management), [claude-md-improver SKILL.md](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-md-management/skills/claude-md-improver/SKILL.md), [Memory](https://code.claude.com/docs/en/memory)
 - Related: MEM-021, MEM-023, SKILL-022, MEM-012
 
@@ -536,7 +536,7 @@ Anthropic's plugin in `claude-plugins-official` (v1.0.0) has two parts:
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-02
+- Last verified: 2026-12-15
 - Sources: [Memory: when to add to CLAUDE.md](https://code.claude.com/docs/en/memory), [Best practices: Keep CLAUDE.md short](https://code.claude.com/docs/en/best-practices), [Large codebases](https://code.claude.com/docs/en/large-codebases), [Skills: run and verify your app](https://code.claude.com/docs/en/skills), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: REPO-044, REPO-045, MEM-021, MEM-024, PROMPT-015
 
@@ -558,7 +558,7 @@ Anthropic's plugin in `claude-plugins-official` (v1.0.0) has two parts:
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Evaluating AGENTS.md, arXiv 2602.11988](https://arxiv.org/abs/2602.11988), [Self-improving CLAUDE.md hook (claudefa.st)](https://claudefa.st/blog/tools/hooks/self-improving-claude-md), [ctxharness](https://github.com/FlorianBruniaux/ctxharness), [Auditing Claude Code auto memory (aident.ai)](https://aident.ai/blog/audit-claude-code-auto-memory)
 - Related: MEM-021, MEM-022, MEM-023, HOOK-031
 
@@ -580,7 +580,7 @@ Common thread worth adopting: proposals, not silent edits, and a check that ever
 - Type: comparison
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [GitHub Copilot memory](https://docs.github.com/en/copilot/concepts/agents/copilot-memory), [Codex memories](https://learn.chatgpt.com/docs/customization/memories.md?surface=app), [Cline Memory Bank](https://docs.cline.bot/features/memory-bank), [Cursor forum: memories gone in 2.1](https://forum.cursor.com/t/custom-modes-and-memories-gone-in-2-1/143744), [Cursor forum: are my memories gone?](https://forum.cursor.com/t/are-my-memories-gone/144057)
 - Related: MEM-018, MEM-017, REPO-045, HOOK-034
 
@@ -620,7 +620,7 @@ Consequence: any rule a cloud run, routine or CI job must follow belongs in the 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Worktrees](https://code.claude.com/docs/en/worktrees), [Memory: storage location](https://code.claude.com/docs/en/memory), [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: SESS-004, SESS-009, MEM-006, ORCH-009
 
@@ -637,7 +637,7 @@ Consequence: an edit to CLAUDE.md on a branch affects only sessions on that bran
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Agent SDK: Claude Code features](https://code.claude.com/docs/en/agent-sdk/claude-code-features), [Agent SDK: modifying system prompts](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts), [Headless](https://code.claude.com/docs/en/headless), [Agent SDK: migration guide](https://code.claude.com/docs/en/agent-sdk/migration-guide)
 - Related: ORCH-014, ORCH-015, MEM-009, MEM-016
 
@@ -656,7 +656,7 @@ For our scripted runs: a `claude -p` probe in a scratch folder creates a new `~/
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Projects](https://code.claude.com/docs/en/claude-projects), [Claude chat search and memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)
 - Related: MEM-026, ORCH-001, MEM-031
 
@@ -673,7 +673,7 @@ claude.ai chat memory is a third system: "Claude saves memory as a set of indivi
 - Type: tool
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool), [Tool reference](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference), [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing), [Memory cookbook](https://github.com/anthropics/claude-cookbooks/blob/main/tool_use/memory_cookbook.ipynb), [Managing context on the Claude Developer Platform](https://www.anthropic.com/news/context-management)
 - Related: TOK-038, MEM-031, MEM-019, ORCH-036, CAPI-035
 
@@ -690,7 +690,7 @@ Detail beyond TOK-038:
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool), [Managed Agents memory](https://platform.claude.com/docs/en/managed-agents/memory), [Memory (Claude Code)](https://code.claude.com/docs/en/memory)
 - Related: MEM-030, MEM-014, TOK-038, ORCH-018
 
@@ -713,7 +713,7 @@ Choosing: inside Claude Code, use auto memory and CLAUDE.md, as there is no way 
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [MCP memory server](https://github.com/modelcontextprotocol/servers/tree/main/src/memory), [mem0](https://github.com/mem0ai/mem0), [claude-mem](https://github.com/thedotmack/claude-mem), [basic-memory](https://github.com/basicmachines-co/basic-memory), [Serena](https://github.com/oraios/serena), [claude-subconscious](https://github.com/letta-ai/claude-subconscious), [Graphiti MCP](https://github.com/getzep/graphiti/tree/main/mcp_server), [MCP tool search](https://code.claude.com/docs/en/mcp)
 - Related: MEM-033, TOK-020, TOK-084, HOOK-015
 
@@ -737,7 +737,7 @@ Also seen: agentmemory, supermemory, cognee, mcp-memory-service; cipher (byterov
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Letta: is a filesystem all you need?](https://www.letta.com/blog/benchmarking-ai-agent-memory), [Evaluating AGENTS.md, arXiv 2602.11988](https://arxiv.org/abs/2602.11988), [mem0 README benchmarks](https://github.com/mem0ai/mem0), [Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - Related: MEM-032, REPO-045, MEM-034, TOK-008
 
@@ -755,7 +755,7 @@ No controlled study shows a memory server beating CLAUDE.md plus auto memory on 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: local files and transcripts read 2026-10-12; [osrs-tracker-web CLAUDE.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/main/CLAUDE.md), [osrs-tracker-api CLAUDE.md](https://github.com/osrs-tracker/osrs-tracker-api/blob/main/CLAUDE.md), [osrs-tracker-aws CLAUDE.md](https://github.com/osrs-tracker/osrs-tracker-aws/blob/main/CLAUDE.md)
 - Related: MEM-035, SESS-035, HOOK-036, REPO-001, TOK-003
 
@@ -781,7 +781,7 @@ Memory matters in osrs-tracker-web (a quarter of sessions recall a topic, a fift
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: synthesis of MEM-017, MEM-018, MEM-026, MEM-034; local memory files read 2026-10-12; [osrs-tracker-web](https://github.com/osrs-tracker/osrs-tracker-web)
 - Related: MEM-017, MEM-018, MEM-034, REPO-044
 
@@ -805,7 +805,7 @@ Status 2026-10-14: actioned. The cross-repo and machine-level memories were move
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [The components of agent memory (2026-11-06)](https://www.anthropic.com/research/components-of-agent-memory), [Memory](https://code.claude.com/docs/en/memory)
 - Related: MEM-013, MEM-018, ORCH-023, PROMPT-031
 

@@ -78,7 +78,7 @@ Tested 2026-10-17, npm 11.19.0, Node 24.21.0, a scratch project with typescript 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [npm config: strict-peer-deps](https://docs.npmjs.com/cli/v11/using-npm/config#strict-peer-deps), [npm-ls](https://docs.npmjs.com/cli/v11/commands/npm-ls), [npm/cli#4664](https://github.com/npm/cli/issues/4664)
 - Related: TS-011, NG-002, JSUP-009
 
@@ -103,7 +103,7 @@ So after any bump, run `npm ls --all`; `--strict-peer-deps` helps only for requi
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Nest CLI usages: nest upgrade](https://docs.nestjs.com/cli/usages), [nest-cli upgrade.command.ts at 12.0.8](https://github.com/nestjs/nest-cli/blob/12.0.8/commands/upgrade.command.ts), [ESLint configuration migration guide](https://eslint.org/docs/latest/use/configure/migration-guide), [Migrate to ESLint v10](https://eslint.org/docs/latest/use/migrate-to-10.0.0), [ESLint version support](https://eslint.org/version-support/), [Vitest migration guide](https://vitest.dev/guide/migration), [Jest migration guide](https://jestjs.io/docs/migration-guide), [nodejs/userland-migrations](https://github.com/nodejs/userland-migrations), [Node.js blog: v22 to v24 migrations](https://nodejs.org/en/blog/migrations/v22-to-v24), [nodejs/userland-migrations: v22-to-v24 recipe](https://raw.githubusercontent.com/nodejs/userland-migrations/main/recipes/v22-to-v24/README.md)
 - Related: NG-010, JSUP-004, JSUP-008
 
@@ -114,18 +114,18 @@ Run the vendor's tool first; each says it isn't the whole job.
 | Angular | `ng update`, `ng generate @angular/core:<migration>` | Optional migrations without a TTY, and the opt-outs it writes (NG-010) |
 | NestJS | `nest upgrade` (alias `nest update`, `--dry-run`), in `@nestjs/cli` 12 | "deliberately does not migrate your project to ESM, Vitest, or oxlint"; prints notes on what "can't be migrated automatically" (lifecycle hook order, pipe signatures); update a global CLI first |
 | ESLint | `npx @eslint/migrate-config .eslintrc.json`; `npx codemod @eslint/v9-to-v10` | Migrator output "is not guaranteed to work immediately"; `.eslintrc.js` keeps only evaluated data; "Codemods are a starting point" |
-| Node.js | `npx codemod @nodejs/<recipe>` (40 recipe folders) | The `v22-to-v24` recipe "is on `v0.0.X` because there are missing parts"; no `v24-to-v26` recipe |
+| Node.js | `npx codemod @nodejs/<recipe>` (37 recipe folders on 2026-12-15) | The `v22-to-v24` recipe "is on `v0.0.X` because there are missing parts"; no `v24-to-v26` recipe |
 | Vitest | Migration guide, plus a copyable agent prompt | Jest to Vitest is manual (no official codemod) |
 | Jest 30 | Upgrade guide | Manual; `jest-codemods` is third-party and migrates other runners to Jest |
 | typescript-eslint | None found | Peer ranges (TS-009) |
 
-`nest upgrade` also bumps TypeScript to 6 and `engines.node` to `>=20.19.0`. ESLint 9 "reached end-of-life on 2026-08-06". Both codemod sets say to commit first. Node's README writes `npx codemod @nodejs/<recipe>`, its v22-to-v24 blog post `npx codemod run @nodejs/<recipe>`; neither was run here.
+`nest upgrade` also bumps TypeScript to 6 and `engines.node` to `>=20.19.0`. ESLint 9's EOL started 2026-08-06 (version-support table). Both codemod sets say to commit first. Node's README writes `npx codemod @nodejs/<recipe>`, its v22-to-v24 blog post `npx codemod run @nodejs/<recipe>`; neither was run here.
 
 ## [JSUP-004] Codemod, type-aware rename or agent edit: which for which change
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Tools reference: LSP tool behavior](https://code.claude.com/docs/en/tools-reference), [Best practices: Run sessions in parallel](https://code.claude.com/docs/en/best-practices), [ast-grep FAQ](https://ast-grep.github.io/advanced/faq.html), [ts-morph: renaming](https://ts-morph.com/manipulation/renaming), [How is Google using AI for internal code migrations?](https://arxiv.org/html/2501.06972)
 - Related: JSUP-005, JSUP-006, JSUP-007, ORCH-012, TOK-041
 
@@ -147,7 +147,7 @@ Tested 2026-10-17, Claude Code 2.1.296: this session's LSP tool schema offers ni
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [ast-grep CLI: run](https://ast-grep.github.io/reference/cli/run.html), [ast-grep: rewrite code](https://ast-grep.github.io/guide/rewrite-code.html), [ast-grep FAQ](https://ast-grep.github.io/advanced/faq.html), [ts-morph docs](https://ts-morph.com/), [jscodeshift README](https://github.com/facebook/jscodeshift/blob/main/README.md), npm registry, [ts-morph: performance](https://raw.githubusercontent.com/dsherret/ts-morph/latest/docs/manipulation/performance.md)
 - Related: JSUP-004, JSUP-006, TS-009
 
@@ -187,7 +187,7 @@ Re-run discovery afterwards: zero remaining sites is the done-when.
 - Type: fact
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [How is Google using AI for internal code migrations? (arXiv 2501.06972)](https://arxiv.org/html/2501.06972), [Migrating Code At Scale With LLMs At Google (arXiv 2504.09691)](https://arxiv.org/html/2504.09691), [Airbnb: Accelerating large-scale test migration with LLMs](https://airbnb.tech/ai-ml/accelerating-large-scale-test-migration-with-llms/), [How Anthropic runs large-scale code migrations with Claude Code](https://claude.com/blog/ai-code-migration)
 - Related: JSUP-004, JSUP-006, REPO-019
 
@@ -204,7 +204,7 @@ None used a hand-written codemod for the edits themselves.
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Angular versioning and releases](https://angular.dev/reference/releases), [Angular CLI: ng update](https://angular.dev/cli/update), [Nest CLI usages: nest upgrade](https://docs.nestjs.com/cli/usages), [osrs-tracker-api skill](https://github.com/osrs-tracker/osrs-tracker-api/blob/main/.claude/skills/osrs-tracker-api/SKILL.md)
 - Related: JSUP-003, JSUP-006, JSUP-009, NG-010, TS-004, SESS-021
 
@@ -220,7 +220,7 @@ Each PR passes CI on its own (JSUP-009), so a failure points at one step. Rebase
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [npm-ci](https://docs.npmjs.com/cli/v11/commands/npm-ci), [npm-ls](https://docs.npmjs.com/cli/v11/commands/npm-ls), [osrs-tracker-api skill](https://github.com/osrs-tracker/osrs-tracker-api/blob/main/.claude/skills/osrs-tracker-api/SKILL.md), [Best practices: Give Claude a check to run](https://code.claude.com/docs/en/best-practices)
 - Related: JSUP-002, FLOW-011, FLOW-013, SESS-008
 
@@ -239,7 +239,7 @@ Report the commands and their results (FLOW-011); best practices: "ask Claude fo
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [npm-install](https://docs.npmjs.com/cli/v11/commands/npm-install), [npm-update](https://docs.npmjs.com/cli/v11/commands/npm-update)
 - Related: JSUP-009, JSUP-011
 
@@ -262,7 +262,7 @@ Instead:
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [npm v6 docs: resolving lockfile conflicts](https://docs.npmjs.com/cli/v6/configuring-npm/package-locks), [npm/cli#6989](https://github.com/npm/cli/issues/6989), [parse-conflict-json](https://github.com/npm/parse-conflict-json), [git-checkout: --ours and --theirs](https://git-scm.com/docs/git-checkout)
 - Related: JSUP-010, SESS-025, JSUP-014
 
@@ -283,7 +283,7 @@ Tested 2026-10-17, npm 11.19.0, git 2.43.0: two branches adding `picocolors` and
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference), [Changelog 2026-07-14: default package cooldown](https://github.blog/changelog/2026-07-14-dependabot-version-updates-introduce-default-package-cooldown), [dependabot-core github_actions file fetcher](https://github.com/dependabot/dependabot-core/blob/main/github_actions/lib/dependabot/github_actions/file_fetcher.rb)
 - Related: JSUP-013, JSUP-014, SESS-024
 
@@ -300,7 +300,7 @@ Our three app repos follow the patterns: npm security-only (limit 0 with `applie
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Automating Dependabot with GitHub Actions](https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/automate-dependabot-with-actions), [Troubleshooting Dependabot on GitHub Actions](https://docs.github.com/en/code-security/reference/supply-chain-security/troubleshoot-dependabot/dependabot-on-actions), [Changelog 2021-10-06: Dependabot runs respect `permissions`](https://github.blog/changelog/2021-10-06-github-actions-workflows-triggered-by-dependabot-prs-will-respect-permissions-key-in-workflows/), [dependabot/fetch-metadata README](https://github.com/dependabot/fetch-metadata/blob/main/README.md), [Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
 - Related: JSUP-012, JSUP-014, SESS-024, SURF-002
 
@@ -317,7 +317,7 @@ Safe to auto-merge: patch (and perhaps minor) updates of dev tooling, behind req
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [About Dependabot version updates](https://docs.github.com/en/code-security/concepts/supply-chain-security/about-dependabot-version-updates), [Dependabot pull request comment commands](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-pull-request-comment-commands), [Changelog 2026-01-27: comment command changes](https://github.blog/changelog/2026-01-27-changes-to-github-dependabot-pull-request-comment-commands/), [Dependabot options reference: rebase-strategy](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference)
 - Related: JSUP-001, JSUP-002, JSUP-013, DOC-018
 

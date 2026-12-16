@@ -71,7 +71,7 @@ Research basis:
 - Type: pattern
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Karpathy: LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [Models overview](https://platform.claude.com/docs/en/about-claude/models/overview)
 - Related: RETR-014, RETR-018, JSUP-015, MEM-033
 
@@ -90,7 +90,7 @@ So the questions that matter are about write time and invocation (RETR-018). The
 - Type: recommendation
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Building agents with the Claude Agent SDK](https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk), [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [Large codebases](https://code.claude.com/docs/en/large-codebases), [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 - Related: RETR-003, RETR-011, MCP-034, TOK-041
 
@@ -107,7 +107,7 @@ Anthropic's engineering posts recommend letting the agent search with tools firs
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Boris Cherny on X](https://x.com/bcherny/status/2017824286489383315), [Hacker News comment](https://news.ycombinator.com/item?id=43164253)
 - Related: RETR-002, RETR-013
 
@@ -125,7 +125,7 @@ What the official docs do say is in RETR-002. A grep of `code.claude.com/docs/ll
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)
 - Related: RETR-005, RETR-001, MCP-034, RETR-016
 
@@ -149,7 +149,7 @@ Anthropic's post of 2024-09-19 measured retrieval of chunks cut from long docume
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Contextual embeddings guide](https://github.com/anthropics/claude-cookbooks/blob/main/capabilities/contextual-embeddings/guide.ipynb), [RAG guide](https://github.com/anthropics/claude-cookbooks/blob/main/capabilities/retrieval_augmented_generation/guide.ipynb)
 - Related: RETR-004, RETR-019, CAPI-015
 
@@ -173,7 +173,7 @@ Read the notebook's numbers as one dataset, not as Anthropic's headline.
 - Type: fact
 - Applies to: claude.ai
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [RAG for projects](https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects), [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects)
 - Related: MCP-037, MEM-029, RETR-009
 
@@ -194,7 +194,7 @@ Anthropic's own product thus prefers full context while it fits and search beyon
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Search results](https://platform.claude.com/docs/en/build-with-claude/search-results), [Citations](https://platform.claude.com/docs/en/build-with-claude/citations), [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool), [Files API](https://platform.claude.com/docs/en/build-with-claude/files), [Managed Agents memory](https://platform.claude.com/docs/en/managed-agents/memory), [Embeddings](https://platform.claude.com/docs/en/build-with-claude/embeddings)
 - Related: CAPI-010, TOK-020, MEM-031, RETR-016
 
@@ -213,7 +213,7 @@ None of the platform pages read lists a hosted vector store. Anthropic's own sur
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows), [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [NoLiMa README](https://github.com/adobe-research/NoLiMa), [Context Rot repo](https://github.com/chroma-core/context-rot)
 - Related: RETR-009, TOK-007, FLOW-020, PROMPT-007
 
@@ -232,7 +232,7 @@ For us, the whole corpus in context scored 98–100% top-5 on 300 questions (RET
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), local measurement
 - Related: RETR-008, RETR-004, TOK-007, TOK-090
 
@@ -253,7 +253,7 @@ The token counts are `cache_creation_input_tokens` minus about 1.4k for an empty
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: local measurement, [evals/retrieval](https://github.com/FreekMencke/claude-kb/tree/main/evals/retrieval)
 - Related: RETR-011, RETR-009, RETR-012, RETR-019, MCP-041
 
@@ -285,7 +285,7 @@ Tested 2026-10-20, Claude Code 2.1.304, cloud session, commit `c1ffe45` (990 ent
 - Type: pattern
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: local measurement (RETR-010), [Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval), [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 - Related: RETR-010, RETR-002, RETR-017, MCP-041
 
@@ -313,7 +313,7 @@ The hard rewordings were written with the answer visible, so they are longer and
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: local measurement, [mcp-server/README.md](https://github.com/FreekMencke/claude-kb/blob/main/mcp-server/README.md)
 - Related: RETR-010, RETR-019, MCP-041
 
@@ -331,7 +331,7 @@ A wrong "the knowledge base says" is worse than "no entry". We tested whether se
 - Type: comparison
 - Applies to: general
 - Confidence: unverified
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Codex prompt](https://github.com/openai/codex/blob/main/codex-rs/core/gpt_5_codex_prompt.md), [Cursor: semantic search](https://cursor.com/blog/semsearch), [Cline: why we don't index](https://cline.bot/blog/why-cline-doesnt-index-your-codebase-and-why-thats-a-good-thing), [Sourcegraph Cody 5.3 FAQ](https://5.3.sourcegraph.com/cody/faq), [VS Code workspace context](https://code.visualstudio.com/docs/agents/reference/workspace-context), [Augment: real-time index](https://www.augmentcode.com/blog/a-real-time-index-for-your-codebase-secure-personal-scalable), [Context7 README](https://github.com/upstash/context7)
 - Related: RETR-003, TOK-084, MCP-034
 
@@ -354,7 +354,7 @@ Both camps index code, which changes every minute and is written for compilers. 
 - Type: pattern
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Karpathy: LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), [tobi/qmd README](https://github.com/tobi/qmd)
 - Related: RETR-001, RETR-010, RETR-016, DOC-016
 
@@ -388,7 +388,7 @@ Our lookups are local ("which flag", "which version"), and entries already link 
 - Type: tool
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [sqlite-vec README](https://github.com/asg017/sqlite-vec), [Orama README](https://github.com/oramasearch/orama), [Embeddings (Claude docs)](https://platform.claude.com/docs/en/build-with-claude/embeddings), [Contextual embeddings guide](https://github.com/anthropics/claude-cookbooks/blob/main/capabilities/contextual-embeddings/guide.ipynb)
 - Related: RETR-020, RETR-004, RETR-007
 
@@ -406,7 +406,7 @@ The embeddings are the easy part. The ongoing costs are an API key in the deploy
 - Type: comparison
 - Applies to: general
 - Confidence: unverified
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [BEIR](https://arxiv.org/abs/2104.08663), [BrowseComp-Plus](https://arxiv.org/abs/2508.06600), [SAGE](https://arxiv.org/abs/2602.05975), [Self-Route](https://arxiv.org/abs/2407.16833), [LaRA README](https://github.com/Alibaba-NLP/LaRA)
 - Related: RETR-011, RETR-008, RETR-010
 
@@ -426,7 +426,7 @@ Re-check the figures against the papers before quoting them.
 - Type: recommendation
 - Applies to: Claude Code, claude.ai
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: local measurement (RETR-010, RETR-012), [README: re-verification routine](https://github.com/FreekMencke/claude-kb/blob/main/README.md#re-verification-routine), [README: Changing the lookup skill](https://github.com/FreekMencke/claude-kb/blob/main/README.md#changing-the-lookup-skill)
 - Related: RETR-001, RETR-019, RETR-025, RETR-030, RETR-031, MCP-038, MCP-040, SKILL-015
 
@@ -446,7 +446,7 @@ So effort pays off most in triggering, coverage and verification. A better ranke
 - Type: recommendation
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), [RAG guide](https://github.com/anthropics/claude-cookbooks/blob/main/capabilities/retrieval_augmented_generation/guide.ipynb), [mcp-server/tests/kb-index.test.ts](https://github.com/FreekMencke/claude-kb/blob/main/mcp-server/tests/kb-index.test.ts), local measurement
 - Related: RETR-010, RETR-012, RETR-005, CAPI-015, SKILL-025
 
@@ -467,7 +467,7 @@ So effort pays off most in triggering, coverage and verification. A better ranke
 - Type: anti-pattern
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Building agents with the Claude Agent SDK](https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk), local measurement (RETR-010), [README design decisions](https://github.com/FreekMencke/claude-kb/blob/main/README.md#design-decisions)
 - Related: RETR-002, RETR-010, RETR-016, MEM-033, TOK-084
 
@@ -494,7 +494,7 @@ The README's rule already says this: "Revisit if lookups start failing."
 - Type: recommendation
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [KCS v6 Practices Guide, Technique 4.1: Reuse is Review](https://library.serviceinnovation.org/KCS/KCS_v6/KCS_v6_Practices_Guide/030/030/040/020) (accessed 2026-10-30), local measurement (RETR-025)
 - Related: RETR-018, RETR-022, RETR-024, RETR-025, RETR-032
 
@@ -513,7 +513,7 @@ The recommendation is our inference; KCS says nothing about agents.
 - Type: pattern
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [Software Engineering at Google, ch. 10: Documentation](https://abseil.io/resources/swe-book/html/ch10.html) (accessed 2026-10-30)
 - Related: RETR-021, RETR-023, RETR-024
 
@@ -531,7 +531,7 @@ A date only says someone looked. Whether the source still says the claim needs a
 - Type: pattern
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [Harness engineering: leveraging Codex in an agent-first world, OpenAI, 2026-02-11](https://openai.com/index/harness-engineering/) (curl got 403 on 2026-10-30; read as the [Wayback copy of 2026-10-17](http://web.archive.org/web/20261017224725/https://openai.com/index/harness-engineering/))
 - Related: RETR-022, RETR-024, RETR-026
 
@@ -549,7 +549,7 @@ Our equivalent is the routine plus `scripts/check-kb.ts` in CI.
 - Type: comparison
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [LLM Wiki, Andrej Karpathy (gist)](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (accessed 2026-10-30)
 - Related: RETR-004, RETR-021, RETR-023, RETR-026
 
@@ -569,7 +569,7 @@ Karpathy's gist has the model health-check a wiki periodically: "contradictions 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [scripts/kb-usage.ts](https://github.com/FreekMencke/claude-kb/blob/main/scripts/kb-usage.ts), local measurement: `node scripts/kb-usage.ts --from 2026-10-15 --to 2026-10-28 --period all`, one user's transcripts on one machine, outside `-tmp` projects, tool calls deduplicated
 - Related: RETR-018, RETR-021, RETR-012, RETR-029
 
@@ -589,7 +589,7 @@ Query text stays in a git-ignored folder: the labels were reviewed by hand befor
 - Type: fact
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [scripts/check-sources.ts](https://github.com/FreekMencke/claude-kb/blob/main/scripts/check-sources.ts), local measurement: `node scripts/check-sources.ts`, run twice about 30 minutes apart on 2026-10-30
 - Related: RETR-021, RETR-022, RETR-023, RETR-027
 
@@ -610,7 +610,7 @@ Third-party text stays out of this public repo: hashes and reports only, with te
 - Type: fact
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [scripts/check-sources.ts](https://github.com/FreekMencke/claude-kb/blob/main/scripts/check-sources.ts), local measurement: `node scripts/check-sources.ts`, two runs on 2026-10-30, the sweep in FreekMencke/claude-kb#352
 - Related: RETR-022, RETR-026, RETR-018
 
@@ -626,7 +626,7 @@ The convention that makes it work: double quotes mean source text. Own examples 
 - Type: recommendation
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [Doc2Query--: When Less is More, Gospodinov, MacAvaney and Macdonald, ECIR 2023](https://arxiv.org/abs/2301.03266) (abstract read 2026-10-30; paper's method not read)
 - Related: RETR-010, RETR-011, RETR-020, RETR-025, RETR-029
 
@@ -643,7 +643,7 @@ Next step only if the real set grows and vocabulary misses appear. The LLM reran
 - Type: fact
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [evals/retrieval](https://github.com/FreekMencke/claude-kb/blob/main/evals/retrieval/README.md), local measurement: `node evals/retrieval/run.ts bm25 && node evals/retrieval/score.ts` with `WEIGHTS` in `mcp-server/kb-index.ts` at `[10, 3, 2, 1]` and `[10, 3, 0, 1]`, clearing `evals/results/retrieval/` between runs, at commit 2632565 plus `evals/retrieval/real.json`
 - Related: RETR-010, RETR-019, RETR-025
 
@@ -664,7 +664,7 @@ Differences this small are noise at these sample sizes (RETR-010: a rerun moved 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: local measurement: `claude plugin eval . --eval-dir eval-answers --ablation with-without --model claude-opus-5-5 --judge-model sonnet --allow-real-servers --runs 1`, v2.1.296, 2026-10-30; [Plugin evals](https://code.claude.com/docs/en/plugin-evals)
 - Related: RETR-018, RETR-019, RETR-031, TOK-117
 
@@ -688,7 +688,7 @@ Don't read 100% as accuracy:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [eval-answers](https://github.com/FreekMencke/claude-kb/blob/main/eval-answers), local measurement: hand reading of the 40 plugin answers in RETR-030 against their entries, 2026-10-30, not blinded
 - Related: RETR-018, RETR-030, RETR-033, MCP-041, TOK-117, OG-001, TS-011, KUBE-003
 
@@ -708,7 +708,7 @@ All 40 plugin answers passed their graders, which check that facts are present, 
 - Type: comparison
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [How Content is Verified in Guru](https://help.getguru.com/docs/verifying-and-unverifying-cards) (accessed 2026-10-30)
 - Related: RETR-021, RETR-022, RETR-025
 
@@ -725,7 +725,7 @@ For us:
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-10-30
+- Last verified: 2026-12-15
 - Sources: [eval-answers](https://github.com/FreekMencke/claude-kb/blob/main/eval-answers), local measurement: the 20 answer cases with the route forced, and one blind reader, 2026-10-30
 - Related: RETR-018, RETR-030, RETR-031
 

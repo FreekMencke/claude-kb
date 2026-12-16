@@ -88,7 +88,7 @@ Research basis:
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Artifacts: compare alternatives, tune with interactive controls, draft a design canvas, availability](https://code.claude.com/docs/en/artifacts), [What's new, week 34](https://code.claude.com/docs/en/whats-new/2026-w34), [Desktop: auto-verify changes](https://code.claude.com/docs/en/desktop)
 - Related: DESIGN-002, DESIGN-007, SURF-006, SURF-008, SURF-016, FLOW-004, FLOW-014
 
@@ -126,7 +126,7 @@ Tested 2026-10-16, v2.1.296, desktop WSL: `DesignSync` was a deferred tool in th
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Improving frontend design through Skills (2025-11-12)](https://claude.com/blog/improving-frontend-design-through-skills), [frontend-design SKILL.md](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md), [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), [Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5)
 - Related: DESIGN-004, DESIGN-005
 
@@ -144,7 +144,7 @@ Tested 2026-10-16, v2.1.296, desktop WSL: `DesignSync` was a deferred tool in th
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Prompting Claude Sonnet 5: design and frontend defaults](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5), [Prompting Claude Opus 5.5: frontend design defaults](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), [frontend-design SKILL.md](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md)
 - Related: DESIGN-003, DESIGN-005, DESIGN-006, DESIGN-022, DESIGN-027, DESIGN-030, PROMPT-009
 
@@ -162,7 +162,7 @@ Tested (DESIGN-027 to DESIGN-030): whole designs converged; one small choice at 
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [claude-code: frontend-design SKILL.md](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md), [claude-plugins-official copy](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md), [anthropics/skills copy](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md), [Artifacts: improve the visual design](https://code.claude.com/docs/en/artifacts), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: DESIGN-003, DESIGN-004, SURF-016, SKILL-048
 
@@ -176,7 +176,7 @@ Tested (DESIGN-027 to DESIGN-030): whole designs converged; one small choice at 
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Artifacts: improve the visual design, page constraints](https://code.claude.com/docs/en/artifacts), [Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)
 - Related: DESIGN-002, DSKILL-001, DESIGN-034, DESIGN-035, DESIGN-036, DESIGN-037, DESIGN-041, DESIGN-042, DESIGN-043, DESIGN-044, DESIGN-045, SURF-016, MEM, REPO-044
 
@@ -186,7 +186,7 @@ Tested (DESIGN-027 to DESIGN-030): whole designs converged; one small choice at 
 
 **What a token block needs:** colours by role (surface, text, accent, borders, states), typefaces and their roles (with the figure style per role, such as tabular for data, DESIGN-034), a type scale, a spacing scale, radii by surface type, shadow rules per kind of surface (DESIGN-041) and motion rules, and real examples. Roles beat raw hexes: Claude can apply `accent for links and primary actions`, not "#10b981 somewhere".
 
-**Fonts in artifacts:** Google Fonts is "the one external font source an artifact page can load from"; Claude inlines any other typeface as a `@font-face` data URI with a fallback stack. External images are blocked by the CSP. A private brand font in an artifact therefore costs data-URI tokens on every publish. Google's served files also lack most OpenType features (`case`, `zero`, stylistic sets), so an artifact that needs them inlines the font too (DESIGN-035).
+**Fonts in artifacts:** the page "can load typefaces from Google Fonts"; Claude "inlines any other typeface as a `@font-face` data URI" with a fallback stack. External images are blocked by the CSP. A private brand font in an artifact therefore costs data-URI tokens on every publish. Google's served files also lack most OpenType features (`case`, `zero`, stylistic sets), so an artifact that needs them inlines the font too (DESIGN-035).
 
 **Note:** the docs' sample block uses "Inter for body", which Anthropic's own design guidance lists as a generic default (OVERLAPS.md, Resolved conflicts). It is a format example; choose your own type.
 
@@ -194,11 +194,11 @@ Tested (DESIGN-027 to DESIGN-030): whole designs converged; one small choice at 
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Best practices: Give Claude a check to run](https://code.claude.com/docs/en/best-practices), [Desktop: auto-verify changes](https://code.claude.com/docs/en/desktop), [Vision: limitations](https://platform.claude.com/docs/en/build-with-claude/vision), [frontend-design SKILL.md](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md), [WCAG 2.2: contrast (minimum), non-text contrast](https://www.w3.org/TR/WCAG22/)
 - Related: FLOW-004, FLOW-014, SURF-006, REPO-021, TOK-043, DESIGN-008, DESIGN-013
 
-The loop is FLOW-004's: implement, screenshot the result, compare it with the design, fix the differences. Best practices lists "A browser screenshot next to the mockup" as a check Claude can run, and says "ask Claude for *evidence*: the command it ran and its output, or the screenshot". After Claude says it's done, `/verify` "has Claude build and run the app and look at the result". The desktop Browser pane does this "after every edit" unless `"autoVerify": false` is set (SURF-006).
+The loop is FLOW-004's: implement, screenshot the result, compare it with the design, fix the differences. Best practices lists "A browser screenshot next to the mockup" as a check Claude can run, and says "ask Claude for *evidence*: the command it ran and its output, or the screenshot". After Claude says it's done, `/verify` "has Claude build and run the app and look at the result". The desktop Browser pane does this ("Claude automatically verifies code changes after editing files") unless `"autoVerify": false` is set (SURF-006).
 
 **Split the check by question:**
 - **Screenshots** for overall look, hierarchy, balance and anything a token can't express.
@@ -212,7 +212,7 @@ Anthropic's vision page says "Claude's coordinate and localization outputs are a
 - Type: fact
 - Applies to: Claude Code, Claude API, claude.ai
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Vision](https://platform.claude.com/docs/en/build-with-claude/vision), [Prompting Claude Opus 5.5: tools for complex visual inputs](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), [Introducing Claude Opus 4.7](https://www.anthropic.com/news/claude-opus-4-7)
 - Related: DESIGN-007, DESIGN-011, TOK-043, IMG-001
 
@@ -229,7 +229,7 @@ Image cost and context effects are in TOK-043.
 - Type: pattern
 - Applies to: Claude Code, claude.ai
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Artifacts: compare alternatives](https://code.claude.com/docs/en/artifacts), [frontend-design SKILL.md](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md), [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - Related: DESIGN-007, DESIGN-010, DESIGN-013, FLOW-004
 
@@ -248,7 +248,7 @@ Image cost and context effects are in TOK-043.
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design), [Get started with Claude Design: known limitations](https://support.claude.com/en/articles/14604416-get-started-with-claude-design), [Artifacts: improve the visual design](https://code.claude.com/docs/en/artifacts)
 - Related: DESIGN-002, DESIGN-006, DESIGN-007, DSKILL-001
 
@@ -266,7 +266,7 @@ Validate the result by building one or two test pages from the tokens alone and 
 - Type: recommendation
 - Applies to: general
 - Confidence: unverified
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Custom visuals in chat: tips](https://support.claude.com/en/articles/13979539-custom-visuals-in-chat), [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), [Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5), [Introducing Claude Opus 4.7](https://www.anthropic.com/news/claude-opus-4-7)
 - Related: DESIGN-008, DESIGN-026, DESIGN-027, ORCH-030, ORCH-028, FLOW-009
 
@@ -314,7 +314,7 @@ Merged into DSKILL-001 (kb-design-skills.md) on 2026-10-23. Read that file for t
 - Type: tool
 - Applies to: Claude Code, claude.ai
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [theme-factory](https://github.com/anthropics/skills/blob/main/skills/theme-factory/SKILL.md), [brand-guidelines](https://github.com/anthropics/skills/blob/main/skills/brand-guidelines/SKILL.md), [canvas-design](https://github.com/anthropics/skills/blob/main/skills/canvas-design/SKILL.md), [algorithmic-art](https://github.com/anthropics/skills/blob/main/skills/algorithmic-art/SKILL.md), [web-artifacts-builder and its init script](https://github.com/anthropics/skills/blob/main/skills/web-artifacts-builder/SKILL.md)
 - Related: DESIGN-005, DESIGN-003, DESIGN-023, SKILL
 
@@ -332,7 +332,7 @@ Besides frontend-design (DESIGN-005), five skills touch visual design. Each path
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Radix Colors: understanding the scale](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale), [Radix Colors: composing a palette](https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette), [Material Web: color](https://github.com/material-components/material-web/blob/main/docs/theming/color.md)
 - Related: DESIGN-006, DESIGN-016, DESIGN-018, DESIGN-021
 
@@ -375,7 +375,7 @@ Neither system says how to pick the brand hue. That comes from the brief's subje
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [WCAG 3.0 Working Draft, 2026-09-10](https://www.w3.org/TR/wcag-3.0/), [APCA README](https://github.com/Myndex/apca-w3/blob/master/README.md), [Radix Colors: understanding the scale](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale), [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - Related: DESIGN-007, DESIGN-016, DESIGN-019
 
@@ -406,7 +406,7 @@ Dark mode keeps the roles and re-picks the tones; it isn't the light palette inv
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [npm registry](https://registry.npmjs.org/), [culori](https://culorijs.org/), [Leonardo](https://github.com/adobe/leonardo), [Radix Colors](https://www.radix-ui.com/colors), [material-color-utilities](https://github.com/material-foundation/material-color-utilities), [Color.js](https://colorjs.io/), [utopia-core](https://www.npmjs.com/package/utopia-core)
 - Related: DESIGN-016, DESIGN-017, DESIGN-020, SURF-016
 
@@ -428,7 +428,7 @@ All loaded over the CDN except `@radix-ui/colors`, which loads per-scale CSS fil
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Utopia](https://utopia.fyi/), [Utopia type calculator](https://utopia.fyi/type/calculator/), [webtypography.net 2.1.2, quoting Bringhurst](https://webtypography.net/2.1.2), [Butterick: line length](https://practicaltypography.com/line-length.html), [Butterick: point size](https://practicaltypography.com/point-size.html), [WCAG 2.2 Understanding 1.4.8](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html), [MDN: text-wrap](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap), [Google Fonts Knowledge source (google/fonts, `cc-by-sa/knowledge`)](https://github.com/google/fonts/tree/main/cc-by-sa/knowledge)
 - Related: DESIGN-004, DESIGN-005, DESIGN-019, DESIGN-021, DESIGN-032, DESIGN-033, DESIGN-034
 
@@ -447,7 +447,7 @@ All loaded over the CDN except `@radix-ui/colors`, which loads per-scale CSS fil
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [DTCG Format 2025.10](https://www.designtokens.org/TR/2025.10/format/), [DTCG Color 2025.10](https://www.designtokens.org/TR/2025.10/color/), [Material Web: theming](https://github.com/material-components/material-web/blob/main/docs/theming/README.md), [Style Dictionary: DTCG](https://styledictionary.com/info/dtcg/), [Terrazzo docs](https://terrazzo.app/docs/), [Tailwind CSS v4.0](https://tailwindcss.com/blog/tailwindcss-v4)
 - Related: DESIGN-006, DSKILL-001, DESIGN-015, DESIGN-024
 
@@ -463,7 +463,7 @@ All loaded over the CDN except `@radix-ui/colors`, which loads per-scale CSS fil
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Lovable: design guidance (redirects to the prompt library since 2026-11)](https://docs.lovable.dev/features/design-guidance), [OpenAI: designing frontends with GPT-5.4](https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4), [Every Layout: layouts](https://every-layout.dev/layouts/), [MDN: grid template areas](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Grid_template_areas), [NN/g: F-shaped pattern](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/), [web-features 3.43.0](https://www.npmjs.com/package/web-features)
 - Related: DESIGN-003, DESIGN-004, DESIGN-024, DESIGN-027
 
@@ -484,7 +484,7 @@ All loaded over the CDN except `@radix-ui/colors`, which loads per-scale CSS fil
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Tailwind `theme.css`](https://github.com/tailwindlabs/tailwindcss/blob/main/packages/tailwindcss/theme.css), [Tailwind: theme variables](https://tailwindcss.com/docs/theme), [shadcn/ui: theming](https://ui.shadcn.com/docs/theming), [shadcn changelog: shadcn create (2025-12-12)](https://github.com/shadcn-ui/ui/blob/main/apps/v4/content/docs/changelog/2025-12-shadcn-create.mdx), [shadcn/ui: skills](https://ui.shadcn.com/docs/skills)
 - Related: DESIGN-003, DESIGN-014, DESIGN-015, DESIGN-021
 
@@ -500,7 +500,7 @@ All loaded over the CDN except `@radix-ui/colors`, which loads per-scale CSS fil
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Atomic Design, chapter 2](https://atomicdesign.bradfrost.com/chapter-2/), [Cursor for designers](https://cursor.com/for/designers), [v0 docs: Design Systems 2.0](https://v0.app/docs/llms.txt), [Lovable: design systems](https://docs.lovable.dev/features/design-systems), [Project Wallace css-analyzer](https://github.com/projectwallace/css-analyzer), [Playwright: visual comparisons](https://playwright.dev/docs/test-snapshots)
 - Related: DESIGN-006, DESIGN-010, DESIGN-021, DESIGN-007, REPO-021, REPO-044
 
@@ -523,14 +523,14 @@ A checker subagent can run these and return numbers (REPO-021).
 - Type: pattern
 - Applies to: general
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Dow et al.: parallel prototyping (submitted version)](https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelPrototyping2010-submitted.pdf), [Design Council: the Double Diamond](https://www.designcouncil.org.uk/our-resources/the-double-diamond/), [NN/g: 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/), [NN/g: design critiques](https://www.nngroup.com/articles/design-critiques/), [Impeccable: critique.md](https://github.com/pbakaus/impeccable/blob/main/.agent/skills/impeccable/reference/critique.md), [OneRedOak: design-review agent](https://github.com/OneRedOak/claude-code-workflows/blob/main/design-review/design-review-agent.md)
 - Related: DESIGN-001, DESIGN-004, DESIGN-009, DSKILL-001, DESIGN-027, DESIGN-029, REPO-021
 
 **Diverge before refining.** Dow et al. (2010): novice designers who made several prototypes before feedback beat those who refined one at a time, "as measured by click-through data and expert ratings", and raters "found Parallel prototypes to be more diverse". The Double Diamond's second diamond "encourages people to give different answers to the clearly defined problem". So ask for 3–4 directions (DESIGN-004) and have a person pick, shown as swatches and type samples rather than hex codes and font names. In our tests, half of Claude's proposed directions repeated across runs (DESIGN-029), and its own pick added template chrome (DESIGN-027).
 
 **Score against a rubric, not taste.** NN/g: critiques need "Agreed-upon design objectives for the work"; "Without these, any feedback is subjective and baseless."
-- Impeccable's critique scores Nielsen's ten heuristics 0–4 ("Most real interfaces score 20-32 out of 40") and starts with a "Design Specificity Verdict": "Does the result feel authored for this product, or category-interchangeable?"
+- Impeccable's critique scores Nielsen's ten heuristics 0–4 ("most real interfaces land between 20 and 32 out of 40") and starts with a "Design Specificity Verdict": "State whether the work feels authored for this product or category-interchangeable"
 - OneRedOak's reviewer runs phases from interaction flow to accessibility and triages "[Blocker]" to "[Nitpick]". Its principles file is a SaaS-dashboard checklist ("Persistent Left Sidebar"), so it would bias a marketing-site review.
 
 **For Claude:** score in a subagent against the brief's objectives plus the specificity question, and cite measured values (DESIGN-007).
@@ -539,7 +539,7 @@ A checker subagent can run these and return numbers (REPO-021).
 - Type: fact
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Design Creativity Bench, arXiv 2610.11539 (2026-10-08)](https://arxiv.org/html/2610.11539), [Enabling Creative Exploration for Vibe Design Agents, arXiv 2609.15078 (2026-09-14)](https://arxiv.org/html/2609.15078), [Interrogating Design Homogenization in Web Vibe Coding, arXiv 2603.13036](https://arxiv.org/abs/2603.13036), [Design2Code, arXiv 2403.03163](https://arxiv.org/abs/2403.03163), [WebDev Arena](https://news.lmarena.ai/webdev-arena)
 - Related: DESIGN-003, DESIGN-011, DESIGN-025, DESIGN-027
 
@@ -558,7 +558,7 @@ A checker subagent can run these and return numbers (REPO-021).
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Prompting Claude Opus 5.5: frontend design defaults](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), [Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5), [frontend-design SKILL.md](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md), local test
 - Related: DESIGN-003, DESIGN-004, DESIGN-025, DESIGN-026, DESIGN-028, PROMPT-009
 
@@ -592,8 +592,8 @@ Tested 2026-10-16, v2.1.296, terminal `-p` launched from desktop WSL, 19:05–19
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
-- Sources: [CLI reference: --safe-mode, --disable-slash-commands, --tools, --bare](https://code.claude.com/docs/en/cli-reference), [Run Claude Code programmatically: costs when resuming](https://code.claude.com/docs/en/headless), local test
+- Last verified: 2026-12-15
+- Sources: [CLI reference: --safe-mode, --disable-slash-commands, --tools, --bare](https://code.claude.com/docs/en/cli-reference), [Run Claude Code programmatically: costs when resuming](https://code.claude.com/docs/en/headless), local test, [Debug your config](https://code.claude.com/docs/en/debug-your-config)
 - Related: DESIGN-027, DESIGN-001, MEM-028, SKILL-048
 
 A prompt test in `claude -p` picks up your CLAUDE.md, plugins (frontend-design), skills and output style unless you strip them. With a claude.ai login `--bare` is out: its help says `Anthropic auth is strictly ANTHROPIC_API_KEY or apiKeyHelper`. What worked:
@@ -604,7 +604,7 @@ claude -p "$(cat prompt.txt)" --model claude-sonnet-5-5 --safe-mode --disable-sl
   --strict-mcp-config --max-turns 8 --max-budget-usd 1.5 --output-format json
 ```
 
-- `--safe-mode`: the docs say CLAUDE.md, skills, plugins and "output styles… do not load". In the probe, CLAUDE.md and plugin skills went, but bundled skills (`artifact-design`, `dataviz`) and the user's chosen Concise output style stayed.
+- `--safe-mode`: the debug-your-config page lists CLAUDE.md, skills, plugins, hooks, MCP servers, commands, agents and "Custom output styles" among the customizations it disables. In the probe, CLAUDE.md and plugin skills went, but bundled skills (`artifact-design`, `dataviz`) and the user's chosen Concise output style stayed.
 - `--disable-slash-commands` ("Disable all skills and commands") removed the bundled skills.
 - `--settings '{"outputStyle":"default"}'` removed the output style.
 - `--tools` dropped the Artifact tool, which a `-p` child of a desktop session otherwise gets (DESIGN-001).
@@ -617,7 +617,7 @@ Tested 2026-10-16, v2.1.296, terminal `-p` launched from desktop WSL.
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Prompting Claude Sonnet 5: design and frontend defaults](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5), [Lovable: design guidance (redirects to the prompt library since 2026-11)](https://docs.lovable.dev/features/design-guidance), [Lovable changelog](https://docs.lovable.dev/changelog), local test
 - Related: DESIGN-027, DESIGN-030, DESIGN-025, DESIGN-004, DESIGN-001, DESIGN-028
 
@@ -637,7 +637,7 @@ Tested 2026-10-16, v2.1.296, terminal `-p` launched from desktop WSL, 19:39–19
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Lovable: design guidance](https://docs.lovable.dev/features/design-guidance), [Prompting Claude Sonnet 5: design and frontend defaults](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5), [frontend-design SKILL.md](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md), [Run Claude Code programmatically: continue conversations](https://code.claude.com/docs/en/headless), local tests
 - Related: DESIGN-029, DESIGN-031, DESIGN-027, DESIGN-004, DESIGN-022, DESIGN-003, DESIGN-028
 
@@ -676,7 +676,7 @@ Tested 2026-10-16, v2.1.296, terminal `-p` launched from desktop WSL: 19:50–19
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: unverified
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design), [Artifacts: compare alternatives](https://code.claude.com/docs/en/artifacts), local tests (DESIGN-030)
 - Related: DESIGN-030, DESIGN-009, DESIGN-010, DESIGN-006, DESIGN-024, DESIGN-021
 
@@ -797,7 +797,7 @@ Tested 2026-10-23, 0.4.0, Node 24.21.0: our fixture linted clean; VoltAgent's 84
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-10-23
+- Last verified: 2026-12-15
 - Sources: [Memory: CLAUDE.md, AGENTS.md and imports](https://code.claude.com/docs/en/memory), [Artifacts: improve the visual design](https://code.claude.com/docs/en/artifacts), local test
 - Related: DESIGN-006, DESIGN-027, DESIGN-028, DESIGN-036, MEM-005
 
@@ -822,7 +822,7 @@ Tested 2026-10-23, 0.4.0, Node 24.21.0: our fixture linted clean; VoltAgent's 84
 - Type: comparison
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-23
+- Last verified: 2026-12-15
 - Sources: [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md/tree/3b605329240ce735b510037cca322f1831fdd7f8), [VoltAgent/awesome-claude-design](https://github.com/VoltAgent/awesome-claude-design/tree/8f746b5bbb69cc7544fa850c126a71f754091951), [bergside/awesome-design-skills](https://github.com/bergside/awesome-design-skills/tree/f631a09b4fcc0166f2e2c1a8c81906ef680c57e8), [rohitg00/awesome-claude-design](https://github.com/rohitg00/awesome-claude-design/tree/7f60ee56b9340f8c2671a08c2d8aab4037546a64), [The Component Gallery](https://component.gallery), [Mobbin](https://mobbin.com)
 - Related: DSKILL-001, DESIGN-036, DESIGN-039, DESIGN-040, OSS-009
 
@@ -847,7 +847,7 @@ How they were made isn't documented, and the values may be approximate: of the 2
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [15 U.S.C. § 1125 (Lanham Act § 43)](https://www.law.cornell.edu/uscode/text/15/1125), [Wal-Mart v. Samara Bros., 529 U.S. 205 (2000)](https://www.law.cornell.edu/supremecourt/text/529/205), [Two Pesos v. Taco Cabana, 505 U.S. 763 (1992)](https://www.law.cornell.edu/supremecourt/text/505/763), [USPTO: likelihood of confusion](https://www.uspto.gov/trademarks/search/likelihood-confusion), [VoltAgent/awesome-claude-design: licence and disclaimer](https://github.com/VoltAgent/awesome-claude-design/blob/8f746b5bbb69cc7544fa850c126a71f754091951/README.md)
 - Related: DESIGN-038, DESIGN-004, DESIGN-010, OSS-009, OSS-011
 
@@ -864,7 +864,7 @@ Not legal advice; US sources only (EU and Benelux law not read). MIT covers a co
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-10-23
+- Last verified: 2026-12-15
 - Sources: [Claude Code security: prompt injection](https://code.claude.com/docs/en/security), [Memory: imports](https://code.claude.com/docs/en/memory), [typeui.sh 0.7.1 on npm](https://www.npmjs.com/package/typeui.sh), [bergside/awesome-design-skills](https://github.com/bergside/awesome-design-skills/tree/f631a09b4fcc0166f2e2c1a8c81906ef680c57e8)
 - Related: DESIGN-037, DESIGN-038, SKILL-041, SKILL-068, SKILL-069, SKILL-070, SKILL-073
 
@@ -948,7 +948,7 @@ Tested 2026-10-23, tailwindcss@4.3.3, Chromium 156, one page, summed RGB differe
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [CSS Color Adjustment 1 (CR Snapshot, 16 December 2025)](https://www.w3.org/TR/css-color-adjust-1/), [MDN: forced-colors](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors), [Edge blog: styling for forced colors (2020-09-17, read from the Wayback copy)](https://blogs.windows.com/msedgedev/2020/09/17/styling-for-windows-high-contrast-with-new-standards-for-forced-colors/), [Understanding WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), [WCAG 2.2: 2.4.13 Focus Appearance](https://www.w3.org/TR/WCAG22/#focus-appearance), local test, [Hallmark craft.md @4f6a46c (community)](https://github.com/Nutlope/hallmark/blob/4f6a46c/skills/hallmark/references/craft.md)
 - Related: ACCESS-014, UIREV-007, DESIGN-041, DESIGN-043, DESIGN-045
 
@@ -970,7 +970,7 @@ Tested 2026-10-23, tailwindcss@4.3.3, playwright@1.64.1, Chromium 156 `forcedCol
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [CSS Backgrounds 3: box-shadow](https://drafts.csswg.org/css-backgrounds-3/#box-shadow), [Filter Effects 1](https://drafts.csswg.org/filter-effects-1/), [MDN: drop-shadow()](https://developer.mozilla.org/en-US/docs/Web/CSS/filter-function/drop-shadow), [CSS Color Adjustment 1: print-color-adjust](https://www.w3.org/TR/css-color-adjust-1/#print-color-adjust), [CSSWG wiki: print backgrounds](https://wiki.csswg.org/ideas/print-backgrounds), [web.dev: simplify paint complexity](https://web.dev/articles/simplify-paint-complexity-and-reduce-paint-areas), local test, [MDN: filter](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter)
 - Related: DESIGN-042, DESIGN-044, ANIM-008, CSS-015
 

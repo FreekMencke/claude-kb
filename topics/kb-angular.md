@@ -56,21 +56,20 @@ Research basis:
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Angular versioning and releases](https://angular.dev/reference/releases) ([source](https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md)), npm registry (`npm view @angular/core time --json`, `npm view @angular/core dist-tags`)
 - Related: NG-002, NG-010
 
 From v22, Angular ships a major every 12 months instead of every 6. The releases page: "A major release every 12 months", "4-6 minor releases for each major release", and "Until Angular v22, Angular had a 6-month major release cycle, with 1-3 minor releases for each major release". Majors "are typically supported for 24 months": 12 months active, then 12 months LTS, when "Only critical fixes and security patches are released".
 
-The page's table on 2026-10-17:
+The page's table on 2026-12-15 (the ^20.0.0 row, LTS ending 2026-11-28, is gone):
 
 | Version | Status | Released | Active ends | LTS ends |
 |---|---|---|---|---|
 | ^22.0.0 | Active | 2026-06-03 | 2027-06 | 2028-06 |
 | ^21.0.0 | LTS | 2025-11-19 | 2026-06-03 | 2027-06 |
-| ^20.0.0 | LTS | 2025-05-28 | 2025-11-19 | 2026-11-28 |
 
-"Angular versions v2 to v19 are no longer supported." The schedule lists v22.3 "~ November 2026", v22.4 "~ January 2027", v22.5 "~ March 2027" and v23.0 "~ June 2027".
+"Angular versions v2 to v20 are no longer supported." The schedule lists v22.3 "~ November 2026", v22.4 "~ January 2027", v22.5 "~ March 2027" and v23.0 "~ June 2027".
 
 The registry agrees: `latest` is 22.2.3 (2026-10-14), 22.1.0 came 2026-07-29 and 22.2.0 2026-09-23; `v21-lts` is 21.2.25 and `v20-lts` 20.3.34. `ng update` moves one major at a time: "If you want to update across multiple major versions, perform each update one major version at a time."
 
@@ -122,7 +121,7 @@ Tested 2026-10-17, `@angular/compiler-cli@22.2.3`, TypeScript 6.0.3, Node 24.21.
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Zoneless guide](https://angular.dev/guide/zoneless) ([source](https://raw.githubusercontent.com/angular/angular/main/adev/src/content/guide/zoneless.md)), [angular CHANGELOG 21.0.0](https://raw.githubusercontent.com/angular/angular/main/CHANGELOG.md)
 - Related: NG-003, NG-010, NG-012
 
@@ -139,7 +138,7 @@ Tested 2026-10-17, `@angular/compiler-cli@22.2.3`, TypeScript 6.0.3, Node 24.21.
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [angular CHANGELOG 22.0.0 and 22.1.0](https://raw.githubusercontent.com/angular/angular/main/CHANGELOG.md), [angular-cli CHANGELOG 22.0.0](https://raw.githubusercontent.com/angular/angular-cli/main/CHANGELOG.md), [update guide data](https://raw.githubusercontent.com/angular/angular/main/adev/src/app/features/update/recommendations.ts)
 - Related: NG-003, NG-006, NG-010
 
@@ -164,7 +163,7 @@ Also in 22.0.0: binding two inputs, outputs or models to the same name, and `in`
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [angular CHANGELOG 21.0.0 to 22.2.0](https://raw.githubusercontent.com/angular/angular/main/CHANGELOG.md), [angular-cli CHANGELOG 22.0.0](https://raw.githubusercontent.com/angular/angular-cli/main/CHANGELOG.md)
 - Related: NG-005, NG-010
 
@@ -215,7 +214,7 @@ Tested 2026-10-17, `@angular/compiler-cli@22.2.3`, Node 24.21.0: `ngc` compiled 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [angular CHANGELOG 18.2.14, 19.2.15, 20.3.0, 21.0.0](https://raw.githubusercontent.com/angular/angular/main/CHANGELOG.md), [angular-cli CHANGELOG 22.0.0](https://raw.githubusercontent.com/angular/angular-cli/main/CHANGELOG.md), [update guide data](https://raw.githubusercontent.com/angular/angular/main/adev/src/app/features/update/recommendations.ts), [GHSA-x288-3778-4hhx](https://github.com/angular/angular-cli/security/advisories/GHSA-x288-3778-4hhx)
 - Related: NG-006, NG-010
 
@@ -250,7 +249,7 @@ Our two Angular apps run Vitest through `@angular/build:unit-test`. Vitest itsel
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [core migrations.json at v22.2.3](https://raw.githubusercontent.com/angular/angular/v22.2.3/packages/core/schematics/migrations.json), [CLI migration-collection.json at v22.2.3](https://raw.githubusercontent.com/angular/angular-cli/v22.2.3/packages/schematics/angular/migrations/migration-collection.json), [core collection.json at v22.2.3](https://raw.githubusercontent.com/angular/angular/v22.2.3/packages/core/schematics/collection.json), `ng update`'s `utilities/migration.js` in `@angular/cli@22.2.3`, [update guide data](https://raw.githubusercontent.com/angular/angular/main/adev/src/app/features/update/recommendations.ts)
 - Related: NG-003, NG-005, NG-007, NG-009, NG-001
 
@@ -317,7 +316,7 @@ Tested 2026-10-17, `@angular/cli@22.2.3`, Node 24.21.0, over stdio: `tools/list`
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: local `claude -p` probes (this entry), [MCP: scale with tool search](https://code.claude.com/docs/en/mcp#scale-with-mcp-tool-search)
 - Related: NG-012, TOK-020, MCP-012, MCP-039, SKILL-022
 
@@ -363,7 +362,7 @@ Ours (2026-10-17): osrs-tracker-web and freek-mencke-web use exactly the snippet
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [`best-practices.ts` at v22.2.3](https://raw.githubusercontent.com/angular/angular-cli/v22.2.3/packages/angular/cli/src/commands/mcp/tools/best-practices.ts), npm registry (`npm view @angular/core@<version> angular.bestPractices.path`), [best-practices.md at 22.2.3](https://unpkg.com/@angular/core@22.2.3/resources/best-practices.md) and [at 21.0.0](https://unpkg.com/@angular/core@21.0.0/resources/best-practices.md), [angular-cli CHANGELOG 21.0.0](https://raw.githubusercontent.com/angular/angular-cli/main/CHANGELOG.md)
 - Related: NG-012, NG-016, NG-003
 
@@ -379,15 +378,15 @@ So in a repo with `ng mcp`, this tool is the version-matched source for Angular'
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [LLM prompts and AI IDE setup](https://angular.dev/ai/develop-with-ai) ([source](https://raw.githubusercontent.com/angular/angular/main/adev/src/content/ai/develop-with-ai.md)), [guidelines.md](https://raw.githubusercontent.com/angular/angular/main/adev/src/context/guidelines.md) in the [context files](https://github.com/angular/angular/tree/main/adev/src/context), [angular.dev/llms.txt](https://angular.dev/llms.txt), [llms-full.txt](https://angular.dev/assets/context/llms-full.txt), [docs deploy mapping](https://raw.githubusercontent.com/angular/angular/main/.github/actions/deploy-docs-site/lib/deployments.mts)
 - Related: NG-015, NG-017, MEM-008, REPO-045, TOK-090
 
 angular.dev's "LLM prompts and AI IDE setup" page offers `best-practices.md` and per-tool rules files: `GEMINI.md`, `guidelines.md` (as `copilot-instructions.md`, `.instructions.md` and Windsurf's file), `angular-20.mdc` for Cursor and `AGENTS.md` for JetBrains. It lists no Claude Code file. "These files will be updated on a regular basis".
 
 What they hold on 2026-10-17 (live copies matched the `22.2.x` branch):
-- `AGENTS.md`, `GEMINI.md` and `guidelines.md` are one 5,525-byte file. Its persona said "You are currently immersed in Angular v20+" at the v22.2.3 tag (the 22.2.x branch and the live copy now say "v22+"), though its rules are v22's (OnPush default, signal forms, `@Service`). It contradicts itself: "Prefer inline templates for small components", and "put… the html template in the html file".
-- `angular-20.mdc` predates v22: no OnPush default, no signal forms, no `@Service`.
+- `AGENTS.md`, `GEMINI.md` and `guidelines.md` are one 5,464-byte file (checked 2026-12-15) whose persona says "You are currently immersed in Angular v22+". It contradicts itself: "Prefer inline templates for small components", and "put… the html template in the html file".
+- `angular-20.mdc` (7,777 bytes on 2026-12-15) now says "OnPush is the default in Angular v22+" and prefers Signal Forms and `@Service`, despite its name.
 - angular.dev deploys from the latest release branch (`next.angular.dev` from `main`), so the files follow the newest release, not your version, unlike `get_best_practices` (NG-015).
 - `llms.txt` (6,745 bytes) links angular.dev HTML pages; angular.dev serves no `.md` versions (a `.md` URL returned HTML). `llms-full.txt` is 856,540 bytes, too big to read whole (TOK-090).
 
@@ -413,7 +412,7 @@ Ours: claude-skills mirrors `angular-developer` weekly into the `freek-skills` p
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [WebMCP guide](https://angular.dev/ai/webmcp) ([source](https://raw.githubusercontent.com/angular/angular/main/adev/src/content/ai/webmcp.md)), [`debug/ai/registration.ts` and `platform.ts` at v22.2.3](https://github.com/angular/angular/tree/v22.2.3/packages/core/src/debug/ai), [chrome-devtools-mcp third-party tools](https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/main/docs/third-party-developer-tools.md), [chrome-devtools-mcp configuration](https://raw.githubusercontent.com/ChromeDevTools/chrome-devtools-mcp/main/docs/configuration.md)
 - Related: NG-011, NG-012, MCP-028
 
@@ -428,7 +427,7 @@ chrome-devtools-mcp dispatches that event and lists the tools with `list_3p_deve
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Resources guide at v22.2.3](https://raw.githubusercontent.com/angular/angular/v22.2.3/adev/src/content/guide/signals/resource.md), [httpResource guide at v22.2.3](https://raw.githubusercontent.com/angular/angular/v22.2.3/adev/src/content/guide/http/http-resource.md), [`resource/api.ts`](https://raw.githubusercontent.com/angular/angular/v22.2.3/packages/core/src/resource/api.ts) and [`resource/resource.ts` at v22.2.3](https://raw.githubusercontent.com/angular/angular/v22.2.3/packages/core/src/resource/resource.ts), osrs-tracker/osrs-tracker-web#479
 - Related: NG-011, UIPAT-005, UIPAT-015
 

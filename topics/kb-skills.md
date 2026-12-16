@@ -129,7 +129,7 @@ Prefix `SKILL`. Researched 2026-10-12 against Claude Code 2.1.296. Re-verified 2
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Agent Skills specification](https://agentskills.io/specification), [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), [Claude Code skills](https://code.claude.com/docs/en/skills)
 - Related: SKILL-002, SKILL-004, SKILL-017
 
@@ -151,7 +151,7 @@ my-skill/
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [Agent Skills specification](https://agentskills.io/specification), [Claude Code skills](https://code.claude.com/docs/en/skills), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: SKILL-003, SKILL-014, SKILL-040
 
@@ -176,7 +176,7 @@ Fields from the open standard work everywhere. Claude Code adds many more, which
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), [Agent Skills specification](https://agentskills.io/specification), [Claude Code skills](https://code.claude.com/docs/en/skills)
 - Related: SKILL-002, TOK-005
 
@@ -215,7 +215,7 @@ Consequences:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Claude Code skills: "Skill descriptions are cut short"](https://code.claude.com/docs/en/skills), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: TOK-005
 
@@ -225,7 +225,7 @@ Merged into TOK-005 (kb-token-usage.md) on 2026-10-12. Read that entry for the l
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Claude Code skills](https://code.claude.com/docs/en/skills), [Changelog](https://code.claude.com/docs/en/changelog)
 - Related: SKILL-016, SKILL-023, SKILL-009
 
@@ -245,7 +245,7 @@ How to write for this:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [Claude Code skills](https://code.claude.com/docs/en/skills), [Plugin loading](https://code.claude.com/docs/en/plugins/loading), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: SKILL-033, SKILL-038
 
@@ -268,7 +268,7 @@ How to write for this:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Claude Code skills](https://code.claude.com/docs/en/skills), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: SKILL-002, SKILL-018, SKILL-061
 
@@ -294,7 +294,7 @@ Custom slash commands were merged into skills in v2.1.3. `.claude/commands/x.md`
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Claude Code skills](https://code.claude.com/docs/en/skills), [Subagents](https://code.claude.com/docs/en/sub-agents), [claude-kb#371](https://github.com/FreekMencke/claude-kb/issues/371)
 - Related: SKILL-021, MCP-039
 
@@ -322,7 +322,7 @@ Tested 2026-10-15, v2.1.296, WSL terminal, Opus 5.5 main session: a forked Haiku
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Claude Code skills](https://code.claude.com/docs/en/skills), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: SKILL-041
 
@@ -340,7 +340,7 @@ A common mistake is to treat `allowed-tools` as a sandbox. In Claude Code it onl
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), [Claude Code skills](https://code.claude.com/docs/en/skills), [Rulestack: 38 runs, seven descriptions](https://dev.to/rulestack/will-claude-code-call-your-skill-on-its-own-38-runs-one-skill-seven-ways-to-describe-it-203m)
 - Related: SKILL-004, SKILL-012, SKILL-013
 
@@ -358,7 +358,7 @@ Evidence: in a single-author test on Claude Code 2.1.273, "Helps with git stuff.
 - Type: pattern
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [skill-creator SKILL.md](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md), [anthropics/skills docx skill](https://github.com/anthropics/skills/blob/main/skills/docx/SKILL.md), [Enterprise skills guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise)
 - Related: SKILL-011, SKILL-028
 
@@ -374,7 +374,7 @@ The counterweight is a **negative trigger** for neighbouring skills. Anthropic's
 - Type: pattern
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [obra/superpowers writing-skills SKILL.md](https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md), [superpowers writing-skills: discovery](https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-skills/references/discovery.md)
 - Related: SKILL-011, SKILL-043
 
@@ -391,7 +391,7 @@ This conflicts with Anthropic's "what + when" (SKILL-011). Reconciliation, which
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Claude Code skills](https://code.claude.com/docs/en/skills), [Extend Claude Code](https://code.claude.com/docs/en/features-overview), [claude-kb#371](https://github.com/FreekMencke/claude-kb/issues/371)
 - Related: TOK-005, SKILL-015, TOK-064
 
@@ -420,7 +420,7 @@ So `name-only` trims only the listing and the body still preloads; `off` and `us
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Claude Code skills: Troubleshooting](https://code.claude.com/docs/en/skills), [skill-creator SKILL.md](https://github.com/anthropics/skills/tree/main/skills/skill-creator)
 - Related: TOK-005, SKILL-023, SKILL-026
 
@@ -451,7 +451,7 @@ A topic word draws in tasks that do that thing; name them in the exclusion.
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), [Agent Skills specification](https://agentskills.io/specification), [obra/superpowers writing-skills](https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md)
 - Related: SKILL-006, SKILL-017
 
@@ -496,7 +496,7 @@ Treat SKILL.md as a table of contents and move the detail into files that load o
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), [Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills), [skill-creator SKILL.md](https://github.com/anthropics/skills/tree/main/skills/skill-creator)
 - Related: SKILL-008, SKILL-016, TOK-109
 
@@ -519,7 +519,7 @@ Validator output: short on success (`# Returns: "OK" or lists conflicts`), speci
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 - Related: SKILL-032
 
@@ -536,7 +536,7 @@ These rules keep a skill correct as things change and stop it confusing the read
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [skill-creator SKILL.md](https://github.com/anthropics/skills/tree/main/skills/skill-creator), [obra/superpowers writing-skills](https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md), [Claude Code CHANGELOG (doctor prompt-audit)](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: SKILL-012, SKILL-016
 
@@ -556,7 +556,7 @@ skill-creator calls heavy-handed ALWAYS/NEVER "a yellow flag". Explain *why* a r
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Extend Claude Code](https://code.claude.com/docs/en/features-overview), [Skills explained](https://claude.com/blog/skills-explained), [Steering Claude Code](https://claude.com/blog/steering-claude-code-skills-hooks-rules-subagents-and-more), [Output styles](https://code.claude.com/docs/en/output-styles), [Claude Code skills](https://code.claude.com/docs/en/skills)
 - Related: SKILL-022, SKILL-023, SKILL-024, TOK-065
 
@@ -567,7 +567,7 @@ skill-creator calls heavy-handed ALWAYS/NEVER "a yellow flag". Explain *why* a r
 | Hook | Script that runs on an event, guaranteed | Something must happen every time |
 | Subagent | Isolated context that returns a summary | A side task floods the conversation |
 | MCP server | Tools and data access to an external system | You keep copying data from somewhere Claude can't see |
-| Output style | Session-wide role, tone and format | You keep asking for the same response style |
+| Output style | Session-wide role, tone and format | You keep asking Claude to be shorter, explain more, or answer in the same format |
 | Plugin | Packaging for all of the above | A second repo needs the same setup |
 
 - "MCP connects Claude to data; Skills teach Claude what to do with that data."
@@ -579,7 +579,7 @@ skill-creator calls heavy-handed ALWAYS/NEVER "a yellow flag". Explain *why* a r
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Extend Claude Code](https://code.claude.com/docs/en/features-overview), [Subagents](https://code.claude.com/docs/en/sub-agents), [Memory](https://code.claude.com/docs/en/memory), local CLI `claude plugin details`
 - Related: TOK-005, SKILL-006, SKILL-030, TOK-065
 
@@ -598,7 +598,7 @@ Measure instead of guessing: `claude plugin details <plugin>` prints "Always-on"
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Extend Claude Code](https://code.claude.com/docs/en/features-overview), [Hooks guide](https://code.claude.com/docs/en/hooks-guide), [Memory](https://code.claude.com/docs/en/memory), [Claude Code skills](https://code.claude.com/docs/en/skills)
 - Related: SKILL-015, SKILL-021
 
@@ -633,7 +633,7 @@ Target under 200 lines per CLAUDE.md: "Longer files consume more context and red
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), [Claude Code skills: Testing](https://code.claude.com/docs/en/skills), [Evaluating skills (agentskills.io)](https://agentskills.io/skill-creation/evaluating-skills)
 - Related: SKILL-026, SKILL-031, SKILL-043
 
@@ -659,7 +659,7 @@ The best-practices page still says "there is not currently a built-in way to run
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Plugin evals](https://code.claude.com/docs/en/plugin-evals), local CLI `claude plugin eval --help` (2.1.296), [Claude Code CHANGELOG v2.1.269](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: SKILL-027, SKILL-028, SKILL-031
 
@@ -681,7 +681,7 @@ Added in v2.1.269 (2026-09-11). It runs eval cases against a plugin and reports 
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [anthropics/skills skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator), [Improving skill-creator (2026-03-03)](https://claude.com/blog/improving-skill-creator-test-measure-and-refine-agent-skills), [Optimizing descriptions (agentskills.io)](https://agentskills.io/skill-creation/optimizing-descriptions)
 - Related: SKILL-026, SKILL-028
 
@@ -705,7 +705,7 @@ The blog reports tuning "improved triggering on 5 out of 6 public skills". Its e
 - Type: recommendation
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [skill-creator SKILL.md](https://github.com/anthropics/skills/tree/main/skills/skill-creator), [Optimizing descriptions (agentskills.io)](https://agentskills.io/skill-creation/optimizing-descriptions), [Enterprise skills guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise), [Plugin evals](https://code.claude.com/docs/en/plugin-evals)
 - Related: SKILL-026, SKILL-027, SKILL-031
 
@@ -723,7 +723,7 @@ How to build the query set:
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Spence: sandboxed skill-activation evals (2026-02-08)](https://scottspence.com/posts/measuring-claude-code-skill-activation-with-sandboxed-evals), [Spence: make skills activate reliably (2025-11-16)](https://scottspence.com/posts/how-to-make-claude-code-skills-activate-reliably), [Lung: plugin eval on 89 skills](https://dev.to/dexterlung/i-ran-claude-plugin-eval-on-89-skills-the-trigger-rate-fell-from-100-to-556-n29), [Rulestack: 38 runs](https://dev.to/rulestack/will-claude-code-call-your-skill-on-its-own-38-runs-one-skill-seven-ways-to-describe-it-203m)
 - Related: SKILL-028, SKILL-023
 
@@ -744,7 +744,7 @@ Judgement: official docs neither endorse nor reject hooks that force skill evalu
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Claude Code skills: Find unused skills](https://code.claude.com/docs/en/skills), [Monitoring usage](https://code.claude.com/docs/en/monitoring-usage), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), local CLI
 - Related: TOK-005, SKILL-022, SKILL-032
 
@@ -764,7 +764,7 @@ Judgement: official docs neither endorse nor reject hooks that force skill evalu
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Claude Code skills: Testing](https://code.claude.com/docs/en/skills), [Plugin evals](https://code.claude.com/docs/en/plugin-evals), [skill-creator agents/analyzer.md](https://github.com/anthropics/skills/tree/main/skills/skill-creator), [Optimizing descriptions (agentskills.io)](https://agentskills.io/skill-creation/optimizing-descriptions)
 - Related: SKILL-026, SKILL-028
 
@@ -805,7 +805,7 @@ Routine:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Plugin manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference), [Claude Code skills](https://code.claude.com/docs/en/skills), local CLI `claude plugin init --help`
 - Related: SKILL-034, SKILL-037
 
@@ -831,7 +831,7 @@ my-plugin/
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Marketplace reference](https://code.claude.com/docs/en/plugins/marketplace-reference), [Install plugins](https://code.claude.com/docs/en/plugins/install), [Plugins for organisations](https://code.claude.com/docs/en/plugins/org), [Anthropic marketplaces](https://code.claude.com/docs/en/plugins/anthropic-marketplaces)
 - Related: SKILL-033, SKILL-035, SKILL-036
 
@@ -858,14 +858,14 @@ my-plugin/
 
 **Anthropic's marketplaces.**
 - `claude-plugins-official` is added automatically.
-- `claude-community` must be added by hand and is SHA-pinned.
+- `claude-community` (anthropics/claude-plugins-community) is SHA-pinned but "deprecated, and plugins you installed from it may stop loading" (anthropic-marketplaces page, 2026-12-15): switch to the plugin's claude.ai copy.
 - `claude-code-plugins` (the anthropics/claude-code repo) is deprecated ("The `claude-code-plugins` marketplace in `anthropics/claude-code` is deprecated."); install with `claude plugin install <plugin>@claude-plugins-official`. `ralph-wiggum` is now `ralph-loop`.
 
 ## [SKILL-035] Plugin versioning: a fixed `version` pins users
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [Plugin loading: versions and updates](https://code.claude.com/docs/en/plugins/loading), [Host a marketplace](https://code.claude.com/docs/en/plugins/host-marketplace), [Publish](https://code.claude.com/docs/en/plugins/publish)
 - Related: SKILL-036, SKILL-037
 
@@ -890,7 +890,7 @@ Other rules:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Plugin loading](https://code.claude.com/docs/en/plugins/loading), [Host a marketplace](https://code.claude.com/docs/en/plugins/host-marketplace)
 - Related: SKILL-035, SKILL-047
 
@@ -898,7 +898,7 @@ Other rules:
 - It runs in interactive sessions after the first message, with a random delay of up to 10 minutes. The new version loads at the next launch or on `/reload-plugins`.
 - It is **on** by default for `claude-plugins-official` and marketplaces added from claude.ai.
 - It is **off** for the community marketplace and every third-party or local marketplace. Turn it on with `autoUpdate: true` on the `extraKnownMarketplaces` entry, or in `/plugin` › Marketplaces. A marketplace owner can't force it from `marketplace.json`.
-- "If you set `DISABLE_UPDATES=1`, `DISABLE_AUTOUPDATER=1`, or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, the whole pass is off and the **Enable auto-update** toggle is hidden, unless you also set `FORCE_AUTOUPDATE_PLUGINS=1`." The desktop app sets `DISABLE_AUTOUPDATER=1` (SKILL-047), so a plugin installed there stays frozen whatever the marketplace says. Our `kb-lookup` stayed on its 2026-10-17 copy until 2026-10-30.
+- "If you set `DISABLE_UPDATES=1`, `DISABLE_AUTOUPDATER=1`, or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, the whole pass is off and the auto-update toggle is hidden, unless you also set `FORCE_AUTOUPDATE_PLUGINS=1`." The desktop app sets `DISABLE_AUTOUPDATER=1` (SKILL-047), so a plugin installed there stays frozen whatever the marketplace says. Our `kb-lookup` stayed on its 2026-10-17 copy until 2026-10-30.
 
 **Manual updates**
 - `claude plugin update <plugin>` updates one plugin. There is no "update all" command.
@@ -917,7 +917,7 @@ Other rules:
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Plugin CLI reference](https://code.claude.com/docs/en/plugins/cli-reference), [Publish](https://code.claude.com/docs/en/plugins/publish), local CLI `claude plugin validate --help`, `claude plugin tag --help`
 - Related: SKILL-026, SKILL-035
 
@@ -950,7 +950,7 @@ The agentskills.io reference validator is `skills-ref validate ./my-skill`. In-s
 - Type: fact
 - Applies to: claude.ai
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude), [Provision skills for your organization](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization), [Claude Code skills: synced skills](https://code.claude.com/docs/en/skills), [Plugin loading](https://code.claude.com/docs/en/plugins/loading)
 - Related: SKILL-002, SKILL-007, SKILL-059
 
@@ -969,7 +969,7 @@ The agentskills.io reference validator is `skills-ref validate ./my-skill`. In-s
 - Invoke as `/name` or `/anthropic-skills:name`.
 - The sync is **one-way**: local edits there are overwritten.
 - It happens only for sessions signed in through claude.ai OAuth; API-key and Bedrock sessions get nothing.
-- Synced skills never run `!` commands.
+- `!` commands in a synced skill: in a terminal, VS Code or cloud session they "can run under the usual permission checks" (`disableSkillShellExecution` stops them); in a Cowork session on the desktop they are replaced by a placeholder (skills.md, 2026-12-15).
 - Turn it off with `syncClaudeAiSkills: false`. Plugins sync separately (`syncClaudeAiPlugins`, `~/.claude/plugins/synced/`).
 
 Until at least 2026-11-01 the skills overview page said claude.ai skills "cannot be centrally managed by admins", against the support articles. The current page (checked 2026-12-08) no longer says it and links to "Skills for enterprise" for governance.
@@ -978,7 +978,7 @@ Until at least 2026-11-01 the skills overview page said claude.ai skills "cannot
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Skills guide](https://platform.claude.com/docs/en/build-with-claude/skills-guide), [Enterprise skills guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise), [Platform release notes](https://platform.claude.com/docs/en/release-notes/overview)
 - Related: SKILL-003, SKILL-041
 
@@ -1004,7 +1004,7 @@ The `skills-2025-10-02` beta header is no longer required: the Skills API left b
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [agentskills.io](https://agentskills.io/specification), [Codex skills](https://learn.chatgpt.com/docs/build-skills), [GitHub Copilot agent skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [Cursor skills](https://cursor.com/docs/context/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)
 - Related: SKILL-002, SKILL-046
 
@@ -1014,7 +1014,7 @@ Anthropic released SKILL.md as an open standard ([agentskills.io](https://agents
 |---|---|
 | Codex | `.agents/skills` (walking up to the repo root), `~/.agents/skills` |
 | Copilot | `.github/skills`, `.claude/skills`, `.agents/skills` |
-| Cursor | `.cursor/skills`, `.agents/skills`, and `.claude/skills` for compatibility |
+| Cursor | `.cursor/skills` and `.agents/skills`; its docs moved to docs.grok.com, where only the Grok Build terminal UI also loads `.claude/skills` |
 | Gemini CLI | `.gemini/skills`, `.agents/skills` |
 
 Portability rules:
@@ -1029,7 +1029,7 @@ Portability rules:
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), [Enterprise skills guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise), [Plugin security](https://code.claude.com/docs/en/plugins/security), [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
 - Related: SKILL-010, SKILL-037, SKILL-069, SKILL-068, SKILL-064, SKILL-074
 
@@ -1058,7 +1058,7 @@ A blog claimed Snyk found that 36% of 3,984 public skills had security issues. T
 - Type: fact
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [anthropics/skills](https://github.com/anthropics/skills), [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official), GitHub API star counts 2026-10-12
 - Related: SKILL-012, SKILL-027
 
@@ -1070,7 +1070,7 @@ A blog claimed Snyk found that 36% of 3,984 public skills had security issues. T
 - The README calls the contents demonstrations and says to test them before relying on them.
 
 What to copy:
-- **Thin SKILL.md with heavy `scripts/`**: docx is 93 lines; pdf is 314 lines and relies on its scripts.
+- **Thin SKILL.md with heavy `scripts/`**: docx is 92 lines (2026-12-15); pdf is 314 lines and relies on its scripts.
 - **Long, specific descriptions with an explicit "Do NOT use for…"**.
 - **A `license:` field and a bundled LICENSE**.
 - **skill-creator** is the most complete public testing harness.
@@ -1081,7 +1081,7 @@ What to copy:
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-10-23
+- Last verified: 2026-12-15
 - Sources: [obra/superpowers](https://github.com/obra/superpowers), [writing-skills SKILL.md](https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md), [testing-skills-with-subagents.md at `2ce8aa1`](https://github.com/obra/superpowers/blob/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/writing-skills/references/testing-skills-with-subagents.md), [using-superpowers SKILL.md](https://github.com/obra/superpowers/blob/main/skills/using-superpowers/SKILL.md)
 - Related: SKILL-013, SKILL-025, SKILL-045, SKPACK-002, SKPACK-003
 
@@ -1108,7 +1108,7 @@ Caveats:
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [plugin-dev](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/plugin-dev), [trailofbits/skills AGENTS.md](https://github.com/trailofbits/skills/blob/main/AGENTS.md), [wshobson/agents](https://github.com/wshobson/agents), [wshobson plugin-eval](https://github.com/wshobson/agents/blob/main/docs/plugin-eval.md), [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills), [vercel-labs/skills](https://github.com/vercel-labs/skills), [plugin-dev hook-development SKILL.md](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/plugin-dev/skills/hook-development/SKILL.md)
 - Related: SKILL-042, SKILL-043
 
@@ -1125,7 +1125,7 @@ Common to the best collections: a validator in CI, examples by complexity tier, 
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Claude Code skills (listing budget)](https://code.claude.com/docs/en/skills), [Extend Claude Code](https://code.claude.com/docs/en/features-overview), [Enterprise skills guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise), [Lung: plugin eval on 89 skills](https://dev.to/dexterlung/i-ran-claude-plugin-eval-on-89-skills-the-trigger-rate-fell-from-100-to-556-n29), [RoboRhythms: best Claude Code skills 2026](https://www.roborhythms.com/best-claude-code-skills-2026/)
 - Related: TOK-005, SKILL-030, SKILL-032
 
@@ -1144,7 +1144,7 @@ Practice:
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Cursor rules](https://cursor.com/docs/context/rules), [Codex skills](https://learn.chatgpt.com/docs/build-skills), [Codex AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Gemini CLI extensions](https://geminicli.com/docs/extensions/)
 - Related: SKILL-014, SKILL-040
 
@@ -1169,7 +1169,7 @@ Entries SKILL-047 to SKILL-058 were added on 2026-10-12. Where they cite a "loca
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Claude Code on desktop](https://code.claude.com/docs/en/desktop), [Desktop with WSL](https://code.claude.com/docs/en/desktop-wsl), [#80089](https://github.com/anthropics/claude-code/issues/80089), local test
 - Related: SKILL-048, SKILL-051
 
@@ -1189,7 +1189,7 @@ For a **WSL** session, the app copies a Linux CLI build into the distro under `~
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Claude Code on desktop: Use skills](https://code.claude.com/docs/en/desktop), [Claude Code skills: Cowork and cloud sessions](https://code.claude.com/docs/en/skills), [Cloud environments](https://code.claude.com/docs/en/cloud-environments), [#88432](https://github.com/anthropics/claude-code/issues/88432), local test
 - Related: SKILL-049, SKILL-050, SKILL-052, SURF-016
 
@@ -1214,7 +1214,7 @@ Verify each surface rather than assuming parity (SKILL-054).
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Claude Code skills: synced skills](https://code.claude.com/docs/en/skills), [Settings reference: disableSideloadFlags](https://code.claude.com/docs/en/settings-reference), [#100272](https://github.com/anthropics/claude-code/issues/100272), [#101061](https://github.com/anthropics/claude-code/issues/101061)
 - Related: SKILL-038, SKILL-050, SKILL-058
 
@@ -1237,7 +1237,7 @@ Both paths show the same `anthropic-skills:<name>` names, which hides which path
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: local test, [Claude Code on desktop](https://code.claude.com/docs/en/desktop), [Claude Code skills: where synced skills load](https://code.claude.com/docs/en/skills)
 - Related: SKILL-048, SKILL-049, SKILL-056
 
@@ -1263,7 +1263,7 @@ Fix (verified): put the skill in the distro's `~/.claude/skills` or the repo's `
 - Type: fact
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Desktop with WSL](https://code.claude.com/docs/en/desktop-wsl), [Settings](https://code.claude.com/docs/en/settings), [#100742](https://github.com/anthropics/claude-code/issues/100742), [#88432](https://github.com/anthropics/claude-code/issues/88432), [#66303](https://github.com/anthropics/claude-code/issues/66303), [#96790](https://github.com/anthropics/claude-code/issues/96790), local test
 - Related: SKILL-047, SKILL-056
 
@@ -1283,7 +1283,7 @@ Pitfalls:
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Claude Code on desktop: Install plugins](https://code.claude.com/docs/en/desktop), [Desktop with WSL](https://code.claude.com/docs/en/desktop-wsl), [#88432](https://github.com/anthropics/claude-code/issues/88432), [#97515](https://github.com/anthropics/claude-code/issues/97515), local test
 - Related: SKILL-048, SKILL-050, SKILL-063
 
@@ -1305,7 +1305,7 @@ Rely on them, but re-check after app updates, since the documented behaviour say
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Worktrees](https://code.claude.com/docs/en/worktrees), [Plugin loading](https://code.claude.com/docs/en/plugins/loading), [#99145](https://github.com/anthropics/claude-code/issues/99145), [#100497](https://github.com/anthropics/claude-code/issues/100497), local test
 - Related: SKILL-007
 
@@ -1320,7 +1320,7 @@ Consequence: when a desktop session edits `.claude/skills/` on a worktree branch
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Claude Code on desktop](https://code.claude.com/docs/en/desktop), [#82676](https://github.com/anthropics/claude-code/issues/82676), [#91210](https://github.com/anthropics/claude-code/issues/91210), [#93339](https://github.com/anthropics/claude-code/issues/93339), [#100272](https://github.com/anthropics/claude-code/issues/100272), local test, [Claude Code errors: skill usage reports](https://code.claude.com/docs/en/errors#skill-usage-reports-are-not-available-on-this-connection)
 - Related: SKILL-015, SKILL-048
 
@@ -1340,7 +1340,7 @@ Terminal-dialog commands behave differently in the Code tab. Commands with no ar
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: unverified
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Desktop with WSL](https://code.claude.com/docs/en/desktop-wsl), [Troubleshooting: slow search on WSL](https://code.claude.com/docs/en/troubleshooting), [#60580](https://github.com/anthropics/claude-code/issues/60580), [#93845](https://github.com/anthropics/claude-code/issues/93845), [#76973](https://github.com/anthropics/claude-code/issues/76973)
 - Related: SKILL-018, SKILL-056
 
@@ -1362,7 +1362,7 @@ Most of this is general Linux behaviour that no Claude doc confirms for skills s
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Claude Code skills (symlinked skill folders)](https://code.claude.com/docs/en/skills), [#82676 comment](https://github.com/anthropics/claude-code/issues/82676), [#66303](https://github.com/anthropics/claude-code/issues/66303), local test
 - Related: SKILL-050, SKILL-051, SKILL-052
 
@@ -1391,7 +1391,7 @@ ln -s ~/repos/my-skills/skills/roadmap-issues ~/.claude/skills/roadmap-issues
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Claude Code on desktop: What's not available](https://code.claude.com/docs/en/desktop), [#80696](https://github.com/anthropics/claude-code/issues/80696), [#93987](https://github.com/anthropics/claude-code/issues/93987), [#90460](https://github.com/anthropics/claude-code/issues/90460), [#91053](https://github.com/anthropics/claude-code/issues/91053)
 - Related: SKILL-010, SKILL-054
 
@@ -1400,7 +1400,7 @@ Documented differences:
 - Terminal-dialog commands are unavailable or redirected.
 - No agent teams.
 - No `--print` or scripting.
-- Desktop WSL sessions also lack connectors, the plugin UI, session forking and `@` file suggestions.
+- Desktop WSL sessions can lack connectors and the integrated terminal and have no plugins (desktop-wsl.md); session forking and `@` suggestions are unverified there (2026-12-15).
 
 Reported in issues, without a maintainer fix:
 - **`allowed-tools` grants never take effect** in the desktop app, so a skill's pre-approved commands still prompt (#80696, closed as not planned on 2026-10-09). Don't design desktop-used skills around `allowed-tools` silencing prompts.
@@ -1414,7 +1414,7 @@ Consequence: test skill behaviour that depends on slash invocation or permission
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Settings reference: disableSideloadFlags](https://code.claude.com/docs/en/settings-reference), [Claude Code skills: restrict skill access](https://code.claude.com/docs/en/skills), [#101061](https://github.com/anthropics/claude-code/issues/101061)
 - Related: SKILL-049, SKILL-014
 
@@ -1433,7 +1433,7 @@ Context-cost consequence: on the desktop, account skills you never use in code s
 - Type: fact
 - Applies to: claude.ai
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Plugins (claude.com docs)](https://claude.com/docs/plugins/overview), [Install plugins in Cowork](https://claude.com/docs/cowork/guide/plugins), [Plugin loading: synced plugins](https://code.claude.com/docs/en/plugins/loading)
 - Related: SKILL-038, SKILL-034, SKILL-036, SKILL-050, SKILL-060, SKILL-062
 
@@ -1453,7 +1453,7 @@ An individual can add a Git repo as a plugin marketplace on claude.ai, and the p
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-02
+- Last verified: 2026-12-15
 - Sources: [Plugin loading: synced plugins](https://code.claude.com/docs/en/plugins/loading), [Skills: Cowork and cloud sessions](https://code.claude.com/docs/en/skills), [Cloud environments: what carries over](https://code.claude.com/docs/en/cloud-environments), [Routines](https://code.claude.com/docs/en/routines), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), local tests (scheduled runs 2026-10-12 and 2026-12-02)
 - Related: SKILL-048, SKILL-059, REPO-012, REPO-030, ORCH-017
 
@@ -1474,7 +1474,7 @@ Tested 2026-12-02, v2.1.334, scheduled run (Haiku 5.5, default cloud environment
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Claude Code skills](https://code.claude.com/docs/en/skills), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), local tests 2026-10-12 and 2026-10-14
 - Related: SKILL-008
 
@@ -1489,7 +1489,7 @@ Argument substitution (SKILL-008) also hits literal text whenever arguments are 
 - Type: fact
 - Applies to: Claude Code, claude.ai
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Plugin structure and testing](https://claude.com/docs/plugins/build), [Plugin support by app](https://claude.com/docs/plugins/platform-support), [Plugins reference](https://code.claude.com/docs/en/plugins-reference), [Plugin loading: versions and updates](https://code.claude.com/docs/en/plugins/loading), local tests ([FreekMencke/claude-kb#116](https://github.com/FreekMencke/claude-kb/issues/116))
 - Related: SKILL-002, SKILL-038, SKILL-059, SKILL-034, MCP-040, MCP-009
 
@@ -1508,7 +1508,7 @@ So a repo can be its own plugin, with nothing copied: `.claude-plugin/marketplac
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: local tests ([FreekMencke/claude-skills#77](https://github.com/FreekMencke/claude-skills/issues/77), [FreekMencke/claude-kb#164](https://github.com/FreekMencke/claude-kb/issues/164)), [Plugin loading: synced plugins](https://code.claude.com/docs/en/plugins/loading), [Desktop with WSL](https://code.claude.com/docs/en/desktop-wsl)
 - Related: SKILL-050, SKILL-052, SKILL-059, SKILL-036, MCP-009, MCP-039
 
@@ -1617,7 +1617,7 @@ So run `npx skills add` yourself, or have the agent show the command first. Read
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Marketplace reference: ref, sha, sha256](https://code.claude.com/docs/en/plugins/marketplace-reference), [Plugin security and trust](https://code.claude.com/docs/en/plugins/security), [Skills: symlinked folders, live change detection](https://code.claude.com/docs/en/skills), [taste-skill install.sh at 6010f91](https://github.com/Leonxlnx/taste-skill/blob/6010f91a9935f1c167dfc500fb1a475681892e6b/install.sh), local test
 - Related: SKILL-035, SKILL-036, SKILL-066, SKILL-069, SKILL-070, SKILL-072, GHA-009
 
@@ -1650,7 +1650,7 @@ A pin doesn't cover dependencies, `command` sources or run-time fetches (SKILL-0
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Plugin security and trust](https://code.claude.com/docs/en/plugins/security), [Plugin loading: Node.js package dependencies](https://code.claude.com/docs/en/plugins/loading), [Skills: allowed-tools and workspace trust](https://code.claude.com/docs/en/skills), [ripgrep GUIDE.md: Automatic filtering, 14.1.0](https://github.com/BurntSushi/ripgrep/blob/14.1.0/GUIDE.md#automatic-filtering) (accessed 2026-10-23), `npm view gsap@3.15.0 license`, [Understand-Anything hooks.json at 4e6d329](https://github.com/Egonex-AI/Understand-Anything/blob/4e6d329/understand-anything-plugin/hooks/hooks.json)
 - Related: SKILL-041, SKILL-010, SKILL-068, SKILL-070, SKILL-071, SKILL-072, SKILL-073, MCP-019, OSS-001, DSKILL-010, ANIMLIB-012, WRITE-004, SKILL-074, CODEMAP-006
 
@@ -1699,7 +1699,7 @@ Install a reviewed, pinned copy instead (SKILL-068). For an MCP server, see MCP-
 - Type: fact
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-23
+- Last verified: 2026-12-15
 - Sources: [zubair-trabzada/scroll-cinematic-claude](https://github.com/zubair-trabzada/scroll-cinematic-claude), [prantikmedhi/motioncraft](https://github.com/prantikmedhi/motioncraft), [KailasMahavarkar/agentic-skills](https://github.com/KailasMahavarkar/agentic-skills); found with `gh search code "lenis" --filename SKILL.md`, 2026-10-23
 - Related: SKILL-069, ACCESS-014, OSS-001
 
@@ -1718,7 +1718,7 @@ Fonts, images and settings writes weren't checked. What Lenis does to scrolling 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Plugin dependencies](https://code.claude.com/docs/en/plugins/dependencies), [Plugin loading: when a command source re-runs](https://code.claude.com/docs/en/plugins/loading), [Marketplace reference: command source](https://code.claude.com/docs/en/plugins/marketplace-reference)
 - Related: SKILL-068, SKILL-069, SKILL-036
 
@@ -1731,7 +1731,7 @@ A `sha` pins one plugin's own files. Two things around it still move.
 
 So read each dependency as a plugin of its own, and install it pinned yourself.
 
-**`command` sources.** A marketplace entry can name "a shell command that prints the plugin directory's absolute path". Claude Code "shows users the whole string for review before it runs"; it is at most 500 printable ASCII characters. It runs again:
+**`command` sources.** A marketplace entry can name "a shell command that prints the plugin directory's absolute path". It is at most 500 printable ASCII characters (the claim that users review the whole string wasn't found on 2026-12-15). It runs again:
 - on every install and update;
 - "Once per session for each enabled command-sourced plugin, in the background … This run doesn't depend on the marketplace's auto-update setting or on `DISABLE_AUTOUPDATER`";
 - when the cached version is missing.
@@ -1742,7 +1742,7 @@ So read each dependency as a plugin of its own, and install it pinned yourself.
 - Type: fact
 - Applies to: Claude Code
 - Confidence: unverified
-- Last verified: 2026-10-23
+- Last verified: 2026-12-15
 - Sources: [claude-code CHANGELOG 2.1.277, 2.1.280, 2.1.284](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md), [Skills: characters a skill name can't hold](https://code.claude.com/docs/en/skills), local test
 - Related: SKILL-069, MEM-019, REPO-037
 
@@ -1763,7 +1763,7 @@ Grep every text file in a skill before installing it. Text the model reads but y
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [NVIDIA/SkillSpector README](https://github.com/NVIDIA/SkillSpector/blob/54921c8/README.md)
 - Related: SKILL-069, SKILL-041, SKILL-073, MCP-019, IMG-008
 
@@ -1782,7 +1782,7 @@ Use it as an extra pass after SKILL-069's reading, not instead of it: a pattern 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview), [Plugins overview](https://code.claude.com/docs/en/plugins/overview)
 - Related: HOOK-035, SKILL-033, SKILL-076
 
@@ -1799,7 +1799,7 @@ Anthropic's sample mods are in `anthropics/claude-code-playground`, "without sup
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview), [Manage mods for your organization](https://code.claude.com/docs/en/plugins/mods/admin)
 - Related: SKILL-075, SKILL-041, HOOK-006, HOOK-035
 
@@ -1815,7 +1815,7 @@ The rules and hooks gate Claude's tool calls, not a mod's own calls: "With `Read
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Troubleshoot a mod](https://code.claude.com/docs/en/plugins/mods/troubleshoot)
 - Related: SKILL-075, SKILL-078
 
@@ -1834,7 +1834,7 @@ Tested 2026-10-30, v2.1.296, WSL terminal: `claude plugin test` in an empty fold
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [Troubleshoot plugins](https://code.claude.com/docs/en/plugins/troubleshooting), [Create a Claude Code plugin](https://code.claude.com/docs/en/plugins/create), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: SKILL-033, SKILL-034, SKILL-079, SKILL-060
 
@@ -1853,7 +1853,7 @@ Traps:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Create a Claude Code plugin](https://code.claude.com/docs/en/plugins/create)
 - Related: SKILL-033, SKILL-078, SKILL-037
 
@@ -1874,11 +1874,11 @@ Tested 2026-10-30, v2.1.296, WSL terminal: `claude --plugin-dir ./fp plugin list
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Recommend plugins for your org](https://code.claude.com/docs/en/plugins/relevance)
 - Related: SKILL-034, TOK-067
 
-A `relevance` object on a plugin's entry in `marketplace.json` makes Claude Code suggest the plugin when the session matches its signals: a spinner tip with the `/plugin install` command, a session-start notification (only a `cwd` match can fire at start), and the plugin pinned to the top of the `/plugin` Discover tab. "Claude Code never installs the plugin automatically." Matching is local: "adds no network traffic".
+A `relevance` object on a plugin's entry in `marketplace.json` makes Claude Code suggest the plugin when the session matches its signals: a spinner tip with the `/plugin install` command, a session-start notification (only a `cwd` match can fire at start), and the plugin pinned to the top of the `/plugin` Discover tab. "Claude Code doesn't install the plugin automatically." Matching is local: "adds no network traffic".
 
 ```json
 "relevance": { "topic": "Terraform", "signals": { "cli": ["terraform"], "filesRead": ["**/*.tf"] } }
@@ -1892,7 +1892,7 @@ A terminal user sees nothing until an administrator allowlists the marketplace i
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Extend agents with skills](https://code.claude.com/docs/en/agent-sdk/skills), [Migrate to Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/migration-guide)
 - Related: MEM-028, CAPI-011, SKILL-082
 
@@ -1908,7 +1908,7 @@ The `skills` option scopes what Claude may invoke: omitted means every discovere
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Plugins in the SDK](https://code.claude.com/docs/en/agent-sdk/plugins)
 - Related: SKILL-081, SKILL-079
 
@@ -1929,7 +1929,7 @@ Read 2026-11-01 from `code.claude.com/docs/en/plugins/mods/` (FreekMencke/claude
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Mods reference](https://code.claude.com/docs/en/plugins/mods/reference), [React to events with a mod](https://code.claude.com/docs/en/plugins/mods/events), [Create a mod](https://code.claude.com/docs/en/plugins/mods/create)
 - Related: SKILL-075, SKILL-084, SKILL-085, HOOK-035
 
@@ -1948,7 +1948,7 @@ Tested 2026-11-01, v2.1.296: `claude plugin validate` on a module with two unfil
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [React to events with a mod](https://code.claude.com/docs/en/plugins/mods/events), [Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)
 - Related: SKILL-076, SKILL-085, SKILL-091
 
@@ -1964,7 +1964,7 @@ Tested 2026-11-01, v2.1.296: `claude plugin validate` on a module with two unfil
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [React to events with a mod](https://code.claude.com/docs/en/plugins/mods/events), [Manage mods for your organization](https://code.claude.com/docs/en/plugins/mods/admin)
 - Related: SKILL-084, SKILL-091, HOOK-006
 
@@ -1983,7 +1983,7 @@ A hook on any mods API call name (`fs.write`, `http.fetch`) intercepts calls fro
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Use the mods API](https://code.claude.com/docs/en/plugins/mods/api)
 - Related: SKILL-083, CAPI-026, CAPI-027
 
@@ -1998,7 +1998,7 @@ Register both in a `session.start` hook, which Claude Code waits for before the 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Mods reference](https://code.claude.com/docs/en/plugins/mods/reference), [Use the mods API](https://code.claude.com/docs/en/plugins/mods/api)
 - Related: SKILL-076, SKILL-089
 
@@ -2020,7 +2020,7 @@ A relative path resolves against the session's directory, or the subagent's. Eve
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Use the mods API](https://code.claude.com/docs/en/plugins/mods/api)
 - Related: SKILL-086, CAPI-050
 
@@ -2034,7 +2034,7 @@ A relative path resolves against the session's directory, or the subagent's. Eve
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Draw in the interface with a mod](https://code.claude.com/docs/en/plugins/mods/interface), [Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)
 - Related: SKILL-087, SKILL-090
 
@@ -2058,7 +2058,7 @@ An `Input` keeps the user's typing across redraws while the hook passes the same
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [Create a mod](https://code.claude.com/docs/en/plugins/mods/create), [Test a mod](https://code.claude.com/docs/en/plugins/mods/test), [Interface gallery for mods](https://code.claude.com/docs/en/plugins/mods/gallery)
 - Related: SKILL-077, SKILL-079, SKILL-083
 
@@ -2078,7 +2078,7 @@ The gallery page is samples only.
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Manage mods for your organization](https://code.claude.com/docs/en/plugins/mods/admin), [Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)
 - Related: SKILL-076, SKILL-085, SKILL-092, SKILL-034
 
@@ -2101,7 +2101,7 @@ Check on a test machine: `claude --plugin-dir ./first-mod` shows the guard's mes
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Manage mods for your organization](https://code.claude.com/docs/en/plugins/mods/admin), [Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)
 - Related: SKILL-076, SKILL-084, SKILL-091
 
@@ -2120,7 +2120,7 @@ Check on a test machine: `claude --plugin-dir ./first-mod` shows the guard's mes
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Mods reference](https://code.claude.com/docs/en/plugins/mods/reference), [Mods interface](https://code.claude.com/docs/en/plugins/mods/interface)
 - Related: SKILL-075, SKILL-083, SKILL-087
 
@@ -2146,7 +2146,7 @@ Limits on redraws and element counts are in SKILL-087; these are the rules that 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2026-12-15
 - Sources: [MCP: use skills from MCP servers](https://code.claude.com/docs/en/mcp), [Claude Code skills: skills from MCP servers](https://code.claude.com/docs/en/skills), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: SKILL-070, SKILL-007, SKILL-014, SKILL-048, MCP-004
 
@@ -2154,9 +2154,9 @@ An MCP server can now hand Claude Code skills. "MCP skills are in public beta an
 
 **What doesn't apply.** "Claude Code ignores `allowed-tools`, `disallowed-tools`, `hooks`, `model`, `effort`, `context`, `agent`, `background`, `shell`, `paths`, and `metadata`"; `!` commands don't run, `@` references aren't attached and `${CLAUDE_PROJECT_DIR}` isn't substituted.
 
-**Where.** Terminal, JetBrains and local Desktop sessions, with "a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later" on a direct connection with feature-flag fetching. Not in "cloud sessions, `claude -p`, `claude remote-control` server mode, GitHub Actions, and the Agent SDK", nor via cloud providers, a custom `ANTHROPIC_BASE_URL` or `apiKeyHelper`. On by default with `/login` on Pro, Max or Ultra; off on Team and Enterprise until the organization turns them on.
+**Where.** Terminal, JetBrains and local Desktop sessions, with "a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later" on a direct connection with feature-flag fetching. Not in "cloud sessions, `claude -p`, `claude remote-control` server mode, GitHub Actions, and the Agent SDK", nor via cloud providers unless an admin sets `disableDirectMcpSkills` to `false` (not in `claude -p`), a custom `ANTHROPIC_BASE_URL` or `apiKeyHelper`. On by default with `/login` on Pro, Max or Ultra; off on Team and Enterprise until the organization turns them on.
 
-**Trust.** In auto mode "The classifier decides whether the skill loads, without reading it." In Manual or `acceptEdits` you get a prompt; **Allow this version** holds "until the server changes the skill's files". Deny with `Skill(mcp__docs__*)` or `Skill(docs:pdf)`; an allow rule works for user, local and managed servers, "but not for connectors, `.mcp.json` servers, or plugin servers". "Anthropic doesn't scan skills from other connectors or servers, including Directory servers added with `claude mcp add`", and "Servers can change skills at any time."
+**Trust.** In auto mode "the classifier replaces most prompts and decides without reading the skill". In Manual or `acceptEdits` you get a prompt; **Allow this version** skips the prompt and the classifier "until the skill's files change". Deny with `Skill(mcp__docs__*)` or `Skill(docs:pdf)`; an allow rule works for user, local and managed servers, "but not for connectors, `.mcp.json` servers, or plugin servers". "Anthropic doesn't scan skills from other connectors or servers, including Directory servers added with `claude mcp add`", and "Servers can change skills at any time."
 
 Limits: 100 skills per server; scanned skills at most "100 KB per text file, 400 KB per skill".
 

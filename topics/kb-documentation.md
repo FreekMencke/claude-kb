@@ -55,7 +55,7 @@ Prefix: DOC. Researched 2026-10-13 against the sources live that day and the `or
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/), [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), [keep-a-changelog CHANGELOG.md](https://raw.githubusercontent.com/olivierlacan/keep-a-changelog/main/CHANGELOG.md)
 - Related: DOC-002, DOC-003, DOC-004, DOC-008
 
@@ -78,7 +78,7 @@ Read in full with `curl` and grepped (HTML stripped).
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/), [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)
 - Related: DOC-001, DOC-018, DOC-006
 
@@ -132,7 +132,7 @@ A standard WebSearch found no other spec for date-only changelogs (not verified 
 - Type: comparison
 - Applies to: general
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Common Changelog README](https://raw.githubusercontent.com/vweevers/common-changelog/main/README.md)
 - Related: DOC-001, DOC-004, DOC-006
 
@@ -175,7 +175,7 @@ None of their READMEs say whether the result is a good changelog.
 - Type: fact
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [claude-code CHANGELOG.md](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md), [Claude Code changelog page](https://code.claude.com/docs/en/changelog.md), [anthropic-sdk-python CHANGELOG.md](https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/CHANGELOG.md), [anthropic-sdk-python CLAUDE.md](https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/CLAUDE.md)
 - Related: DOC-003, DOC-006, TOK-089
 
@@ -214,23 +214,23 @@ The Claude Code style, symptom plus trigger plus what's now possible, is the mod
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2026-12-15
 - Sources: [Best practices: What you can stop doing](https://code.claude.com/docs/en/best-practices.md), [Memory](https://code.claude.com/docs/en/memory.md), [Prompt library](https://code.claude.com/docs/en/prompt-library.md), [Common workflows](https://code.claude.com/docs/en/common-workflows.md), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: MEM-021, MEM-033, REPO-044, SKILL-024, DOC-012
 
 There is little direct guidance. Grepping best-practices, memory and common-workflows for README, docs/ and changelog (2026-10-30) finds nothing on keeping a README or a `docs/` folder current. What there is:
 
 - **Only what the repo doesn't say.** Best practices' CLAUDE.md table ("Detailed API documentation (link to docs instead)" out, "Architectural decisions specific to your project" in) was there until at least 2026-10-14 and gone by 2026-10-30. Its "What you can stop doing" table now says: "Describe your architecture and file layout in `CLAUDE.md` | Claude reads the repo itself. Only write down what isn't in there." It keeps "Decisions that aren't in the repo". The memory page still lists "project layout" for CLAUDE.md; follow best practices and `/doctor`, which both cut it.
-- **Import when Claude needs it every session.** memory.md: "See @README for project overview and @package.json for available npm commands for this project." An import loads every session, so it costs context like CLAUDE.md does (SKILL-024).
+- **Import when Claude needs it every session.** memory.md: "See @README.md for project overview and @package.json for available npm commands for this project." An import loads every session, so it costs context like CLAUDE.md does (SKILL-024).
 - **`/doctor` sends overviews out of CLAUDE.md.** It "cuts content Claude can derive from the codebase, such as directory layouts, dependency lists, and architecture overviews, and keeps pitfalls, rationale, and conventions" (MEM-021). The arXiv study in MEM-033 found repository overviews in context files "are not helpful". Overviews belong in the README for people, not in CLAUDE.md.
-- **Release notes.** The prompt library's "Draft release notes from git history" prompts "compare {from} to {to} and draft release notes grouped by feature, fix, and breaking change". The next step it suggests: "Save this as a `/changelog` skill". Best practices' example `release` skill "writes the changelog entry": "Summarize the PRs merged since the last tag into CHANGELOG.md, one line each, user-facing changes only."
+- **Release notes.** The prompt library's "Draft release notes from git history" prompts `compare v2.3.0 to v2.4.0 and draft release notes grouped by feature, fix, and breaking change`. Best practices' example `release` skill "writes the changelog entry": "Summarize the PRs merged since the last tag into CHANGELOG.md, one line each, user-facing changes only."
 - **"Handle documentation"** in common-workflows covers only code comments (JSDoc, docstrings).
 
 ## [DOC-010] Official skills and plugins for documentation
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [anthropics/skills doc-coauthoring](https://raw.githubusercontent.com/anthropics/skills/main/skills/doc-coauthoring/SKILL.md), [claude-plugins-official](https://github.com/anthropics/claude-plugins-official), [claude-md-management plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management)
 - Related: DOC-015, MEM-021, SKILL-021
 
@@ -248,7 +248,7 @@ Ours: the `refresh-md-files` skill (FreekMencke/claude-skills) audits `.md` docs
 - Type: comparison
 - Applies to: general
 - Confidence: community-consensus
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Nygard: Documenting Architecture Decisions (2011, Wayback)](https://web.archive.org/web/2023/https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions), [MADR minimal template](https://raw.githubusercontent.com/adr/madr/main/template/adr-template-minimal.md), [MADR releases](https://github.com/adr/madr/releases), [adr-tools](https://github.com/npryce/adr-tools), [adr.github.io](https://adr.github.io/)
 - Related: DOC-021, DOC-010, REPO-044
 
@@ -266,7 +266,7 @@ Ours: the `refresh-md-files` skill (FreekMencke/claude-skills) audits `.md` docs
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [GitHub: About READMEs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes), [standard-readme spec](https://raw.githubusercontent.com/RichardLitt/standard-readme/main/spec.md), [Diátaxis](https://diataxis.fr/)
 - Related: DOC-009, DOC-013, DOC-017
 
@@ -282,7 +282,7 @@ Ours: the `refresh-md-files` skill (FreekMencke/claude-skills) audits `.md` docs
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Google documentation best practices](https://google.github.io/styleguide/docguide/best_practices.html)
 - Related: DOC-014, DOC-020, DOC-022
 
@@ -300,7 +300,7 @@ It also asks that design docs "serve as archives of these decisions, not as half
 - Type: comparison
 - Applies to: general
 - Confidence: community-consensus
-- Last verified: 2026-10-23
+- Last verified: 2026-12-15
 - Sources: [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2), [lychee](https://github.com/lycheeverse/lychee), [markdown-link-check](https://github.com/tcort/markdown-link-check), [Vale](https://github.com/vale-cli/vale), [Prettier options: proseWrap](https://prettier.io/docs/options#prose-wrap)
 - Related: DOC-013, DOC-015, DOC-020, WRITE-006
 
@@ -320,7 +320,7 @@ None of these checks whether a doc is true, only its form and links.
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Routines: use cases](https://code.claude.com/docs/en/routines.md), [claude-code-action: custom automations](https://raw.githubusercontent.com/anthropics/claude-code-action/main/docs/custom-automations.md), [anthropics/claude-code#7103](https://github.com/anthropics/claude-code/issues/7103)
 - Related: DOC-010, DOC-013, DOC-024, REPO-018, REPO-030, ORCH-017
 
@@ -336,7 +336,7 @@ None of these checks whether a doc is true, only its form and links.
 - Type: recommendation
 - Applies to: general
 - Confidence: unverified
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md), [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [osrs-tracker-web docs/decisions.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/main/docs/decisions.md)
 - Related: TOK-062, PROMPT-015, DOC-012, WRITE-007, WRITE-009
 
@@ -359,7 +359,7 @@ Community guides (Fern, Mintlify, Sentry) give the same advice. A subagent saw t
 - Type: fact
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [osrs-tracker org repos](https://github.com/osrs-tracker), [FreekMencke repos](https://github.com/FreekMencke); read with `git ls-tree origin/main` and `git show origin/main:<file>` in each local checkout after `git fetch`, 2026-10-13; the osrs-tracker-aws and osrs-tracker-packages rows re-read on GitHub `main`, 2026-10-18
 - Related: DOC-018, DOC-021, DOC-022, DOC-023
 
@@ -383,7 +383,7 @@ A spot check of README version claims against `package.json` and Dockerfiles fou
 - Type: comparison
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: each repo's `CHANGELOG.md`, `CLAUDE.md`, repo skill and `conventions-reviewer.md` on `origin/main`, 2026-10-13, re-read 2026-10-14; [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/)
 - Related: DOC-001, DOC-002, DOC-004, DOC-019, SESS-026
 
@@ -416,7 +416,7 @@ solix follows the spec apart from a seventh "Development" type. claude-kb's tabl
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [osrs-tracker-api CLAUDE.md](https://github.com/osrs-tracker/osrs-tracker-api/blob/main/CLAUDE.md), [osrs-tracker-api skill](https://github.com/osrs-tracker/osrs-tracker-api/blob/main/.claude/skills/osrs-tracker-api/SKILL.md), [osrs-tracker-web CLAUDE.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/main/CLAUDE.md), [osrs-tracker-web skill](https://github.com/osrs-tracker/osrs-tracker-web/blob/main/.claude/skills/osrs-tracker-web/SKILL.md), read on `origin/main` 2026-10-13, [osrs-tracker-api CLAUDE.md before the fix (3f53820)](https://github.com/osrs-tracker/osrs-tracker-api/blob/3f53820eedbd8a0dece2626063b2aaedb366d223/CLAUDE.md), [osrs-tracker-aws skill](https://github.com/osrs-tracker/osrs-tracker-aws/blob/main/.claude/skills/osrs-tracker-aws/SKILL.md)
 - Related: DOC-003, DOC-018, REPO-044, MEM-023
 
@@ -432,7 +432,7 @@ The repos already apply this fix to agents: "keep rules here, not in the agent".
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: review rules in the [osrs-tracker-api](https://github.com/osrs-tracker/osrs-tracker-api/blob/main/.claude/skills/osrs-tracker-api/SKILL.md), [osrs-tracker-aws](https://github.com/osrs-tracker/osrs-tracker-aws/blob/main/.claude/skills/osrs-tracker-aws/SKILL.md) and [osrs-tracker-web](https://github.com/osrs-tracker/osrs-tracker-web/blob/main/.claude/skills/osrs-tracker-web/SKILL.md) skills, [fremen-cluster conventions-reviewer.md](https://github.com/FreekMencke/fremen-cluster/blob/main/.claude/agents/conventions-reviewer.md) (private), read on `origin/main` 2026-10-13
 - Related: DOC-013, DOC-015, DOC-019, REPO-044
 
@@ -460,7 +460,7 @@ Our reviewers check pairs of files "against the whole diff". Each pair is a doc 
 - Type: pattern
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [osrs-tracker-web docs/decisions.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/main/docs/decisions.md), [osrs-tracker-web CLAUDE.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/main/CLAUDE.md), [fremen-cluster README.md](https://github.com/FreekMencke/fremen-cluster/blob/main/README.md) (private), read on `origin/main` 2026-10-13
 - Related: DOC-011, DOC-020, REPO-044
 
@@ -484,7 +484,7 @@ That's fine at their size. Move the rationale to a decisions file once the skill
 - Type: pattern
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-14
+- Last verified: 2026-12-15
 - Sources: [fremen-cluster docs/upgrade-plan-kubernetes-1.37.md](https://github.com/FreekMencke/fremen-cluster/blob/main/docs/upgrade-plan-kubernetes-1.37.md) (private), read on `origin/main` 2026-10-13 and 2026-10-22
 - Related: DOC-013, FLOW-003, SDD-004
 
@@ -501,7 +501,7 @@ fremen-cluster's (home-cluster until 2026-10-21) Kubernetes upgrade plan opens w
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [osrs-tracker-web docs/runbook.md](https://github.com/osrs-tracker/osrs-tracker-web/blob/main/docs/runbook.md), [osrs-tracker-aws DEPLOY.md](https://github.com/osrs-tracker/osrs-tracker-aws/blob/main/.claude/skills/osrs-tracker-aws/DEPLOY.md), [osrs-tracker-api skill](https://github.com/osrs-tracker/osrs-tracker-api/blob/main/.claude/skills/osrs-tracker-api/SKILL.md), [fremen-cluster docs/rebuild.md](https://github.com/FreekMencke/fremen-cluster/blob/main/docs/rebuild.md) (private), read on `origin/main` 2026-10-13
 - Related: DOC-012, SKILL-021, REPO-044
 
@@ -524,7 +524,7 @@ By that rule, api's and aws's rollback steps are in the wrong place. Today only 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [osrs-tracker/osrs-tracker-web#231](https://github.com/osrs-tracker/osrs-tracker-web/pull/231), [osrs-tracker/osrs-tracker-api#137](https://github.com/osrs-tracker/osrs-tracker-api/pull/137), [osrs-tracker/osrs-tracker-api#136](https://github.com/osrs-tracker/osrs-tracker-api/pull/136)
 - Related: DOC-015, DOC-020, REPO-018, SKILL-060
 

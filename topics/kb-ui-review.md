@@ -48,7 +48,7 @@ Research basis:
 - Type: fact
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [web-interface-guidelines README at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/README.md), [command.md at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/command.md), [AGENTS.md at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/AGENTS.md), [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines)
 - Related: UIREV-002, UIREV-004, DESIGN-009, ACCESS-015
 
@@ -68,7 +68,7 @@ Its accessibility rules restate WCAG and the APG; they weren't tested here as a 
 - Type: comparison
 - Applies to: general
 - Confidence: official-example
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [README at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/README.md), [command.md at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/command.md)
 - Related: UIREV-001, UIREV-003, UIREV-005, NG-003, WEBPERF-008, WRITE-006
 
@@ -106,7 +106,7 @@ Our sorting; the README itself marks only the copy section.
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [agent-skills web-design-guidelines SKILL.md at ba46938](https://raw.githubusercontent.com/vercel-labs/agent-skills/ba46938889d4/skills/web-design-guidelines/SKILL.md), [web-interface-guidelines install.sh at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/install.sh), [Tools reference: WebFetch](https://code.claude.com/docs/en/tools-reference)
 - Related: UIREV-005, UIREV-006, TOK-087, SKILL-034, DSKILL-001, SKILL-070
 
@@ -132,7 +132,7 @@ The skill itself wasn't run on our fixture, so what it flags in practice is unte
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-10-23
+- Last verified: 2026-12-15
 - Sources: [agent-skills web-design-guidelines SKILL.md at ba46938](https://raw.githubusercontent.com/vercel-labs/agent-skills/ba46938889d4/skills/web-design-guidelines/SKILL.md), [web-interface-guidelines LICENSE](https://github.com/vercel-labs/web-interface-guidelines/blob/main/LICENSE), [Skills](https://code.claude.com/docs/en/skills)
 - Related: UIREV-002, UIREV-003, UIREV-004, SKILL-034, OSS-010, SKILL-068
 
@@ -148,7 +148,7 @@ Our synthesis, best first:
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Playwright Page.emulateMedia at v1.64.1](https://raw.githubusercontent.com/microsoft/playwright/v1.64.1/docs/src/api/class-page.md), [Playwright MCP README: browser_emulate_media](https://github.com/microsoft/playwright-mcp/blob/main/README.md), [axe-core 4.14.0 rules](https://github.com/dequelabs/axe-core/tree/v4.14.0/lib/rules), [Understanding 2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html), [Understanding 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), [command.md at 434b7f9](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/434b7f913646/command.md)
 - Related: UIREV-007, DESIGN-007, ACCESS-005, ACCESS-011, ACCESS-012, ACCESS-014, ACCESS-015, UIPAT-013
 
@@ -201,7 +201,7 @@ Tested 2026-10-23, `playwright@1.64.1` (Chromium 156.0.8078.4, WebKit 27.2) and 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [NN/g: How to conduct a heuristic evaluation (2023-06-25)](https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/), [Nielsen: The theory behind heuristic evaluations (1994-11-01)](https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/theory-heuristic-evaluations/), [Nielsen: Severity ratings for usability problems (1994-11-01)](https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/), [Nielsen: Usability problems found by heuristic evaluation](https://www.nngroup.com/articles/usability-problems-found-by-heuristic-evaluation/)
 - Related: UIREV-009, UIREV-012, DESIGN-025
 
@@ -217,7 +217,7 @@ Tested 2026-10-23, `playwright@1.64.1` (Chromium 156.0.8078.4, WebKit 27.2) and 
 - Type: fact
 - Applies to: general
 - Confidence: single-source
-- Last verified: 2026-10-23
+- Last verified: 2026-12-15
 - Sources: [Capeleti et al., arXiv 2506.16345 (INTERACT 2025)](https://arxiv.org/abs/2506.16345), [Duan et al., arXiv 2403.13139 (CHI 2024)](https://arxiv.org/html/2403.13139), [Platt et al., arXiv 2512.04262 (VL/HCC 2025)](https://arxiv.org/abs/2512.04262), [Zhong et al., arXiv 2507.02306](https://arxiv.org/html/2507.02306), [NN/g: AI for UX: getting started (2023-11-03)](https://www.nngroup.com/articles/ai-ux-getting-started/)
 - Related: UIREV-008, UIREV-012, DESIGN-025
 
@@ -227,7 +227,7 @@ Each a single study; none on a Claude 5 model.
 - **Duan et al.** (GPT-4 in a Figma plugin, 51 UIs, temperature 0): "52 percent were rated Accurate, 19 percent Partially Accurate, and 29 percent Not Accurate"; all 12 designers saw "Overapplication of Guidelines", and experts found more global and visual issues.
 - **Platt et al.** (GPT-4o on 30 sites' source code, 3 runs each, no ground truth): issue detection "average pairwise Cohen's Kappa of 0.50 and an exact agreement of 84%"; severity "exact agreement was just 56%".
 - **Zhong et al.** reported GPT-4 finding "73% and 77%" of issues against five humans' "57% and 63%" on two apps, but the reference set included GPT-4's own findings, so it isn't comparable with the 21.2%. Gemini 1.5 Pro and Claude 3.5 Sonnet "did not uncover any new issues that are not of severity 0".
-- **NN/g** (2023, before these models): "AI-derived design critiques are dangerous because many of its insights are wrong, even if they are argued in polished language".
+- **NN/g** (2023, before these models; the page was rewritten and no longer says this, checked 2026-12-15): AI-derived design critiques are dangerous because many of their insights are wrong, even if argued in polished language.
 
 No study read measured whether several runs or models together find more real issues.
 
@@ -235,7 +235,7 @@ No study read measured whether several runs or models together find more real is
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: single-source
-- Last verified: 2026-10-23
+- Last verified: 2026-12-15
 - Sources: [OneRedOak design-review-agent.md at 29a34c7](https://raw.githubusercontent.com/OneRedOak/claude-code-workflows/29a34c725313c7621f426f838ed31cf482473fb4/design-review/design-review-agent.md), [Impeccable critique.md at 5cb95ee](https://raw.githubusercontent.com/pbakaus/impeccable/5cb95eea9c96479f57afe0732a45470d30183326/.claude/skills/impeccable/reference/critique.md), [Impeccable finish-reviewer at 5cb95ee](https://raw.githubusercontent.com/pbakaus/impeccable/5cb95eea9c96479f57afe0732a45470d30183326/.claude/agents/impeccable-finish-reviewer.md), [emilkowalski/skills at 2d22863](https://github.com/emilkowalski/skills/tree/2d228630ba1446365f614a108cb8252f1feda202/skills), [wshobson/agents at 0874a27](https://github.com/wshobson/agents/tree/0874a27b17a22e2b7c2e2bcd725768e0803cad06/plugins), [Sub-agents: tools field](https://code.claude.com/docs/en/sub-agents)
 - Related: DSKILL-001, DESIGN-025, REPO-033, UIREV-011
 
@@ -256,7 +256,7 @@ Impeccable runs its two assessments "as two isolated sub-agents" so detector out
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-10-23
+- Last verified: 2026-12-15
 - Sources: [Sub-agents](https://code.claude.com/docs/en/sub-agents), [Vision: image costs](https://platform.claude.com/docs/en/build-with-claude/vision), [Playwright MCP README](https://github.com/microsoft/playwright-mcp/blob/main/README.md), [OneRedOak design-review-agent.md at 29a34c7](https://raw.githubusercontent.com/OneRedOak/claude-code-workflows/29a34c725313c7621f426f838ed31cf482473fb4/design-review/design-review-agent.md)
 - Related: REPO-021, REPO-033, REPO-053, TOK-043, ACCESS-015, UIREV-006, UIREV-007, UIREV-010, UIREV-012, ORCH-030
 
@@ -274,7 +274,7 @@ Our synthesis of the entries in Related; osrs-tracker-web's browser-checker (REP
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: community-consensus
-- Last verified: 2026-10-23
+- Last verified: 2026-12-15
 - Sources: [NN/g: How to conduct a heuristic evaluation](https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/), [Nielsen: Severity ratings](https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/), [Capeleti et al., arXiv 2506.16345](https://arxiv.org/abs/2506.16345), [Platt et al., arXiv 2512.04262](https://arxiv.org/abs/2512.04262)
 - Related: UIREV-008, UIREV-009, UIREV-011, DESIGN-025, ACCESS-015
 

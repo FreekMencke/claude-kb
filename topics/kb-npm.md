@@ -17,7 +17,7 @@ Research basis:
 | Why did esbuild's (or another package's) install script stop running? | npm 12 skips dependency `preinstall`/`install`/`postinstall` and implicit node-gyp builds not covered by the root `allowScripts`, with a warning and exit 0. A version-pinned approval also stops matching after a bump. | NPM-004, NPM-007 |
 | Is it `npm approve-scripts` or `npm install-scripts approve`? | `npm install-scripts approve <pkg>` (also `deny`, `ls`, `prune`) since 12.0.0 and 11.18.0; `approve-scripts` and `deny-scripts` remain as aliases. Then `npm rebuild` runs the newly approved scripts. | NPM-005 |
 | Which packages need an approval? | On 2026-10-17: esbuild, @parcel/watcher, lmdb, msgpackr-extract, unrs-resolver, @swc/core, puppeteer, cypress, bcrypt, canvas, nx and others; sharp has none since 0.35.0. `npm install -g @anthropic-ai/claude-code` on npm 12 leaves a `claude` that doesn't run: add `--allow-scripts=@anthropic-ai/claude-code`, or use the native installer. | NPM-006, NPM-021 |
-| Why does my npm token fail, and which tokens exist? | Classic tokens were revoked on 2025-12-09. Now: two-hour session tokens from `npm login`, and granular tokens (read-only, read-write, or read-write stage-only; write tokens at most 90 days). Bypass-2FA tokens lose direct publish around January 2027. | NPM-008 |
+| Why does my npm token fail, and which tokens exist? | Classic tokens were revoked on 2025-12-09. Now: two-hour session tokens from `npm login`, and granular tokens (read-only, read-write, or read-write stage-only; write tokens at most 90 days). Bypass-2FA tokens lose direct publish around 2027-02-28. | NPM-008 |
 | How should CI install and publish? | Install with no token (public deps) or a read-only granular token. Publish with trusted publishing (OIDC), stage-only, approved by a maintainer with 2FA; then set the package to disallow tokens. A stage-only token is the fallback. | NPM-011, NPM-009, NPM-010 |
 | What does trusted publishing require on the npm side? | npm 11.5.1+, Node 22.14.0+, a GitHub-hosted (or GitLab.com, CircleCI cloud) runner, a config naming owner, repo, workflow file and optional environment, a first publish within 2 days, and `repository.url` matching the repo. | NPM-009 |
 | What does provenance prove? | Which public repo, commit and workflow run built the tarball, signed through Sigstore. Not that the code is safe: TanStack's 84 malicious versions (2026-05-11) were published through its trusted-publisher binding. | NPM-012 |
@@ -58,7 +58,7 @@ Research basis:
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: npm registry (`npm view npm dist-tags --json`, `npm view npm@12.2.0 'time[12.2.0]' engines.node`, 2026-10-17), [npm CLI CHANGELOG (latest)](https://raw.githubusercontent.com/npm/cli/latest/CHANGELOG.md), [npm CLI CHANGELOG (release/v11)](https://raw.githubusercontent.com/npm/cli/release/v11/CHANGELOG.md), [nodejs/Release#1161](https://github.com/nodejs/Release/issues/1161), [nodejs/node#66212](https://github.com/nodejs/node/pull/66212), [Node release schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json)
 - Related: NPM-002, NPM-003
 
@@ -77,7 +77,7 @@ Getting it now:
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [npm CLI CHANGELOG 12.0.0](https://raw.githubusercontent.com/npm/cli/latest/CHANGELOG.md), [Upcoming breaking changes for npm v12 (GitHub changelog, 2026-06-09)](https://github.blog/changelog/2026-06-09-upcoming-breaking-changes-for-npm-v12), [npm install-time security and GAT bypass2fa deprecation (2026-07-08)](https://github.blog/changelog/2026-07-08-npm-install-time-security-and-gat-bypass2fa-deprecation), [npm config docs v12](https://docs.npmjs.com/cli/v12/using-npm/config)
 - Related: NPM-001, NPM-003, NPM-004
 
@@ -95,7 +95,7 @@ Tested 2026-10-17, npm 12.2.0, Node 24.21.0, WSL2: `npm install github:npm/ini` 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [npm CLI CHANGELOG (latest)](https://raw.githubusercontent.com/npm/cli/latest/CHANGELOG.md), [npm CLI CHANGELOG (release/v11)](https://raw.githubusercontent.com/npm/cli/release/v11/CHANGELOG.md), [Staged publishing and new install-time controls for npm (2026-05-22)](https://github.blog/changelog/2026-05-22-staged-publishing-and-new-install-time-controls-for-npm), [npm bulk trusted publishing config and script security (2026-02-18)](https://github.blog/changelog/2026-02-18-npm-bulk-trusted-publishing-config-and-script-security-now-generally-available)
 - Related: NPM-001, NPM-002, NPM-005
 
@@ -119,7 +119,7 @@ So you can prepare a repo for npm 12 on npm 11.16 or later: approve scripts, and
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [npm install-scripts docs v12](https://docs.npmjs.com/cli/v12/commands/npm-install-scripts), [npm config docs v12](https://docs.npmjs.com/cli/v12/using-npm/config), [Upcoming breaking changes for npm v12 (2026-06-09)](https://github.blog/changelog/2026-06-09-upcoming-breaking-changes-for-npm-v12), [npm/rfcs RFC 54](https://github.com/npm/rfcs/blob/main/accepted/0054-make-scripts-install-opt-in.md)
 - Related: NPM-005, NPM-006, NPM-007
 
@@ -141,7 +141,7 @@ Tested 2026-10-17, Node 24.21.0, WSL2: on npm 12.2.0 the marker package's `posti
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [npm install-scripts docs v12](https://docs.npmjs.com/cli/v12/commands/npm-install-scripts), [npm approve-scripts docs v12](https://docs.npmjs.com/cli/v12/commands/npm-approve-scripts), [npm/cli#9629](https://github.com/npm/cli/pull/9629), [npm CLI CHANGELOG 12.0.0](https://raw.githubusercontent.com/npm/cli/latest/CHANGELOG.md), [Upcoming breaking changes for npm v12 (2026-06-09)](https://github.blog/changelog/2026-06-09-upcoming-breaking-changes-for-npm-v12)
 - Related: NPM-004, NPM-007
 
@@ -181,7 +181,7 @@ Tested 2026-10-17, npm 12.2.0: with `esbuild@0.28.2` installed and its script ne
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [npm install-scripts docs v12](https://docs.npmjs.com/cli/v12/commands/npm-install-scripts), [npm config docs v12: strict-allow-scripts](https://docs.npmjs.com/cli/v12/using-npm/config), [osrs-tracker-web 7fad45e](https://github.com/osrs-tracker/osrs-tracker-web/commit/7fad45e), [dependabot-core npm_lockfile_updater.rb](https://github.com/dependabot/dependabot-core/blob/main/npm_and_yarn/lib/dependabot/npm_and_yarn/file_updater/npm_lockfile_updater.rb)
 - Related: NPM-004, NPM-005, NPM-006, JSUP-014
 
@@ -201,8 +201,8 @@ Dependabot won't do the re-approval: dependabot-core runs every npm install with
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
-- Sources: [About access tokens](https://docs.npmjs.com/about-access-tokens), [Creating and viewing access tokens](https://docs.npmjs.com/creating-and-viewing-access-tokens), [npm token docs v12](https://docs.npmjs.com/cli/v12/commands/npm-token), [GitHub changelog 2025-09-29](https://github.blog/changelog/2025-09-29-strengthening-npm-security-important-changes-to-authentication-and-token-management), [2025-12-09](https://github.blog/changelog/2025-12-09-npm-classic-tokens-revoked-session-based-auth-and-cli-token-management-now-available), [2026-07-31](https://github.blog/changelog/2026-07-31-restricting-npm-bypass-2fa-granular-access-tokens), [2026-09-18](https://github.blog/changelog/2026-09-18-stage-only-npm-tokens-for-safer-automation), [npm login](https://docs.npmjs.com/cli/v12/commands/npm-login)
+- Last verified: 2026-12-15
+- Sources: [About access tokens](https://docs.npmjs.com/about-access-tokens), [Creating and viewing access tokens](https://docs.npmjs.com/creating-and-viewing-access-tokens), [npm token docs v12](https://docs.npmjs.com/cli/v12/commands/npm-token), [GitHub changelog 2025-09-29](https://github.blog/changelog/2025-09-29-strengthening-npm-security-important-changes-to-authentication-and-token-management), [2025-12-09](https://github.blog/changelog/2025-12-09-npm-classic-tokens-revoked-session-based-auth-and-cli-token-management-now-available), [2026-07-31](https://github.blog/changelog/2026-07-31-restricting-npm-bypass-2fa-granular-access-tokens), [2026-09-18](https://github.blog/changelog/2026-09-18-stage-only-npm-tokens-for-safer-automation), [npm login](https://docs.npmjs.com/cli/v12/commands/npm-login), [GitHub changelog 2026-12-14](https://github.blog/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/)
 - Related: NPM-009, NPM-010, NPM-011
 
 An old `NPM_TOKEN` that fails is probably a classic token: on 2025-12-09 "We've permanently revoked all existing npm classic tokens". The docs: "only Granular access tokens are supported. Legacy access tokens have been removed."
@@ -210,7 +210,7 @@ An old `NPM_TOKEN` that fails is probably a classic token: on 2025-12-09 "We've 
 What exists now:
 - **Session tokens.** `npm login` gives "a two-hour session token"; they don't appear in token lists, and publishing with one asks for 2FA.
 - **Granular access tokens.** Permission "No access, Read-only, Read and write (publish and stage), or Read and write (stage only)", scoped to "up to 50 organizations, and up to either 50 packages, 50 scopes, or a combination"; optional CIDR ranges; "up to 1000" per account. Write tokens created since mid-October 2025 default to 7 days and allow at most 90 (changelog; the docs only require "at least one day"). Create them on the website or, since npm 11.20 and 12.1, with `npm token create --packages-and-scopes-permission read-write-stage-only`.
-- **Bypass 2FA**, off by default, lets a write token publish without a prompt. Since 2026-07-31 such tokens can't manage tokens, maintainers, access or trusted-publishing settings, and npm targets January 2027 to stop them publishing directly: they'll only read private packages and stage.
+- **Bypass 2FA**, off by default, lets a write token publish without a prompt. Since 2026-07-31 such tokens can't manage tokens, maintainers, access or trusted-publishing settings, and npm targets 2027-02-28 (GitHub changelog 2026-12-14, "npm to end direct publishing with bypass-2FA tokens"; earlier posts said January 2027) to stop them publishing directly: they'll only read private packages and stage.
 
 Doc conflicts: `npm login`'s page still says it creates "a legacy token of `publish` type"; "Creating and viewing access tokens" says granular tokens can't be made from the CLI. Both predate the changes above; trust the changelog and `npm token`'s own page. Revoking can take "up to an hour".
 
@@ -218,7 +218,7 @@ Doc conflicts: `npm login`'s page still says it creates "a legacy token of `publ
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Trusted publishing for npm packages](https://docs.npmjs.com/trusted-publishers), [npm trust docs v12](https://docs.npmjs.com/cli/v12/commands/npm-trust), [npm/cli `trust-cmd.js`](https://github.com/npm/cli/blob/latest/lib/trust-cmd.js), [GitHub changelog 2025-07-31](https://github.blog/changelog/2025-07-31-npm-trusted-publishing-with-oidc-is-generally-available), [2026-09-03](https://github.blog/changelog/2026-09-03-multiple-trusted-publishing-configurations-for-npm), [2026-09-30](https://github.blog/changelog/2026-09-30-opt-in-dist-tag-permissions-for-npm-trusted-publishing), [2026-10-02](https://github.blog/changelog/2026-10-02-unvalidated-npm-trusted-publishing-configurations-now-expire)
 - Related: NPM-010, NPM-011, NPM-012
 
@@ -240,15 +240,15 @@ Then set publishing access to "Require two-factor authentication and disallow to
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
-- Sources: [Staged publishing for npm packages](https://docs.npmjs.com/staged-publishing), [npm stage docs v12](https://docs.npmjs.com/cli/v12/commands/npm-stage), [npm/cli `npm-stage.md`](https://raw.githubusercontent.com/npm/cli/latest/docs/lib/content/commands/npm-stage.md), [GitHub changelog 2026-05-22](https://github.blog/changelog/2026-05-22-staged-publishing-and-new-install-time-controls-for-npm), [2026-07-28](https://github.blog/changelog/2026-07-28-npm-publish-time-malware-scanning-and-dual-use-metadata), [2026-09-18](https://github.blog/changelog/2026-09-18-stage-only-npm-tokens-for-safer-automation), [2026-10-02](https://github.blog/changelog/2026-10-02-npm-staged-publishing-now-supports-creating-new-packages)
+- Last verified: 2026-12-15
+- Sources: [Staged publishing for npm packages](https://docs.npmjs.com/staged-publishing), [npm stage docs v12](https://docs.npmjs.com/cli/v12/commands/npm-stage), [npm/cli `npm-stage.md`](https://raw.githubusercontent.com/npm/cli/latest/docs/lib/content/commands/npm-stage.md), [GitHub changelog 2026-05-22](https://github.blog/changelog/2026-05-22-staged-publishing-and-new-install-time-controls-for-npm), [2026-07-28](https://github.blog/changelog/2026-07-28-npm-publish-time-malware-scanning-and-dual-use-metadata), [2026-09-18](https://github.blog/changelog/2026-09-18-stage-only-npm-tokens-for-safer-automation), [2026-10-02](https://github.blog/changelog/2026-10-02-npm-staged-publishing-now-supports-creating-new-packages), [GitHub changelog 2026-12-14](https://github.blog/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/)
 - Related: NPM-008, NPM-009, NPM-011
 
 `npm stage publish` uploads the tarball to a queue instead of releasing it: "A maintainer must then review and explicitly approve the staged package — with two-factor authentication". It needs "npm CLI … 11.15.0 or later and Node version 22.14.0 or higher", publish access and 2FA on the account; staging itself "does not require 2FA". Generally available since 2026-05-22.
 
 What it combines with:
 - **Trusted publishing:** a configuration can stage only, so a compromised workflow can't release on its own (NPM-009).
-- **Stage-only tokens** (2026-09-18): "npm rejects direct npm publish attempts with that token, even if you've configured it to bypass 2FA". They can still move dist-tags and deprecate versions. This is npm's path for token-based CI before bypass-2FA tokens lose direct publish in January 2027.
+- **Stage-only tokens** (2026-09-18): "npm rejects direct npm publish attempts with that token, even if you've configured it to bypass 2FA". They can still move dist-tags and deprecate versions. This is npm's path for token-based CI before bypass-2FA tokens lose direct publish on 2027-02-28.
 - **New packages** (2026-10-02): `npm stage publish` can create a package; the first version waits for approval, with a public `0.0.0-stage` placeholder meanwhile.
 - **Malware scanning** (2026-07-28): every publish is scanned before it becomes installable, "typically around five minutes", sometimes 15 or more, and a staged version can be approved only after its scan. Automation that installs a version right after publishing must wait.
 
@@ -260,8 +260,8 @@ What it combines with:
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
-- Sources: [Trusted publishing for npm packages](https://docs.npmjs.com/trusted-publishers), [Requiring 2FA for package publishing](https://docs.npmjs.com/requiring-2fa-for-package-publishing-and-settings-modification), [GitHub changelog 2026-07-08](https://github.blog/changelog/2026-07-08-npm-install-time-security-and-gat-bypass2fa-deprecation), [2026-09-03](https://github.blog/changelog/2026-09-03-multiple-trusted-publishing-configurations-for-npm), [TanStack postmortem](https://tanstack.com/blog/npm-supply-chain-compromise-postmortem)
+- Last verified: 2026-12-15
+- Sources: [Trusted publishing for npm packages](https://docs.npmjs.com/trusted-publishers), [Requiring 2FA for package publishing](https://docs.npmjs.com/requiring-2fa-for-package-publishing-and-settings-modification), [GitHub changelog 2026-07-08](https://github.blog/changelog/2026-07-08-npm-install-time-security-and-gat-bypass2fa-deprecation), [2026-09-03](https://github.blog/changelog/2026-09-03-multiple-trusted-publishing-configurations-for-npm), [TanStack postmortem](https://tanstack.com/blog/npm-supply-chain-compromise-postmortem), [GitHub changelog 2026-12-14](https://github.blog/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/)
 - Related: NPM-008, NPM-009, NPM-010, NPM-012
 
 **Installing.** Public dependencies need no token. For private packages: "Always use read-only granular access tokens for installing dependencies"; "trusted publishing is not intended for `npm install`".
@@ -270,7 +270,7 @@ What it combines with:
 1. Trusted publishing with a stage-only configuration: CI runs `npm stage publish`, a maintainer approves with 2FA. npm: "We recommend keeping your configurations to staging only."
 2. Trusted publishing with direct publish, when nobody can approve each release. Nothing checks a release then: TanStack's 84 malicious versions on 2026-05-11 went out through its trusted-publisher binding from a poisoned workflow ("OIDC trusted-publisher binding has no per-publish review"; the workflow side is in `kb-github-actions.md`).
 3. A stage-only granular token, where OIDC isn't available (self-hosted runners).
-4. Not a bypass-2FA write token: it loses direct publish around January 2027.
+4. Not a bypass-2FA write token: it loses direct publish on 2027-02-28.
 
 **Then lock the package:** publishing access "Require two-factor authentication and disallow tokens", which npm's docs mark "Recommended", so a leaked token can't publish.
 
@@ -280,7 +280,7 @@ What it combines with:
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Generating provenance statements](https://docs.npmjs.com/generating-provenance-statements), [Introducing npm package provenance (GitHub blog, 2023-04-19)](https://github.blog/security/supply-chain-security/introducing-npm-package-provenance/), [GitHub changelog 2023-07-25](https://github.blog/changelog/2023-07-25-publishing-with-npm-provenance-from-private-source-repositories-is-no-longer-supported/), [npm audit docs v12](https://docs.npmjs.com/cli/v12/commands/npm-audit), [npm/cli `verify-signatures.js`](https://github.com/npm/cli/blob/latest/lib/utils/verify-signatures.js), [TanStack postmortem](https://tanstack.com/blog/npm-supply-chain-compromise-postmortem), [Snyk on the TanStack compromise](https://snyk.io/blog/tanstack-npm-packages-compromised)
 - Related: NPM-009, NPM-011, NPM-013
 
@@ -296,7 +296,7 @@ Our `@osrs-tracker/*` packages carry none: they are published by hand (`npm view
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [npm audit docs v12](https://docs.npmjs.com/cli/v12/commands/npm-audit), [npm config docs v12](https://docs.npmjs.com/cli/v12/using-npm/config), [npm CLI CHANGELOG](https://raw.githubusercontent.com/npm/cli/latest/CHANGELOG.md), [npm audit: Broken by Design (Abramov, 2021-07-07)](https://overreacted.io/npm-audit-broken-by-design/)
 - Related: NPM-012
 
@@ -320,7 +320,7 @@ None of our repos' CI runs `npm audit` (2026-10-17).
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Node.js v22.10.0 release notes](https://raw.githubusercontent.com/nodejs/node/main/doc/changelogs/CHANGELOG_V22.md), [Node.js docs: Modules (v24.x)](https://raw.githubusercontent.com/nodejs/node/v24.x/doc/api/modules.md), [nodejs/package-examples: dual packages](https://raw.githubusercontent.com/nodejs/package-examples/main/guide/07-dual-packages/README.md), [TypeScript 5.8 release notes](https://raw.githubusercontent.com/microsoft/TypeScript-Website/v2/packages/documentation/copy/en/release-notes/TypeScript%205.8.md), [Announcing Vite 7.0](https://raw.githubusercontent.com/vitejs/vite/main/docs/blog/announcing-vite7.md), [Node release schedule](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json), [Jest docs: ECMAScript Modules, `require()` of ESM](https://raw.githubusercontent.com/jestjs/jest/main/docs/ECMAScriptModules.md)
 - Related: NPM-015
 
@@ -342,7 +342,7 @@ Keep a CJS build only for consumers on Node older than 22.12, CommonJS Jest suit
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [Node.js docs: Packages (v24.x)](https://raw.githubusercontent.com/nodejs/node/v24.x/doc/api/packages.md), [Node.js docs: Modules (v24.x)](https://raw.githubusercontent.com/nodejs/node/v24.x/doc/api/modules.md), [TypeScript modules reference](https://raw.githubusercontent.com/microsoft/TypeScript-Website/v2/packages/documentation/copy/en/modules-reference/Reference.md), [TypeScript 5.8 release notes](https://raw.githubusercontent.com/microsoft/TypeScript-Website/v2/packages/documentation/copy/en/release-notes/TypeScript%205.8.md), [publint rules](https://raw.githubusercontent.com/publint/publint/master/site/src/pages/rules.md), [arethetypeswrong CLI README](https://raw.githubusercontent.com/arethetypeswrong/arethetypeswrong.github.io/main/packages/cli/README.md)
 - Related: NPM-014
 
@@ -398,7 +398,7 @@ Don't delete the lock to make `ci` pass: that re-resolves every transitive depen
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [npm/cli#4828](https://github.com/npm/cli/issues/4828), [npm/cli#8184](https://github.com/npm/cli/pull/8184), [arborist v9.0.2 release](https://github.com/npm/cli/releases/tag/arborist-v9.0.2), [npm/cli#10043](https://github.com/npm/cli/issues/10043), [esbuild 0.28.2 `install.js`](https://unpkg.com/esbuild@0.28.2/install.js)
 - Related: NPM-006, NPM-016, JSUP-010
 
@@ -416,7 +416,7 @@ Tested 2026-10-17, npm 11.19.0, Node 24.21.0, WSL2: a lock for `esbuild@0.28.2` 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [package.json docs v12: overrides, packageExtensions](https://docs.npmjs.com/cli/v12/configuring-npm/package-json), [npm patch docs](https://raw.githubusercontent.com/npm/cli/latest/docs/lib/content/commands/npm-patch.md), [npm CLI CHANGELOG 12.0.0-pre.1](https://raw.githubusercontent.com/npm/cli/latest/CHANGELOG.md)
 - Related: NPM-016, NPM-019
 
@@ -439,7 +439,7 @@ Three root-level tools change dependencies you don't control.
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-01
+- Last verified: 2026-12-15
 - Sources: [npm config docs v12: legacy-peer-deps, strict-peer-deps, force](https://docs.npmjs.com/cli/v12/using-npm/config), [package.json docs v12: peerDependencies](https://docs.npmjs.com/cli/v12/configuring-npm/package-json), [npm ci docs v12](https://docs.npmjs.com/cli/v12/commands/npm-ci)
 - Related: NPM-016, NPM-018, TS-011, JSUP-002
 
@@ -455,16 +455,16 @@ What to do: read the conflict (`npm explain <pkg>` shows who requires which rang
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [pnpm v11.0.0 release notes](https://github.com/pnpm/pnpm/releases/tag/v11.0.0), [pnpm v12.0.0 release notes](https://github.com/pnpm/pnpm/releases/tag/v12.0.0), [pnpm docs: settings](https://pnpm.io/settings), [pnpm docs: git worktrees](https://pnpm.io/git-worktrees), [pnpm feature comparison](https://pnpm.io/feature-comparison), [Dependabot options reference](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference), [Corepack README](https://github.com/nodejs/corepack/blob/main/README.md), npm registry (`npm view pnpm dist-tags`, then `'time[<version>]'`)
 - Related: NPM-004, NPM-007, SESS-008
 
-pnpm `latest` is 12.14.0 (12.0.0 on 2026-08-26; 11.0.0 on 2026-04-28).
+pnpm `latest` is 12.29.0 on 2026-12-15 (12.14.0 on 2026-10-17; 12.0.0 on 2026-08-26; 11.0.0 on 2026-04-28).
 
 | | npm 12 | pnpm 11 and 12 |
 |---|---|---|
 | Dependency build scripts | blocked unless in `allowScripts`; warning | blocked unless in `allowBuilds`; an error by default (`strictDepBuilds`) |
-| Release-age delay | `min-release-age`, off by default, in days | `minimumReleaseAge` "defaults to 1 day" since 11.0.0 |
+| Release-age delay | `min-release-age`, off by default, in days | `minimumReleaseAge` defaults to 1440 minutes (1 day) since 11.0.0 |
 | Exotic transitive deps | git and URL deps off | `blockExoticSubdeps` on |
 | Strict `node_modules` | opt-in `install-strategy=linked` | default |
 | Disk per git worktree | full copy | hard links from one store; `virtualStoreType: global` makes each worktree "only symlinks" |
@@ -479,7 +479,7 @@ For our few repos, npm 12 closes most of the security gap, so pnpm's lead is dis
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2026-12-15
 - Sources: [Claude Code setup: npm install](https://code.claude.com/docs/en/setup), [Troubleshoot installation: native binary not found after npm install](https://code.claude.com/docs/en/troubleshoot-install), [npm install-scripts docs v12](https://docs.npmjs.com/cli/v12/commands/npm-install-scripts), npm registry (`npm view @anthropic-ai/claude-code version scripts`, 2026-10-17)
 - Related: NPM-004, NPM-006
 
