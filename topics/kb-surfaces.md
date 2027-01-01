@@ -366,7 +366,7 @@ Pages run under a strict CSP:
 - Scripts only from cdnjs, unpkg, `cdn.tailwindcss.com`, `code.jquery.com` and selected jsDelivr paths such as `/npm/`; fonts from Google Fonts. Everything else is inlined, images as data URIs. `fetch` reaches only the page's own origin and Google Fonts.
 - No backend and no viewer authentication.
 - Source file `.html`, `.htm` or `.md`, UTF-8 (or UTF-16 LE with a BOM). Markdown renders as a styled document.
-- "The rendered page must be 16 MiB or smaller."
+- "The rendered page must be 23 MiB or smaller. A page over 16 MiB requires Claude Code v2.1.348 or later."
 - Docs: an artifact is "one self-contained page with no backend, so it can't serve multiple routes". (Until at least 2026-10-14 the constraints table also said relative links don't resolve; that row is gone.)
 
 **Conflict:** the v2.1.295 tool description supports supporting files through a `files` map (up to 255 files and 64 MB per publish, 511 files and 256 MB per version) and an asset store. The docs describe single pages only (INDEX.md, Conflicts).
@@ -729,7 +729,7 @@ Requirements:
 - Extension v1.0.36+.
 - A direct Anthropic plan and a `/login` session; API keys and `setup-token` tokens keep it off.
 - Surfaces: the CLI (`claude --chrome`, `/chrome`) and the VS Code extension (`@browser`). In the desktop app, the Browser pane covers clean-profile testing and the extension covers acting as you (SURF-006).
-- "Chrome integration isn't supported in Windows Subsystem for Linux (WSL)."
+- "Chrome integration isn't supported in these setups: … Windows Subsystem for Linux (WSL)"
 
 **Context cost:** "Enabling Chrome by default increases context usage since the browser tools and their instructions stay loaded." Connect per session with `--chrome` instead of **Enabled by default**. A project can't turn it on: `CLAUDE_CODE_ENABLE_CFC` in project settings is ignored.
 
@@ -761,7 +761,7 @@ For WSL setups the browser check stays Playwright MCP, ideally in a subagent so 
 | A doc others edit | Claude Docs | SURF-016 |
 | A repo that isn't on GitHub, needs SSO or big hardware | Local or SSH session | Cloud needs GitHub, has no SSO, 4 vCPU |
 
-Mixing is normal: "Configuration, project memory, and MCP servers are shared across the local surfaces." Plan usage is shared across all of them (SESS-032).
+Mixing is normal: "Local sessions in the CLI, Desktop, and the IDE extensions read the same settings, `CLAUDE.md`, and `.mcp.json` files." Plan usage is shared across all of them (SESS-032).
 
 ## [SURF-034] Surfaces in our setup: desktop WSL and WSL terminal
 - Type: comparison
@@ -776,7 +776,7 @@ We work in desktop WSL sessions and a WSL terminal, on a personal (Pro/Max-type)
 | Feature | Desktop WSL session | WSL terminal |
 |---|---|---|
 | Panes, diff comments, side chat, parallel sessions | Yes | No |
-| Integrated terminal, connectors | May be missing ("rolling out separately"); file pane is view-only; plugins unavailable; `@` suggestions not found in the WSL page | n/a (it is a terminal) |
+| Integrated terminal, connectors | May be missing ("may lack the integrated terminal, connectors, or both"); file pane is view-only; plugins unavailable; `@` suggestions not found in the WSL page | n/a (it is a terminal) |
 | Connectors, plugin UI | No | Plugins yes; claude.ai connectors with login |
 | Open in > Cloud, `/resume` of CLI sessions | No | `--cloud` new task; `--teleport` pulls |
 | Artifacts | Yes (tested) | Yes with `/login` |

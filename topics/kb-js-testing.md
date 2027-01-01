@@ -367,11 +367,11 @@ Checks, cheapest first:
 FLOW-002 has Anthropic's test-driven steps. When writing the test first pays off:
 - **Bug fixes:** always. Best practices' prompt: "write a failing test that reproduces it, then fix it". A test that failed before the fix and passes after is the evidence FLOW-011 asks for, and a test written after the fix can't show it ever caught the bug.
 - **Behaviour you can state as inputs and outputs** (parsers, validators, pricing rules, a pipe): give the cases up front. Best practices: "say what "fixed" looks like up front" (its example cases, `user@example.com` is true and `invalid` is false, were there until at least 2026-10-17 and gone by 2026-10-30).
-- **Unattended or long runs:** committed tests give `/goal` or a Stop hook a condition to stop on (FLOW-012). Best practices: "for runs nobody's watching, `/goal` or a `Stop` hook enforces it".
+- **Unattended or long runs:** committed tests give `/goal` or a Stop hook a condition to stop on (FLOW-012). Best practices: "for runs nobody's watching, [`/goal`] or a [`Stop` hook] can send Claude back to work.".
 
 When it doesn't: exploratory UI, prototypes and layout work, where a screenshot or browser check is the signal (FLOW-014), and refactors already covered by a suite.
 
-Two guards make it work. The test must fail first for the right reason: run it before implementing and read the failure (an import error isn't a red test). And the agent writing the code shouldn't also rewrite the test: commit it, then have a second session write the code. Best practices said "have one Claude write tests, then another write code to pass them" until at least 2026-10-17 and dropped it by 2026-10-30; it now uses a second session for review: "A second session is also the easiest independent reviewer you can get." A test written from the implementation tends to mirror it, the over-mocked, implementation-detail test of JSTEST-016.
+Two guards make it work. The test must fail first for the right reason: run it before implementing and read the failure (an import error isn't a red test). And the agent writing the code shouldn't also rewrite the test: commit it, then have a second session write the code. Best practices said "have one Claude write tests, then another write code to pass them" until at least 2026-10-17 and dropped it by 2026-10-30; it now uses a second session for review: "A second session also works as an independent reviewer." A test written from the implementation tends to mirror it, the over-mocked, implementation-detail test of JSTEST-016.
 
 ## Recommendations for our setup
 

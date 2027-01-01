@@ -214,7 +214,7 @@ What loads at the start of each conversation:
 - Sources: [Skills: descriptions are cut short](https://code.claude.com/docs/en/skills), [Env vars](https://code.claude.com/docs/en/env-vars), [Settings reference](https://code.claude.com/docs/en/settings-reference), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: TOK-061, TOK-064, TOK-067, SKILL-003, SKILL-014, SKILL-030, SKILL-045
 
-"Every skill in the skill listing adds to your context on every turn, whether or not Claude ever uses it."
+"Every skill in the skill listing adds to your context on every turn, on every turn."
 
 How the budget works:
 - The listing always has every name. Descriptions get a character budget of **1% of the context window** (`skillListingBudgetFraction: 0.01`), with an 8,000-character fallback.
@@ -772,7 +772,7 @@ Confidence note: the share of rebuilds is our local measurement (single-source).
 The reason changed. Until at least 2026-10-14 best practices said "Since context is your fundamental constraint, use subagents to keep research out of it." By 2026-10-30 its "What you can stop doing" table lists "Use subagents to protect your context window": "Running out of context is rarely the problem anymore. Subagents are still great for parallel work, keeping noisy output out of your way, and independent review, but each of those costs extra tokens." Delegate to keep cost and noise down, not to save the window.
 
 What the docs say now:
-- Best practices: subagents pay off "Keeping long output, like a full test run or a wide search, out of your main conversation"; "Broad codebase searches go to the built-in Explore agent" without being asked.
+- Best practices: subagents pay off "Keeping long output, like a full test run or a wide search, out of your main conversation"; "It can send broad codebase searches to the built-in Explore agent." without being asked.
 - Sub-agents: "the verbose output stays in the subagent's context while only the relevant summary returns to your main conversation." Example: "Use a subagent to run the test suite and report only the failing tests with their error messages".
 - Anthropic's context-engineering post: subagents return "a condensed, distilled summary of its work (often 1,000-2,000 tokens)."
 
@@ -891,7 +891,7 @@ A "codebase-overview" skill (official suggestion) or a small repo map (TOK-085) 
 
 Limits:
 - Successful output is inline up to about 30,000 characters. The `bashOutputMaxChars` setting (4,000–128,000, v2.1.261+) raises that ceiling and makes Claude Code ignore `BASH_MAX_OUTPUT_LENGTH`, which (default 30,000, max 150,000) only widens the read-back window. Beyond the inline ceiling Claude gets a file path plus a 2k preview.
-- Failing commands: "Inline up to roughly 10,000 characters; past that, a head-and-tail excerpt of that size cut from the read-back window, with no file path" (TOK-108).
+- Failing commands: "Inline up to roughly 10,000 characters. Past that, a head-and-tail excerpt of that size, with no file path" (TOK-108).
 
 Official hook pattern: a `PreToolUse` hook on Bash rewrites `npm test`, `pytest` and `go test` via `updatedInput` to `… 2>&1 | tail -n 100`. The docs say this cuts a 10,000-line log "from tens of thousands of tokens to hundreds". `PostToolUse` can replace output with `updatedToolOutput`.
 

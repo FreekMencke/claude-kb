@@ -149,7 +149,7 @@ Rule forms:
 - `mcp__github` or `mcp__github__*`: every tool on that server.
 - `mcp__github__get_*`: allow globs work only after a literal `mcp__<server>__` prefix. "An unanchored allow glob such as `"*"`, `"B*"`, or `"mcp__*"` is skipped and doesn't auto-approve anything."
 - Deny and ask take any glob: `"mcp__*"` in `deny` removes every MCP tool from Claude's context.
-- **No parameter rules in settings.** "When Claude Code loads a settings file, it skips any `mcp__` rule that has parentheses." A deny on one argument value works only through `--disallowedTools`.
+- **No parameter rules in settings.** "A parameter rule for an MCP tool must name one tool and a parameter. When Claude Code loads a settings file, it skips rules such as `mcp__github(repo:x)` for a whole server, `mcp__github__*(repo:x)` for a tool pattern, and an MCP allow rule with parentheses." A deny on one argument value works only through `--disallowedTools`.
 
 Rules use the canonical name, not the display label. A hook matcher on the bare server key (`mcp__database-tools__.*`) "never fires for a plugin-bundled server"; same trap for permission rules and a subagent's `tools`.
 

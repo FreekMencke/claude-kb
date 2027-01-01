@@ -210,7 +210,7 @@ Bash rules match text (REPO-034), and cloud CLIs make that worse, because their 
 - **Environment prefixes.** "A deny or ask rule matches past any leading assignment", so `AWS_PROFILE=x aws …` still hits a deny. Allow rules skip only known-safe variables.
 - **Wrappers.** `timeout`, `nice`, `nohup` and a few others are stripped before matching; `npx`, `docker exec` and `devbox run` are not.
 - **No cloud CLI counts as read-only.** The auto-approved set "includes `ls`, `cat`, `echo`, `pwd`, `head`, `tail`, `grep`, `find`, `wc`, `which`, `diff`, `stat`, `du`, `cd`, and read-only forms of `git`". `which` with unusual flags asks first (changelog).
-- **MCP tools match by name only.** "When Claude Code loads a settings file, it skips any `mcp__` rule that has parentheses."
+- **MCP tools match by name only.** "A parameter rule for an MCP tool must name one tool and a parameter. When Claude Code loads a settings file, it skips rules such as `mcp__github(repo:x)` for a whole server, `mcp__github__*(repo:x)` for a tool pattern, and an MCP allow rule with parentheses."
 
 Tested 2026-10-12, v2.1.296, terminal (WSL): with `Bash(kubectl * delete *)` in `~/.claude/settings.json` and auto mode on, a Haiku `claude -p` asked to run `kubectl -n default delete pod … --dry-run=client` got "has been denied" without a prompt.
 
@@ -472,7 +472,7 @@ Community SRE agents are broader. In `wshobson/agents` (40,471 stars), `devops-t
 - A role profile (`role_arn`, `source_profile`, `role_session_name`) whose sessions last 900–43,200 seconds (default 3,600; one hour when chained). Session policies can narrow a session further; the result is "the intersection".
 - The AWS MCP proxy's `--profile` (or `AWS_MCP_PROXY_PROFILES`) limits which profiles the server can use: "The agent cannot discover or use other profiles in ~/.aws/config".
 
-**Claude Code's AWS settings are for Bedrock, not for tools.** `awsAuthRefresh` (for example `aws sso login`) runs when model credentials expire. `awsCredentialExport` returns credentials that it "scopes… to its own Bedrock client, so the shell commands Claude runs still see your ambient credentials". Neither changes what Bash or MCP servers can use.
+**Claude Code's AWS settings are for Bedrock, not for tools.** `awsAuthRefresh` (for example `aws sso login`) runs when model credentials expire. `awsCredentialExport` returns credentials that it "scopes the credentials to its own Bedrock client. The shell commands Claude runs can still see your ambient credentials". Neither changes what Bash or MCP servers can use.
 
 **A conflict between two pages.** The Bedrock page suggests settings files for "environment variables like `AWS_PROFILE` that you don't want to leak to other processes". The settings reference says `env` values "reach every subprocess Claude Code starts". The second describes the mechanism. Our reading: setting `AWS_PROFILE` in `env` is a way to give Bash a default profile, not to hide one.
 

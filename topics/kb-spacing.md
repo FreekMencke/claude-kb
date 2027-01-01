@@ -318,7 +318,7 @@ Chrome calls `cap alphabetic` "the most common use". Browsers implement over edg
 
 **Shipped:** Safari 18.2 (2024-12-11), Chrome and Edge 133 (2025-02-04), Firefox 154 (2026-08-18).
 
-**Status conflict.** web-features 3.44.0 and webstatus.dev say `limited`. Its nine property keys are already newly available (2026-08-18, Firefox 154); the five `css.types.text-edge` keys hold it back, because BCD 8.1.7 marks those Firefox values "Rendering not implemented (only parsing and serialization)". Against that: Firefox 154's release notes, `layout.css.text-box.enabled: true` on its release branch, and our Firefox 157 test trimming exactly as Chromium and WebKit do. Trust the test; expect newly available once BCD catches up.
+**Status conflict.** web-features 3.44.0 and webstatus.dev say `limited`. Its nine property keys are already newly available (2026-08-18, Firefox 154); the five `css.types.text-edge` keys hold it back, because BCD 8.1.7 marks those Firefox values "Rendering not implemented (only parsing and serialization)". Against that: Firefox 154's release notes, `layout.css.text-box.enabled: true` on its release branch, and our Firefox 157 test trimming exactly as Chromium and WebKit do. Update 2027-01-01: web-features 3.51.0 lists `text-box` as Baseline low (newly available) since 2026-08-18, so the conflict is resolved.
 
 **Fonts and scripts.** Metrics come from the first available font, so a fallback font is trimmed wrongly. The spec: they "exist in OpenType for Latin/Cyrillic/Greek and for CJK" but "are missing for many other writing systems". Use `cap alphabetic` for Latin-script UI; elsewhere `text` or none.
 

@@ -116,7 +116,7 @@ Tested 2026-10-16, v2.1.296: a `claude -p` launched from a desktop session inher
 
 A Design System artifact "captures your colors, typography, components, and layout patterns, so Claude applies them to every new design and deck", which includes `/design` canvases. Beta on Pro, Max, Ultra, Team and Enterprise; on Enterprise it stays off "until an owner turns on Design systems". Make one from a chat (files, decks, logos, fonts: "works best for brand design systems") or with `/design-sync` "If your design system already exists as React components". An Owner can set an organization default.
 
-**`/design-sync`** keeps a local component library in sync with a design-system project, "incrementally, one component at a time, never as a wholesale replace". It diffs the remote files, then asks you to approve a plan naming every path it will write or delete (the `DesignSync` tool, v2.1.296). `/design-login` authorizes sessions without a claude.ai login. It is unavailable while `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` is set.
+**`/design-sync`** keeps a local component library in sync with a design-system project, "incrementally, one component at a time, never as a wholesale replace". It diffs the remote files, then asks you to approve a plan naming every path it will write or delete (the `DesignSync` tool, v2.1.296). `/design-login` was removed in v2.1.349 (standalone Claude Design at claude.ai/design has closed, and `/design-sync` no longer needs it); on earlier versions it authorizes `/design-sync` sessions. It is unavailable while `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` is set.
 
 **Not for Angular.** In the v2.1.296 bundle, the package adapter collects PascalCase exports from `.tsx`/`.jsx` files and `.d.ts`, and the Storybook path composes React stories. An Angular library (templates in `.html`, `@Component` classes in `.ts`) matches neither. A community write-up that read the skill's source agrees: "Vue, Angular and Svelte do not". For a non-React system, build the Design System artifact from a chat, and keep the repo's token list as the source of truth (DESIGN-006).
 
@@ -918,7 +918,7 @@ Systems name a few levels by job, mostly a key plus an ambient shadow (versions:
 
 **A starting scale** from those values: raised, Primer resting-medium `0 1px 1px 0 #25292e1a, 0 3px 6px 0 #25292e1f`; overlay, Atlassian `0px 8px 12px #1E1F2126, 0px 0px 1px #1E1F214F`; dialog, Primer floating-large `0 40px 80px 0 #25292e3d`. Atlassian, Primer and Open Props tint toward blue-black.
 
-**Platform first:** plain `--shadow-*` custom properties on `box-shadow`, coloured with `color-mix(in oklab, var(--ink) 15%, transparent)` (Baseline widely available 2025-11-09). `light-dark()` (newly available 2024-05-13, CSS-006) needs `color-scheme: light dark` and swaps colours only. Install a package for its components, not its shadows.
+**Platform first:** plain `--shadow-*` custom properties on `box-shadow`, coloured with `color-mix(in oklab, var(--ink) 15%, transparent)` (Baseline widely available 2025-11-09). `light-dark()` (Baseline widely available since 2026-11-13, newly available 2024-05-13, CSS-006) needs `color-scheme: light dark` and swaps colours only. Install a package for its components, not its shadows.
 
 **DTCG 2025.10 `shadow`:** `color`, `offsetX`, `offsetY`, `blur`, `spread`, optional `inset`, or "an array of shadow objects and/or references".
 
