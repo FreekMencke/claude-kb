@@ -600,7 +600,7 @@ Lines that fixed an older model's weakness now cause the opposite one.
 | "Double-check your answer", "re-verify before responding" | "add cost without improving results" | Opus 5 |
 | "After every 3 tool calls, summarize progress" | "try removing it" | Sonnet 5 |
 | "Hold all findings for the final response" | suppresses progress updates; remove | Fable 5.1, Sonnet 5.5 |
-| Anti-markdown blocks | "can suppress structure the content needs" | Fable 5.1 |
+| Anti-markdown blocks | "can suppress structure that the content needs" | Fable 5.1 |
 | "If in doubt, use [tool]", "CRITICAL: You MUST use…" | over-triggering | Opus 4.5 and 4.6 (no 5.x page measures it) |
 | "Only use tools when strictly necessary", "minimize tool calls" | answers from training data instead of searching | Sonnet 5.5 |
 | Write your reasoning in `<thinking>` tags | `reasoning_extraction` refusal (PROMPT-011) | Fable, Opus 5+, Sonnet 5.5 |
@@ -653,7 +653,7 @@ This refines REPO-047's do-not-flag list: a list of concrete exclusions (style, 
 The 5.5 models are trained to distrust instructions that arrive with tool output, so harness text placed there gets discounted. Defending against real injection is REPO-037 and REPO-039; this entry is about our own instructions being mistaken for one.
 
 - **Sonnet 5.5:** "Sometimes it treats a genuine user message as a possible injection", when the message comes "as a mid-conversation system message placed directly after a tool result, or inside a `tool_result` block". Causes: "A token countdown that your harness adds after every tool result", or per-step instructions after tool results. Haiku 5.5 "can then treat it as untrusted text and ignore it".
-- **Fixes:** "Never put user text inside a `tool_result` block." Append mid-turn user input as a text block after the last `tool_result`; keep harness notices in a separate system message; send reminders rarely ("stop sending reminders after the second or third").
+- **Fixes:** "Never put user text inside a `tool_result` block." Append mid-turn user input as a text block after the last `tool_result`; keep harness notices in a separate system message; send reminders rarely ("Stop after two or three if the turn stays quiet").
 - **Context countdowns** also make Fable 5 "suggest a new session, offer to summarize and hand off, or trim its own work". If one must be shown: "You have ample context remaining. Do not stop, summarize, or suggest a new session on account of context limits."
 - **The opposite gap (Opus 5.5 card):** an early snapshot acted on instructions planted in text a user pasted "in 52% of attempts"; mark pasted text (PROMPT-007).
 

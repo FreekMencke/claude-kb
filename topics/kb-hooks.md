@@ -74,7 +74,7 @@ Prefix: HOOK. Researched 2026-10-12 on Claude Code v2.1.296 and the docs live th
 - Sources: [Hooks reference: lifecycle, matcher patterns, exit code 2 per event](https://code.claude.com/docs/en/hooks)
 - Related: HOOK-002, HOOK-004, ORCH-019, HOOK-037
 
-Cadence: `SessionStart`/`SessionEnd` per session, `UserPromptSubmit`/`Stop`/`StopFailure` per turn, `PreToolUse`/`PostToolUse` on every tool call (`EndConversation` skips both). `UserPromptSubmit` also fires for scheduled tasks, `/loop` iterations, background-subagent reports and cross-session messages, and since v2.1.299 it runs before a skill or custom slash command expands, so blocking the prompt also stops its embedded shell lines. "Blocks" = exit 2 or a JSON decision stops the action.
+Cadence: `SessionStart`/`SessionEnd` per session, `UserPromptSubmit`/`Stop`/`StopFailure`/`Interrupt` per turn (`Interrupt` needs v2.1.335, can't block), `PreToolUse`/`PostToolUse` on every tool call (`EndConversation` skips both). `UserPromptSubmit` also fires for scheduled tasks, `/loop` iterations, background-subagent reports and cross-session messages, and since v2.1.299 it runs before a skill or custom slash command expands, so blocking the prompt also stops its embedded shell lines. "Blocks" = exit 2 or a JSON decision stops the action.
 
 | Event | Fires | Matcher on | Blocks? |
 |---|---|---|---|
@@ -135,7 +135,7 @@ Every hook gets JSON on stdin (HTTP hooks: the POST body) with:
 - `session_id`, `prompt_id`, `hook_event_name`, `cwd`, `permission_mode`, `scratchpad_dir` (v2.1.257+), `effort.level` on tool-context events.
 - `transcript_path`: "written asynchronously and may lag". On Stop and SubagentStop read `last_assistant_message` instead.
 - `agent_id` and `agent_type` when the hook fires inside a subagent or under `--agent` (v2.1.69+). Settings, managed and plugin hooks also run for subagents' tool calls.
-- `model` only on SessionStart, and not always. There is no `$CLAUDE_MODEL`; use `PostModelSwitch` to track switches.
+- `model` only on SessionStart, and not always. There is no `$CLAUDE_MODEL`; use `PostModelSwitch` to track switches. From v2.1.345 `model` (and `context_window.context_window_size`) also reaches `PreToolUse`, `PostToolUse`, `PermissionRequest`, `Stop` and `SubagentStop`.
 
 Environment:
 - `CLAUDE_PROJECT_DIR`: the project root where the session started. It **stays put** when Claude enters a worktree or runs `cd`; the `cwd` input field follows Claude. A hook that must act on the checkout Claude is working in should read `cwd`.

@@ -950,7 +950,7 @@ Since the 2026-02-03 docs change, Googlebot's limit is 2MB per file, counted unc
 - Applies to: general
 - Confidence: official-docs
 - Last verified: 2026-11-01
-- Sources: [Spam policies](https://developers.google.com/search/docs/essentials/spam-policies) (last updated 2026-08-28), [Back button hijacking (blog, 2026-04-13)](https://developers.google.com/search/blog/2026/04/back-button-hijacking), [Report quality issues](https://developers.google.com/search/help/report-quality-issues) (2026-04-23), [Site reputation policy update (blog, 2026-08-28)](https://developers.google.com/search/blog/2026/08/update-site-reputation-policy), [Manual actions report](https://support.google.com/webmasters/answer/9044175), [Search Central documentation updates](https://developers.google.com/search/updates)
+- Sources: [Spam policies](https://developers.google.com/search/docs/essentials/spam-policies) (last updated 2026-11-23), [Back button hijacking (blog, 2026-04-13)](https://developers.google.com/search/blog/2026/04/back-button-hijacking), [Report quality issues](https://developers.google.com/search/help/report-quality-issues) (2026-04-23), [Site reputation policy update (blog, 2026-08-28)](https://developers.google.com/search/blog/2026/08/update-site-reputation-policy), [Manual actions report](https://support.google.com/webmasters/answer/9044175), [Search Central documentation updates](https://developers.google.com/search/updates)
 - Related: WEB-014, WEB-021, WEB-028
 
 **Back button hijacking** (added 2026-04-13 to "Malicious practices"): "when a site interferes with user browser navigation by manipulating the browser history or other functionalities, preventing them from using their back button to immediately get back to the page they came from."

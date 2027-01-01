@@ -267,7 +267,7 @@ Every session on a machine uses one config directory (`~/.claude`, unless `CLAUD
 | `history.jsonl` | All projects | Lock-protected; race fixes up to v2.1.218 |
 | `projects/<dir>/*.jsonl` | Per working directory, one file per session | Resuming one session in two terminals interleaves (SESS-029) |
 | `projects/<repo>/memory/` | Per repo, all worktrees | No documented write locking |
-| Plugins, `known_marketplaces.json` | User | Auto-update runs after a random delay of up to ten minutes. A running session keeps the plugin set "loaded at startup or at the last reload"; "the new versions load on your next launch" |
+| Plugins, `known_marketplaces.json` | User | Auto-update runs after a random delay of up to ten minutes. A running session keeps the plugin set "loaded at startup or at the last reload"; "Otherwise, they load by the next time you start Claude Code." |
 | `.credentials.json` / Keychain | User | Shared refresh lock (SESS-012) |
 | `sessions/` | One file per running session | "used to detect concurrent sessions and crashes" |
 | `shell-snapshots/`, `file-history/` | Per session | Checkpoints don't capture other sessions' edits |

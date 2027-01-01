@@ -89,7 +89,7 @@ GSAP is free for any website or app, commercial ones included, under Webflow's o
 - **FAQ:** "AI-generated code is not a 'Prohibited Use'"; the formerly "members-only" plugins "like SplitText and MorphSVG can be used in commercial projects at no charge". Free since 3.13 (post of 2025-04-29); the 3.15.0 tarball contains every plugin.
 - **Termination and changes:** Webflow "may terminate this GSAP License… in its discretion if you fail to comply"; reject a revision and you're "prohibited from using versions of the GSAP Products released after the effective date". It's "subject to Webflow's Terms of Service". Last modified 2025-05-30.
 
-On 2026-10-23 `gsap.com/standard-license`, the URL in the npm field and every file header, redirected to a "Forums Temporarily Offline" page, so this is the archived text. An old "end users are not charged a fee" summary is in an HTML comment, not shown. A licence gate such as dependency-review-action's `allow-licenses` (OSS-008) won't match the free-text field.
+On 2026-10-23 `gsap.com/standard-license`, the URL in the npm field and every file header, redirected to a "Forums Temporarily Offline" page; on 2027-01-01 it 301-redirects to https://gsap.com/community/standard-license/, which serves the licence again. An old "end users are not charged a fee" summary is in an HTML comment, not shown. A licence gate such as dependency-review-action's `allow-licenses` (OSS-008) won't match the free-text field.
 
 ## [ANIMLIB-003] Bundle cost in an Angular 22 production build
 - Type: fact

@@ -120,7 +120,7 @@ Our reading, not the Directive's words: a site that concludes no consumer contra
 **v4.1.1** ("EN 301 549 V4.1.1 (2026-09)", a "HARMONISED EUROPEAN STANDARD") was adopted 2026-08-24 and published 2026-09-02. Its foreword: "the requirements of clauses 9, 10 and 11 have all been updated to align with the WCAG 2.2 recommendation" (its reference pairs "W3C® Recommendation (12 December 2024)/ISO/IEC 40500:2025", though W3C says the ISO text is the October 2023 one); Annex ZB maps it to the EAA, and "Once the present document is cited in the Official Journal of the European Union under that Directive", conforming gives "a presumption of conformity".
 
 **When it's cited**, two forecasts:
-- Deque (vendor blog, 2026-09-08): "on track to be cited in the journal around November 30, 2026".
+- Deque (vendor blog, 2026-09-08): "on track to be cited in the journal around November 30, 2026 (Update: Since the original release of this blog, this date has been changed to January 22, 2027)".
 - NDA Ireland (a national authority): "This is currently expected on 16 December 2026. Until then, the standard currently in force remains V3.2.1 (2021), built on WCAG 2.1."
 
 30 November 2026 is also the PDF's "Date of latest announcement of this EN (doa)", a standards-body deadline, so Deque may have quoted that (our inference). No implementing decision citing v4.1.1 was found on 2026-10-17 (searched the web and the Publications Office; EUR-Lex blocked curl). Build to WCAG 2.2 AA either way.

@@ -499,7 +499,7 @@ zizmor, actionlint and CodeQL all flag template injection (GHA-023).
 - Enforcement `active`, `disabled` or `evaluate` (Evaluate is "GitHub Enterprise Cloud only"). A blocked run fails with "Event 'workflow_dispatch' is not allowed to trigger Actions workflows."
 - `dependabot[bot]` "must be added as an allowed actor" when an actor rule would block workflows it triggers.
 
-**Default policy**: "For public repositories that do not already have an applicable Actions event policy, GitHub adds a default policy that blocks workflows triggered by `pull_request_target`." It runs in evaluate mode until "December 2nd, 2026" (moved from 2026-11-02 by an editor's note dated 2026-10-21), when it's enforced (the changelog limits this to repositories that were using the default policy before GA); since Evaluate is Enterprise-only, other plans may see no insights before then. To keep such a workflow, allow the event in your own policy, or move it to `pull_request`.
+**Default policy**: "GitHub provides a default event policy that blocks the pull_request_target event in public repositories." It runs in evaluate mode until "December 2nd, 2026" (moved from 2026-11-02 by an editor's note dated 2026-10-21), when it's enforced (the changelog limits this to repositories that were using the default policy before GA); since Evaluate is Enterprise-only, other plans may see no insights before then. To keep such a workflow, allow the event in your own policy, or move it to `pull_request`.
 
 Not found: whether personal-account repos get the default policy. `gh api repos/OWNER/REPO/actions/policies` on two such public repos returned `{"total_count":0,"policies":[]}` (2026-10-17), which settles nothing.
 

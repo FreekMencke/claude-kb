@@ -86,7 +86,7 @@ aws lambda list-functions --function-version ALL --region us-east-1 --output tex
 
 Moving a function is `aws lambda update-function-configuration --function-name <fn> --runtime nodejs24.x`, after testing the code on the new runtime (LAMBDA-003, LAMBDA-004 list what breaks).
 
-Patch versions arrive without a deploy. Each function has a runtime update mode: "Auto (default)", rolled out in two phases (first on create and update, then to the rest); "Function update", applied when you deploy; and "Manual", pinned to a runtime version ARN, which AWS recommends only as "a temporary mitigation" and "against using … to try to achieve runtime consistency across deployments". The `INIT_START` log line names the runtime version ARN a cold start used.
+Patch versions arrive without a deploy. Each function has a runtime update mode: "Auto (default)", rolled out in two phases (first on create and update, then to the rest); "Function update", applied when you deploy; and "Manual", pinned to a runtime version ARN, which AWS recommends only as "a temporary mitigation" and "To achieve runtime consistency across deployments, we recommend that you use container images rather than Manual mode.". The `INIT_START` log line names the runtime version ARN a cold start used.
 
 ## [LAMBDA-003] Lambda's Node isn't upstream Node: `require(esm)` and module detection off, Temporal missing on 26
 - Type: fact

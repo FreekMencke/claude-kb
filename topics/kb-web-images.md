@@ -208,7 +208,7 @@ A ten-line script against one vendor's SDK does the same job with less surface.
 
 Icons should come from a library, not an image model: they need to be consistent across a set, scale as SVG, inherit `currentColor` and stay small.
 
-- **`@lucide/angular`**: 1.65.0, published 2026-10-30, ISC (`npm view @lucide/angular version license peerDependencies`). It peers `@angular/core` and `@angular/common` `>=17.0.0`, so it works with Angular 22.
+- **`@lucide/angular`**: 1.98.0, published 2026-10-30, ISC (`npm view @lucide/angular version license peerDependencies`). It peers `@angular/core` and `@angular/common` `>=17.0.0`, so it works with Angular 22.
 - **The older `lucide-angular`**: 1.0.0 peers `13.x - 21.x`, which excludes Angular 22. Use the scoped package.
 - **Phosphor** (MIT): official packages exist for web, React, Vue and web components (`@phosphor-icons/core`, `@phosphor-icons/web`, `@phosphor-icons/webcomponents`). `@phosphor-icons/angular` returns 404 on npm, and the homepage lists no Angular package. In Angular, use `@phosphor-icons/web` or inline its SVGs.
 

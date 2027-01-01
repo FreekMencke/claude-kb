@@ -659,7 +659,7 @@ Example (the percentages are placeholders; compute them for your font):
 body { font-family: "Family", "Family Fallback", sans-serif; }
 ```
 
-**Computing the numbers:** Chrome's guide: `ascent-override` is ascent divided by `unitsPerEm`, and so on, "written as percentages"; `size-adjust` "defines a multiplier for glyph outlines and metrics". fontaine 1.0.1 (2026-10-09) generates these from font metrics ("Reduces CLS by using local font fallbacks with crafted font metrics") as Vite, webpack and PostCSS plugins; Capsize's `@capsizecss/metrics` 4.4.0 publishes the metrics. Next.js's `next/font` does it automatically.
+**Computing the numbers:** Chrome's guide: `ascent-override` is ascent divided by `unitsPerEm`, and so on, "written as percentages"; `size-adjust` "defines a multiplier for glyph outlines and metrics" (MDN's `size-adjust` page). fontaine 1.0.1 (2026-10-09) generates these from font metrics ("Reduces CLS by using local font fallbacks with crafted font metrics") as Vite, webpack and PostCSS plugins; Capsize's `@capsizecss/metrics` 4.4.0 publishes the metrics. Next.js's `next/font` does it automatically.
 
 **`font-size-adjust`** "is applied to each font used to render text, not only to fallback fonts", so it matches x-heights everywhere rather than metrics for one swap.
 

@@ -343,7 +343,7 @@ Platform first, then the smallest library that does the job:
 2. **`d3-scale`, `d3-shape`, `d3-array`** (13 kB) when the template needs scales, ticks or curves: Angular still renders the SVG. Not as `d3-selection` DOM manipulation inside components.
 3. **Observable Plot** (97 kB) for exploratory or many-form charts with good defaults and an SVG you can prerender with `document`. Not when you need interaction beyond its tips, or when its `turbo` colour default would apply (VIZ-006).
 4. **Chart.js** (59 kB tree-shaken) for interactive canvas time series up to tens of thousands of points with decimation. Not when the chart must exist in the server HTML or be read point by point: canvas is opaque (VIZ-011).
-5. **uPlot** (26 kB) for very dense time series, "150,000 data points in 90ms" (author's benchmark). Not for bar-heavy or richly labelled charts.
+5. **uPlot** (26 kB) for very dense time series, "an interactive chart containing 166,650 data points in 25ms" (author's benchmark). Not for bar-heavy or richly labelled charts.
 6. **ECharts** (193 kB core, 388 kB full) for many chart types, big data and server SVG. Only through `echarts/core` and `@defer`; not for a few simple charts.
 7. **AG Charts Community** (411 kB) when keyboard point navigation is a requirement and the bundle can take it. Not with SSR without `@defer` (it throws).
 
@@ -362,7 +362,7 @@ Whatever the choice: a takeaway and a table (VIZ-014), reduced motion passed in 
 | Marks on screen | Renderer | Source |
 |---|---|---|
 | up to about 1,000 | SVG: accessible DOM, crisp zoom, prints | ECharts: "For larger amounts of data (>1k is an experience value), canvas renderer is always recommended" |
-| thousands to hundreds of thousands | Canvas | uPlot: "150,000 data points in 90ms" from cold (author's 2023 benchmark) |
+| thousands to hundreds of thousands | Canvas | uPlot: "an interactive chart containing 166,650 data points in 25ms" from cold (author's 2023 benchmark) |
 | above that, or many series | WebGL | Highcharts boost: `boostThreshold` "5,000 by default" points per series, `boost.seriesThreshold` 50 series; Plotly `scattergl` |
 
 Each threshold is a vendor's rule of thumb, not a measurement on your data: profile INP (WEBPERF-001, WEBPERF-003).

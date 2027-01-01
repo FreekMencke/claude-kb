@@ -152,7 +152,7 @@ Best practices' example prompt "[paste screenshot] implement this design. take a
 
 The 2025 post spelled out the loop: give Claude a screenshot tool (it named Puppeteer MCP, an iOS simulator MCP, or manual paste), give it a mock, and "ask Claude to implement the design in code, take screenshots of the result, and iterate until its result matches the mock… after 2-3 iterations it will typically look much better."
 
-The Chrome page lists the same use: "build a UI from a Figma mock, then open it in the browser to verify it matches."
+The Chrome page lists the same use: "When developing a web app, ask Claude to verify your changes work correctly"
 
 Cost caveat: every screenshot stays in context and is re-read on every later turn (TOK-043). For a long UI session, take screenshots in a subagent that returns a short report and the file path (REPO-021), or compare with an accessibility snapshot where layout isn't the point. Paste images with `Ctrl+V` (`Alt+V` on Windows and WSL).
 
@@ -346,7 +346,7 @@ Print a one-line summary on success and the log path on failure: Claude Code kee
 
 | Option | Where | Notes |
 |---|---|---|
-| Claude in Chrome (`--chrome`, `/chrome`) | CLI, VS Code; Chrome or Edge | Console, DOM, forms, GIFs. Needs extension v1.0.36+ and a claude.ai login. **"Isn't supported in Windows Subsystem for Linux (WSL)."** On by default it "increases context usage". |
+| Claude in Chrome (`--chrome`, `/chrome`) | CLI, VS Code; Chrome or Edge | Console, DOM, forms, GIFs. Needs extension v1.0.36+ and a claude.ai login. **"Chrome integration isn't supported in these setups: … Windows Subsystem for Linux (WSL)"** On by default it "increases context usage". |
 | Playwright MCP (plugin) | Any surface with MCP | Not covered by the Claude Code docs; Anthropic's harness post uses it for an evaluator that drives the live app, and the SDK post: "Using an MCP server like Playwright, you can automate this visual feedback loop." |
 | Desktop Browser pane | Desktop app | Starts the dev server from `.claude/launch.json`, screenshots, clicks, fills forms. |
 | Computer use | CLI (macOS 14+, Pro, Max, Ultra; Team and Enterprise in public beta; interactive only) | "the broadest and slowest"; Claude tries MCP, Bash and Chrome first. Native apps, iOS Simulator. |
@@ -475,7 +475,7 @@ The common cause is a conversation full of failed attempts, so more instructions
 
 Cheapest and least lossy first:
 
-1. **`Esc` and redirect** as soon as it drifts: "`Esc` stops Claude mid-action and keeps everything up to that point, so you can redirect without losing work" (FLOW-030).
+1. **`Esc` and redirect** as soon as it drifts: "`Esc` stops Claude's current turn and keeps everything up to that point, so you can redirect." (FLOW-030).
 2. **Rewind to before the wrong turn**: the rewind menu rolls "the code, the conversation, or both back to an earlier prompt"; pick **Restore code and conversation**, then edit the restored prompt with what you learned. Rewinding truncates to an already-cached prefix (TOK-033).
 3. **Summarize from here** to squash a failed debugging detour while keeping the setup ("The same menu can also summarize part of the conversation when it has gone stale").
 4. **`/clear` and a better prompt.** "after two failed corrections run `/clear` and write a better prompt instead of a third"; "`/clear` plus one new prompt that folds in what you learned works better almost every time." Write a handoff first if state matters (SESS-031); instructions given only in conversation are lost (TOK-030).
@@ -519,8 +519,8 @@ Claude Code has guards against specific runaway loops, not a general detector fo
 | Guard | Trigger | Configurable |
 |---|---|---|
 | Stop-hook block cap | 8 consecutive Stop/SubagentStop blocks with no tool call between; then the turn ends (v2.1.143) | `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` (0 disables) |
-| `/goal` stall stop | "no tool use for several turns in a row"; goal stays set | No; count unstated |
-| Auto mode fallback | 3 classifier blocks in a row or 20 in total; prompting resumes | "not configurable" |
+| `/goal` stall stop | "If Claude answers the evaluator several turns in a row without using a tool, Claude Code stops the loop"; goal stays set | No; count unstated |
+| Auto mode fallback | 3 classifier blocks in a row or 20 in total; prompting resumes | "You can't change the thresholds of 3 blocks in a row and 20 blocks total." |
 | No server verdict | 10 responses in a row without a verdict stop the turn (v2.1.280) | No |
 | Autocompact thrash | context refills to the limit right after compacting 3 times (v2.1.89) | No |
 | Self-paced `/loop` | one fallback wakeup about 20 minutes after an iteration that neither reschedules nor stops; then it ends | No |
@@ -661,7 +661,7 @@ Ways to be told, or to let Claude act, when external work changes. The desktop a
 - Sources: [Interactive mode: keyboard shortcuts](https://code.claude.com/docs/en/interactive-mode), [Best practices: Steer the session](https://code.claude.com/docs/en/best-practices), [Claude Code CHANGELOG 2.1.73](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: FLOW-021, FLOW-031, FLOW-016
 
-`Esc` "stop[s] the current response or tool call mid-turn so you can redirect. Claude keeps the work done so far. If you have messages queued, Claude Code sends them next." Best practices: "`Esc` stops Claude mid-action and keeps everything up to that point, so you can redirect without losing work", and "Watch the first minute, press `Esc` the moment Claude drifts". It said "Correct Claude as soon as you notice it going off track" until at least 2026-10-14; the 2026-10-30 rewrite keeps the idea in those words.
+`Esc` "stop[s] the current response or tool call mid-turn so you can redirect. Claude keeps the work done so far. If you have messages queued, Claude Code sends them next." Best practices: "`Esc` stops Claude's current turn and keeps everything up to that point, so you can redirect.", and "Watch the first minute, press `Esc` the moment Claude drifts". It said "Correct Claude as soon as you notice it going off track" until at least 2026-10-14; the 2026-10-30 rewrite keeps the idea in those words.
 
 Context:
 - On a permission prompt, `Esc` declines (like **No** without a comment).
@@ -709,7 +709,7 @@ TOK-033 covers `/btw` as a context saver; this is the steering angle.
 - No tools: it answers from context only.
 - A single response, never added to history. Later side questions see the newest 20 earlier ones, until `x` clears them.
 - `f` forks the question and answer into a background subagent with tools (local sessions only).
-- "While the conversation's prompt cache is warm, a side question costs little beyond the answer itself."
+- "while the conversation's prompt cache is warm, a side question in the overlay about the main conversation costs little beyond the answer itself."
 - In VS Code it's a panel (extension v2.1.227+).
 
 Use it to check what Claude is doing or assuming (`which file are you editing and why?`) before deciding whether to interrupt. A real course change needs a queued message or `Esc`, since `/btw` can't reach the main turn.
@@ -751,7 +751,7 @@ Code Mode is an experimental opt-in, added in v2.1.323, in which Claude writes J
 
 **Turning it on.** `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` in the shell or in `~/.claude/settings.json` `env`. A project's settings files don't count, "so a repository you clone can't turn on Code Mode for you". `0` in managed settings blocks it for an organization.
 
-**Requirements** (docs): v2.1.323 or later; a subscription, Console account or cloud provider (v2.1.331+); no HIPAA or zero data retention; "Claude Opus 5.5, Sonnet 5.5, Haiku 5.5, or Fable 5.2"; the native build; and, for surface, "an interactive `claude` session in a terminal. Code Mode doesn't work with the VS Code panel, the Desktop app, or cloud sessions". Subagents with a `tools` list need `REPL` added. Code that Claude waits for "stops after ten minutes"; background code "can run for up to two hours".
+**Requirements** (docs): v2.1.323 or later; a subscription, Console account or cloud provider (v2.1.331+); no HIPAA or zero data retention; "Claude Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, or a later model"; the native build; and, for surface, "an interactive `claude` session in a terminal. Code Mode doesn't work with the VS Code panel, the Desktop app, or cloud sessions". Subagents with a `tools` list need `REPL` added. Code that Claude waits for "stops after ten minutes"; background code "can run for up to two hours".
 
 **Remote Control.** The page lists it as unavailable; CHANGELOG 2.1.339: "Added Remote Control, `/background` and `/fork` to Code Mode" (newer; INDEX.md Conflicts).
 
@@ -809,7 +809,7 @@ Tested 2026-12-09, v2.1.340, `claude -p` on Haiku 5.5 with no `--permission-mode
 
 **The built-in check is ending.** 2.1.339 "Added a warning that auto mode's built-in safety check is ending, in sessions that connect to Anthropic directly or through a gateway and don't get the server-side check that replaces it". No date is given.
 
-**Hooks that rewrite input.** "When your hook returns `updatedInput` with no `permissionDecision` in auto mode, Claude Code can deny the changed call. The server reviewed the input Claude wrote, not the input your hook returned." The denial reads `a hook changed this call's input after auto mode reviewed it`. 2.1.339 adds a warning "about what will change for hooks that edit tool input" once the built-in check ends, without saying what; 2.1.340 "Fixed auto mode refusing many actions that one of your hooks had changed".
+**Hooks that rewrite input.** "When your hook returns the `updatedInput` field with no `permissionDecision` field in auto mode, Claude Code can deny the call if server-side classifier review hasn't covered the changed input." The denial reads `a hook changed this call's input after auto mode reviewed it`. 2.1.339 adds a warning "about what will change for hooks that edit tool input" once the built-in check ends, without saying what; 2.1.340 "Fixed auto mode refusing many actions that one of your hooks had changed".
 
 **Browser actions.** 2.1.340: "Changed auto mode to block browser and simulator actions from MCP servers, such as Playwright clicks, when its safety check flags them, even if a rule allows them". An allow rule for a Playwright MCP tool no longer guarantees the click.
 

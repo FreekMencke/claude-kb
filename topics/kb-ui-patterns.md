@@ -267,7 +267,7 @@ Announce a failed section through the status region; `role="alert"` is for an er
 | Sign-up, change password | `new-password` |
 | SMS or app code | `one-time-code` |
 
-GOV.UK: "Many browsers will autofill password inputs, even when the `autocomplete` attribute is missing or set to `off`." Use `one-time-code` on code fields, with `inputmode="numeric"` as GOV.UK's example does. Search boxes and fields not about the user need no token.
+GOV.UK: "Many browsers will autofill password inputs, even when the `autocomplete` attribute is missing or set to `off`." Use `one-time-code` on code fields, with `inputmode="numeric"` as GOV.UK's confirm-a-phone-number pattern does. Search boxes and fields not about the user need no token.
 
 **Input types:** GOV.UK: "Do not use `<input type="number">` unless your user research shows that there’s a need for it"; use `inputmode="numeric"` or `"decimal"`. "Do not disable copy and paste" (on password and code fields, WCAG 3.3.8 needs it). `spellcheck="false"` for emails, names and reference numbers.
 

@@ -134,7 +134,7 @@ For an agent, the useful order is A02, A01, then A05:
 - Sources: [helmet README](https://raw.githubusercontent.com/helmetjs/helmet/main/README.md), [helmet CHANGELOG](https://raw.githubusercontent.com/helmetjs/helmet/main/CHANGELOG.md), [Nest docs: Security headers](https://raw.githubusercontent.com/nestjs/docs.nestjs.com/master/content/security/helmet.md), [hstspreload.org](https://hstspreload.org/), web-features 3.43.0 (`permissions-policy`), npm registry (`npm view helmet dist-tags`, `npm view helmet 'time[8.3.0]'`)
 - Related: WEBSEC-004, WEBSEC-005, OG-009
 
-helmet 8.3.0 is `latest` (CHANGELOG date 2026-07-11). `helmet()` sends:
+helmet 9.0.0 is `latest` (CHANGELOG 2026-12-08, Node 22+; 8.3.1 is the last 8.x; 8.3.0 was CHANGELOG 2026-07-11). `helmet()` sends:
 - `Content-Security-Policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests`
 - `Strict-Transport-Security: max-age=31536000; includeSubDomains`
 - COOP and CORP `same-origin`, `Origin-Agent-Cluster: ?1`, `Referrer-Policy: no-referrer`

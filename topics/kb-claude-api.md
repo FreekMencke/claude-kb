@@ -336,7 +336,7 @@ When streaming, `stop_reason` arrives only in `message_delta`.
 
 **Retries.** The SDK "retries certain errors up to two times (three attempts in all)": connection errors, timeouts, 408, 409, 429 and 5xx. An `x-should-retry` header overrides the status; between attempts it "waits as long as the `retry-after` header says, or it uses a short exponential backoff". Set `maxRetries` to change it. A 429 caused by a usage tier's monthly spend cap "has no `retry-after` header and keeps failing until access resumes": don't let it retry forever. A sharp increase in usage can hit "ramp limits", so ramp up gradually.
 
-**Timeouts.** "By default requests time out after 10 minutes". The SDK "throws an error if a non-streaming request is expected to be above roughly 10 minutes long", which a large `max_tokens` triggers. Timed-out requests are retried twice too. Fixes:
+**Timeouts.** "By default requests time out after 10 minutes". The SDK "throws an `AnthropicError` and doesn’t send the request if `max_tokens` is greater than 21,333", which a large `max_tokens` triggers. Timed-out requests are retried twice too. Fixes:
 - Stream, and use `stream.finalMessage()` to get the complete `Message` without handling events.
 - Or use Batch for work that can wait.
 
@@ -517,7 +517,7 @@ Set `thinking.block_binding.prefix_mismatch_behavior` (beta header `thinking-bin
 - `"error"`: 400 `invalid_request_error` naming the first failing block.
 - `"drop_block"`: the API drops it and every later thinking block, unbilled, and lists them in `input_transformations` with `reason: "prefix_binding_mismatch"`.
 
-**Field unset.** On the Claude API and some cloud platforms, Fable 5.2, Mythos 5.2 and Mythos 5.1 return 400. Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5 might get "a 400 error or no error"; with no error the failing blocks reach the model, billed (`thinking_mismatch_allowed` with the beta header). On Bedrock and Google Cloud (Google managed) the 400 applies to accounts that first used Claude there on or after 2026-08-31. Message Batches items get no error.
+**Field unset.** On the Claude API and some cloud platforms, Fable 5.2, Mythos 5.2 and Mythos 5.1 return 400. Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5 might get "might get the 400 error or no error"; with no error the failing blocks reach the model, billed (`thinking_mismatch_allowed` with the beta header). On Bedrock and Google Cloud (Google managed) the 400 applies to accounts that first used Claude there on or after 2026-08-31. Message Batches items get no error.
 
 **Traps:**
 - A library, proxy or gateway that rewrites requests can fail the check unseen: compare what it sends with what you sent, and set `"error"` on test requests. (Earlier docs also warned about people using their own API keys; not found 2026-12-08.)
@@ -785,7 +785,7 @@ If `tool_choice` must vary, put breakpoints before the variation point.
 ORCH-029 has the measured economics and CAPI-001 the model pairs. The mechanics (beta header `advisor-tool-2026-03-01`):
 
 - **Declare** `{"type": "advisor_20260301", "name": "advisor", "model": "<advisor ID>"}`. The executor decides when to call it, with an empty `input`; the server runs a separate pass on the advisor, which has no tools, over the executor's full transcript, billed at the advisor's rates.
-- **Pairs:** "The advisor must be Claude Sonnet 4.6 or a more capable model, and it must be at least as capable as the executor."
+- **Pairs:** "In general, the advisor must be at least as capable as both the executor and Claude Sonnet 4.6."
 - **Results.** Sonnet 5.5, Fable 5.1, Mythos 5.1, Opus 5.5, Opus 5, Fable 5, Mythos 5 and Haiku 5.5 advisors return an encrypted `advisor_redacted_result` your client can't read; Opus 4.8 returns plaintext `advisor_result`. Send the blocks back verbatim.
 - **Failure doesn't fail the request:** `advisor_tool_result_error` with `max_uses_exceeded`, `too_many_requests`, `overloaded`, `prompt_too_long`, `execution_time_exceeded`, `model_not_found` or `unavailable`. Executor 429s do fail it.
 - **Caps.** `max_uses` is per request; there is no conversation cap, so count client-side and drop the tool (keep the history, and keep sending the beta header). Top-level `max_tokens` doesn't bound the advisor: set `max_tokens` on the tool (minimum 1024). Anthropic's test on a hard reasoning set (n = 40) found `2048` cut mean advisor output about 7x with near-zero truncation.
@@ -831,7 +831,7 @@ A `pause_turn` response is different: re-send it unchanged, with the same tools,
 | Adding a tool mid-conversation breaks the cache | Use `defer_loading: true` with tool search, or CAPI-022. |
 | `tool_use ids were found without tool_result blocks immediately after` | One `tool_result` per `tool_use`, and results before any text. |
 | `Unsupported regex feature in pattern field` | Strict tools can't compile backreferences, lookarounds, word boundaries or large `{n,m}` ranges; simplify. |
-| `All tools have defer_loading: true` | At least one tool must load immediately. |
+| `At least one tool must have defer_loading=false` | At least one tool must load immediately. |
 | 400 that `thinking` or `redacted_thinking` blocks "cannot be modified" | Echo the whole assistant turn back; a filter that drops `redacted_thinking` causes it. |
 
 **Claude flags a tool result as a prompt injection.** Instructions you deliver inside `tool_result` content are treated as untrusted third-party content. Keep the result to data, and send instructions in a user turn after it or, on supported models, in a mid-conversation system message (CAPI-021).
@@ -1455,7 +1455,7 @@ Python's `session_store_flush` defaults to `"batched"` (once per turn or when th
 CAPI-012 has the evaluation order. This entry is the callback's contract.
 
 - **It fires only for a call nothing earlier approved.** "Auto-approved tools never reach `canUseTool`." For logic on every call, use a `PreToolUse` hook; a `PermissionRequest` hook can send Slack or email while the SDK waits.
-- **It can wait forever.** "The callback can stay pending indefinitely." If the person may take longer than your process can live, register a `PreToolUse` hook that returns `defer`, so the process exits and resumes from the persisted session.
+- **It can wait forever.** "A tool call that needs approval or an answer waits until your callback returns." If the person may take longer than your process can live, register a `PreToolUse` hook that returns `defer`, so the process exits and resumes from the persisted session.
 - **Allow:** `{ behavior: "allow", updatedInput }` (Python `PermissionResultAllow(updated_input=...)`). Before Claude Code v2.1.207 an allow without `updatedInput` was rejected with a validation error. Claude isn't told you changed the input.
 - **Deny:** `{ behavior: "deny", message }`. Claude reads the message and may change approach, so write it as guidance (`compress them into an archive instead`).
 - **Remember a choice:** echo one of `context.suggestions` back in `updatedPermissions`. A `localSettings` destination writes `.claude/settings.local.json`. TypeScript options carry `suppressAlwaysAllowRule: true` (v0.3.268+) when an always-allow choice must not be offered; Python's context lacks it. Python needs `claude-agent-sdk` 0.1.80+ for this.
@@ -1471,7 +1471,7 @@ In Python the page's examples pass a streaming prompt and a dummy `PreToolUse` h
 - Sources: [Handle approvals and user input](https://code.claude.com/docs/en/agent-sdk/user-input)
 - Related: CAPI-043, ORCH-010
 
-Claude's clarifying questions arrive in `canUseTool` with `toolName === "AskUserQuestion"`. "You can't add your own questions to this flow", so ask your own questions in application code.
+Claude's clarifying questions arrive in `canUseTool` with `toolName === "AskUserQuestion"`. "Claude generates the questions and options. To ask users something yourself, ask from your application logic", so ask your own questions in application code.
 
 - **Allow-list trap.** `AskUserQuestion` is available by default. If you pass a `tools` array (a read-only agent with `Read`, `Glob`, `Grep`), include `AskUserQuestion` in it or Claude can't ask.
 - **Limits:** 1 to 4 questions per call, 2 to 4 options each, `header` at most 12 characters. "`AskUserQuestion` is not currently available in subagents spawned via the Agent tool."
@@ -1668,7 +1668,7 @@ Picked from the Options table of `agent-sdk/typescript.md`, grepped, not read in
 
 **Limits:** 10 destinations per organization, 1,000 workspaces per destination, 20 headers per destination.
 
-**Counting tokens.** Use one source: "When a Messages API request has both an SDK span and an API span, sum its API spans." And "`gen_ai.usage.input_tokens` already includes the tokens read from and written to the prompt cache, so don't add the cache attributes to it." Compaction tokens sit apart in `anthropic.usage.compaction.*`.
+**Counting tokens.** Use one source: "To count each token once, sum `gen_ai.usage.input_tokens` and `gen_ai.usage.output_tokens` on only the following spans:" And "`gen_ai.usage.input_tokens` already includes the tokens read from and written to the prompt cache, so don't add the cache attributes to it." Compaction tokens sit apart in `anthropic.usage.compaction.*`.
 
 ## [CAPI-072] Rate Limits API: reading limits and overriding them per workspace
 - Type: fact

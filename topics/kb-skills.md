@@ -592,7 +592,7 @@ skill-creator calls heavy-handed ALWAYS/NEVER "a yellow flag". Explain *why* a r
 | Subagent | Its own fresh context | Isolated, but it counts toward usage limits |
 | Hook | On its event | Zero unless it returns output |
 
-Measure instead of guessing: `claude plugin details <plugin>` prints "Always-on" and "on-invoke" token estimates per component. For example, claude-md-management costs about 177 always-on tokens, and its claude-md-improver skill about 2.2k on invoke.
+Measure instead of guessing: `claude plugin details <plugin>` prints "always-on" and "on-invoke" token estimates per component. For example, claude-md-management costs about 177 always-on tokens, and its claude-md-improver skill about 2.2k on invoke.
 
 ## [SKILL-023] Rules that must hold every time belong in hooks
 - Type: recommendation
@@ -756,7 +756,7 @@ Judgement: official docs neither endorse nor reject hooks that force skill evalu
 - **`/doctor`** estimates the cost of the skill listing. **`/doctor prompt-audit`** flags outdated prompting patterns.
 - **OpenTelemetry** (`CLAUDE_CODE_ENABLE_TELEMETRY=1`):
   - The `claude_code.skill_activated` event carries `invocation_trigger` (`user-slash`, `claude-proactive` or `nested-skill`).
-  - `skill.name` is an attribute on the cost and token metrics: user-defined skill names appear verbatim, third-party plugin skills as `third-party`. On the `skill_activated` event, user-defined and third-party skills show as `custom_skill`. `OTEL_LOG_TOOL_DETAILS=1` shows the real names (on the metrics since v2.1.273).
+  - `skill.name` is an attribute on the cost and token metrics: user-defined skill names appear verbatim, third-party plugin skill names can be replaced with `third-party`, but from v2.1.348 they can appear verbatim when `OTEL_LOG_TOOL_DETAILS` is unset (set it to `0` to hide them). On the `skill_activated` event, user-defined and third-party skills show as `custom_skill`. `OTEL_LOG_TOOL_DETAILS=1` shows the real names (on the metrics since v2.1.273).
   - `/usage` (Pro, Max, Team, Enterprise) shows each skill's, subagent's, plugin's and MCP server's share of recent usage.
   - The ratio of `claude-proactive` to `user-slash` activations is a cheap production signal for whether a skill triggers on its own.
 
@@ -898,7 +898,7 @@ Other rules:
 - It runs in interactive sessions after the first message, with a random delay of up to 10 minutes. The new version loads at the next launch or on `/reload-plugins`.
 - It is **on** by default for `claude-plugins-official` and marketplaces added from claude.ai.
 - It is **off** for the community marketplace and every third-party or local marketplace. Turn it on with `autoUpdate: true` on the `extraKnownMarketplaces` entry, or in `/plugin` › Marketplaces. A marketplace owner can't force it from `marketplace.json`.
-- "If you set `DISABLE_UPDATES=1`, `DISABLE_AUTOUPDATER=1`, or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, the whole pass is off and the auto-update toggle is hidden, unless you also set `FORCE_AUTOUPDATE_PLUGINS=1`." The desktop app sets `DISABLE_AUTOUPDATER=1` (SKILL-047), so a plugin installed there stays frozen whatever the marketplace says. Our `kb-lookup` stayed on its 2026-10-17 copy until 2026-10-30.
+- "If you set `DISABLE_UPDATES=1`, `DISABLE_AUTOUPDATER=1`, or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, auto-update is off for every marketplace and the auto-update toggle is hidden, unless you also set `FORCE_AUTOUPDATE_PLUGINS=1`." The desktop app sets `DISABLE_AUTOUPDATER=1` (SKILL-047), so a plugin installed there stays frozen whatever the marketplace says. Our `kb-lookup` stayed on its 2026-10-17 copy until 2026-10-30.
 
 **Manual updates**
 - `claude plugin update <plugin>` updates one plugin. There is no "update all" command.
@@ -1439,7 +1439,7 @@ Context-cost consequence: on the desktop, account skills you never use in code s
 
 An individual can add a Git repo as a plugin marketplace on claude.ai, and the plugins installed from it reach chat, Cowork and Claude Code. This replaces ZIP uploads (SKILL-038) for skills kept in git.
 
-**Adding it**: Customize › Plugins › Add › Add marketplace, with a URL or `owner/repo`. GitHub and GitHub Enterprise work, plus public GitLab and Bitbucket repos. A private GitHub repo needs the Claude GitHub App to have access to it. Limits: 25 marketplaces, 500 plugins each, 512 MB repo archive.
+**Adding it**: Customize › Plugins › Add › Add marketplace, with a URL or `owner/repo`. GitHub and GitHub Enterprise work, plus public GitLab and Bitbucket repos. A private GitHub repo needs the Claude GitHub App to have access to it. Limits: 25 marketplaces, 1,000 plugins each, 512 MB repo archive.
 
 **Updates**: **Check for updates** pulls the latest; for a github.com marketplace you can turn on **Sync automatically**.
 

@@ -61,7 +61,7 @@ On 2026-10-17 `typescript@latest` is 7.0.2 and the newest 6.0 is 6.0.3. Read wit
 | 7.0.1-rc | 2026-06-18 | `rc` tag |
 | 7.0.2 | 2026-07-08 | `latest`; 7.0 announced the same day |
 
-- On 2026-10-17 `next` was a 7.1 nightly (`7.1.0-dev.20261017.1`). On 2026-12-15 (`npm view typescript dist-tags`): `latest` 7.0.2, `beta` 7.1.0-beta (2026-10-20), `rc` 7.1.1-rc (2026-12-04), `next` 7.2.0-dev.20261214.1.
+- On 2026-10-17 `next` was a 7.1 nightly (`7.1.0-dev.20261017.1`). On 2027-01-01 (`npm view typescript dist-tags`): `latest` 7.1.2 (published 2026-12-17; `npm view typescript 'time[7.1.2]'`), `beta` 7.1.0-beta, `rc` 7.1.1-rc (2026-12-04), `next` 7.2.0-dev.20261217.1. The entry's 2026-12-15 values were `latest` 7.0.2 and `next` 7.2.0-dev.20261214.1.
 - `@typescript/native-preview` (the 7.0 previews, binary `tsgo`) stopped at `7.0.0-dev.20260707.2`; nightlies now ship as `typescript@next`.
 - `@typescript/typescript6` (the 6.0 compatibility package, binary `tsc6`): 6.0.0 on 2026-04-16, 6.0.2 on 2026-07-06. Its 6.0.2 depends on `"@typescript/old": "npm:typescript@^6"`, so it installs `typescript@6.0.3` underneath and `tsc6 --version` prints 6.0.3.
 - The `beta` dist-tag is stale: it points at 6.0.0-beta, because the 7.0 beta shipped as `@typescript/native-preview@beta`.

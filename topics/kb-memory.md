@@ -126,7 +126,7 @@ Tested 2026-10-12, v2.1.296, `claude -p`: the transcript's `instructions` attach
 | Auto memory | "Re-injected from disk" |
 | `paths:` rules, nested CLAUDE.md | Summarized away; reload "on demand" when a matching file is touched |
 
-"If a rule must persist across compaction, drop the `paths:` frontmatter or move it to the project-root CLAUDE.md."
+"To keep a rule across compaction, put it in the project-root `.claude/rules/` without `paths:` frontmatter, or move it to the project-root CLAUDE.md."
 
 **Mid-session edits** to CLAUDE.md apply after `/clear`, `/compact` or a restart (TOK-003).
 

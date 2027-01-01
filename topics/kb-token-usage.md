@@ -1087,7 +1087,7 @@ Good fits: evals, bulk classification or extraction, nightly jobs, re-verifying 
 - In Claude Code, thinking can't be turned off on Opus, Sonnet and Haiku 5.5 or Fable. Use `/effort` instead; `MAX_THINKING_TOKENS` applies only to fixed-budget models.
 - On current models, earlier-turn thinking stays in context as input (TOK-038).
 
-In Claude Code, "You can't turn off thinking on Opus 5.5, Sonnet 5.5, Haiku 5.5, or the Fable models", and "You are charged for all thinking tokens generated, even when collapsed or redacted." The API goes lower: `between_tools` on Sonnet 5.5 and `disabled` on Haiku 5.5, both only at `high` effort or below.
+In Claude Code, "You can't turn thinking off on Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, or the Fable models", and "You are charged for all thinking tokens generated, even when collapsed or redacted." The API goes lower: `between_tools` on Sonnet 5.5 and `disabled` on Haiku 5.5, both only at `high` effort or below.
 
 ## [TOK-056] Order of cost levers (official cookbook)
 - Type: recommendation
@@ -1630,7 +1630,7 @@ Neither reached the official page. Extended bought breadth, not authority.
 
 **Dynamic filtering** (`_20260209` and later, Claude 4.6+): Claude writes code that filters results "before they reach the context window"; code execution with these tools adds no charge beyond tokens. This is the API's answer to WebFetch's extraction model: filter before the context pays for it.
 
-Both tools are available on Claude Models on Google Cloud (Anthropic managed); on Google-managed deployments only basic web search is available, and web fetch isn't listed. Claude Code's tools reference: "Amazon Bedrock doesn't expose the server-side web search tool".
+Both tools are available on Claude Models on Google Cloud (Anthropic managed); on Google-managed deployments only basic web search is available, and web fetch isn't listed. Claude Code's tools reference: "WebSearch isn't available on Amazon Bedrock.".
 
 How Claude Code's WebSearch is metered on a subscription isn't documented (Open questions).
 
@@ -2026,7 +2026,7 @@ A task budget tells the model how many tokens a whole agentic loop may spend. Be
 - "Task budgets are a **soft hint, not a hard cap**"; `max_tokens` is still the enforced limit.
 - It counts "what Claude **sees** (thinking, tool calls and results, and text)", and "The countdown is visible only to the model."
 - Caching: "If your client decrements `task_budget.remaining` on each follow-up request, the changed value invalidates any cache prefix that contains it." Set it once.
-- "Task budgets are not supported on Claude Code or Cowork surfaces."
+- "Task budgets aren’t available in Claude Code, Cowork, or Claude Managed Agents."
 - Supported on Fable and Mythos 5.2, Fable 5.1, Mythos 5.1, Opus 5.5, Opus 5, Sonnet 5.5, Haiku 5.5, Opus 4.8, Opus 4.7 and others; not on Sonnet 5, Opus 4.6, Sonnet 4.6 or Haiku 4.5.
 
 Context awareness (injected budget tags) is now limited to Sonnet 4.5 and Haiku 4.5: "No other model receives these tags." Until at least 2026-11-23 the page also listed Sonnet 5 and Sonnet 4.6, so those two now get neither tags nor task budgets.
