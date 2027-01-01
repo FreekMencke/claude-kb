@@ -92,7 +92,7 @@ Guides differ on pies, dual axes (VIZ-004) and gauges (VIZ-030).
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Cleveland and McGill 1984, Graphical Perception, JASA 79(387)](https://www.jstor.org/stable/2288400), [full-text copy](https://math.pku.edu.cn/teachers/xirb/Courses/biostatistics/Biostatistics2016/GraphicalPerception_Jasa1984.pdf), [Heer and Bostock 2010, Crowdsourcing Graphical Perception](https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf), [Kosara and Skau 2016, Judgment Error in Pie Chart Variations](https://kosara.net/papers/2016/Kosara-EuroVis-2016.pdf)
 - Related: VIZ-001, VIZ-003, VIZ-004
 
@@ -157,7 +157,7 @@ Which to trust: a pie for one total with two to five parts and one share as the 
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2027-01-01
 - Sources: [Government Analysis Function: charts](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/), [Datawrapper: annotate tab](https://www.datawrapper.de/academy/annotate-tab), [Few: Save the Pies for Dessert](https://www.perceptualedge.com/articles/visual_business_intelligence/save_the_pies_for_dessert.pdf), [FT Visual Vocabulary README](https://raw.githubusercontent.com/Financial-Times/chart-doctor/main/visual-vocabulary/README.md), built-in `dataviz` skill (VIZ-024)
 - Related: VIZ-003, VIZ-014, VIZ-024
 
@@ -175,7 +175,7 @@ What this prevents: a chart readers must decode before they learn anything, and 
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Datawrapper: colours](https://www.datawrapper.de/blog/colors), [Okabe and Ito: Color Universal Design](https://jfly.uni-koeln.de/color/), [ColorBrewer schemes](https://github.com/axismaps/colorbrewer), [d3-scale-chromatic at 3.1.0](https://github.com/d3/d3-scale-chromatic/tree/v3.1.0/src/categorical), [matplotlib colormaps (viridis)](https://bids.github.io/colormap/), [Nuñez, Anderton and Renslow 2018 (cividis)](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0199239)
 - Related: DESIGN-016, VIZ-007, VIZ-024
 
@@ -199,7 +199,7 @@ Library defaults to override: Plot uses `observable10` for categories but `turbo
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Understanding 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), [Understanding 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html), [Chromium: simulating colour vision deficiencies](https://developer.chrome.com/docs/chromium/cvd), [Nuñez, Anderton and Renslow 2018](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0199239), built-in `dataviz` skill (VIZ-024)
 - Related: VIZ-006, VIZ-015, VIZ-024, ACCESS-014, DESIGN-016
 
@@ -219,7 +219,7 @@ This prevents series that colour-blind readers, print or a dark theme can't tell
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: npm registry (`npm view <pkg> version license peerDependencies`, `npm view <pkg> time --json`), [Plot: accessibility at v0.6.17](https://raw.githubusercontent.com/observablehq/plot/v0.6.17/docs/features/accessibility.md), [ECharts: aria](https://echarts.apache.org/handbook/en/best-practices/aria/), [Chart.js: accessibility](https://www.chartjs.org/docs/latest/general/accessibility.html), [AG Charts: Community vs Enterprise](https://www.ag-grid.com/charts/angular/community-vs-enterprise/), [ApexCharts licence](https://raw.githubusercontent.com/apexcharts/apexcharts.js/main/LICENSE.md), [Highcharts licence](https://www.highcharts.com/license)
 - Related: VIZ-009, VIZ-010, VIZ-011, VIZ-012, VIZ-029
 
@@ -248,7 +248,7 @@ d3, Plot and uPlot had no release in the 18 months to 2026-10-23; stable isn't a
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2027-01-01
 - Sources: local test (below), [ngx-echarts README at v22.0.0](https://raw.githubusercontent.com/xieziyu/ngx-echarts/v22.0.0/README.md), [Angular: `@defer`](https://angular.dev/guide/templates/defer)
 - Related: VIZ-008, VIZ-010, VIZ-012, ANIMLIB-003, WEBPERF-002
 
@@ -279,7 +279,7 @@ Tested 2026-10-23, `@angular/build@22.2.4`, `@angular/core@22.2.3`, Node 24.21.0
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: local test (below), [ECharts: server-side rendering](https://echarts.apache.org/handbook/en/how-to/cross-platform/server/), [Observable Plot: getting started at v0.6.17](https://raw.githubusercontent.com/observablehq/plot/v0.6.17/docs/getting-started.md), [Angular: `@defer`](https://angular.dev/guide/templates/defer)
 - Related: VIZ-009, VIZ-011, VIZ-019, ANIMLIB-004, ANIM-005
 
@@ -308,7 +308,7 @@ Tested 2026-10-23, Angular 22.2.3 with `RenderMode.Prerender`, Node 24.21.0, the
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: local test (below), [ECharts: aria option](https://echarts.apache.org/en/option.html#aria), [AG Charts: accessibility](https://www.ag-grid.com/charts/angular/accessibility/), [Chart.js: accessibility](https://www.chartjs.org/docs/latest/general/accessibility.html)
 - Related: VIZ-010, VIZ-014, VIZ-015, ACCESS-008
 
@@ -332,7 +332,7 @@ Tested 2026-10-23, Playwright 1.64.1, Chromium 156.0.8078.4: `locator('app-root'
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2027-01-01
 - Sources: local tests (VIZ-009 to VIZ-011, VIZ-027), npm registry, [Chart.js: performance](https://www.chartjs.org/docs/latest/general/performance.html), [ECharts: canvas vs SVG](https://echarts.apache.org/handbook/en/best-practices/canvas-vs-svg/)
 - Related: VIZ-008, VIZ-009, VIZ-010, VIZ-011, VIZ-013, VIZ-029, ANIMLIB-014
 
@@ -343,8 +343,8 @@ Platform first, then the smallest library that does the job:
 2. **`d3-scale`, `d3-shape`, `d3-array`** (13 kB) when the template needs scales, ticks or curves: Angular still renders the SVG. Not as `d3-selection` DOM manipulation inside components.
 3. **Observable Plot** (97 kB) for exploratory or many-form charts with good defaults and an SVG you can prerender with `document`. Not when you need interaction beyond its tips, or when its `turbo` colour default would apply (VIZ-006).
 4. **Chart.js** (59 kB tree-shaken) for interactive canvas time series up to tens of thousands of points with decimation. Not when the chart must exist in the server HTML or be read point by point: canvas is opaque (VIZ-011).
-5. **uPlot** (26 kB) for very dense time series, "an interactive chart containing 166,650 data points in 25ms" (author's benchmark). Not for bar-heavy or richly labelled charts.
-6. **ECharts** (193 kB core, 388 kB full) for many chart types, big data and server SVG. Only through `echarts/core` and `@defer`; not for a few simple charts.
+5. **uPlot** (26 kB) for very dense time series, "an interactive chart containing 166,650 data points in 25ms". Not for bar-heavy charts.
+6. **ECharts** (193 kB core, 388 kB full) for many chart types, big data and server SVG. Only via `echarts/core` and `@defer`.
 7. **AG Charts Community** (411 kB) when keyboard point navigation is a requirement and the bundle can take it. Not with SSR without `@defer` (it throws).
 
 Avoid ngx-charts (deprecated `@angular/animations`, unnamed chart, a Tab stop per bar), ApexCharts and Highcharts without a bought licence (VIZ-029), and React-only libraries.
@@ -355,7 +355,7 @@ Whatever the choice: a takeaway and a table (VIZ-014), reduced motion passed in 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [ECharts: canvas vs SVG](https://echarts.apache.org/handbook/en/best-practices/canvas-vs-svg/), [Chart.js: performance at v4.6.1](https://www.chartjs.org/docs/latest/general/performance.html), [Chart.js: decimation](https://www.chartjs.org/docs/latest/configuration/decimation.html), [uPlot README at 1.6.32](https://raw.githubusercontent.com/leeoniya/uPlot/1.6.32/README.md), [Highcharts: boost module](https://www.highcharts.com/docs/advanced-chart-features/boost-module), [Plotly: WebGL vs SVG](https://plotly.com/javascript/webgl-vs-svg/)
 - Related: VIZ-012, VIZ-020, WEBPERF-001, WEBPERF-003, ANIMLIB-019
 
@@ -378,7 +378,7 @@ A Web Worker helps only canvas: Chart.js can render through `transferControlToOf
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [W3C WAI: Complex images](https://www.w3.org/WAI/tutorials/images/complex/), [Understanding 1.1.1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html), [Government Analysis Function: charts](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/), [GOV.UK: text descriptions for data visualisations](https://accessibility.blog.gov.uk/2023/04/13/text-descriptions-for-data-visualisations/), [Graphics ARIA 1.0](https://www.w3.org/TR/graphics-aria-1.0/), [Chartability](https://chartability.github.io/POUR-CAF/)
 - Related: VIZ-005, VIZ-011, VIZ-015, VIZ-016, ACCESS-009
 
@@ -397,7 +397,7 @@ Graphics ARIA (`graphics-document`, `graphics-symbol`) is a W3C Recommendation o
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Understanding 1.4.13](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html), [Understanding 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), [Understanding 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html), [Understanding 4.1.2](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html), [Chartability](https://chartability.github.io/POUR-CAF/), [Highcharts: accessibility module](https://www.highcharts.com/docs/accessibility/accessibility-module)
 - Related: VIZ-007, VIZ-011, VIZ-014, VIZ-028, ACCESS-001
 
@@ -444,7 +444,7 @@ Angular Material's sort docs (22.2.4) warn that "most screen readers do not anno
 - Type: comparison
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [CDK table at 22.2.4](https://raw.githubusercontent.com/angular/components/v22.2.4/src/cdk/table/table.md), [Material table at 22.2.4](https://raw.githubusercontent.com/angular/components/v22.2.4/src/material/table/table.md), [TanStack Table: Angular quick start](https://tanstack.com/table/latest/docs/framework/angular/quick-start), [AG Grid: accessibility](https://www.ag-grid.com/angular-data-grid/accessibility/), [AG Grid: pricing](https://www.ag-grid.com/license-pricing/), [ARIA 1.2: aria-rowcount](https://www.w3.org/TR/wai-aria-1.2/#aria-rowcount), [Understanding 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), [axe-core rule descriptions](https://raw.githubusercontent.com/dequelabs/axe-core/develop/doc/rule-descriptions.md)
 - Related: VIZ-016, WEBPERF-001, UIPAT-012
 
@@ -483,7 +483,7 @@ Only what differs from UIPAT-001 to UIPAT-005. The Analysis Function covers gaps
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [GitHub Docs: creating diagrams](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams), [Mermaid: XY chart](https://mermaid.js.org/syntax/xyChart.html), [Mermaid: pie](https://mermaid.js.org/syntax/pie.html), [caniemail: SVG images](https://www.caniemail.com/features/image-svg/), [caniemail: inline SVG](https://www.caniemail.com/features/html-svg/), [ECharts: server-side rendering](https://echarts.apache.org/handbook/en/how-to/cross-platform/server/)
 - Related: VIZ-010, OG-002, OG-005, OG-009
 
@@ -496,7 +496,7 @@ Only what differs from UIPAT-001 to UIPAT-005. The Analysis Function covers gaps
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [MDN: Object.groupBy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy), [webstatus.dev: array-group](https://api.webstatus.dev/v1/features/array-group), [d3-array README at v3.2.4](https://raw.githubusercontent.com/d3/d3-array/v3.2.4/README.md), [Arquero README at v8.0.3](https://raw.githubusercontent.com/uwdata/arquero/v8.0.3/README.md), [Arquero issue #361](https://github.com/uwdata/arquero/issues/361), [MDN: ZonedDateTime.startOfDay](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/ZonedDateTime/startOfDay), [Lighthouse: avoid enormous network payloads](https://developer.chrome.com/docs/lighthouse/performance/total-byte-weight)
 - Related: VIZ-021, VIZ-023, NODE-011, LAMBDA-003, CSS-002
 
@@ -514,7 +514,7 @@ Tested 2026-10-23, Node 24.21.0, `d3-array@3.2.4`: `Object.groupBy([1,2,3,4], n 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2027-01-01
 - Sources: [MDN: Intl.NumberFormat constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat), [MDN: Intl.RelativeTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/RelativeTimeFormat/RelativeTimeFormat), [MDN: Intl.DateTimeFormat constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat), [d3-format](https://d3js.org/d3-format)
 - Related: VIZ-016, VIZ-020, DESIGN-034, NODE-011
 
@@ -540,7 +540,7 @@ Tested 2026-10-23, Node 24.21.0, `d3-format@3.1.2`.
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180.txt), [Papa Parse docs](https://www.papaparse.com/docs), [Papa Parse source at 5.7.0](https://raw.githubusercontent.com/mholt/PapaParse/5.7.0/papaparse.js), [csv-parse: bom option](https://csv.js.org/parse/options/bom/), [DuckDB-WASM overview](https://duckdb.org/docs/2.0/clients/wasm/overview.html), [Node: buffer constants](https://nodejs.org/api/buffer.html#bufferconstantsmax_string_length)
 - Related: VIZ-020, VIZ-023, SURF-015
 
@@ -566,7 +566,7 @@ Tested 2026-10-23, Node 24.21.0: Papa Parse on `"﻿a;b\n1;2"` with `header: tru
 - Type: recommendation
 - Applies to: Claude Code, Claude API, claude.ai
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Claude Code: costs](https://code.claude.com/docs/en/costs.md), [Claude Code: tools reference](https://code.claude.com/docs/en/tools-reference.md), [Claude API: code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool.md), [Claude API: glossary](https://platform.claude.com/docs/en/about-claude/glossary.md), [Claude API: reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md), [DuckDB: SUMMARIZE](https://duckdb.org/docs/stable/guides/meta/summarize)
 - Related: TOK-040, TOK-042, TOK-043, VIZ-020, VIZ-024
 
@@ -611,7 +611,7 @@ Anthropic's knowledge-work-plugins `data-visualization` skill (Apache-2.0, at `3
 - Type: tool
 - Applies to: Claude Code, claude.ai
 - Confidence: single-source
-- Last verified: 2026-10-23
+- Last verified: 2027-01-01
 - Sources: [AntV mcp-server-chart at e2a8fb7](https://github.com/antvis/mcp-server-chart/tree/e2a8fb7c185e17c75c067817ff1a2acfddf49aa1), [hustcc/mcp-echarts at 3ed2496](https://github.com/hustcc/mcp-echarts/tree/3ed2496c3312a4f5b93fe655b8dab17453048f41), [mcp-vegalite-server at 16aefed](https://github.com/isaacwasserman/mcp-vegalite-server/tree/16aefed598b8cd897b78e99b907f6e2984572c61), [Quickchart-MCP-Server at aba9fd7](https://github.com/GongRzhe/Quickchart-MCP-Server/tree/aba9fd76df247fd545e05f295274cb9e4ae456e8), [anthropics/knowledge-work-plugins at 33d3dea](https://github.com/anthropics/knowledge-work-plugins/tree/33d3dea41a341b341d4f5da2e8801ae0c89be2b8)
 - Related: VIZ-024, ANIMLIB-012, MCP-019, SKILL-069
 
@@ -633,7 +633,7 @@ For our data, prefer the built-in `dataviz` skill and a library in the app over 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-10-23
+- Last verified: 2027-01-01
 - Sources: [Heer and Robertson 2007, Animated Transitions in Statistical Data Graphics](https://idl.cs.washington.edu/files/2007-AnimatedTransitions-InfoVis.pdf), [Bostock 2012, Object Constancy](https://bost.ocks.org/mike/constancy/), [Robertson et al. 2008, Effectiveness of Animation in Trend Visualization](https://faculty.cc.gatech.edu/~stasko/papers/infovis08-anim.pdf), [Chevalier, Dragicevic and Franconeri 2014, The Not-so-Staggering Effect of Staggered Animated Transitions](https://inria.hal.science/hal-01054408v1/file/staggered-study.pdf)
 - Related: VIZ-027, VIZ-028, ANIM-013, ANIM-015
 
@@ -651,7 +651,7 @@ So (our reading): animate re-sorts, filters and rescales of the same marks. The 
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: local test (below), [ECharts `globalDefault.js` at 6.1.0](https://raw.githubusercontent.com/apache/echarts/6.1.0/src/model/globalDefault.ts), [Chart.js: animations](https://www.chartjs.org/docs/latest/configuration/animations.html), [AG Charts: animation](https://www.ag-grid.com/charts/angular/animation/), [d3-transition at v3.0.1](https://raw.githubusercontent.com/d3/d3-transition/v3.0.1/src/selection/transition.js)
 - Related: VIZ-026, ANIMLIB-007, ANIM-010, ACCESS-014
 
@@ -674,7 +674,7 @@ Tested 2026-10-23, Chromium 156: screenshots of the charts compared at about 120
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Understanding 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html), [Scrollama README](https://raw.githubusercontent.com/russellsamora/scrollama/main/README.md), [MDN: View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API), [Robertson et al. 2008](https://faculty.cc.gatech.edu/~stasko/papers/infovis08-anim.pdf)
 - Related: VIZ-026, VIZ-027, ANIM-006, ANIM-007, ANIM-011, ANIMLIB-008, ANIMLIB-011, ANIMLIB-014, UIPAT-015
 
@@ -691,11 +691,11 @@ Tested 2026-10-23, Chromium 156: screenshots of the charts compared at about 120
 - Sources: [Highcharts shop](https://shop.highcharts.com/), [Highcharts licence](https://www.highcharts.com/license), [AG Charts pricing](https://www.ag-grid.com/charts/license-pricing/), [AG Charts: Community vs Enterprise](https://www.ag-grid.com/charts/angular/community-vs-enterprise/), [ApexCharts LICENSE.md](https://raw.githubusercontent.com/apexcharts/apexcharts.js/main/LICENSE.md)
 - Related: VIZ-008, VIZ-012, OSS-008
 
-Three candidates cost money for us (read 2026-10-23):
+Three cost money (read 2026-10-23):
 
 - **Highcharts 13.1.1**: commercial use needs a licence. Core per developer seat: internal use $185 a year or $425 perpetual, "Not valid for SaaS, public sites or deployment to third parties"; SaaS or external (any public site) $366 a year or $839 perpetual. Core with Stock, Maps and Gantt: $876 a year external. Non-commercial use is "authorized by Highsoft" under separate terms. Prices from the shop's structured data (`priceValidUntil` 2027-01-01).
-- **AG Charts**: Community (MIT) is "Free for everyone, including production use"; Enterprise "From $499 USD per developer", "Free to test locally", with a watermark without a key. Enterprise-only: "30+ additional chart types, including Range, Heatmap, Sankey and more", financial charts, animations, zoom, crosshairs, navigator and context menus. AG Grid Enterprise with AG Charts Enterprise: "From $1,498 USD per developer".
-- **ApexCharts 8.4.1**: npm says "SEE LICENSE IN LICENSE.md"; the current file is "a dual-license model": free "for individuals, non-profits, educators, and small businesses" under $2 million USD a year until 2027-01-31 (LICENSE.md: $1 million USD from 2027-02-01, for every version) in revenue, budget or funding; at or above that, counting "your parent company, affiliates", a paid plan. Shipping it "inside a product you distribute to customers, or a hosted product where users build, customize, or configure charts" needs OEM "whatever your size", unlike "a hosted app that only shows predefined charts". The change came in 5.0.0 (2025-07-09; 4.7.0 was MIT), but npm's `license` field still says MIT for 5.0.0 and changes at 5.1.0 (`npm view apexcharts@<v> license`). Prices aren't in the file.
+- **AG Charts**: Community (MIT) is "Free for everyone, including production use"; Enterprise "From $499 USD per developer", with a watermark without a key. Enterprise-only: "30+ additional chart types, including Range, Heatmap, Sankey and more", financial charts, animations, zoom, crosshairs, navigator and context menus. AG Grid Enterprise with AG Charts Enterprise: "From $1,498 USD per developer".
+- **ApexCharts 8.4.1**: npm says "SEE LICENSE IN LICENSE.md"; the current file is "a dual-license model": free "for individuals, non-profits, educators, and small businesses" under $2 million USD a year until 2027-01-31 ($1 million from 2027-02-01) in revenue, budget or funding; at or above that, counting "your parent company, affiliates", a paid plan. Shipping it "inside a product you distribute to customers, or a hosted product where users build, customize, or configure charts" needs OEM "whatever your size", unlike "a hosted app that only shows predefined charts". The change came in 5.0.0 (2025-07-09; 4.7.0 was MIT), but npm's `license` field still says MIT for 5.0.0 and changes at 5.1.0 (`npm view apexcharts@<v> license`).
 
 A licence allow-list in CI (OSS-008) rejects all three by default: record the decision where the dependency is added. For our sites, none buys anything VIZ-012's open-source options lack, except Highcharts' accessibility module: prior art worth testing, not buying (VIZ-015).
 
