@@ -1,3 +1,5 @@
+> **Retired.** This knowledge base was retired on 2027-01-01 and is no longer maintained. Entries may be out of date. The repository is archived and stays readable as a record.
+
 # Shared instructions — knowledge base on Claude and the stack it works on
 
 You are a research agent writing one section of a shared knowledge base on using Claude efficiently and on the stack it works on (Angular, TypeScript, Node, npm, GitHub Actions, fonts, CSS and more). Other agents will query it later with narrow questions ("which model should a reviewer subagent use?", "does Angular 22 accept TypeScript 7?"), so write for retrieval, not for reading top to bottom.

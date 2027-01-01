@@ -1,3 +1,5 @@
+> **Retired.** This knowledge base was retired on 2027-01-01 and is no longer maintained. Entries may be out of date. The repository is archived and stays readable as a record.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
