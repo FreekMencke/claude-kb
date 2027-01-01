@@ -132,7 +132,7 @@ Research basis:
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking), [Define tools: forcing tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools), [Model deprecations: API parameter deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations), [Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide), [Sonnet 5.5 migration guide](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide), [Advisor tool: model compatibility](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool), [Opus 5.5 migration guide](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide), [Release notes](https://platform.claude.com/docs/en/release-notes/overview), [What's new in Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5), [What's new in Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5), [What's new in Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5), [What's new in Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/whats-new-fable-5-1)
 - Related: PROMPT-002, ORCH-028, CAPI-002, CAPI-004, CAPI-019, CAPI-028
 
@@ -175,7 +175,7 @@ Haiku 5.5 counts the same text as about 30% more tokens than Haiku 4.5: recount 
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Model IDs and versioning](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions), [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations), [Models overview: Using the Models API](https://platform.claude.com/docs/en/models/overview), [Release notes](https://platform.claude.com/docs/en/release-notes/overview)
 - Related: ORCH-026, ORCH-031
 
@@ -254,7 +254,7 @@ The format adds an injected system prompt (more input tokens), and changing it i
 - Type: tool
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner), [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use), [Handling stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons)
 - Related: CAPI-007, CAPI-008, MCP-024
 
@@ -276,7 +276,7 @@ A separate message per result "teaches" Claude to stop calling in parallel. Text
 - Type: tool
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling), [Models overview: Using the Models API](https://platform.claude.com/docs/en/models/overview)
 - Related: CAPI-004, CAPI-006, TOK-054
 
@@ -336,7 +336,7 @@ When streaming, `stop_reason` arrives only in `message_delta`.
 
 **Retries.** The SDK "retries certain errors up to two times (three attempts in all)": connection errors, timeouts, 408, 409, 429 and 5xx. An `x-should-retry` header overrides the status; between attempts it "waits as long as the `retry-after` header says, or it uses a short exponential backoff". Set `maxRetries` to change it. A 429 caused by a usage tier's monthly spend cap "has no `retry-after` header and keeps failing until access resumes": don't let it retry forever. A sharp increase in usage can hit "ramp limits", so ramp up gradually.
 
-**Timeouts.** "By default requests time out after 10 minutes". The SDK "throws an error if a non-streaming request is expected to be above roughly 10 minutes long", which a large `max_tokens` triggers. Timed-out requests are retried twice too. Fixes:
+**Timeouts.** "By default requests time out after 10 minutes". The SDK "throws an `AnthropicError` and doesn’t send the request if `max_tokens` is greater than 21,333", which a large `max_tokens` triggers. Timed-out requests are retried twice too. Fixes:
 - Stream, and use `stream.finalMessage()` to get the complete `Message` without handling events.
 - Or use Batch for work that can wait.
 
@@ -350,7 +350,7 @@ Tested 2026-10-17, `@anthropic-ai/sdk@0.135.0`: `client.d.ts` documents `timeout
 - Type: comparison
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Files API](https://platform.claude.com/docs/en/build-with-claude/files), [Citations](https://platform.claude.com/docs/en/build-with-claude/citations), [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
 - Related: TOK-054, CAPI-005, CAPI-007
 
@@ -373,7 +373,7 @@ Tested 2026-10-17, `@anthropic-ai/sdk@0.135.0`: `client.d.ts` documents `timeout
 - Type: comparison
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Headless](https://code.claude.com/docs/en/headless), [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview), [Agent SDK quickstart](https://code.claude.com/docs/en/agent-sdk/quickstart), [Agent SDK TypeScript reference](https://code.claude.com/docs/en/agent-sdk/typescript), [Hosting](https://code.claude.com/docs/en/agent-sdk/hosting), [Agent SDK CHANGELOG](https://github.com/anthropics/claude-agent-sdk-typescript/blob/main/CHANGELOG.md)
 - Related: ORCH-014, ORCH-015, MCP-024, MEM-028, CAPI-012
 
@@ -399,7 +399,7 @@ The docs: "The SDK version tracks the bundled Claude Code version." So an SDK bu
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [SDK permissions](https://code.claude.com/docs/en/agent-sdk/permissions), [SDK hooks](https://code.claude.com/docs/en/agent-sdk/hooks), [Agent SDK TypeScript reference](https://code.claude.com/docs/en/agent-sdk/typescript), [Agent SDK TypeScript CHANGELOG](https://raw.githubusercontent.com/anthropics/claude-agent-sdk-typescript/main/CHANGELOG.md)
 - Related: CAPI-011, ORCH-015, HOOK-001, REPO-031
 
@@ -421,7 +421,7 @@ Shell hooks from settings files also run, because default `query()` options load
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Scheduled deployments](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments), [Budgets](https://platform.claude.com/docs/en/managed-agents/budgets), [Vaults](https://platform.claude.com/docs/en/managed-agents/vaults), [Webhooks](https://platform.claude.com/docs/en/managed-agents/webhooks), [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), [Release notes](https://platform.claude.com/docs/en/release-notes/overview)
 - Related: ORCH-018, MEM-031, CAPI-014
 
@@ -451,7 +451,7 @@ All of these are beta under `managed-agents-2026-04-01`. Managed Agents launched
 - Type: comparison
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Routines](https://code.claude.com/docs/en/routines), [Scheduled deployments](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments), [Budgets](https://platform.claude.com/docs/en/managed-agents/budgets), [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), [Managed Agents GitHub](https://platform.claude.com/docs/en/managed-agents/github)
 - Related: ORCH-017, REPO-030, DOC-024, CAPI-013
 
@@ -476,7 +476,7 @@ Run outcomes "say how the session ended, not whether Claude completed the work y
 - Type: recommendation
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests), [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (2026-01-09)
 - Related: SKILL-025, SKILL-028, JSTEST-013, PROMPT-028
 
@@ -517,7 +517,7 @@ Set `thinking.block_binding.prefix_mismatch_behavior` (beta header `thinking-bin
 - `"error"`: 400 `invalid_request_error` naming the first failing block.
 - `"drop_block"`: the API drops it and every later thinking block, unbilled, and lists them in `input_transformations` with `reason: "prefix_binding_mismatch"`.
 
-**Field unset.** On the Claude API and some cloud platforms, Fable 5.2, Mythos 5.2 and Mythos 5.1 return 400. Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5 might get "a 400 error or no error"; with no error the failing blocks reach the model, billed (`thinking_mismatch_allowed` with the beta header). On Bedrock and Google Cloud (Google managed) the 400 applies to accounts that first used Claude there on or after 2026-08-31. Message Batches items get no error.
+**Field unset.** On the Claude API and some cloud platforms, Fable 5.2, Mythos 5.2 and Mythos 5.1 return 400. Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5 might get "might get the 400 error or no error"; with no error the failing blocks reach the model, billed (`thinking_mismatch_allowed` with the beta header). On Bedrock and Google Cloud (Google managed) the 400 applies to accounts that first used Claude there on or after 2026-08-31. Message Batches items get no error.
 
 **Traps:**
 - A library, proxy or gateway that rewrites requests can fail the check unseen: compare what it sends with what you sent, and set `"error"` on test requests. (Earlier docs also warned about people using their own API keys; not found 2026-12-08.)
@@ -529,7 +529,7 @@ Set `thinking.block_binding.prefix_mismatch_behavior` (beta header `thinking-bin
 - Type: recommendation
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking), [Mid-conversation system messages and tool changes](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages), [Change tools or instructions without failing the prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions)
 - Related: CAPI-016, CAPI-021, CAPI-022, TOK-038
 
@@ -553,7 +553,7 @@ On the models that run the prefix check (CAPI-016), keep `system` and `tools` fi
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Preserved thinking: switching models](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking), [What's new in Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5), [What's new in Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5), [What's new in Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/whats-new-fable-5-1)
 - Related: CAPI-002, CAPI-016
 
@@ -660,7 +660,7 @@ A compaction request that also carries `inline-tools-2026-09-15` records the net
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Compaction on demand](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand), [Compaction overview](https://platform.claude.com/docs/en/build-with-claude/compaction)
 - Related: TOK-038, CAPI-024, CAPI-025, CAPI-006
 
@@ -682,7 +682,7 @@ You send the conversation with the top-level `compaction: {"type": "summarize"}`
 - Type: comparison
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Compaction overview](https://platform.claude.com/docs/en/build-with-claude/compaction), [Compaction on demand](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand), [Compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold)
 - Related: TOK-038, CAPI-023, CAPI-025, CAPI-017
 
@@ -731,7 +731,7 @@ Nothing fails at compaction when a condition breaks; the first later request tha
 - Type: tool
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool), [Manage tool context](https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context)
 - Related: TOK-020, TOK-038, CAPI-027, CAPI-031
 
@@ -754,7 +754,7 @@ The API's counterpart of Claude Code's MCP tool search (TOK-020). The docs: "Cla
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Tool use with prompt caching](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching), [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool), [Manage tool context](https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context)
 - Related: TOK-050, TOK-038, CAPI-022, CAPI-026
 
@@ -785,7 +785,7 @@ If `tool_choice` must vary, put breakpoints before the variation point.
 ORCH-029 has the measured economics and CAPI-001 the model pairs. The mechanics (beta header `advisor-tool-2026-03-01`):
 
 - **Declare** `{"type": "advisor_20260301", "name": "advisor", "model": "<advisor ID>"}`. The executor decides when to call it, with an empty `input`; the server runs a separate pass on the advisor, which has no tools, over the executor's full transcript, billed at the advisor's rates.
-- **Pairs:** "The advisor must be Claude Sonnet 4.6 or a more capable model, and it must be at least as capable as the executor."
+- **Pairs:** "In general, the advisor must be at least as capable as both the executor and Claude Sonnet 4.6."
 - **Results.** Sonnet 5.5, Fable 5.1, Mythos 5.1, Opus 5.5, Opus 5, Fable 5, Mythos 5 and Haiku 5.5 advisors return an encrypted `advisor_redacted_result` your client can't read; Opus 4.8 returns plaintext `advisor_result`. Send the blocks back verbatim.
 - **Failure doesn't fail the request:** `advisor_tool_result_error` with `max_uses_exceeded`, `too_many_requests`, `overloaded`, `prompt_too_long`, `execution_time_exceeded`, `model_not_found` or `unavailable`. Executor 429s do fail it.
 - **Caps.** `max_uses` is per request; there is no conversation cap, so count client-side and drop the tool (keep the history, and keep sending the beta header). Top-level `max_tokens` doesn't bound the advisor: set `max_tokens` on the tool (minimum 1024). Anthropic's test on a hard reasoning set (n = 40) found `2048` cut mean advisor output about 7x with near-zero truncation.
@@ -797,7 +797,7 @@ ORCH-029 has the measured economics and CAPI-001 the model pairs. The mechanics 
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2027-01-01
 - Sources: [Server tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools), [Troubleshooting tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use)
 - Related: CAPI-006, CAPI-008, CAPI-007, TOK-094
 
@@ -831,7 +831,7 @@ A `pause_turn` response is different: re-send it unchanged, with the same tools,
 | Adding a tool mid-conversation breaks the cache | Use `defer_loading: true` with tool search, or CAPI-022. |
 | `tool_use ids were found without tool_result blocks immediately after` | One `tool_result` per `tool_use`, and results before any text. |
 | `Unsupported regex feature in pattern field` | Strict tools can't compile backreferences, lookarounds, word boundaries or large `{n,m}` ranges; simplify. |
-| `All tools have defer_loading: true` | At least one tool must load immediately. |
+| `At least one tool must have defer_loading=false` | At least one tool must load immediately. |
 | 400 that `thinking` or `redacted_thinking` blocks "cannot be modified" | Echo the whole assistant turn back; a filter that drops `redacted_thinking` causes it. |
 
 **Claude flags a tool result as a prompt injection.** Instructions you deliver inside `tool_result` content are treated as untrusted third-party content. Keep the result to data, and send instructions in a user turn after it or, on supported models, in a mid-conversation system message (CAPI-021).
@@ -871,7 +871,7 @@ The older `computer_20251124` and `computer_20250124` need `computer-use-2025-11
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2027-01-01
 - Sources: [Code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool)
 - Related: CAPI-007, CAPI-031, TOK-024, TOK-094
 
@@ -917,7 +917,7 @@ Screenshots returned in results are billed as image input, roughly 1,000–1,800
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Browser use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool), [Browser and computer use with the SDK toolsets](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-sdk), [Tool combinations](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-combinations), [Computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)
 - Related: CAPI-031, CAPI-033, BROWSER-001
 
@@ -944,7 +944,7 @@ Availability: browser use on the Claude API and Google Cloud (Google managed). C
 - Type: pattern
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Manage tool context](https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context), [Tool combinations](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-combinations)
 - Related: TOK-038, CAPI-007, CAPI-026, CAPI-027, MEM-030
 
@@ -976,7 +976,7 @@ Anthropic's pairings, "starting points, not prescriptions":
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Start a session](https://platform.claude.com/docs/en/managed-agents/sessions)
 - Related: CAPI-013, CAPI-037, CAPI-038
 
@@ -999,7 +999,7 @@ Managed Agents is beta (header `managed-agents-2026-04-01`) on the Claude API, A
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Tools](https://platform.claude.com/docs/en/managed-agents/tools), [Restrict web search and web fetch domains](https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions)
 - Related: CAPI-036, CAPI-038, CAPI-039
 
@@ -1023,7 +1023,7 @@ Managed Agents is beta (header `managed-agents-2026-04-01`) on the Claude API, A
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Permission policies](https://platform.claude.com/docs/en/managed-agents/permission-policies)
 - Related: CAPI-012, CAPI-037, CAPI-039
 
@@ -1043,7 +1043,7 @@ Permission policies don't govern custom tools: your code decides, then sends `us
 - Type: recommendation
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Secure your Managed Agents deployment](https://platform.claude.com/docs/en/managed-agents/secure-deployment), [Security risks and sandbox boundaries](https://platform.claude.com/docs/en/managed-agents/secure-deployment-risks), [Managed Agents: environments](https://platform.claude.com/docs/en/managed-agents/environments)
 - Related: CAPI-013, CAPI-037, CAPI-038, CAPI-040, CAPI-053
 
@@ -1064,7 +1064,7 @@ After tightening an environment, start new sessions and stop old ones: a running
 - Type: pattern
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Secure your Managed Agents deployment](https://platform.claude.com/docs/en/managed-agents/secure-deployment), [Security risks and sandbox boundaries](https://platform.claude.com/docs/en/managed-agents/secure-deployment-risks), [Review and monitor agent sessions](https://platform.claude.com/docs/en/managed-agents/secure-deployment-monitoring)
 - Related: CAPI-039, CAPI-038, CAPI-013
 
@@ -1090,7 +1090,7 @@ Webhooks to watch: `session.status_idled` (the event itself is `session.status_i
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Define your agent](https://platform.claude.com/docs/en/managed-agents/agent-setup)
 - Related: CAPI-036, CAPI-038, ORCH-018
 
@@ -1113,7 +1113,7 @@ An agent is a stored, versioned object. "The `version` starts at 1 and increment
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Environments](https://platform.claude.com/docs/en/managed-agents/environments), [Secure your Managed Agents deployment](https://platform.claude.com/docs/en/managed-agents/secure-deployment)
 - Related: CAPI-037, CAPI-039, CAPI-054
 
@@ -1133,7 +1133,7 @@ An agent is a stored, versioned object. "The `version` starts at 1 and increment
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Cloud sandboxes reference](https://platform.claude.com/docs/en/managed-agents/cloud-sandboxes-reference), [Choosing an environment](https://platform.claude.com/docs/en/managed-agents/choosing-an-environment)
 - Related: CAPI-053, SURF-027
 
@@ -1152,7 +1152,7 @@ Ubuntu 24.04 LTS on x86_64, with memory up to 8 GB and disk up to 10 GB. This is
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Files](https://platform.claude.com/docs/en/managed-agents/files), [Session operations](https://platform.claude.com/docs/en/managed-agents/session-operations)
 - Related: CAPI-010, CAPI-036, CAPI-063
 
@@ -1170,7 +1170,7 @@ The page states no per-file size limit or type restriction here; the agent unpac
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Skills](https://platform.claude.com/docs/en/managed-agents/skills)
 - Related: CAPI-040, SKILL-081
 
@@ -1190,7 +1190,7 @@ An agent's `skills` entry is `{type, skill_id, version}`. `type` is `anthropic` 
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [MCP connector](https://platform.claude.com/docs/en/managed-agents/mcp-connector), [Reference](https://platform.claude.com/docs/en/managed-agents/reference)
 - Related: CAPI-013, CAPI-036, CAPI-038, CAPI-053, CAPI-073
 
@@ -1206,7 +1206,7 @@ Declare each server in `mcp_servers` (`type: url`, unique `name`, `url`) and ref
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Reference](https://platform.claude.com/docs/en/managed-agents/reference)
 - Related: CAPI-013, CAPI-072
 
@@ -1220,7 +1220,7 @@ The reference states no cap on concurrent sessions, and doesn't say what happens
 - Type: comparison
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Migration](https://platform.claude.com/docs/en/managed-agents/migration)
 - Related: CAPI-011, CAPI-014, CAPI-038, CAPI-052
 
@@ -1247,7 +1247,7 @@ The Messages loop goes away: the session stores history and `session.status_idle
 - Type: pattern
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Events and streaming](https://platform.claude.com/docs/en/managed-agents/events-and-streaming), [Session threads](https://platform.claude.com/docs/en/managed-agents/session-threads)
 - Related: CAPI-061, CAPI-062, CAPI-064
 
@@ -1267,7 +1267,7 @@ Thread streams work the same way: "A thread's stream doesn't replay earlier even
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Event deltas](https://platform.claude.com/docs/en/managed-agents/event-deltas)
 - Related: CAPI-009, CAPI-060
 
@@ -1287,7 +1287,7 @@ Live text previews are opt-in per connection: repeat the query parameter `event_
 - Type: pattern
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Events and streaming](https://platform.claude.com/docs/en/managed-agents/events-and-streaming), [Workflow runs](https://platform.claude.com/docs/en/managed-agents/workflow-runs)
 - Related: CAPI-038, CAPI-060, CAPI-067
 
@@ -1307,7 +1307,7 @@ Live text previews are opt-in per connection: repeat the query parameter `event_
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Session operations](https://platform.claude.com/docs/en/managed-agents/session-operations), [Events and streaming](https://platform.claude.com/docs/en/managed-agents/events-and-streaming), [Workflow runs](https://platform.claude.com/docs/en/managed-agents/workflow-runs)
 - Related: CAPI-021, CAPI-036, CAPI-040, CAPI-062
 
@@ -1327,7 +1327,7 @@ Statuses: `idle`, `running`, `rescheduling`, `terminated`. "A session that compl
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Session threads](https://platform.claude.com/docs/en/managed-agents/session-threads)
 - Related: ORCH-018, CAPI-038, CAPI-060, CAPI-067
 
@@ -1345,7 +1345,7 @@ The session stream is the primary thread, a condensed view with thread starts, e
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Define outcomes](https://platform.claude.com/docs/en/managed-agents/define-outcomes), [Workflow runs](https://platform.claude.com/docs/en/managed-agents/workflow-runs)
 - Related: CAPI-015, CAPI-036, CAPI-055, CAPI-067
 
@@ -1368,7 +1368,7 @@ With workflow runs, "no evaluation starts while a run is open", running or idle.
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Session observability](https://platform.claude.com/docs/en/managed-agents/session-observability)
 - Related: CAPI-013, CAPI-070, TOK-123
 
@@ -1387,7 +1387,7 @@ With workflow runs, "no evaluation starts while a run is open", running or idle.
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Workflow runs](https://platform.claude.com/docs/en/managed-agents/workflow-runs)
 - Related: ORCH-018, CAPI-040, CAPI-052, CAPI-062, CAPI-064
 
@@ -1411,7 +1411,7 @@ Read 2026-11-01 from `code.claude.com/docs/en/agent-sdk/` (FreekMencke/claude-kb
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Persist sessions to external storage](https://code.claude.com/docs/en/agent-sdk/session-storage), [Agent SDK Python reference](https://code.claude.com/docs/en/agent-sdk/python)
 - Related: CAPI-011, CAPI-042, ORCH-015, MEM-028
 
@@ -1432,7 +1432,7 @@ Python's `session_store_flush` defaults to `"batched"` (once per turn or when th
 - Type: anti-pattern
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Persist sessions to external storage](https://code.claude.com/docs/en/agent-sdk/session-storage)
 - Related: CAPI-041, CAPI-011
 
@@ -1455,7 +1455,7 @@ Python's `session_store_flush` defaults to `"batched"` (once per turn or when th
 CAPI-012 has the evaluation order. This entry is the callback's contract.
 
 - **It fires only for a call nothing earlier approved.** "Auto-approved tools never reach `canUseTool`." For logic on every call, use a `PreToolUse` hook; a `PermissionRequest` hook can send Slack or email while the SDK waits.
-- **It can wait forever.** "The callback can stay pending indefinitely." If the person may take longer than your process can live, register a `PreToolUse` hook that returns `defer`, so the process exits and resumes from the persisted session.
+- **It can wait forever.** "A tool call that needs approval or an answer waits until your callback returns." If the person may take longer than your process can live, register a `PreToolUse` hook that returns `defer`, so the process exits and resumes from the persisted session.
 - **Allow:** `{ behavior: "allow", updatedInput }` (Python `PermissionResultAllow(updated_input=...)`). Before Claude Code v2.1.207 an allow without `updatedInput` was rejected with a validation error. Claude isn't told you changed the input.
 - **Deny:** `{ behavior: "deny", message }`. Claude reads the message and may change approach, so write it as guidance (`compress them into an archive instead`).
 - **Remember a choice:** echo one of `context.suggestions` back in `updatedPermissions`. A `localSettings` destination writes `.claude/settings.local.json`. TypeScript options carry `suppressAlwaysAllowRule: true` (v0.3.268+) when an always-allow choice must not be offered; Python's context lacks it. Python needs `claude-agent-sdk` 0.1.80+ for this.
@@ -1471,7 +1471,7 @@ In Python the page's examples pass a streaming prompt and a dummy `PreToolUse` h
 - Sources: [Handle approvals and user input](https://code.claude.com/docs/en/agent-sdk/user-input)
 - Related: CAPI-043, ORCH-010
 
-Claude's clarifying questions arrive in `canUseTool` with `toolName === "AskUserQuestion"`. "You can't add your own questions to this flow", so ask your own questions in application code.
+Claude's clarifying questions arrive in `canUseTool` with `toolName === "AskUserQuestion"`. "Claude generates the questions and options. To ask users something yourself, ask from your application logic", so ask your own questions in application code.
 
 - **Allow-list trap.** `AskUserQuestion` is available by default. If you pass a `tools` array (a read-only agent with `Read`, `Glob`, `Grep`), include `AskUserQuestion` in it or Claude can't ask.
 - **Limits:** 1 to 4 questions per call, 2 to 4 options each, `header` at most 12 characters. "`AskUserQuestion` is not currently available in subagents spawned via the Agent tool."
@@ -1483,7 +1483,7 @@ Claude's clarifying questions arrive in `canUseTool` with `toolName === "AskUser
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Get structured output from agents](https://code.claude.com/docs/en/agent-sdk/structured-outputs), [Troubleshoot the Agent SDK](https://code.claude.com/docs/en/agent-sdk/troubleshooting)
 - Related: CAPI-005, CAPI-051, TOK-121
 
@@ -1517,7 +1517,7 @@ Pass `outputFormat: { type: "json_schema", schema }` (Python `output_format`); t
 - Type: comparison
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Agent SDK reference - Python](https://code.claude.com/docs/en/agent-sdk/python), [Troubleshoot the Agent SDK](https://code.claude.com/docs/en/agent-sdk/troubleshooting)
 - Related: CAPI-012, CAPI-046, CAPI-049
 
@@ -1534,7 +1534,7 @@ Pass `outputFormat: { type: "json_schema", schema }` (Python `output_format`); t
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Track todos](https://code.claude.com/docs/en/agent-sdk/todo-tracking)
 - Related: ORCH-010
 
@@ -1550,7 +1550,7 @@ Where available you get the four Task tools, or `TodoWrite` alone with `CLAUDE_C
 - Type: pattern
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Troubleshoot the Agent SDK](https://code.claude.com/docs/en/agent-sdk/troubleshooting)
 - Related: CAPI-011, CAPI-042, CAPI-047
 
@@ -1587,7 +1587,7 @@ Where available you get the four Task tools, or `TodoWrite` alone with `CLAUDE_C
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Agent SDK reference - Python](https://code.claude.com/docs/en/agent-sdk/python)
 - Related: TOK-121, CAPI-045, CAPI-008
 
@@ -1605,7 +1605,7 @@ TOK-121 lists the subtypes. The Python reference adds that `subtype="success"` d
 - Type: anti-pattern
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Streaming output](https://code.claude.com/docs/en/agent-sdk/streaming-output), [Agent SDK TypeScript reference](https://code.claude.com/docs/en/agent-sdk/typescript)
 - Related: CAPI-045, CAPI-046, CAPI-069
 
@@ -1622,7 +1622,7 @@ Turn on with `includePartialMessages` (TypeScript) or `include_partial_messages`
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Agent SDK TypeScript reference](https://code.claude.com/docs/en/agent-sdk/typescript)
 - Related: CAPI-041, CAPI-050, CAPI-068, TOK-121
 
@@ -1640,7 +1640,7 @@ Picked from the Options table of `agent-sdk/typescript.md`, grepped, not read in
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [OpenTelemetry tracing](https://platform.claude.com/docs/en/manage-claude/opentelemetry), [Get Claude API spans](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api), [Get Claude SDK spans](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk)
 - Related: CAPI-066, CAPI-071, TOK-012, TOK-122
 
@@ -1668,13 +1668,13 @@ Picked from the Options table of `agent-sdk/typescript.md`, grepped, not read in
 
 **Limits:** 10 destinations per organization, 1,000 workspaces per destination, 20 headers per destination.
 
-**Counting tokens.** Use one source: "When a Messages API request has both an SDK span and an API span, sum its API spans." And "`gen_ai.usage.input_tokens` already includes the tokens read from and written to the prompt cache, so don't add the cache attributes to it." Compaction tokens sit apart in `anthropic.usage.compaction.*`.
+**Counting tokens.** Use one source: "To count each token once, sum `gen_ai.usage.input_tokens` and `gen_ai.usage.output_tokens` on only the following spans:" And "`gen_ai.usage.input_tokens` already includes the tokens read from and written to the prompt cache, so don't add the cache attributes to it." Compaction tokens sit apart in `anthropic.usage.compaction.*`.
 
 ## [CAPI-072] Rate Limits API: reading limits and overriding them per workspace
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Rate Limits API](https://platform.claude.com/docs/en/manage-claude/rate-limits-api)
 - Related: CAPI-058, TOK-018
 
@@ -1710,7 +1710,7 @@ Tunnels connect private-network MCP servers to Claude with outbound traffic only
 - Type: fact
 - Applies to: Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-09
+- Last verified: 2027-01-01
 - Sources: [Agent SDK TypeScript CHANGELOG](https://github.com/anthropics/claude-agent-sdk-typescript/blob/main/CHANGELOG.md), [Agent SDK Python CHANGELOG](https://github.com/anthropics/claude-agent-sdk-python/blob/main/CHANGELOG.md), [Agent SDK: agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop), [npm: @anthropic-ai/claude-agent-sdk](https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk)
 - Related: CAPI-011, CAPI-012, ORCH-015, FLOW-036, FLOW-038
 

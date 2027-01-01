@@ -69,7 +69,7 @@ Prefix: FLOW. Researched 2026-10-12 on Claude Code v2.1.296 and the docs live th
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Permission modes: Analyze before you edit with plan mode](https://code.claude.com/docs/en/permission-modes), [Best practices](https://code.claude.com/docs/en/best-practices), [Claude Code best practices, 2025 post (archived 2025-08-01)](https://web.archive.org/web/20250801000000/https://www.anthropic.com/engineering/claude-code-best-practices), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: FLOW-005, FLOW-006, FLOW-011, ORCH-047
 
@@ -117,7 +117,7 @@ Committing the tests first (step 3) makes "don't modify the tests" checkable wit
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2027-01-01
 - Sources: [Best practices: Brainstorm with Claude first, Review against your spec](https://code.claude.com/docs/en/best-practices), [feature-dev plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev), [Best practices, archived 2026-07-15](https://web.archive.org/web/20260715084717id_/https://code.claude.com/docs/en/best-practices.md), [Permission modes](https://code.claude.com/docs/en/permission-modes)
 - Related: FLOW-005, FLOW-007, TOK-030, SESS-031, SKPACK-006, SKPACK-007, SDD-009
 
@@ -142,7 +142,7 @@ Variants:
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Best practices: Give Claude a check to run](https://code.claude.com/docs/en/best-practices), [Costs: work efficiently on complex tasks](https://code.claude.com/docs/en/costs), [Claude in Chrome](https://code.claude.com/docs/en/chrome), [Claude Code best practices, 2025 post (archived 2025-08-01)](https://web.archive.org/web/20250801000000/https://www.anthropic.com/engineering/claude-code-best-practices), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: FLOW-011, FLOW-014, REPO-021, TOK-043
 
@@ -152,7 +152,7 @@ Best practices' example prompt "[paste screenshot] implement this design. take a
 
 The 2025 post spelled out the loop: give Claude a screenshot tool (it named Puppeteer MCP, an iOS simulator MCP, or manual paste), give it a mock, and "ask Claude to implement the design in code, take screenshots of the result, and iterate until its result matches the mock… after 2-3 iterations it will typically look much better."
 
-The Chrome page lists the same use: "build a UI from a Figma mock, then open it in the browser to verify it matches."
+The Chrome page lists the same use: "When developing a web app, ask Claude to verify your changes work correctly"
 
 Cost caveat: every screenshot stays in context and is re-read on every later turn (TOK-043). For a long UI session, take screenshots in a subagent that returns a short report and the file path (REPO-021), or compare with an accessibility snapshot where layout isn't the point. Paste images with `Ctrl+V` (`Alt+V` on Windows and WSL).
 
@@ -160,7 +160,7 @@ Cost caveat: every screenshot stays in context and is re-read on every later tur
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2027-01-01
 - Sources: [Best practices](https://code.claude.com/docs/en/best-practices), [Costs: work efficiently on complex tasks](https://code.claude.com/docs/en/costs), [Goal](https://code.claude.com/docs/en/goal), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: FLOW-001, FLOW-003, FLOW-012, ORCH-047, ORCH-021
 
@@ -184,7 +184,7 @@ Every row still needs a check Claude can run (FLOW-011). These are defaults, not
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Permission modes: plan mode](https://code.claude.com/docs/en/permission-modes), [Settings reference: useAutoModeDuringPlan](https://code.claude.com/docs/en/settings-reference), [Commands](https://code.claude.com/docs/en/commands), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: FLOW-007, FLOW-008, REPO-032
 
@@ -205,7 +205,7 @@ Tested 2026-10-12, v2.1.296, `claude -p --permission-mode plan`, Haiku: asked to
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Permission modes: review and approve a plan](https://code.claude.com/docs/en/permission-modes), [Settings reference: showClearContextOnPlanAccept](https://code.claude.com/docs/en/settings-reference), [Tools reference](https://code.claude.com/docs/en/tools-reference), [Claude Code CHANGELOG 2.1.81](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: FLOW-003, FLOW-006, FLOW-008
 
@@ -224,7 +224,7 @@ Use it when planning read a lot of files that the implementation won't need: it'
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Settings reference: plansDirectory](https://code.claude.com/docs/en/settings-reference), [Permission modes: protected paths](https://code.claude.com/docs/en/permission-modes), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web)
 - Related: FLOW-006, FLOW-007, SESS-009
 
@@ -258,7 +258,7 @@ Don't raise to `xhigh` or `max` for planning by default: `max` "may show diminis
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Desktop](https://code.claude.com/docs/en/desktop), [Permission modes](https://code.claude.com/docs/en/permission-modes), [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web), [Ultraplan](https://code.claude.com/docs/en/ultraplan), [Claude Code CHANGELOG 2.1.222](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: FLOW-006, FLOW-008, SESS-030, ORCH-016
 
@@ -295,7 +295,7 @@ A check's exit status and output must survive the Bash tool: TOK-108, TOK-109.
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Goal](https://code.claude.com/docs/en/goal), [Costs: background token usage](https://code.claude.com/docs/en/costs)
 - Related: FLOW-011, FLOW-023, HOOK-031, HOOK-010
 
@@ -319,7 +319,7 @@ Behaviour:
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Skills: run and verify your app](https://code.claude.com/docs/en/skills), [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks), [Claude Code CHANGELOG 2.1.215, 2.1.286](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: FLOW-011, FLOW-014, SKILL-021, TOK-108, TOK-109
 
@@ -340,13 +340,13 @@ Print a one-line summary on success and the log path on failure: Claude Code kee
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Claude in Chrome](https://code.claude.com/docs/en/chrome), [Computer use](https://code.claude.com/docs/en/computer-use), [Desktop: preview your app](https://code.claude.com/docs/en/desktop), [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps), [Building agents with the Claude Agent SDK](https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk)
 - Related: FLOW-004, REPO-021, SESS-013, TOK-043
 
 | Option | Where | Notes |
 |---|---|---|
-| Claude in Chrome (`--chrome`, `/chrome`) | CLI, VS Code; Chrome or Edge | Console, DOM, forms, GIFs. Needs extension v1.0.36+ and a claude.ai login. **"Isn't supported in Windows Subsystem for Linux (WSL)."** On by default it "increases context usage". |
+| Claude in Chrome (`--chrome`, `/chrome`) | CLI, VS Code; Chrome or Edge | Console, DOM, forms, GIFs. Needs extension v1.0.36+ and a claude.ai login. **"Chrome integration isn't supported in these setups: … Windows Subsystem for Linux (WSL)"** On by default it "increases context usage". |
 | Playwright MCP (plugin) | Any surface with MCP | Not covered by the Claude Code docs; Anthropic's harness post uses it for an evaluator that drives the live app, and the SDK post: "Using an MCP server like Playwright, you can automate this visual feedback loop." |
 | Desktop Browser pane | Desktop app | Starts the dev server from `.claude/launch.json`, screenshots, clicks, fills forms. |
 | Computer use | CLI (macOS 14+, Pro, Max, Ultra; Team and Enterprise in public beta; interactive only) | "the broadest and slowest"; Claude tries MCP, Bash and Chrome first. Native apps, iOS Simulator. |
@@ -375,7 +375,7 @@ Model caveat (PROMPT-027, PROMPT-030): ask for evidence in the report, not for e
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Checkpointing](https://code.claude.com/docs/en/checkpointing), [Settings reference: cleanupPeriodDays](https://code.claude.com/docs/en/settings-reference), [Claude directory](https://code.claude.com/docs/en/claude-directory)
 - Related: FLOW-017, FLOW-021, TOK-033
 
@@ -398,7 +398,7 @@ After `/clear`, the menu's top entry `/resume <session-id> (previous session)` r
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Checkpointing: limitations](https://code.claude.com/docs/en/checkpointing), [Best practices: Steer the session](https://code.claude.com/docs/en/best-practices), [Agent SDK file checkpointing](https://code.claude.com/docs/en/agent-sdk/file-checkpointing)
 - Related: FLOW-016, FLOW-018, SESS-010
 
@@ -417,7 +417,7 @@ Rule of thumb: before Claude runs anything destructive through Bash, the safety 
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Checkpointing](https://code.claude.com/docs/en/checkpointing), [Effective harnesses for long-running agents (2025-11-26)](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), [Permission modes: what the classifier blocks](https://code.claude.com/docs/en/permission-modes), [Worktrees](https://code.claude.com/docs/en/worktrees)
 - Related: FLOW-017, ORCH-036, ORCH-009, SESS-002, SESS-005
 
@@ -434,7 +434,7 @@ The docs give no "commit every N minutes" rule; the harness post is the stronges
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Sessions: branch a session](https://code.claude.com/docs/en/sessions), [Checkpointing](https://code.claude.com/docs/en/checkpointing), [Claude Code CHANGELOG 2.1.77, 2.1.212, 2.1.221](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [Agent view: copy the session with /fork](https://code.claude.com/docs/en/agent-view), [Commands](https://code.claude.com/docs/en/commands)
 - Related: FLOW-016, FLOW-021, SESS-029, ORCH-008
 
@@ -451,7 +451,7 @@ Forking copies checkpoint backups too, so a branch can still rewind.
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2027-01-01
 - Sources: [Best practices: Steer the session](https://code.claude.com/docs/en/best-practices), [Best practices: What you can stop doing](https://code.claude.com/docs/en/best-practices), [Effective context engineering (2025-09-29)](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [Troubleshooting](https://code.claude.com/docs/en/troubleshooting), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: FLOW-021, FLOW-023, TOK-030, ORCH-037
 
@@ -469,13 +469,13 @@ The common cause is a conversation full of failed attempts, so more instructions
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Best practices: Steer the session](https://code.claude.com/docs/en/best-practices), [Checkpointing](https://code.claude.com/docs/en/checkpointing), [Sessions](https://code.claude.com/docs/en/sessions), [Troubleshooting](https://code.claude.com/docs/en/troubleshooting)
 - Related: FLOW-016, FLOW-019, FLOW-022, TOK-030, TOK-031, SESS-031
 
 Cheapest and least lossy first:
 
-1. **`Esc` and redirect** as soon as it drifts: "`Esc` stops Claude mid-action and keeps everything up to that point, so you can redirect without losing work" (FLOW-030).
+1. **`Esc` and redirect** as soon as it drifts: "`Esc` stops Claude's current turn and keeps everything up to that point, so you can redirect." (FLOW-030).
 2. **Rewind to before the wrong turn**: the rewind menu rolls "the code, the conversation, or both back to an earlier prompt"; pick **Restore code and conversation**, then edit the restored prompt with what you learned. Rewinding truncates to an already-cached prefix (TOK-033).
 3. **Summarize from here** to squash a failed debugging detour while keeping the setup ("The same menu can also summarize part of the conversation when it has gone stale").
 4. **`/clear` and a better prompt.** "after two failed corrections run `/clear` and write a better prompt instead of a third"; "`/clear` plus one new prompt that folds in what you learned works better almost every time." Write a handoff first if state matters (SESS-031); instructions given only in conversation are lost (TOK-030).
@@ -510,7 +510,7 @@ Escalate effort before tier (ORCH-029). A model switch doesn't fix a polluted co
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Hooks guide: Stop hook hits the block cap](https://code.claude.com/docs/en/hooks-guide), [Goal](https://code.claude.com/docs/en/goal), [Permission modes: when auto mode falls back](https://code.claude.com/docs/en/permission-modes), [Troubleshooting](https://code.claude.com/docs/en/troubleshooting), [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: HOOK-031, FLOW-012, FLOW-020, ORCH-038
 
@@ -519,8 +519,8 @@ Claude Code has guards against specific runaway loops, not a general detector fo
 | Guard | Trigger | Configurable |
 |---|---|---|
 | Stop-hook block cap | 8 consecutive Stop/SubagentStop blocks with no tool call between; then the turn ends (v2.1.143) | `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` (0 disables) |
-| `/goal` stall stop | "no tool use for several turns in a row"; goal stays set | No; count unstated |
-| Auto mode fallback | 3 classifier blocks in a row or 20 in total; prompting resumes | "not configurable" |
+| `/goal` stall stop | "If Claude answers the evaluator several turns in a row without using a tool, Claude Code stops the loop"; goal stays set | No; count unstated |
+| Auto mode fallback | 3 classifier blocks in a row or 20 in total; prompting resumes | "You can't change the thresholds of 3 blocks in a row and 20 blocks total." |
 | No server verdict | 10 responses in a row without a verdict stop the turn (v2.1.280) | No |
 | Autocompact thrash | context refills to the limit right after compacting 3 times (v2.1.89) | No |
 | Self-paced `/loop` | one fallback wakeup about 20 minutes after an iteration that neither reschedules nor stops; then it ends | No |
@@ -532,7 +532,7 @@ Interactive sessions on a subscription have no turn or spend cap. A human notici
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Tools reference: Bash, Monitor](https://code.claude.com/docs/en/tools-reference), [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks), [Channels](https://code.claude.com/docs/en/channels), [Desktop: monitor pull request status](https://code.claude.com/docs/en/desktop)
 - Related: FLOW-025, FLOW-026, FLOW-027, FLOW-028, FLOW-029, SESS-022, ORCH-017
 
@@ -553,11 +553,11 @@ Before waiting on a PR's checks, confirm it isn't conflicting: GitHub runs no `p
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Tools reference: Bash tool behavior](https://code.claude.com/docs/en/tools-reference), [Interactive mode: background Bash commands](https://code.claude.com/docs/en/interactive-mode), [Claude Code CHANGELOG 2.1.83, 2.1.277, 2.1.285, 2.1.288](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: FLOW-024, FLOW-026, TOK-042
 
-- **Foreground timeouts:** `BASH_DEFAULT_TIMEOUT_MS` is "two minutes out of the box"; Claude can pass up to `BASH_MAX_TIMEOUT_MS`, "ten minutes out of the box".
+- **Foreground timeouts:** `BASH_DEFAULT_TIMEOUT_MS` is "two minutes by default"; Claude can pass up to `BASH_MAX_TIMEOUT_MS`, "ten minutes by default".
 - **Auto-backgrounding:** a foreground command that reaches its timeout is moved to the background, "unless the command starts with `sleep`". The result reads `Command did not complete within its 120s timeout and was moved to the background`.
 - **Starting one:** Claude sets `run_in_background: true`, or you press `Ctrl+B` (twice in tmux). `/tasks` lists and stops them.
 - **Notice:** Claude is re-invoked when a background command exits, so it shouldn't poll it. Output goes to a file that Claude reads with `Read`. `TaskOutput` was deprecated in v2.1.83 and removed in v2.1.277; the tools reference now also says "Removed in v2.1.277".
@@ -571,7 +571,7 @@ The current Bash tool description (v2.1.296) also says "Foreground `sleep` is bl
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Tools reference: Monitor tool](https://code.claude.com/docs/en/tools-reference), [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks), [Claude Code CHANGELOG 2.1.98, 2.1.271, 2.1.274](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: FLOW-024, FLOW-027, FLOW-028
 
@@ -593,7 +593,7 @@ A script's final line and its exit arrive as one notification since v2.1.274, sa
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks), [Tools reference](https://code.claude.com/docs/en/tools-reference), [Sub-agents: available tools](https://code.claude.com/docs/en/sub-agents)
 - Related: ORCH-017, FLOW-024, FLOW-028
 
@@ -637,7 +637,7 @@ Cheapest first: a background command that exits on the condition, then Monitor w
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Desktop: monitor pull request status](https://code.claude.com/docs/en/desktop), [Remote Control: mobile push notifications](https://code.claude.com/docs/en/remote-control), [Settings reference: agentPushNotifEnabled](https://code.claude.com/docs/en/settings-reference), [Channels](https://code.claude.com/docs/en/channels), [Claude Code on the web: auto-fix](https://code.claude.com/docs/en/claude-code-on-the-web)
 - Related: SESS-034, HOOK-030, FLOW-024, SURF-002, SURF-020, SURF-029
 
@@ -657,11 +657,11 @@ Ways to be told, or to let Claude act, when external work changes. The desktop a
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2027-01-01
 - Sources: [Interactive mode: keyboard shortcuts](https://code.claude.com/docs/en/interactive-mode), [Best practices: Steer the session](https://code.claude.com/docs/en/best-practices), [Claude Code CHANGELOG 2.1.73](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [Best practices, archived 2026-01-23](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices)
 - Related: FLOW-021, FLOW-031, FLOW-016
 
-`Esc` "stop[s] the current response or tool call mid-turn so you can redirect. Claude keeps the work done so far. If you have messages queued, Claude Code sends them next." Best practices: "`Esc` stops Claude mid-action and keeps everything up to that point, so you can redirect without losing work", and "Watch the first minute, press `Esc` the moment Claude drifts". It said "Correct Claude as soon as you notice it going off track" until at least 2026-10-14; the 2026-10-30 rewrite keeps the idea in those words.
+`Esc` "stop[s] the current response or tool call mid-turn so you can redirect. Claude keeps the work done so far. If you have messages queued, Claude Code sends them next." Best practices: "`Esc` stops Claude's current turn and keeps everything up to that point, so you can redirect.", and "Watch the first minute, press `Esc` the moment Claude drifts". It said "Correct Claude as soon as you notice it going off track" until at least 2026-10-14; the 2026-10-30 rewrite keeps the idea in those words.
 
 Context:
 - On a permission prompt, `Esc` declines (like **No** without a comment).
@@ -680,7 +680,7 @@ Prefer an early `Esc` and one precise correction over letting a wrong approach f
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Interactive mode: queue messages while Claude works](https://code.claude.com/docs/en/interactive-mode), [Checkpointing: messages sent mid-turn](https://code.claude.com/docs/en/checkpointing), [Claude Code CHANGELOG 2.1.275, 2.1.281](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: FLOW-030, FLOW-032, FLOW-017
 
@@ -699,7 +699,7 @@ Use a queued message for a small steer ("also cover the error path"). Use `Esc` 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Interactive mode: side questions with /btw](https://code.claude.com/docs/en/interactive-mode), [Interactive mode: queue messages](https://code.claude.com/docs/en/interactive-mode)
 - Related: TOK-033, FLOW-022, FLOW-031
 
@@ -709,7 +709,7 @@ TOK-033 covers `/btw` as a context saver; this is the steering angle.
 - No tools: it answers from context only.
 - A single response, never added to history. Later side questions see the newest 20 earlier ones, until `x` clears them.
 - `f` forks the question and answer into a background subagent with tools (local sessions only).
-- "While the conversation's prompt cache is warm, a side question costs little beyond the answer itself."
+- "while the conversation's prompt cache is warm, a side question in the overlay about the main conversation costs little beyond the answer itself."
 - In VS Code it's a panel (extension v2.1.227+).
 
 Use it to check what Claude is doing or assuming (`which file are you editing and why?`) before deciding whether to interrupt. A real course change needs a queued message or `Esc`, since `/btw` can't reach the main turn.
@@ -743,7 +743,7 @@ Read 2026-10-12: global CLAUDE.md, user settings, claude-skills at `ed6c8ba`, an
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Code Mode](https://code.claude.com/docs/en/code-mode), [Environment variables](https://code.claude.com/docs/en/env-vars), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
 - Related: FLOW-035, CAPI-007, TOK-002, SURF-019
 
@@ -751,11 +751,11 @@ Code Mode is an experimental opt-in, added in v2.1.323, in which Claude writes J
 
 **Turning it on.** `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` in the shell or in `~/.claude/settings.json` `env`. A project's settings files don't count, "so a repository you clone can't turn on Code Mode for you". `0` in managed settings blocks it for an organization.
 
-**Requirements** (docs): v2.1.323 or later; a subscription, Console account or cloud provider (v2.1.331+); no HIPAA or zero data retention; "Claude Opus 5.5, Sonnet 5.5, Haiku 5.5, or Fable 5.2"; the native build; and, for surface, "an interactive `claude` session in a terminal. Code Mode doesn't work with the VS Code panel, the Desktop app, or cloud sessions". Subagents with a `tools` list need `REPL` added. Code that Claude waits for "stops after ten minutes"; background code "can run for up to two hours".
+**Requirements** (docs): v2.1.323 or later; a subscription, Console account or cloud provider (v2.1.331+); no HIPAA or zero data retention; "Claude Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, or a later model"; the native build; and, for surface, "an interactive `claude` session in a terminal. Code Mode doesn't work with the VS Code panel, the Desktop app, or cloud sessions". Subagents with a `tools` list need `REPL` added. Code that Claude waits for "stops after ten minutes"; background code "can run for up to two hours".
 
-**Remote Control.** The page lists it as unavailable; CHANGELOG 2.1.339: "Added Remote Control, `/background` and `/fork` to Code Mode" (newer; INDEX.md Conflicts).
+**Remote Control.** The page lists it as unavailable; CHANGELOG 2.1.339: "Added Remote Control, `/background` and `/fork` to Code Mode" (INDEX.md Conflicts).
 
-**Cost.** No measurement of Code Mode exists. Anthropic's code-execution post cut one API agent's example "from 150,000 tokens to 2,000 tokens"; that isn't Claude Code.
+**Cost.** Not measured. Anthropic's code-execution post cut one API agent's example "from 150,000 tokens to 2,000 tokens"; that isn't Claude Code.
 
 Tested 2026-12-09, v2.1.340 (reader B: v2.1.334), `claude -p` on Haiku 5.5 from a clean environment: with the variable set, the init tool list had no `REPL`, and Claude used Bash as without it. `-p` ignores the variable without a warning. Yet the CHANGELOG mentions "Code Mode sessions in the Agent SDK and `claude -p`" (2.1.332); the docs name no route there.
 
@@ -763,7 +763,7 @@ Tested 2026-12-09, v2.1.340 (reader B: v2.1.334), `claude -p` on Haiku 5.5 from 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Code Mode](https://code.claude.com/docs/en/code-mode), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: FLOW-034, HOOK-006, HOOK-013, FLOW-037
 
@@ -801,7 +801,7 @@ Tested 2026-12-09, v2.1.340, `claude -p` on Haiku 5.5 with no `--permission-mode
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Permission modes: server-side classifier review](https://code.claude.com/docs/en/permission-modes), [Hooks reference: PreToolUse updatedInput in auto mode](https://code.claude.com/docs/en/hooks), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: FLOW-036, FLOW-023, HOOK-006, INFRA-009, REPO-032
 
@@ -809,7 +809,7 @@ Tested 2026-12-09, v2.1.340, `claude -p` on Haiku 5.5 with no `--permission-mode
 
 **The built-in check is ending.** 2.1.339 "Added a warning that auto mode's built-in safety check is ending, in sessions that connect to Anthropic directly or through a gateway and don't get the server-side check that replaces it". No date is given.
 
-**Hooks that rewrite input.** "When your hook returns `updatedInput` with no `permissionDecision` in auto mode, Claude Code can deny the changed call. The server reviewed the input Claude wrote, not the input your hook returned." The denial reads `a hook changed this call's input after auto mode reviewed it`. 2.1.339 adds a warning "about what will change for hooks that edit tool input" once the built-in check ends, without saying what; 2.1.340 "Fixed auto mode refusing many actions that one of your hooks had changed".
+**Hooks that rewrite input.** "When your hook returns the `updatedInput` field with no `permissionDecision` field in auto mode, Claude Code can deny the call if server-side classifier review hasn't covered the changed input." The denial reads `a hook changed this call's input after auto mode reviewed it`. 2.1.339 adds a warning "about what will change for hooks that edit tool input" once the built-in check ends, without saying what; 2.1.340 "Fixed auto mode refusing many actions that one of your hooks had changed".
 
 **Browser actions.** 2.1.340: "Changed auto mode to block browser and simulator actions from MCP servers, such as Playwright clicks, when its safety check flags them, even if a rule allows them". An allow rule for a Playwright MCP tool no longer guarantees the click.
 
@@ -819,7 +819,7 @@ Tested 2026-12-09, v2.1.340, `claude -p` on Haiku 5.5 with no `--permission-mode
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [Agent SDK TypeScript CHANGELOG](https://github.com/anthropics/claude-agent-sdk-typescript/blob/main/CHANGELOG.md), [Permission modes](https://code.claude.com/docs/en/permission-modes)
 - Related: FLOW-036, ORCH-014, REPO-032, FLOW-017
 

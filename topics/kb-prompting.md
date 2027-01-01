@@ -86,7 +86,7 @@ Two layers: one general page, and one page per model listing only what differs f
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5), [Prompting Claude Fable 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5), [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5)
 - Related: PROMPT-003, PROMPT-004, PROMPT-010, PROMPT-011, PROMPT-030, ORCH-028, CAPI-001
 
@@ -105,7 +105,7 @@ What a prompt written for the 4.x models needs to change:
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5), [Prompting Claude Opus 4.8](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8), [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 - Related: PROMPT-002, PROMPT-032, SKILL-019
 
@@ -123,7 +123,7 @@ For us: a CLAUDE.md or skill rule written as an example ("e.g. in `osrs-tracker-
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-10-30
+- Last verified: 2027-01-01
 - Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Claude Code best practices: What you can stop doing](https://code.claude.com/docs/en/best-practices), [Best practices, 2026-01-23 snapshot](https://web.archive.org/web/20260123082902/https://code.claude.com/docs/en/best-practices), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [Best practices, archived 2026-10-14](https://web.archive.org/web/20261014213940/https://code.claude.com/docs/en/best-practices), [prompt-audit.md](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md)
 - Related: SKILL-020, PROMPT-005, PROMPT-017
 
@@ -156,7 +156,7 @@ Cost: one clause per rule. Our CLAUDE.md files already do this (GitHub runs no `
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5), [Prompting Claude Fable 5.1](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1)
 - Related: PROMPT-007, PROMPT-009
 
@@ -173,7 +173,7 @@ Risk: an example's incidental details get copied. Vary names, lengths and shapes
 - Type: pattern
 - Applies to: Claude API, general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5)
 - Related: PROMPT-006, PROMPT-033, REPO-039
 
@@ -190,7 +190,7 @@ For a subagent brief: put pasted logs, diffs or issue text in tags after the tas
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Subagents](https://code.claude.com/docs/en/sub-agents), [Output styles](https://code.claude.com/docs/en/output-styles)
 - Related: PROMPT-026, REPO-046
 
@@ -205,13 +205,13 @@ For a subagent brief: put pasted logs, diffs or issue text in tags after the tas
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2027-01-01
 - Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), [Prompting Claude Fable 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5), [obra/superpowers writing-skills](https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md), [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5)
 - Related: SKILL-020, PROMPT-006, PROMPT-024, WRITE-005, WRITE-009
 
 Positive phrasing is the default; a "don't" list works when it names concrete, checkable patterns.
 
-- **Default:** "Tell Claude what to do instead of what not to do." Instead of "Do not use markdown in your response", write "Your response should be composed of smoothly flowing prose paragraphs." Also "try matching your prompt style to the output style you want as closely as possible": less markdown in the prompt gives less in the output.
+- **Default:** "Tell Claude what to do instead of what not to do." Instead of "Do not use markdown in your response", write "Your response should be composed of smoothly flowing prose paragraphs." Also "removing Markdown from your prompt can reduce the Markdown in the output": less markdown in the prompt gives less in the output.
 - **Vague bans fail.** Opus 5.5: "a general instruction such as 'avoid a generic AI look' mostly swaps one default for another. It responds well to instructions that name specific patterns to avoid", for example "Do not use a cream or off-white background, italic accent words in headlines… or pill-shaped buttons."
 - **Define the anti-pattern instead of listing every case.** Fable 5's brevity snippet says what to do ("Lead with the outcome") and names the failure ("not to compress the writing into fragments, abbreviations, arrow chains").
 - **Community result** (superpowers, single source): "Don't X" prohibitions backfired on output shape where a positive recipe worked (SKILL-020).
@@ -222,7 +222,7 @@ Anthropic's own scope snippets are mostly prohibitions ("Don't add features, tes
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5), [Prompting Claude Haiku 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5), [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5)
 - Related: ORCH-028, TOK-055, PROMPT-011
 
@@ -258,11 +258,11 @@ For our agents: ask reviewers for "evidence" or "why it's a problem" per finding
 - Type: pattern
 - Applies to: Claude Code, general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Subagents](https://code.claude.com/docs/en/sub-agents), [Agent SDK subagents](https://code.claude.com/docs/en/agent-sdk/subagents), [Multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), [research_lead_agent.md](https://github.com/anthropics/claude-cookbooks/blob/main/patterns/agents/prompts/research_lead_agent.md), [Claude Code system prompt fragment: Writing subagent prompts (Piebald, v2.1.328)](https://github.com/Piebald-AI/claude-code-system-prompts/blob/main/system-prompts/system-prompt-writing-subagent-prompts.md), [fragment: Agent tool usage notes (Piebald, v2.1.330)](https://github.com/Piebald-AI/claude-code-system-prompts/blob/main/system-prompts/tool-description-agent-usage-notes.md)
 - Related: ORCH-007, ORCH-024, PROMPT-013, PROMPT-005
 
-A non-fork subagent "doesn't see your conversation history, the skills you've already invoked, or the files Claude has already read". "The only content you pass from parent to subagent is the Agent tool's prompt string, so include any file paths, error messages, or decisions the subagent needs directly in that prompt." It does get CLAUDE.md (not the built-in Explore and Plan agents, nor a custom agent with `omitClaudeMd`), so restate only rules it must apply.
+A non-fork subagent "doesn't see your conversation history, the skills you've already invoked, or the files Claude has already read". "For any other subagent, include any file paths, error messages, or decisions it needs in the Agent tool's prompt string.." It does get CLAUDE.md (not the built-in Explore and Plan agents, nor a custom agent with `omitClaudeMd`), so restate only rules it must apply.
 
 What the brief holds, merged from Anthropic's sources:
 1. **Objective and why it matters**: "ideally just 1 core objective per subagent".
@@ -309,7 +309,7 @@ The current models were tuned for someone watching; an unattended run has to be 
 - **End-of-turn check:** "Before ending your turn, check your last paragraph. If it is a plan… or a promise about work you have not done ('I'll…', 'let me know when…'), do that work now with tool calls."
 - **Questions vs requests:** when the user is "thinking out loud rather than requesting a change, the deliverable is your assessment."
 - **Harness side (Opus 5.5):** treat a text-only end of turn as a report; re-prompt with open items at most two or three times; state the completion condition up front.
-- **In Claude Code, gate instead:** keep-going lines "are more likely to cause over-work than fix a stall"; use `/goal` or a `Stop` hook (best practices, 2026-10-30).
+- **In Claude Code, gate instead:** current models usually continue without being told (best practices); use `/goal` or a `Stop` hook (best practices, 2026-10-30).
 - **`claude -p` specifics:** it loads CLAUDE.md, skills and hooks unless `--bare`, which "is the recommended mode for scripted and SDK calls that don't need hooks, and will become the default for `-p` in a future release" (so not with a `Stop` hook). Under `--bare` the prompt must carry everything. Cap with `--max-turns` and `--max-budget-usd`.
 
 Leave it out of interactive sessions: it makes the model "less likely to ask about ambiguous requests".
@@ -318,7 +318,7 @@ Leave it out of interactive sessions: it makes the model "less likely to ask abo
 - Type: recommendation
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2027-01-01
 - Sources: [Memory](https://code.claude.com/docs/en/memory), [Best practices: Tell Claude what it can't see, What you can stop doing](https://code.claude.com/docs/en/best-practices), [prompt-audit.md](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md), [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Best practices, archived 2026-10-14](https://web.archive.org/web/20261014213940/https://code.claude.com/docs/en/best-practices)
 - Related: REPO-044, REPO-045, SKILL-019, PROMPT-005, PROMPT-009, PROMPT-016
 
@@ -355,7 +355,7 @@ Wording only; where files live and how they load is out of scope here.
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Memory: audit your instruction files](https://code.claude.com/docs/en/memory), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [prompt-audit.md (claude-api skill)](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md)
 - Related: SKILL-020, SKILL-030, PROMPT-004, PROMPT-030, PROMPT-015
 
@@ -372,7 +372,7 @@ The rubric's premise: "current models are highly responsive to the system prompt
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Environment variables](https://code.claude.com/docs/en/env-vars), [Output styles](https://code.claude.com/docs/en/output-styles), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5)
 - Related: PROMPT-026, TOK-002, PROMPT-015
 
@@ -407,7 +407,7 @@ Pattern: the smaller the model and the lower the effort, the more it needs expli
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Prompting Claude Haiku 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5)
 - Related: PROMPT-019, PROMPT-027, ORCH-033, ORCH-005
 
@@ -425,7 +425,7 @@ For Claude Code Explore overrides on Haiku (ORCH-005): keep the agent body short
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5)
 - Related: PROMPT-019, PROMPT-025, PROMPT-031, ORCH-028
 
@@ -443,7 +443,7 @@ Claude Code runs Sonnet 5.5 at `medium` by default (ORCH-028), the level where c
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5)
 - Related: PROMPT-019, PROMPT-014, PROMPT-030, ORCH-036
 
@@ -476,7 +476,7 @@ On Max plans Fable is capped at 50% of weekly limits (ORCH-031), so these prompt
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5), [Prompting Claude Fable 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5), [Prompting Claude Fable 5.1](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1), [Effort](https://platform.claude.com/docs/en/build-with-claude/effort), [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 - Related: PROMPT-026, PROMPT-009, PROMPT-006, TOK-055, TOK-113, WRITE-008, WRITE-009
 
@@ -503,7 +503,7 @@ Measured savings of terse styles: TOK-113. A tested rule for the prose itself, n
 **Fewer questions:**
 - Claude Code: "Auto mode also nudges Claude to keep working without stopping for clarifying questions, though Claude still asks when your prompt or a skill explicitly relies on it. For stronger autonomous behavior in a mode that still prompts you, set the Proactive output style instead." `dontAsk` mode denies `AskUserQuestion` outright.
 - The judgment rule (Opus 5): "Make routine judgment calls yourself, and check in only when different readings of the request would lead to materially different work."
-- At low effort (Sonnet 5.5, Haiku 5.5): "Keep working until everything the user asked for is done, and only stop to ask when you can't go on without the user or before a risky step." Raising effort is the first fix; this line makes sessions "run longer and cost more". Claude Code best practices (2026-10-30): keep-going lines "are more likely to cause over-work than fix a stall"; use `/goal` or a `Stop` hook.
+- At low effort (Sonnet 5.5, Haiku 5.5): "Keep working until everything the user asked for is done, and only stop to ask when you can't go on without the user or before a risky step." Raising effort is the first fix; this line makes sessions "run longer and cost more". Claude Code best practices (2026-10-30): current models usually continue without being told (best practices); use `/goal` or a `Stop` hook.
 - API default: the `<default_to_action>` block ("If the user's intent is unclear, infer the most useful likely action and proceed, using tools to discover any missing details instead of guessing").
 
 **More questions, or none before acting:**
@@ -517,7 +517,7 @@ Front-load the task: underspecified prompts spread "over multiple user turns ten
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Output styles](https://code.claude.com/docs/en/output-styles), [Environment variables](https://code.claude.com/docs/en/env-vars), [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: PROMPT-018, PROMPT-024, PROMPT-025, SKILL-021, PROMPT-039
 
@@ -533,7 +533,7 @@ An output style is a session-wide instruction for voice, length or role; "nothin
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Prompting Claude Fable 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5), [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5), [Prompting Claude Haiku 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5), [Best practices: Give Claude a check to run](https://code.claude.com/docs/en/best-practices)
 - Related: ORCH-037, ORCH-039, PROMPT-030, PROMPT-028, HOOK-031
 
@@ -550,7 +550,7 @@ The 2026 system cards measure "false completion claims"; per-model numbers are i
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-15
+- Last verified: 2027-01-01
 - Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Claude Opus 5.5 system card](https://www.anthropic.com/claude-opus-5-5-system-card), [Claude Fable 5.1 system card](https://www.anthropic.com/claude-fable-5-1-system-card), [Claude Haiku 5.5 system card](https://www.anthropic.com/claude-haiku-5-5-system-card)
 - Related: PROMPT-027, ORCH-046, ORCH-039
 
@@ -570,7 +570,7 @@ For Haiku workers that might see answers (fixtures, expected outputs), say where
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2027-01-01
 - Sources: [Claude Opus 5.5 system card](https://www.anthropic.com/claude-opus-5-5-system-card), [Claude Fable 5.1 system card](https://www.anthropic.com/claude-fable-5-1-system-card), [Prompting Claude Haiku 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5), [Prompting Claude Fable 5.1](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1), [Best practices: Review against your spec](https://code.claude.com/docs/en/best-practices)
 - Related: PROMPT-027, PROMPT-032, ORCH-039
 
@@ -588,7 +588,7 @@ Practical rule: ask for a disagreement channel (`if the request seems mistaken, 
 - Type: anti-pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2027-01-01
 - Sources: [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5), [Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5), [Prompting Claude Fable 5.1](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1), [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5)
 - Related: PROMPT-017, PROMPT-002, SKILL-032, PROMPT-027, WRITE-009
 
@@ -600,7 +600,7 @@ Lines that fixed an older model's weakness now cause the opposite one.
 | "Double-check your answer", "re-verify before responding" | "add cost without improving results" | Opus 5 |
 | "After every 3 tool calls, summarize progress" | "try removing it" | Sonnet 5 |
 | "Hold all findings for the final response" | suppresses progress updates; remove | Fable 5.1, Sonnet 5.5 |
-| Anti-markdown blocks | "can suppress structure the content needs" | Fable 5.1 |
+| Anti-markdown blocks | "can suppress structure that the content needs" | Fable 5.1 |
 | "If in doubt, use [tool]", "CRITICAL: You MUST use…" | over-triggering | Opus 4.5 and 4.6 (no 5.x page measures it) |
 | "Only use tools when strictly necessary", "minimize tool calls" | answers from training data instead of searching | Sonnet 5.5 |
 | Write your reasoning in `<thinking>` tags | `reasoning_extraction` refusal (PROMPT-011) | Fable, Opus 5+, Sonnet 5.5 |
@@ -611,7 +611,7 @@ Model-specific: Sonnet 5.5 and Haiku 5.5 at low effort still benefit from an exp
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5), [Prompting Claude Fable 5.1](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1), [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5), [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Claude Code best practices: Write a specific prompt](https://code.claude.com/docs/en/best-practices)
 - Related: PROMPT-021, PROMPT-023, PROMPT-009
 
@@ -630,7 +630,7 @@ Our CLAUDE.md "Cross-repo work becomes an issue" rule is this pattern applied ac
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5), [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5), [Best practices: Review against your spec](https://code.claude.com/docs/en/best-practices)
 - Related: REPO-047, REPO-048, REPO-049, PROMPT-003
 
@@ -646,14 +646,14 @@ This refines REPO-047's do-not-flag list: a list of concrete exclusions (style, 
 - Type: fact
 - Applies to: Claude Code, Claude API
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5), [Prompting Claude Haiku 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5), [Prompting Claude Fable 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5), [Claude Opus 5.5 system card](https://www.anthropic.com/claude-opus-5-5-system-card)
 - Related: REPO-037, REPO-039, PROMPT-007, PROMPT-016, HOOK-007
 
 The 5.5 models are trained to distrust instructions that arrive with tool output, so harness text placed there gets discounted. Defending against real injection is REPO-037 and REPO-039; this entry is about our own instructions being mistaken for one.
 
 - **Sonnet 5.5:** "Sometimes it treats a genuine user message as a possible injection", when the message comes "as a mid-conversation system message placed directly after a tool result, or inside a `tool_result` block". Causes: "A token countdown that your harness adds after every tool result", or per-step instructions after tool results. Haiku 5.5 "can then treat it as untrusted text and ignore it".
-- **Fixes:** "Never put user text inside a `tool_result` block." Append mid-turn user input as a text block after the last `tool_result`; keep harness notices in a separate system message; send reminders rarely ("stop sending reminders after the second or third").
+- **Fixes:** "Never put user text inside a `tool_result` block." Append mid-turn user input as a text block after the last `tool_result`; keep harness notices in a separate system message; send reminders rarely ("Stop after two or three if the turn stays quiet").
 - **Context countdowns** also make Fable 5 "suggest a new session, offer to summarize and hand off, or trim its own work". If one must be shown: "You have ample context remaining. Do not stop, summarize, or suggest a new session on account of context limits."
 - **The opposite gap (Opus 5.5 card):** an early snapshot acted on instructions planted in text a user pasted "in 52% of attempts"; mark pasted text (PROMPT-007).
 
@@ -735,7 +735,7 @@ Pattern across collections: the high-star agent packs are persona-plus-checklist
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [claude-security scan-verifier](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/agents/scan-verifier.md), [Subagents](https://code.claude.com/docs/en/sub-agents), [plugin-dev system-prompt-design.md](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/plugin-dev/skills/agent-development/references/system-prompt-design.md), [pr-review-toolkit silent-failure-hunter](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/pr-review-toolkit/agents/silent-failure-hunter.md)
 - Related: REPO-046, REPO-039, PROMPT-008, PROMPT-015
 

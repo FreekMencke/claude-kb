@@ -45,7 +45,7 @@ Research basis:
 - Type: fact
 - Applies to: Claude Code, Claude API, claude.ai
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Vision](https://platform.claude.com/docs/en/build-with-claude/vision)
 - Related: DESIGN-008, IMG-008, OG-005
 
@@ -62,7 +62,7 @@ So "make a hero image" in a Claude Code session means a call to OpenAI or Google
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Image generation guide](https://developers.openai.com/api/docs/guides/image-generation), [Pricing](https://developers.openai.com/api/docs/pricing), [Deprecations](https://developers.openai.com/api/docs/deprecations)
 - Related: IMG-003, IMG-004, IMG-010
 
@@ -78,7 +78,7 @@ Measure the response's `usage` on a few test images before choosing a quality le
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Gemini image generation](https://ai.google.dev/gemini-api/docs/image-generation), [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing), [Gemini deprecations](https://ai.google.dev/gemini-api/docs/deprecations)
 - Related: IMG-002, IMG-005, IMG-007
 
@@ -100,7 +100,7 @@ Nano Banana 3 is "The latest high-efficiency image generation and editing model"
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [OpenAI image generation guide](https://developers.openai.com/api/docs/guides/image-generation), [Gemini image generation](https://ai.google.dev/gemini-api/docs/image-generation)
 - Related: OG-007, WEBPERF-010, WEBPERF-011, IMG-006, OG-005
 
@@ -181,7 +181,7 @@ In practice, a generated hero image is yours to use but probably nobody's to own
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-example
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills), [AgriciDaniel/banana-claude](https://github.com/AgriciDaniel/banana-claude)
 - Related: SKILL-069, IMG-001, IMG-003, SKILL-041, SKILL-074
 
@@ -202,13 +202,13 @@ A ten-line script against one vendor's SDK does the same job with less surface.
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2027-01-01
 - Sources: [@lucide/angular on npm](https://www.npmjs.com/package/@lucide/angular), [Lucide: Angular guide](https://lucide.dev/guide/packages/angular), [phosphor-icons/homepage](https://github.com/phosphor-icons/homepage)
 - Related: SPACE-011, SPACE-012, IMG-001
 
 Icons should come from a library, not an image model: they need to be consistent across a set, scale as SVG, inherit `currentColor` and stay small.
 
-- **`@lucide/angular`**: 1.65.0, published 2026-10-30, ISC (`npm view @lucide/angular version license peerDependencies`). It peers `@angular/core` and `@angular/common` `>=17.0.0`, so it works with Angular 22.
+- **`@lucide/angular`**: 1.98.0, published 2026-10-30, ISC (`npm view @lucide/angular version license peerDependencies`). It peers `@angular/core` and `@angular/common` `>=17.0.0`, so it works with Angular 22.
 - **The older `lucide-angular`**: 1.0.0 peers `13.x - 21.x`, which excludes Angular 22. Use the scoped package.
 - **Phosphor** (MIT): official packages exist for web, React, Vue and web components (`@phosphor-icons/core`, `@phosphor-icons/web`, `@phosphor-icons/webcomponents`). `@phosphor-icons/angular` returns 404 on npm, and the homepage lists no Angular package. In Angular, use `@phosphor-icons/web` or inline its SVGs.
 

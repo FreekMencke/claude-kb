@@ -93,7 +93,7 @@ So call such repos "source-available" or "public", not "open source", and expect
 - Type: pattern
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2027-01-01
 - Sources: [choosealicense.com: non-software licenses](https://choosealicense.com/non-software/), [GitHub Docs: licensing a repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository), [npm docs: package.json `license`](https://docs.npmjs.com/cli/configuring-npm/package-json#license)
 - Related: OSS-004, OSS-005, OSS-006, DOC-012
 
@@ -112,7 +112,7 @@ Expect GitHub's sidebar to show "Other" for a repo with two licence files (OSS-0
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [GitHub Docs: licensing a repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository), [licensee: what we look at](https://github.com/licensee/licensee/blob/main/docs/what-we-look-at.md), [licensee: customizing](https://github.com/licensee/licensee/blob/main/docs/customizing.md), [REST: get the license for a repository](https://docs.github.com/en/rest/licenses/licenses#get-the-license-for-a-repository)
 - Related: OSS-002, OSS-003, OSS-006
 
@@ -153,7 +153,7 @@ npm's `license` field takes the same expressions (OSS-003).
 - Type: tool
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [REUSE Specification 3.3](https://reuse.software/spec-3.3/), [reuse on PyPI](https://pypi.org/project/reuse/), [licensee: what we look at](https://github.com/licensee/licensee/blob/main/docs/what-we-look-at.md)
 - Related: OSS-003, OSS-004, OSS-005, OSS-009
 
@@ -176,7 +176,7 @@ The checker is the `reuse` Python package (6.2.0, uploaded 2025-10-27, Python 3.
 - Type: tool
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-11-01
+- Last verified: 2027-01-01
 - Sources: [npm sbom](https://github.com/npm/cli/blob/latest/docs/lib/content/commands/npm-sbom.md), [npm dependency selectors](https://github.com/npm/cli/blob/latest/docs/lib/content/using-npm/dependency-selectors.md), [npm package.json `license`](https://github.com/npm/cli/blob/latest/docs/lib/content/configuring-npm/package-json.md), [Angular CLI `license-extractor.ts` at v22.2.3](https://github.com/angular/angular-cli/blob/v22.2.3/packages/angular/build/src/tools/esbuild/license-extractor.ts), [Angular application builder schema at v22.2.3](https://github.com/angular/angular-cli/blob/v22.2.3/packages/angular/build/src/builders/application/schema.json)
 - Related: OSS-008, OSS-005, NPM-013, DOCKER-011
 
@@ -202,7 +202,7 @@ Tested 2026-10-18, npm 11.19.0, Node 24.21.0: `express@5.1.0` and `lodash@4.17.2
 - Type: tool
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [dependency-review-action README](https://github.com/actions/dependency-review-action/blob/main/README.md), [GitHub Docs: configuring the dependency review action](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependency-review-action), [GitHub Docs: open source license compliance](https://docs.github.com/en/code-security/concepts/supply-chain-security/open-source-license-compliance), [GitHub REST OpenAPI description](https://github.com/github/rest-api-description), [GitHub Docs: exporting an SBOM](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/export-dependencies-as-sbom), [GitHub Docs: REST API endpoints for SBOMs](https://docs.github.com/en/rest/dependency-graph/sboms)
 - Related: OSS-007, GHA-008, NPM-013
 
@@ -224,7 +224,7 @@ Community checkers add allow-lists to a local run: `licensee` (12.0.2, 2026-08-3
 - Type: fact
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [OFL 1.1 official text](https://openfontlicense.org/open-font-license-official-text/), [OFL FAQ](https://openfontlicense.org/ofl-faq/), [OpenType spec: `name` table](https://learn.microsoft.com/en-us/typography/opentype/spec/name), [google/fonts README](https://github.com/google/fonts/blob/main/README.md), [gf-docs: METADATA](https://github.com/googlefonts/gf-docs/blob/main/METADATA/README.md)
 - Related: FONT-018, FONT-019, OG-003, OSS-006
 
@@ -259,7 +259,7 @@ choosealicense labels these `include-copyright` and `document-changes`. Whether 
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-10-18
+- Last verified: 2027-01-01
 - Sources: [FSF licence list](https://www.gnu.org/licenses/license-list.html), [GNU GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.txt), [CC: compatible licenses](https://creativecommons.org/share-your-work/licensing-considerations/compatible-licenses/), [choosealicense.com: no license](https://choosealicense.com/no-permission/), [GitHub Docs: Copilot in IDEs, references to matching public code](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides), [Claude Code: legal and compliance](https://code.claude.com/docs/en/legal-and-compliance), [SPDX: handling license info](https://spdx.dev/learn/handling-license-info/)
 - Related: OSS-010, OSS-002, OSS-005
 
@@ -279,7 +279,7 @@ No safety net exists in Claude Code: its docs index (`llms.txt`) and legal page 
 - Type: recommendation
 - Applies to: general
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [GitHub Docs: creating a default community health file](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file), [GitHub Docs: adding a security policy](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/add-security-policy), [GitHub Docs: private vulnerability reporting for a repository](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository), [GitHub Docs: setting guidelines for contributors](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors), [GitHub Docs: about code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)
 - Related: GH-005, DOC-012, OSS-001
 

@@ -78,7 +78,7 @@ Prefix: SURF. Researched 2026-10-12 against the Claude Code docs live that day, 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Desktop application](https://code.claude.com/docs/en/desktop), [Platforms and integrations](https://code.claude.com/docs/en/platforms)
 - Related: SKILL-047, SURF-002, SURF-003, SURF-006
 
@@ -137,7 +137,7 @@ The CLI is "the most complete surface for terminal-native work: scripting and th
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Claude Code Desktop in WSL](https://code.claude.com/docs/en/desktop-wsl), [Desktop application](https://code.claude.com/docs/en/desktop), local test
 - Related: SKILL-047, SKILL-050, SKILL-052, SURF-034
 
@@ -157,7 +157,7 @@ Tested 2026-10-12, desktop app 2.31226.1, WSL session: the app ran its own Claud
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Desktop: CLI flag equivalents, keyboard shortcuts, coming from the CLI](https://code.claude.com/docs/en/desktop)
 - Related: SESS-030, SURF-003
 
@@ -201,7 +201,7 @@ Auto-verify after every edit adds screenshots and tool calls to each turn. For a
 - Type: tool
 - Applies to: claude.ai
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Desktop: sessions from Dispatch](https://code.claude.com/docs/en/desktop), [Claude Code on mobile](https://code.claude.com/docs/en/mobile), [Feature availability](https://code.claude.com/docs/en/feature-availability)
 - Related: SURF-021, SURF-018
 
@@ -260,7 +260,7 @@ Tests: present in desktop WSL (2026-10-12, v2.1.295) and a cloud session (2026-1
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Artifacts: share, let someone edit, manage for your organization](https://code.claude.com/docs/en/artifacts), [Share artifacts (help center)](https://support.claude.com/en/articles/9547008-share-artifacts)
 - Related: SURF-008, SURF-011, SURF-013
 
@@ -280,7 +280,7 @@ Deleting an artifact is permanent and breaks its link for everyone.
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Artifacts: when Claude Code asks before publishing, read an artifact shared with you](https://code.claude.com/docs/en/artifacts)
 - Related: SURF-010, REPO-037, INFRA-021
 
@@ -300,7 +300,7 @@ Feature-flag fetching being off is no longer listed (2026-12-02). So a page usua
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Artifacts: pull live data with MCP connectors, offer a file download](https://code.claude.com/docs/en/artifacts), local test (bundled `artifact-capabilities` type files, contract 0.2.75 on 2026-10-12 and 0.2.77 on 2026-10-14, both in v2.1.295)
 - Related: SURF-011, SURF-014, SURF-015
 
@@ -321,7 +321,7 @@ A page declares its capabilities when Claude publishes it, and declaring any of 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Artifacts: collect comments on an artifact](https://code.claude.com/docs/en/artifacts), [Environment variables](https://code.claude.com/docs/en/env-vars), [Claude Code CHANGELOG 2.1.271, 2.1.283](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: SURF-010, SURF-008, FLOW-029
 
@@ -358,7 +358,7 @@ Retention and plan rules aren't published. Treat it as a lead and don't build a 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-10-14
+- Last verified: 2027-01-01
 - Sources: [Artifacts: page constraints](https://code.claude.com/docs/en/artifacts), local test (`Artifact` tool description, v2.1.295)
 - Related: SURF-008, SURF-012, TOK-015
 
@@ -366,7 +366,7 @@ Pages run under a strict CSP:
 - Scripts only from cdnjs, unpkg, `cdn.tailwindcss.com`, `code.jquery.com` and selected jsDelivr paths such as `/npm/`; fonts from Google Fonts. Everything else is inlined, images as data URIs. `fetch` reaches only the page's own origin and Google Fonts.
 - No backend and no viewer authentication.
 - Source file `.html`, `.htm` or `.md`, UTF-8 (or UTF-16 LE with a BOM). Markdown renders as a styled document.
-- "The rendered page must be 16 MiB or smaller."
+- "The rendered page must be 23 MiB or smaller. A page over 16 MiB requires Claude Code v2.1.348 or later."
 - Docs: an artifact is "one self-contained page with no backend, so it can't serve multiple routes". (Until at least 2026-10-14 the constraints table also said relative links don't resolve; that row is gone.)
 
 **Conflict:** the v2.1.295 tool description supports supporting files through a `files` map (up to 255 files and 64 MB per publish, 511 files and 256 MB per version) and an asset store. The docs describe single pages only (INDEX.md, Conflicts).
@@ -377,7 +377,7 @@ Pages run under a strict CSP:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Artifacts: improve the visual design, start from a template](https://code.claude.com/docs/en/artifacts), [Artifacts admin guide](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans), [Release notes, 2026-09-16](https://support.claude.com/en/articles/12138966-release-notes), local test
 - Related: SURF-008, SKILL-048, DESIGN-001, DESIGN-002, DESIGN-005
 
@@ -393,7 +393,7 @@ This answers part of SKILL's open question: `artifact-design` is the built-in de
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Artifacts: disable artifacts](https://code.claude.com/docs/en/artifacts), [Settings reference: enableArtifact](https://code.claude.com/docs/en/settings-reference), [Environment variables](https://code.claude.com/docs/en/env-vars)
 - Related: SURF-009, SURF-011, REPO-006
 
@@ -437,7 +437,7 @@ With Remote Control, a new artifact doesn't open a browser tab on the machine (S
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Remote Control: connection and security, Trusted Devices, limitations, resume sessions](https://code.claude.com/docs/en/remote-control), [Claude Code CHANGELOG 2.1.232](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: SESS-020, SURF-018, INFRA-021
 
@@ -461,7 +461,7 @@ To keep a machine off Remote Control entirely: `"disableRemoteControl": true` in
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Remote Control: mobile push notifications](https://code.claude.com/docs/en/remote-control), [Settings reference: agentPushNotifEnabled, inputNeededNotifEnabled](https://code.claude.com/docs/en/settings-reference), [Environment variables](https://code.claude.com/docs/en/env-vars), [Claude Code CHANGELOG 2.1.110](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
 - Related: SESS-034, HOOK-030, SURF-002, FLOW-029
 
@@ -484,7 +484,7 @@ Other notification paths: desktop OS notifications for finished sessions (SURF-0
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Claude Code on mobile](https://code.claude.com/docs/en/mobile), [Platforms and integrations](https://code.claude.com/docs/en/platforms)
 - Related: SURF-007, SURF-018, SURF-028
 
@@ -525,7 +525,7 @@ Repo settings can't turn it on for everyone: a `true` for `remoteControlAtStartu
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Configure cloud environments](https://code.claude.com/docs/en/cloud-environments), [Use Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web)
 - Related: ORCH-016, INFRA-002, SURF-024, SURF-026, MEM-026
 
@@ -569,7 +569,7 @@ Other rules:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Cloud environments: GitHub proxy, work with GitHub issues and pull requests](https://code.claude.com/docs/en/cloud-environments)
 - Related: ORCH-017, SURF-024, SESS-028
 
@@ -586,7 +586,7 @@ Built-in GitHub tools read issues, list PRs, fetch diffs and comment without set
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Cloud environments: setup scripts, environment caching, setup scripts vs SessionStart hooks](https://code.claude.com/docs/en/cloud-environments)
 - Related: HOOK-017, SURF-023, SURF-027
 
@@ -607,7 +607,7 @@ The docs' split: setup script for the VM (toolchains), SessionStart hook for pro
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Cloud environments: what's available, installed tools, resource limits, time limits](https://code.claude.com/docs/en/cloud-environments), [Claude Code in the cloud: environment expired](https://code.claude.com/docs/en/claude-code-on-the-web)
 - Related: ORCH-016, SURF-026, SURF-028
 
@@ -627,7 +627,7 @@ For heavier work, use Remote Control on your own hardware or a self-hosted envir
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Use Claude Code in the cloud: work with sessions, limitations](https://code.claude.com/docs/en/claude-code-on-the-web), [Share a cloud or Remote Control session](https://code.claude.com/docs/en/share-sessions)
 - Related: SESS-030, SURF-027, SURF-029, TOK-007
 
@@ -647,7 +647,7 @@ For heavier work, use Remote Control on your own hardware or a self-hosted envir
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Use Claude Code in the cloud: auto-fix pull requests](https://code.claude.com/docs/en/claude-code-on-the-web)
 - Related: SURF-002, SURF-028, SESS-021, REPO-037, FLOW-024
 
@@ -696,7 +696,7 @@ A `claude` in VS Code's integrated terminal gets the same diff viewer and diagno
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [JetBrains IDEs](https://code.claude.com/docs/en/jetbrains), [Platforms and integrations](https://code.claude.com/docs/en/platforms)
 - Related: SURF-030, SURF-033
 
@@ -718,7 +718,7 @@ Caveats:
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Use Claude Code with Chrome](https://code.claude.com/docs/en/chrome), [Desktop: choose between the Browser and the Chrome extension](https://code.claude.com/docs/en/desktop)
 - Related: SURF-006, SESS-013, REPO-021, FLOW-014
 
@@ -729,7 +729,7 @@ Requirements:
 - Extension v1.0.36+.
 - A direct Anthropic plan and a `/login` session; API keys and `setup-token` tokens keep it off.
 - Surfaces: the CLI (`claude --chrome`, `/chrome`) and the VS Code extension (`@browser`). In the desktop app, the Browser pane covers clean-profile testing and the extension covers acting as you (SURF-006).
-- "Chrome integration isn't supported in Windows Subsystem for Linux (WSL)."
+- "Chrome integration isn't supported in these setups: … Windows Subsystem for Linux (WSL)"
 
 **Context cost:** "Enabling Chrome by default increases context usage since the browser tools and their instructions stay loaded." Connect per session with `--chrome` instead of **Enabled by default**. A project can't turn it on: `CLAUDE_CODE_ENABLE_CFC` in project settings is ignored.
 
@@ -741,7 +741,7 @@ For WSL setups the browser check stays Playwright MCP, ideally in a subagent so 
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Platforms and integrations](https://code.claude.com/docs/en/platforms), [Remote Control vs cloud sessions](https://code.claude.com/docs/en/remote-control), [Desktop: coming from the CLI](https://code.claude.com/docs/en/desktop), [Claude Code on mobile](https://code.claude.com/docs/en/mobile)
 - Related: SURF-001, SURF-021, ORCH-001, ORCH-017, SESS-030
 
@@ -761,13 +761,13 @@ For WSL setups the browser check stays Playwright MCP, ideally in a subagent so 
 | A doc others edit | Claude Docs | SURF-016 |
 | A repo that isn't on GitHub, needs SSO or big hardware | Local or SSH session | Cloud needs GitHub, has no SSO, 4 vCPU |
 
-Mixing is normal: "Configuration, project memory, and MCP servers are shared across the local surfaces." Plan usage is shared across all of them (SESS-032).
+Mixing is normal: "Local sessions in the CLI, Desktop, and the IDE extensions read the same settings, `CLAUDE.md`, and `.mcp.json` files." Plan usage is shared across all of them (SESS-032).
 
 ## [SURF-034] Surfaces in our setup: desktop WSL and WSL terminal
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Claude Code Desktop in WSL](https://code.claude.com/docs/en/desktop-wsl), [Use Claude Code with Chrome](https://code.claude.com/docs/en/chrome), [Artifacts](https://code.claude.com/docs/en/artifacts), local test
 - Related: SURF-004, SKILL-056, SESS-035, MEM-026
 
@@ -776,7 +776,7 @@ We work in desktop WSL sessions and a WSL terminal, on a personal (Pro/Max-type)
 | Feature | Desktop WSL session | WSL terminal |
 |---|---|---|
 | Panes, diff comments, side chat, parallel sessions | Yes | No |
-| Integrated terminal, connectors | May be missing ("rolling out separately"); file pane is view-only; plugins unavailable; `@` suggestions not found in the WSL page | n/a (it is a terminal) |
+| Integrated terminal, connectors | May be missing ("may lack the integrated terminal, connectors, or both"); file pane is view-only; plugins unavailable; `@` suggestions not found in the WSL page | n/a (it is a terminal) |
 | Connectors, plugin UI | No | Plugins yes; claude.ai connectors with login |
 | Open in > Cloud, `/resume` of CLI sessions | No | `--cloud` new task; `--teleport` pulls |
 | Artifacts | Yes (tested) | Yes with `/login` |
@@ -811,7 +811,7 @@ When to use which: `SendUserFile` for a file you want on the phone now (a screen
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Find bugs with ultrareview](https://code.claude.com/docs/en/ultrareview)
 - Related: REPO-029, SURF-037, TOK-120
 
@@ -829,7 +829,7 @@ Tested 2026-10-30, v2.1.296, WSL terminal: `claude ultrareview --help` lists `--
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Read and request reviews on a pull request](https://code.claude.com/docs/en/code-review-pull-requests), [Troubleshoot Code Review](https://code.claude.com/docs/en/code-review-troubleshooting), [Set up Code Review](https://code.claude.com/docs/en/code-review-setup)
 - Related: REPO-029, SURF-038, TOK-120
 
@@ -851,7 +851,7 @@ The Action's default `@claude` trigger also fires on `@claude review`; give it a
 - Type: pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Read and request reviews on a pull request](https://code.claude.com/docs/en/code-review-pull-requests), [Troubleshoot Code Review](https://code.claude.com/docs/en/code-review-troubleshooting)
 - Related: REPO-029, SURF-037
 
@@ -875,7 +875,7 @@ A later automatic review concentrates on what changed and posts fewer nits and p
 - Type: comparison
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Choose a sandbox environment](https://code.claude.com/docs/en/sandbox-environments)
 - Related: INFRA-002, REPO-035, SURF-040
 
@@ -897,7 +897,7 @@ Only the Bash sandbox is enforced by Claude Code itself, through `sandbox` keys 
 - Type: tool
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Choose a sandbox environment](https://code.claude.com/docs/en/sandbox-environments)
 - Related: SURF-039, INFRA-002
 
@@ -918,7 +918,7 @@ Traps:
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Enterprise network configuration](https://code.claude.com/docs/en/network-config)
 - Related: SURF-042, SURF-044
 
@@ -935,7 +935,7 @@ A bad certificate path may show up later as a connection error (the docs' startu
 - Type: anti-pattern
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Enterprise network configuration](https://code.claude.com/docs/en/network-config)
 - Related: SURF-041, SESS-009
 
@@ -949,7 +949,7 @@ A corporate launcher has the same gap: the supervisor starts Claude Code from a 
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Enterprise network configuration](https://code.claude.com/docs/en/network-config)
 - Related: SURF-041
 
@@ -972,7 +972,7 @@ A mid-stream abort ends in a retry, an error, or kept partial output with an inc
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Enterprise network configuration](https://code.claude.com/docs/en/network-config)
 - Related: SURF-041, SURF-024
 
@@ -989,7 +989,7 @@ Artifacts load fonts from `fonts.googleapis.com` and `fonts.gstatic.com` (option
 - Type: fact
 - Applies to: Claude Code
 - Confidence: official-docs
-- Last verified: 2026-12-15
+- Last verified: 2027-01-01
 - Sources: [Configure server-managed settings](https://code.claude.com/docs/en/server-managed-settings)
 - Related: REPO-006, MCP-016
 
