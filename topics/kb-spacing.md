@@ -320,7 +320,7 @@ Chrome calls `cap alphabetic` "the most common use". Browsers implement over edg
 
 **Status conflict.** web-features 3.44.0 and webstatus.dev say `limited`. Its nine property keys are already newly available (2026-08-18, Firefox 154); the five `css.types.text-edge` keys hold it back, because BCD 8.1.7 marks those Firefox values "Rendering not implemented (only parsing and serialization)". Against that: Firefox 154's notes, `layout.css.text-box.enabled: true` on its release branch, and our Firefox 157 test trimming exactly as Chromium and WebKit do. On 2027-01-01 web-features 3.51.0 lists `text-box` as newly available since 2026-08-18: resolved.
 
-**Fonts and scripts.** Metrics come from the first available font, so a fallback font is trimmed wrongly. The spec: they "exist in OpenType for Latin/Cyrillic/Greek and for CJK" but "are missing for many other writing systems". Use `cap alphabetic` for Latin UI; elsewhere `text` or none.
+**Fonts and scripts.** Metrics come from the first available font, so a fallback is trimmed wrongly. The spec: they "exist in OpenType for Latin/Cyrillic/Greek and for CJK" but "are missing for many other writing systems". Use `cap alphabetic` for Latin UI; elsewhere `text` or none.
 
 **Fallback:** unsupported browsers keep the half-leading: pick padding that looks right untrimmed, or put smaller padding in `@supports (text-box: trim-both cap alphabetic)`.
 
